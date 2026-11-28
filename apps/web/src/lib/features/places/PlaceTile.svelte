@@ -2,14 +2,16 @@
 	One card in the Places grid: the same facts, roles and hooks as PlaceRow (the "been there" tick, the name that
 	opens the place sheet, city · kind · area, "New", the when line, the note, the verdict pill, the Maps link), laid
 	out around the card's photo. On a phone it is a row with the photo on the left; from md up a tile with the photo
-	on top. The whole tile opens the sheet (the name's button is stretched over it); the tick and Maps sit above.
+	on top. The whole tile opens the sheet (the name's button is stretched over it); the tick, Maps and the
+	photo's "whole photo" button sit above.
 -->
 <script lang="ts">
 	import Check from '@lucide/svelte/icons/check';
+	import Maximize from '@lucide/svelte/icons/maximize-2';
 	import MapPin from '@lucide/svelte/icons/map-pin';
 	import { tzSegments } from '#lib/components/shell/tz.js';
 	import { getAppData } from '#lib/content/app-data.svelte.js';
-	import type { ContentPlace } from '#lib/content/types.js';
+	import type { ContentPlace, ImageSet } from '#lib/content/types.js';
 	import CardImage from '#lib/features/cards/CardImage.svelte';
 	import { cn } from '#lib/utils.js';
 	import { mapUrl } from './model.ts';
@@ -22,6 +24,8 @@
 		onopen: (id: string) => void;
 		/** Leave out to hide the tick. */
 		ontogglevisited?: (id: string, next: boolean) => void;
+		/** Show the cover photo whole, with nothing over it. Leave out to hide the button. */
+		onphoto?: (image: ImageSet, name: string) => void;
 	}
 
 	let {
@@ -31,6 +35,7 @@
 		note = null,
 		onopen,
 		ontogglevisited,
+		onphoto,
 	}: Props = $props();
 	const app = getAppData();
 	const category = $derived(app.content.categories[place.category]);
@@ -39,6 +44,7 @@
 	);
 	const noteParts = $derived(note === null ? [] : tzSegments(note, place.tz));
 	const readonly = $derived(app.isGuest);
+	const cover = $derived(place.card.cover);
 </script>
 
 <li
@@ -89,6 +95,25 @@
 			class="pointer-events-none absolute bottom-3 left-3 hidden items-center gap-1.5 text-xs font-semibold text-on-scrim md:inline-flex"
 			aria-hidden="true">{category?.icon ?? ''} {category?.label ?? place.category}</span
 		>
+		{#if onphoto !== undefined && cover !== null}
+			<button
+				type="button"
+				class="group/photo absolute right-0 bottom-0 z-10 grid size-11 place-items-center rounded-2xl outline-none"
+				aria-label={`See the whole photo: ${place.name}`}
+				title="See the whole photo"
+				data-photo-open
+				onclick={() => {
+					onphoto(cover, place.name);
+				}}
+			>
+				<span
+					class="grid size-7 place-items-center rounded-full bg-scrim/45 text-on-scrim shadow-flat backdrop-blur-sm transition-colors duration-200 ease-soft group-hover/photo:bg-scrim/70 group-focus-visible/photo:ring-3 group-focus-visible/photo:ring-ring/60 md:size-8"
+					aria-hidden="true"
+				>
+					<Maximize class="size-3.5 md:size-4" />
+				</span>
+			</button>
+		{/if}
 	</div>
 
 	<div class="flex min-w-0 flex-1 flex-col gap-1 py-2.5 pr-2 pl-3 md:gap-1.5 md:p-4">

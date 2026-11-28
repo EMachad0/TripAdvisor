@@ -6,8 +6,9 @@
 	The filters stay as they were while moving between pages. The guest sees everything; the tick is read only.
 
 	Layout (docs/DESIGN.md): on a phone the search and filters float in a dock above the tab bar, where the thumb is,
-	and the filters fold out of it; on the Fold's inner screen they are a sticky bar over a two-column grid; from the
-	laptop up a sticky side panel (with the cities to jump to) beside a grid of three or four columns.
+	and the filters fold out of it; on the Fold's inner screen the search is a slim sticky bar over a two-column grid
+	and the filters fold out under it the same way; from the laptop up a sticky side panel (always open, with the
+	cities to jump to) beside a grid of three or four columns. A card's photo opens whole in the PhotoViewer.
 -->
 <script lang="ts">
 	import MapIcon from '@lucide/svelte/icons/map';
@@ -23,6 +24,7 @@
 	import * as Empty from '#lib/components/ui/empty/index.js';
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { getAppData } from '#lib/content/app-data.svelte.js';
+	import type { ImageSet } from '#lib/content/types.js';
 	import { verdictsOf } from '#lib/features/cards/calls.svelte.js';
 	import { mapCities } from '#lib/features/citymap/model.js';
 	import { setVisited } from '#lib/features/trip/actions.js';
@@ -30,6 +32,7 @@
 	import { cn } from '#lib/utils.js';
 	import FilterSelect from './FilterSelect.svelte';
 	import { placesFilter as F } from './filters.svelte.ts';
+	import PhotoViewer from './PhotoViewer.svelte';
 	import PlaceTile from './PlaceTile.svelte';
 	import {
 		SHOWS,
@@ -130,8 +133,8 @@
 		F.touched = true;
 	}
 
-	/** The phone dock's filters are folded out. */
-	let open = $state(false);
+	/** The cover photo shown whole. */
+	let photo: { image: ImageSet; name: string } | null = $state(null);
 
 	let sheet: SheetTarget | null = $state(null);
 	const pending = new SvelteSet<string>();
@@ -158,7 +161,7 @@
 			the laptop and the monitor. One set of controls for all three. -->
 		<aside
 			aria-label="Search and filters"
-			class="z-20 flex flex-col gap-2 rounded-3xl p-2 max-xl:glass max-md:fixed max-md:inset-x-2.5 max-md:bottom-dock max-md:shadow-big md:sticky md:top-4 md:z-10 md:flex-row md:flex-wrap md:items-end md:gap-3 md:rounded-2xl md:p-3 md:shadow-soft xl:top-9 xl:w-72 xl:shrink-0 xl:flex-col xl:flex-nowrap xl:items-stretch xl:gap-5 xl:panel xl:p-5 3xl:w-80"
+			class="z-20 flex flex-col gap-2 rounded-3xl p-2 max-xl:glass max-md:fixed max-md:inset-x-2.5 max-md:bottom-dock max-md:shadow-big md:sticky md:top-4 md:flex-row md:flex-wrap md:items-end md:gap-3 md:rounded-2xl md:p-3 md:shadow-soft xl:top-9 xl:w-72 xl:shrink-0 xl:flex-col xl:flex-nowrap xl:items-stretch xl:gap-5 xl:panel xl:p-5 3xl:w-80"
 		>
 			<div class="flex min-w-0 items-center gap-2 md:min-w-64 md:flex-1 xl:flex-none">
 				<label class="relative block min-w-0 flex-1">
@@ -180,17 +183,17 @@
 				<button
 					type="button"
 					class={cn(
-						'relative grid size-11 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground shadow-flat transition-colors md:hidden',
-						open && 'border-transparent bg-foreground text-background',
+						'relative grid size-11 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground shadow-flat transition-colors xl:hidden',
+						F.open && 'border-transparent bg-foreground text-background',
 					)}
-					aria-expanded={open}
+					aria-expanded={F.open}
 					aria-controls="places-filters"
-					aria-label={open ? 'Hide the filters' : 'Show the filters'}
+					aria-label={F.open ? 'Hide the filters' : 'Show the filters'}
 					onclick={() => {
-						open = !open;
+						F.open = !F.open;
 					}}
 				>
-					{#if open}
+					{#if F.open}
 						<XIcon class="size-5" aria-hidden="true" />
 					{:else}
 						<SlidersHorizontal class="size-5" aria-hidden="true" />
@@ -204,8 +207,8 @@
 			<div
 				id="places-filters"
 				class={cn(
-					'flex-col gap-3 p-2 pb-1 max-md:order-first max-md:motion-safe:animate-in max-md:motion-safe:fade-in max-md:motion-safe:slide-in-from-bottom-2 md:contents',
-					open ? 'flex' : 'hidden',
+					'flex-col gap-3 p-2 pb-1 max-md:order-first max-md:motion-safe:animate-in max-md:motion-safe:fade-in max-md:motion-safe:slide-in-from-bottom-2 xl:contents',
+					F.open ? 'flex md:contents' : 'hidden',
 				)}
 			>
 				<div class="grid grid-cols-2 gap-2.5 md:contents">
@@ -361,6 +364,9 @@
 										ontogglevisited={(id: string, next: boolean) => {
 											void toggleVisited(id, next);
 										}}
+										onphoto={(image: ImageSet, name: string) => {
+											photo = { image, name };
+										}}
 									/>
 								{/each}
 							</ul>
@@ -386,5 +392,11 @@
 	target={sheet}
 	onclose={() => {
 		sheet = null;
+	}}
+/>
+<PhotoViewer
+	{photo}
+	onclose={() => {
+		photo = null;
 	}}
 />
