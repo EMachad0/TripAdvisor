@@ -13,6 +13,8 @@ export interface PlacesFilterState {
 	arg: string | undefined;
 	/** The first visit has picked its start city (today's stay), or the traveler has chosen one. */
 	touched: boolean;
+	/** The City, Kind and Which cards controls are folded out (phone and Fold; the laptop always shows them). */
+	open: boolean;
 }
 
 export const placesFilter: PlacesFilterState = $state({
@@ -22,6 +24,7 @@ export const placesFilter: PlacesFilterState = $state({
 	show: 'all',
 	arg: undefined,
 	touched: false,
+	open: false,
 });
 
 export const answersFilter: { id: string } = $state({ id: 'all' });

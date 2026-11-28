@@ -147,6 +147,37 @@ test.describe('owner', () => {
 		await expect(sheet).toBeHidden();
 	});
 
+	test('the photo button shows the cover whole, without opening the sheet', async ({ page }) => {
+		await openPlaces(page);
+		const open = page.locator('[data-photo-open]').first();
+		const name = ((await open.getAttribute('aria-label')) ?? '').replace(
+			'See the whole photo: ',
+			'',
+		);
+		await press(open);
+		const viewer = page.getByRole('dialog', { name: `Photo of ${name}` });
+		await expect(viewer.getByRole('img')).toBeVisible();
+		await expect(page.locator('iframe')).toHaveCount(0);
+		await viewer.getByRole('button', { name: 'Close the photo' }).click();
+		await expect(viewer).toBeHidden();
+	});
+
+	test('on the Fold the filters fold away behind a button and keep their choice', async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 802, height: 790 });
+		await openPlaces(page);
+		const city = page.getByRole('combobox', { name: 'City' });
+		await expect(city).toBeHidden();
+		await page.getByRole('button', { name: 'Show the filters' }).click();
+		await city.selectOption('shanghai');
+		await expect(count(page)).toHaveText('5 cards');
+		await page.getByRole('button', { name: 'Hide the filters' }).click();
+		await expect(city).toBeHidden();
+		await expect(count(page)).toHaveText('5 cards');
+		await expect(search(page)).toBeVisible();
+	});
+
 	test('the sheet shows a skeleton until the page has arrived', async ({ page }) => {
 		let release: () => void = () => undefined;
 		const gate = new Promise<void>((r) => {
