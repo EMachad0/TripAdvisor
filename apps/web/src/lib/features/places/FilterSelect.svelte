@@ -1,5 +1,6 @@
 <!--
-	A labelled native select for the Places filters: the small-caps label above, a pill-shaped field (44 px on a
+	A labelled native select for the Places filters: the small-caps label above (shown on the laptop's side panel
+	only; the phone and the Fold have no room for it, and the value says what it is), a pill-shaped field (44 px on a
 	phone) with the chevron. A plain element, so it can be sized for the thumb; the options come as children.
 -->
 <script lang="ts">
@@ -17,7 +18,7 @@
 </script>
 
 <label class="flex min-w-0 flex-col gap-1.5">
-	<span class="px-1 eyebrow">{label}</span>
+	<span class="px-1 eyebrow max-xl:sr-only">{label}</span>
 	<span class="relative block">
 		<select
 			aria-label={label}
