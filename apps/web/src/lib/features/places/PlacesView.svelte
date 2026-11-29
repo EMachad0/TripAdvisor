@@ -7,8 +7,9 @@
 
 	Layout (docs/DESIGN.md): on a phone the search and filters float in a dock above the tab bar, where the thumb is,
 	and the filters fold out of it; on the Fold's inner screen the search is a slim sticky bar over a two-column grid
-	and the filters fold out under it the same way; from the laptop up a sticky side panel (always open, with the
-	cities to jump to) beside a grid of three or four columns. A card's photo opens whole in the PhotoViewer.
+	and the filters fold out beside it on the same line (the search narrows; Which cards is a select there, so the
+	bar is no taller open than folded); from the laptop up a sticky side panel (always open, with the cities to jump
+	to) beside a grid of three or four columns. Below the laptop the controls carry no visible label.
 -->
 <script lang="ts">
 	import MapIcon from '@lucide/svelte/icons/map';
@@ -24,7 +25,6 @@
 	import * as Empty from '#lib/components/ui/empty/index.js';
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { getAppData } from '#lib/content/app-data.svelte.js';
-	import type { ImageSet } from '#lib/content/types.js';
 	import { verdictsOf } from '#lib/features/cards/calls.svelte.js';
 	import { mapCities } from '#lib/features/citymap/model.js';
 	import { setVisited } from '#lib/features/trip/actions.js';
@@ -32,7 +32,6 @@
 	import { cn } from '#lib/utils.js';
 	import FilterSelect from './FilterSelect.svelte';
 	import { placesFilter as F } from './filters.svelte.ts';
-	import PhotoViewer from './PhotoViewer.svelte';
 	import PlaceTile from './PlaceTile.svelte';
 	import {
 		SHOWS,
@@ -133,8 +132,6 @@
 		F.touched = true;
 	}
 
-	/** The cover photo shown whole. */
-	let photo: { image: ImageSet; name: string } | null = $state(null);
 
 	let sheet: SheetTarget | null = $state(null);
 	const pending = new SvelteSet<string>();
@@ -161,9 +158,9 @@
 			the laptop and the monitor. One set of controls for all three. -->
 		<aside
 			aria-label="Search and filters"
-			class="z-20 flex flex-col gap-2 rounded-3xl p-2 max-xl:glass max-md:fixed max-md:inset-x-2.5 max-md:bottom-dock max-md:shadow-big md:sticky md:top-4 md:flex-row md:flex-wrap md:items-end md:gap-3 md:rounded-2xl md:p-3 md:shadow-soft xl:top-9 xl:w-72 xl:shrink-0 xl:flex-col xl:flex-nowrap xl:items-stretch xl:gap-5 xl:panel xl:p-5 3xl:w-80"
+			class="z-20 flex flex-col gap-2 rounded-3xl p-2 max-xl:glass max-md:fixed max-md:inset-x-2.5 max-md:bottom-dock max-md:shadow-big md:sticky md:top-4 md:flex-row md:items-center md:gap-2 md:rounded-2xl md:p-2 md:shadow-soft xl:top-9 xl:w-72 xl:shrink-0 xl:flex-col xl:flex-nowrap xl:items-stretch xl:gap-5 xl:panel xl:p-5 3xl:w-80"
 		>
-			<div class="flex min-w-0 items-center gap-2 md:min-w-64 md:flex-1 xl:flex-none">
+			<div class="flex min-w-0 items-center gap-2 md:order-last md:min-w-0 md:flex-1 xl:order-none xl:flex-none">
 				<label class="relative block min-w-0 flex-1">
 					<span class="sr-only">Search the cards</span>
 					<SearchIcon
@@ -207,12 +204,12 @@
 			<div
 				id="places-filters"
 				class={cn(
-					'flex-col gap-3 p-2 pb-1 max-md:order-first max-md:motion-safe:animate-in max-md:motion-safe:fade-in max-md:motion-safe:slide-in-from-bottom-2 xl:contents',
+					'flex-col gap-2.5 p-1 max-md:order-first max-md:motion-safe:animate-in max-md:motion-safe:fade-in max-md:motion-safe:slide-in-from-bottom-2 xl:contents',
 					F.open ? 'flex md:contents' : 'hidden',
 				)}
 			>
 				<div class="grid grid-cols-2 gap-2.5 md:contents">
-					<div class="md:w-44 xl:w-auto">
+					<div class="md:w-32 xl:w-auto">
 						<FilterSelect label="City" value={cityValue(city)} onchange={setCity}>
 							<option value="">Everywhere</option>
 							{#if routeCities.length > 0}
@@ -234,7 +231,7 @@
 							{/if}
 						</FilterSelect>
 					</div>
-					<div class="md:w-40 xl:w-auto">
+					<div class="md:w-30 xl:w-auto">
 						<FilterSelect
 							label="Kind"
 							value={F.cat ?? ''}
@@ -249,8 +246,22 @@
 						</FilterSelect>
 					</div>
 				</div>
-				<div class="flex flex-col gap-1.5 md:w-full xl:w-auto">
-					<span class="px-1 eyebrow md:sr-only xl:not-sr-only" aria-hidden="true">Show</span>
+				<!-- Which cards: a select on the Fold (it fits the one line), the segmented control elsewhere. -->
+				<div class="hidden md:block md:w-36 xl:hidden">
+					<FilterSelect
+						label="Show"
+						value={F.show}
+						onchange={(v: string) => {
+							if (isShow(v)) F.show = v satisfies Show;
+						}}
+					>
+						{#each SHOWS as s (s.id)}
+							<option value={s.id}>{s.label}</option>
+						{/each}
+					</FilterSelect>
+				</div>
+				<div class="flex flex-col gap-1.5 md:hidden xl:flex">
+					<span class="eyebrow px-1 max-xl:hidden" aria-hidden="true">Show</span>
 					<div class="rounded-full bg-muted/80 p-1 shadow-inset xl:rounded-2xl">
 						<ToggleGroup.Root
 							type="single"
@@ -364,9 +375,6 @@
 										ontogglevisited={(id: string, next: boolean) => {
 											void toggleVisited(id, next);
 										}}
-										onphoto={(image: ImageSet, name: string) => {
-											photo = { image, name };
-										}}
 									/>
 								{/each}
 							</ul>
@@ -392,11 +400,5 @@
 	target={sheet}
 	onclose={() => {
 		sheet = null;
-	}}
-/>
-<PhotoViewer
-	{photo}
-	onclose={() => {
-		photo = null;
 	}}
 />

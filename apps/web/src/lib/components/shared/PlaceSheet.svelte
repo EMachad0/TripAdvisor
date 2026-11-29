@@ -11,6 +11,7 @@
 	- A place call is optimistic with rollback and toasts "<Verdict>: <name>"; an area call also closes the sheet
 	  and can be undone in the Areas round, as before.
 	- The guest sees the call and the note, read only.
+	- A place with a cover photo has a "whole photo" button in the bar: the picture uncropped, nothing over it.
 	Background refreshes are held while it is open.
 -->
 <script lang="ts" module>
@@ -21,6 +22,7 @@
 </script>
 
 <script lang="ts">
+	import Maximize from '@lucide/svelte/icons/maximize-2';
 	import XIcon from '@lucide/svelte/icons/x';
 	import { tick, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -35,6 +37,7 @@
 	import NoteEditor from '#lib/features/cards/NoteEditor.svelte';
 	import VerdictSeg from '#lib/features/cards/VerdictSeg.svelte';
 	import type { Verdict } from '#lib/features/cards/model.js';
+	import PhotoViewer from './PhotoViewer.svelte';
 
 	interface Props {
 		/** null: closed. */
@@ -67,6 +70,19 @@
 			? null
 			: { name: p.name, short: p.short ?? p.name, tz: p.tz, country: p.country };
 	});
+	/** The place's cover photo, for the "whole photo" button (areas have none here). */
+	const cover = $derived(
+		view?.kind === 'place'
+			? (app.content.places.find((x) => x.id === view.id)?.card.cover ?? null)
+			: null,
+	);
+	/** The cover is shown whole, over the sheet. Never outlives the sheet or the card it belongs to. */
+	let photoOf = $state<string | null>(null);
+	const photo = $derived(
+		cover !== null && shown !== null && photoOf === `${shown.kind}:${shown.id}`
+			? { image: cover, name: item?.name ?? shown.id }
+			: null,
+	);
 	const title = $derived(item?.name ?? view?.id ?? '');
 	const src = $derived(
 		view === null ? '' : `/${view.kind}/${encodeURIComponent(view.id)}?embed=1${view.hash ?? ''}`,
@@ -212,6 +228,20 @@
 					class="min-w-0 flex-1 truncate font-serif text-lg leading-tight font-semibold md:text-xl"
 					>{title}</b
 				>
+				{#if cover !== null && view !== null}
+					<Button
+						variant="outline"
+						size="icon"
+						aria-label="See the whole photo"
+						title="See the whole photo"
+						data-photo-open
+						onclick={() => {
+							photoOf = `${view.kind}:${view.id}`;
+						}}
+					>
+						<Maximize />
+					</Button>
+				{/if}
 				<div class="w-full md:w-auto">
 					<VerdictSeg
 						value={verdict}
@@ -281,3 +311,10 @@
 		</div>
 	</Sheet.Content>
 </Sheet.Root>
+
+<PhotoViewer
+	{photo}
+	onclose={() => {
+		photoOf = null;
+	}}
+/>
