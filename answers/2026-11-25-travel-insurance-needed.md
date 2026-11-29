@@ -2,8 +2,8 @@
 question: No country on the route requires travel insurance. Can I go without one? Should I? If not, which one should I buy?
 asked: 2026-11-25
 about: trip
-tldr: "You can: no country on the route asks for it at the border (as of Nov 2026). You should not: one hospital stay in Japan can cost ¥7,500,000–10,000,000 (≈ R$ 277.000–369.000). Best value found: SafetyWing Nomad Insurance Essential, US$250,000 of medical cover for about US$188 (≈ R$ 1.105) plus IOF. Brazilian plans at that level start near R$ 1.950."
-updated: 2026-11-25
+tldr: "You can: no country on the route asks for it at the border (as of Nov 2026). You should not: one hospital stay in Japan can cost ¥7,500,000–10,000,000 (≈ R$ 277.000–369.000). Best value found: SafetyWing Nomad Insurance Essential, US$250,000 of medical cover for about US$155 (≈ R$ 907) plus IOF on fixed dates, or US$218 (≈ R$ 1.281) with karting covered."
+updated: 2026-11-29
 sources:
   - title: JNTO, guide for when you are feeling ill (costs, insurance sold after arrival)
     url: https://www.jnto.go.jp/emergency/eng/mi_guide.html
@@ -45,9 +45,11 @@ The insurance costs less than 1% of one of those bills.
 
 **What to buy: SafetyWing Nomad Insurance Essential.** It is the cheapest cover found at a safe limit (prices as of Nov 25, 2026):
 
-- **US$62.72 per 4 weeks** for ages 10–39. Three periods cover 84 days: **US$188.16 (≈ R$ 1.105)**, plus about 3.5% IOF on the card. Cancel the subscription after you land on Feb 10.
+- **Fixed dates ("Pay upfront for specific dates"):** US$2.24 per day. The checkout showed US$150.08 for Dec 6 to Feb 10 (Nov 29, 2026), so Dec 4 to Feb 10 is about **US$154.56 (≈ R$ 907)**, plus about 3.5% IOF on the card. It ends by itself and has no add-ons.
+- **Start date is Dec 4**, the day the flight leaves Guarulhos, not Dec 6 when it lands in Shanghai. Otherwise the flight and the Istanbul connection are uninsured.
+- **4-week subscription:** US$62.72 per 4 weeks for ages 10–39. Three periods cover 84 days: US$188.16 (≈ R$ 1.105) plus IOF. Cancel it after you land on Feb 10.
 - US$250,000 medical limit, US$100,000 evacuation, no deductible.
-- **Karts and martial arts need the Adventure Sports add-on**, US$10 per 28 days: US$218.16 (≈ R$ 1.281) in total. It exists only on the subscription version and cannot be added after the policy starts, so tick it when buying. The "fixed dates" version (5–364 days, price shown at checkout) has no add-ons.
+- **Karts and martial arts need the Adventure Sports add-on**, US$10 per 28 days: **US$218.16 (≈ R$ 1.281)** in total. It exists only on the subscription and cannot be added after the policy starts, so tick it when buying. Racing is excluded either way. Take this version if a kart session or Muay Thai training is planned; otherwise fixed dates is enough.
 - Hiking on marked trails below 4,500 m is covered on the base plan.
 - It can be bought after you have left Brazil, but cover only starts once you are abroad, and claims from the first 72 hours after purchase need extra proof. Buy it before Dec 4 with Dec 4 as the start date.
 - **The catch: you pay first and claim later.** Hospital stays can get a payment guarantee if you call them first; a clinic visit goes on your card and comes back in about 10 days. Support is in English.
