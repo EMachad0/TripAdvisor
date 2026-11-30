@@ -61,7 +61,7 @@
 		type HubUse,
 		type LatLng,
 	} from './model.ts';
-	import type { EdgeTarget, MapPin, MapPopup } from './pins.ts';
+	import type { MapPin, MapPopup } from './pins.ts';
 
 	interface Props {
 		country: string;
@@ -223,7 +223,7 @@
 
 	/**
 	 * The first view: the neighbourhood of the booked stay (else of the places' middle), so it opens on what the
-	 * traveler judges, not the whole metro area; the hubs come in through the edge chips. No places: the hubs.
+	 * traveler judges, not the whole metro area; the hubs are in the list and come in with "Fit all". No places: the hubs.
 	 */
 	const focus = $derived.by((): LatLng[] => {
 		const near = pins.filter((p) => p.visible && p.kind !== 'hub').map((p) => p.at);
@@ -231,22 +231,6 @@
 		if (near.length > 0) return focusPoints(near, 4, bed);
 		return pins.filter((p) => p.visible).map((p) => p.at);
 	});
-
-	const edges = $derived.by((): EdgeTarget[] =>
-		filter.hubs
-			? uses.filter(isUsed).map((u) => {
-					const at = { lat: u.hub.lat, lng: u.hub.lng };
-					const d = km(at);
-					const short = `${shortHubName(u.hub, name)}${d === null ? '' : ` ${d}`}`;
-					return {
-						key: `hub:${u.hub.id}`,
-						at,
-						text: `${HUB_GLYPH[u.hub.kind]} ${short}`,
-						name: short,
-					};
-				})
-			: [],
-	);
 
 	// ---------------------------------------------------------------- selection
 
@@ -464,7 +448,6 @@
 					{pins}
 					{focus}
 					ready={!trip.loading}
-					{edges}
 					{hot}
 					{popup}
 					{panSeq}

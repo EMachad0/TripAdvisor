@@ -27,16 +27,6 @@ export interface MapPin {
 	visible: boolean;
 }
 
-/** An in / out hub drawn as an edge chip while it is outside the view. */
-export interface EdgeTarget {
-	key: string;
-	at: LatLng;
-	/** "✈ PVG 31 km": the arrow is added by the map. */
-	text: string;
-	/** "Shanghai Pudong International Airport, 31 km": the chip's accessible name says "Show … on the map". */
-	name: string;
-}
-
 /** The small card a hub or a booked stay without a card opens on the map. */
 export interface MapPopup {
 	key: string;

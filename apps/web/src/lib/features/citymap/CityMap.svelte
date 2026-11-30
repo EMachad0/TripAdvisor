@@ -12,7 +12,6 @@
 	  pin, so they never take a tap meant for a pin, and are kept inside the map near its edges.
 	- The first view waits for the trip legs (`ready`), then fits `focus` (the booked stay's neighbourhood); "Fit all"
 	  fits every pin shown, "Recenter" goes back to the first view.
-	- An in / out hub outside the view gets a chip on the map's edge ("✈ PVG 31 km →") that pans to it.
 	- The popup of a hub or of a booked stay without a card sits at the top of the map; the pan that opens it puts
 	  the target in the free part of the map, not under the popup.
 	- If Leaflet or the tiles fail, the map says so; the page's list keeps working.
@@ -30,7 +29,6 @@
 	import { Skeleton } from '#lib/components/ui/skeleton/index.js';
 	import { cn } from '#lib/utils.js';
 	import {
-		arrowTo,
 		boundsOf,
 		fanOffsets,
 		stackPoints,
@@ -39,7 +37,7 @@
 		type ScreenPoint,
 	} from './model.ts';
 	import { labelHtml, pinHtml, stackHtml } from './pin-html.ts';
-	import type { EdgeTarget, MapPin, MapPopup } from './pins.ts';
+	import type { MapPin, MapPopup } from './pins.ts';
 
 	interface Props {
 		pins: readonly MapPin[];
@@ -47,8 +45,6 @@
 		focus: readonly LatLng[];
 		/** False until the data the first view depends on (the trip legs: the booked stay) has loaded. */
 		ready: boolean;
-		/** In / out hubs that get an edge chip while outside the view. */
-		edges: readonly EdgeTarget[];
 		/** The pin the list points at (raised and ringed). */
 		hot: string | null;
 		popup: MapPopup | null;
@@ -60,19 +56,8 @@
 		onclosepopup: () => void;
 	}
 
-	let {
-		pins,
-		focus,
-		ready,
-		edges,
-		hot,
-		popup,
-		panSeq,
-		panTo,
-		onactivate,
-		onhover,
-		onclosepopup,
-	}: Props = $props();
+	let { pins, focus, ready, hot, popup, panSeq, panTo, onactivate, onhover, onclosepopup }: Props =
+		$props();
 
 	const MAX_FIT_ZOOM = 16;
 	const PAD = 48;
@@ -82,7 +67,6 @@
 	const POPUP_W = 22 * 16 + 12;
 
 	let box = $state<HTMLDivElement | null>(null);
-	let ctlEl = $state<HTMLDivElement | null>(null);
 	let L: typeof Leaflet | null = null;
 	let map = $state<Leaflet.Map | null>(null);
 	let status = $state<'loading' | 'ready' | 'failed'>('loading');
@@ -91,8 +75,6 @@
 	let home: { center: Leaflet.LatLng; zoom: number } | null = null;
 	/** The map has a view (Leaflet throws on bounds and points before one is set). */
 	let fitted = $state(false);
-	/** Bumped on every move or zoom, so the edge chips follow the view. */
-	let moved = $state(0);
 	// Leaflet's own bookkeeping (markers by pin key, stacks, labels), not state the template reads.
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- see above
 	const markers = new Map<string, { m: Leaflet.Marker; sig: string; el: HTMLButtonElement }>();
@@ -154,9 +136,6 @@
 					})
 					.addTo(m);
 				layer = mod.layerGroup().addTo(m);
-				m.on('moveend zoomend resize', () => {
-					moved++;
-				});
 				m.on('move zoomend resize', clampLabels);
 				m.on('zoomstart', () => {
 					if (spread !== null) closeSpread(false);
@@ -393,7 +372,7 @@
 			if (!(tags instanceof HTMLElement)) continue;
 			const p = m.latLngToContainerPoint(l.m.getLatLng());
 			const inside = p.x >= 0 && p.x <= size.x && p.y >= 0 && p.y <= size.y;
-			// A pin outside the view takes its label with it (its edge chip, if any, stands in for it).
+			// A pin outside the view takes its label with it.
 			if (!inside) {
 				l.el.dataset['off'] = '';
 				continue;
@@ -541,7 +520,7 @@
 		map?.setZoom(map.getZoom() + by, { animate: !reduced() });
 	}
 
-	// The page asks to pan to a pin (a list row, an edge chip): the target lands clear of the popup that opens with
+	// The page asks to pan to a pin (a list row): the target lands clear of the popup that opens with
 	// it (the popup sits at the top; from md up at the top left).
 	let lastPan = 0;
 	$effect(() => {
@@ -563,74 +542,6 @@
 			else m.flyTo(centre, z, { duration: 0.6 });
 		});
 	});
-
-	// ---------------------------------------------------------------- edge chips
-
-	interface Edge {
-		key: string;
-		text: string;
-		/** "Show PVG 31 km on the map". */
-		name: string;
-		x: number;
-		y: number;
-		at: LatLng;
-	}
-
-	const edgeChips = $derived.by((): Edge[] => {
-		const m = map;
-		// `moved` changes on every pan and zoom: the chips follow the view.
-		if (m === null || !fitted || moved < 0) return [];
-		const size = m.getSize();
-		if (size.x === 0 || size.y === 0) return [];
-		const view = m.getBounds();
-		const c = m.getCenter();
-		const out: Edge[] = [];
-		for (const e of edges) {
-			if (view.contains([e.at.lat, e.at.lng])) continue;
-			const p = m.latLngToContainerPoint([e.at.lat, e.at.lng]);
-			const cx = size.x / 2;
-			const cy = size.y / 2;
-			const dx = p.x - cx;
-			const dy = p.y - cy;
-			// Where the line from the middle to the hub leaves the inset frame (the chip is kept inside the map later).
-			const hw = Math.max(1, cx - 28);
-			const hh = Math.max(1, cy - 28);
-			const t = Math.min(hw / Math.max(Math.abs(dx), 1e-6), hh / Math.max(Math.abs(dy), 1e-6));
-			out.push({
-				key: e.key,
-				at: e.at,
-				text: `${e.text} ${arrowTo({ lat: c.lat, lng: c.lng }, e.at)}`,
-				name: `Show ${e.name} on the map`,
-				x: cx + dx * t,
-				y: cy + dy * t,
-			});
-		}
-		return out;
-	});
-
-	/**
-	 * Places an edge chip with its own measured size: the whole chip stays inside the map, and clear of the zoom
-	 * buttons at the top right. Sets --x / --y (the stylesheet positions it).
-	 */
-	const placeAt = (x: number, y: number) => (node: HTMLElement) => {
-		const frame = node.parentElement;
-		if (frame === null) return;
-		const W = frame.clientWidth;
-		const H = frame.clientHeight;
-		const w = node.offsetWidth;
-		const h = node.offsetHeight;
-		const m = 8;
-		const clamp = (v: number, lo: number, hi: number): number =>
-			hi < lo ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v));
-		let cx = clamp(x, w / 2 + m, W - w / 2 - m);
-		const cy = clamp(y, h / 2 + m, H - h / 2 - m);
-		const ctl = ctlEl;
-		if (ctl !== null && cy - h / 2 < ctl.offsetTop + ctl.offsetHeight + m) {
-			cx = Math.min(cx, ctl.offsetLeft - m - w / 2);
-		}
-		node.style.setProperty('--x', `${String(Math.round(cx))}px`);
-		node.style.setProperty('--y', `${String(Math.round(cy))}px`);
-	};
 </script>
 
 <div
@@ -666,11 +577,7 @@
 	{/if}
 
 	{#if status === 'ready' && fitted}
-		<div
-			bind:this={ctlEl}
-			class="absolute top-3 right-3 z-20 flex flex-col gap-1.5"
-			data-map-controls
-		>
+		<div class="absolute top-3 right-3 z-20 flex flex-col gap-1.5" data-map-controls>
 			<button
 				type="button"
 				class="ctl grid size-10 place-items-center rounded-full text-foreground shadow-soft glass pointer-coarse:size-11"
@@ -702,19 +609,6 @@
 				onclick={recenter}><LocateFixedIcon class="size-4.5" /></button
 			>
 		</div>
-
-		{#each edgeChips as e (e.key)}
-			<button
-				type="button"
-				class="edge absolute z-20 inline-flex min-h-9 items-center gap-1 rounded-full px-3 text-xs font-semibold whitespace-nowrap text-foreground nums shadow-soft glass pointer-coarse:min-h-11"
-				{@attach placeAt(e.x, e.y)}
-				data-edge={e.key}
-				aria-label={e.name}
-				onclick={() => {
-					onactivate(e.key);
-				}}>{e.text}</button
-			>
-		{/each}
 	{/if}
 
 	{#if popup !== null}
@@ -769,23 +663,16 @@
 		font: inherit;
 		background: var(--surface-2);
 	}
-	.edge {
-		left: var(--x, 50%);
-		top: var(--y, 50%);
-		translate: -50% -50%;
-	}
 	.ctl {
 		border: 1px solid var(--glass-line);
 		transition: background-color 0.15s var(--ease-soft);
 	}
 	@media (hover: hover) {
-		.ctl:hover,
-		.edge:hover {
+		.ctl:hover {
 			background: var(--surface);
 		}
 	}
-	.ctl:focus-visible,
-	.edge:focus-visible {
+	.ctl:focus-visible {
 		outline: 2px solid var(--note);
 		outline-offset: 2px;
 	}
