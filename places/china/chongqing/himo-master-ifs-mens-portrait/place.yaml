@@ -14,7 +14,7 @@ cost:
   local: 599
   currency: CNY
   brl: 494.95
-  note: "1 look, 1 outfit, 1 retouched JPG + 1 print. Each extra retouched photo ¥160; 4/6/9-photo bundles cost less but need login"
+  note: "1 look, 1 outfit, 1 retouched JPG. Each extra retouched photo ¥160; 4/6/9-photo bundles cost less but need login"
 fx: { rate: 0.8263, date: 2026-11-27, source: "frankfurter.dev (ECB reference rate)" }
 counts_against_budget: true
 
@@ -57,9 +57,6 @@ sources:
   - url: https://m.haimati.cn/#/skuDetail/100000957/gold
     title: "Himo H5: 经典肖像 (men's Master classic portrait), Chongqing: ¥599, samples, customer posts"
     checked: 2026-11-30
-  - url: https://m.haimati.cn/#/skuDetail/100013660/blue
-    title: "Himo H5: 光影形象照-男士 (regular stores, men's business portrait), Chongqing: ¥339"
-    checked: 2026-11-30
   - url: https://cdn.haimati.cn/himo/FtT0nxgbo0Xnuzd7dY8Ef8cpAz4E.jpg
     title: "Himo store data: IFS Master store's WeCom QR image (decodes to the work.weixin.qq.com link)"
     checked: 2026-11-30
@@ -95,7 +92,7 @@ blocks:
     time_needed: 2–3 h
     best_time: Sat Dec 26, 13:00 (UTC+8) slot
     extra:
-      - { label: Photos, value: 1 retouched + 1 print, detail: "In ¥599; +¥160 each; no raw files" }
+      - { label: Photos, value: 1 retouched, detail: "In ¥599; +¥160 each; no raw files" }
       - { label: Delivery, value: Within 7 days, detail: "Product page; later on holidays" }
       - { label: Language, value: Chinese; use a translator, detail: No English service mentioned anywhere }
   - type: highlights
@@ -113,11 +110,9 @@ blocks:
     text: |-
       The studio's own men's samples (the hero and the first four in the gallery) are **Korean-magazine portraits**: moody side light, soft grey, pink or warm-brown backdrops, black suits worn open, denim on denim, a white shirt. They read like a K-drama poster, and every one of them would work as an Instagram post or profile photo. The customer photos further down are less polished, because the men are ordinary, but they keep the same lighting and backdrops. That is the honest preview of what you will get.
 
-      **What ¥599 buys:** one look (hair, makeup, one outfit), about 100+ frames shot, one retouched JPG and one 6-inch print. You pick the frames in the store after the shoot. Changing outfit, hairstyle or backdrop counts as a **second set**. Raw files are never given.
+      **What ¥599 buys:** one look (hair, makeup, one outfit), about 100+ frames shot, one retouched JPG. You pick the frames in the store after the shoot. Changing outfit, hairstyle or backdrop counts as a **second set**. Raw files are never given.
 
       **A real set costs more.** One photo is not a set. Extra retouched photos are **¥160 each** at list price, so 4 photos cost at most ¥1,079 and 6 at most ¥1,399. Himo sells 4, 6 and 9-photo bundles for less, but the bundle prices only show after a +86 login, so ask the staff for them. Plan on about **¥1,000–1,400 (R$830–1,160)** for 4–6 photos.
-
-      **A cheaper, plainer option at the same chain.** Ten of the regular Himo stores (blue sign) sell a lighter business portrait (光影形象照-男士) from ¥339. It is office-headshot style, not the magazine look.
 
       **Why it is worth more than a day's budget:** you asked for photos you keep for good, with someone else doing hair, clothes and posing. This is the one studio in Chongqing where we could check men's samples, real male customers, the price and the rules on the seller's own pages.
   - type: gallery
@@ -142,7 +137,7 @@ blocks:
         text: "Arrive at IFS L1 on time. After the shoot you choose your frames in the store; retouched photos follow within 7 days."
   - type: cost_breakdown
     items:
-      - label: "Men's Master portrait: 1 look, 1 retouched photo, 1 print"
+      - label: "Men's Master portrait: 1 look, 1 retouched photo"
         local: 599
         brl: 494.95
       - label: "3 more retouched photos at the ¥160 list price (makes 4)"
@@ -162,7 +157,6 @@ blocks:
     variant: pitfalls
     items:
       - "No raw files, ever: only the retouched JPGs you pay for."
-      - "Prints must be collected in the store, or mailed with postage paid by you, so pick them up before you leave."
       - "You cannot bring your own camera gear into the studio."
   - type: weather
     temp_low_c: 6
