@@ -14,7 +14,7 @@ cost:
   local: 979
   currency: CNY
   brl: 808.95
-  note: "Himo's 4-shot option (4张精修): ¥599 + ¥380. One look, one outfit. Extra shots one by one: ¥160 each"
+  note: "One look, one outfit, 4 retouched photos (4张精修). 6 photos ¥1,179, 9 photos ¥1,379"
 fx: { rate: 0.8263, date: 2026-11-27, source: "frankfurter.dev (ECB reference rate)" }
 counts_against_budget: true
 
@@ -85,7 +85,7 @@ sources:
     title: Wikipedia, Chengdu climate table
     checked: 2026-11-30
 confidence: medium
-confidence_note: "Prices, 7-day delivery, 2–3 h and wardrobe rules are Himo's own pages and data, read 30 Nov 2026. The ¥380 4-shot option is in Himo's price API (POST bsc-guide/sku/getSkuSelectorDetail, spuId 133417), not on a page that opens without login. Not verified: foreign-number login, English on site, Christmas slots. Samples are chain-wide; customer posts are from unnamed stores."
+confidence_note: "Prices, 7-day delivery, 2–3 h and wardrobe rules are Himo's own pages and data, read 30 Nov 2026. The 4/6/9/12-photo totals are in Himo's price API (POST bsc-guide/sku/getSkuSelectorDetail, spuId 133417), not on a page that opens without login. Not verified: foreign-number login, English on site, Christmas slots. Samples are chain-wide; customer posts are from unnamed stores."
 last_updated: 2026-11-30
 
 blocks:
@@ -98,7 +98,7 @@ blocks:
     time_needed: 2–3 h (3–4 h at weekends)
     best_time: "First Chengdu day, 10:00 (UTC+8)"
     extra:
-      - { label: Styles, value: Korean magazine, detail: "Or light & shadow; six men's styles, all ¥599, one per booking" }
+      - { label: Styles, value: Korean magazine, detail: "Or light & shadow; six men's styles, same price, one per booking" }
       - { label: Delivery, value: Within 7 days, detail: "Himo's promise; download in the mini-program" }
       - { label: Clothes, value: Some on the rack, detail: "Store wardrobes differ; bring denim, a white tee, a black shirt" }
   - type: highlights
@@ -116,7 +116,7 @@ blocks:
     text: |-
       **Himo (海马体)** is a portrait-studio chain with about twenty stores in Chengdu. Its gold-label **大师 (Master)** stores are the premium line. The product to book is **大师肖像-男士** (Master portrait, men). It comes in six styles: 时尚 (fashion), **韩杂 (Korean magazine)**, **光影 (light and shadow)**, 经典 (classic), 油画 (oil painting) and 情绪 (mood). All four Chengdu Master stores sell it: in99 (this page), IFS, MixC, and the 东郊记忆 workshop.
 
-      **The price.** ¥599 covers one styling, one outfit, **one retouched JPG**. At booking you pick how many retouched shots: Himo's **4-shot option (4张精修) adds ¥380**, so ¥979 for four, enough to post a set. There are 6- and 9-shot options too, and these one-price bundles can't be split. Adding shots one by one at the studio costs ¥160 each. No unedited files are given.
+      **The price.** One booking is one styling and one outfit, and you choose the number of retouched photos when you book: **4 photos ¥979 (R$809), 6 photos ¥1,179 (R$974), 9 photos ¥1,379 (R$1,139), 12 photos ¥1,559 (R$1,288)**. Four is enough to post a set. These bundles are one price and can't be split. No unedited files are given.
 
       **Delivery.** This line promises the retouched files **within 7 days** (7天高效出片), not on the day. You choose your frames at the studio; the finished files land in the mini-program's Orders (订单) page, so they reach you online wherever you are. A shoot on Wed Dec 23 is due by Dec 30. Dec 26 is a Saturday, and Himo says weekend shoots deliver later, so that one may land after you leave China on Jan 2.
 
@@ -140,22 +140,16 @@ blocks:
       - days_before: 3
         text: "Pick a date and time slot and pay in the mini-program. If login rejects your number, call **028-6203 3533** with a translation app, or ask your hostel to book. In the note, say which samples you like and what you will bring to wear."
       - days_before: 0
-        text: "Arrive with clean hair, no product in it, and your two outfits. Pick your frames at the end; add extra retouched shots there."
+        text: "Arrive with clean hair, no product in it, and your two outfits. Pick your frames at the end."
       - days_before: 0
         text: "Before you leave, check that the order shows in the mini-program's **Orders** (订单) page; the retouched files arrive there within 7 days."
   - type: cost_breakdown
     items:
-      - label: "Master portrait: styling, 1 retouched shot"
-        local: 599
-        brl: 494.95
-      - label: "4-shot option (4张精修): 3 more retouched shots"
-        local: 380
-        brl: 313.99
-      - label: "Each extra shot added at the studio"
-        local: 160
-        brl: 132.21
-        optional: true
-    note: "Prices from Himo's Chengdu product data, read 30 Nov 2026. The 4-shot option is chosen in the mini-program when you book."
+      - { label: "One look, 4 retouched photos (4张精修)", local: 979, brl: 808.95 }
+      - { label: "Instead: 6 retouched photos (6张精修)", local: 1179, brl: 974.21, optional: true }
+      - { label: "Instead: 9 retouched photos (9张精修)", local: 1379, brl: 1139.47, optional: true }
+      - { label: "Instead: 12 retouched photos (12张精修)", local: 1559, brl: 1288.20, optional: true }
+    note: "Totals for one look, from Himo's price data for this city, read 30 Nov 2026. You choose the photo count in the mini-program when you book; a bundle can't be split or partly refunded."
   - type: map
     note: "Taxi: show 银泰中心in99, then take the lift to the 4th floor, unit 401a. Himo's own store list gives this address."
   - type: tips

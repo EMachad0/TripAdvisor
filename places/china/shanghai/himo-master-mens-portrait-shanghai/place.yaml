@@ -14,7 +14,7 @@ cost:
   local: 1129
   currency: CNY
   brl: 932.89
-  note: "Himo's 4-shot option (4张精修): ¥699 + ¥430. One look, one outfit. Extra shots one by one: ¥180 each"
+  note: "One look, one outfit, 4 retouched photos (4张精修). 6 photos ¥1,349, 9 photos ¥1,569"
 fx: { rate: 0.8263, date: 2026-11-27, source: "frankfurter.dev (ECB reference rate)" }
 counts_against_budget: true
 
@@ -88,7 +88,7 @@ sources:
     title: Wikipedia, Shanghai climate table
     checked: 2026-11-30
 confidence: medium
-confidence_note: "Prices, 7-day delivery, 2–3 h and wardrobe rules are Himo's own pages and data, read 30 Nov 2026. The ¥430 4-shot option is in Himo's price API (POST bsc-guide/sku/getSkuSelectorDetail, spuId 133417), not on a page that opens without login. Not verified: foreign-number login, English on site, the metro exit. Samples are chain-wide; customer posts are from unnamed stores."
+confidence_note: "Prices, 7-day delivery, 2–3 h and wardrobe rules are Himo's own pages and data, read 30 Nov 2026. The 4/6/9/12-photo totals are in Himo's price API (POST bsc-guide/sku/getSkuSelectorDetail, spuId 133417), not on a page that opens without login. Not verified: foreign-number login, English on site, the metro exit. Samples are chain-wide; customer posts are from unnamed stores."
 last_updated: 2026-11-30
 
 blocks:
@@ -101,7 +101,7 @@ blocks:
     time_needed: 2–3 h (3–4 h at weekends)
     best_time: "Weekday, 10:00 (UTC+8)"
     extra:
-      - { label: Styles, value: Korean magazine, detail: "Or light & shadow; five men's styles here, all ¥699, one per booking" }
+      - { label: Styles, value: Korean magazine, detail: "Or light & shadow; five men's styles here, same price, one per booking" }
       - { label: Delivery, value: Within 7 days, detail: "Not guaranteed before you leave Shanghai; online either way" }
       - { label: Clothes, value: Some on the rack, detail: "Store wardrobes differ; bring denim, a white tee, a black shirt" }
   - type: highlights
@@ -119,7 +119,7 @@ blocks:
     text: |-
       **Himo (海马体)** is a portrait-studio chain; Shanghai has ten of its gold-label **大师 (Master)** stores, the premium line. Himo lists **大师肖像-男士** (Master portrait, men) at all ten. The Jing'an store sells five of its styles: 时尚 (fashion), **韩杂 (Korean magazine)**, **光影 (light and shadow)**, 经典 (classic) and 情绪 (mood). The **Jing'an store** (上海静安大师店) in the CP Jing'an mall is the easy one from People's Square and East Nanjing Road: Line 2 runs straight to Jing'an Temple, and the mall is a short walk from there.
 
-      **The price.** ¥699 covers one styling, one outfit, **one retouched JPG**. At booking you pick how many retouched shots: Himo's **4-shot option (4张精修) adds ¥430**, so ¥1,129 for four, enough to post a set. There are 6- and 9-shot options too, and these one-price bundles can't be split. Adding shots one by one at the studio costs ¥180 each. No unedited files are given.
+      **The price.** One booking is one styling and one outfit, and you choose the number of retouched photos when you book: **4 photos ¥1,129 (R$933), 6 photos ¥1,349 (R$1,115), 9 photos ¥1,569 (R$1,296), 12 photos ¥1,769 (R$1,462)**. Four is enough to post a set. These bundles are one price and can't be split. No unedited files are given.
 
       **When the files arrive.** This line promises the retouched files **within 7 days** (7天高效出片), not on the day. They land in the mini-program's Orders (订单) page, so they reach you online wherever you are. You are in Shanghai Dec 6–9 and Dec 11–13: a shoot on **Sun Dec 6** is the only one whose 7-day window ends while you are still here (Dec 13, the day you leave), and even that is not guaranteed: Himo says weekend shoots deliver later, so ask the store on the day. You land at 05:10 (UTC+8) that day and the store opens at 10:00 (UTC+8), so it is possible but tiring. A later shoot may still deliver before you leave, but that is not promised; either way the files reach you online.
 
@@ -144,20 +144,14 @@ blocks:
       - days_before: 0
         text: "Line 2 to **Jing'an Temple**, then walk to CP Jing'an, 68 Yuyuan Rd, 3rd floor. Arrive with clean hair, no product in it, and your two outfits."
       - days_before: 0
-        text: "Pick your frames at the end; add extra retouched shots there. Check the order shows in the mini-program's **Orders** (订单) page; the files arrive there within 7 days."
+        text: "Pick your frames at the end. Check the order shows in the mini-program's **Orders** (订单) page; the files arrive there within 7 days."
   - type: cost_breakdown
     items:
-      - label: "Master portrait: styling, 1 retouched shot"
-        local: 699
-        brl: 577.58
-      - label: "4-shot option (4张精修): 3 more retouched shots"
-        local: 430
-        brl: 355.31
-      - label: "Each extra shot added at the studio"
-        local: 180
-        brl: 148.73
-        optional: true
-    note: "Prices from Himo's Shanghai product data, read 30 Nov 2026. The 4-shot option is chosen in the mini-program when you book."
+      - { label: "One look, 4 retouched photos (4张精修)", local: 1129, brl: 932.89 }
+      - { label: "Instead: 6 retouched photos (6张精修)", local: 1349, brl: 1114.68, optional: true }
+      - { label: "Instead: 9 retouched photos (9张精修)", local: 1569, brl: 1296.46, optional: true }
+      - { label: "Instead: 12 retouched photos (12张精修)", local: 1769, brl: 1461.72, optional: true }
+    note: "Totals for one look, from Himo's price data for this city, read 30 Nov 2026. You choose the photo count in the mini-program when you book; a bundle can't be split or partly refunded."
   - type: map
     note: "Taxi: show 愚园路68号 CP静安, then go up to the 3rd floor, units L310–311. Himo's own store list gives this address."
   - type: tips

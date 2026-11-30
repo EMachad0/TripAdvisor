@@ -9,12 +9,12 @@ category: odd-local
 fame: hidden
 tags: [photo-studio, mens-portrait, korean-style, studio-portrait]
 kind: Do
-why: "The top tier of Himo (562 studios in China): a men's magazine-style shoot with hair, makeup and an outfit from their racks, posed for you. ¥599 per look."
+why: "The top tier of Himo: a men's magazine-style shoot with hair, makeup and an outfit from their racks, posed for you. 4 retouched photos for ¥979."
 cost:
-  local: 599
+  local: 979
   currency: CNY
-  brl: 494.95
-  note: "1 look, 1 outfit, 1 retouched JPG. Each extra retouched photo ¥160; 4/6/9-photo bundles cost less but need login"
+  brl: 808.95
+  note: "One look, one outfit, 4 retouched photos (4张精修). 6 photos ¥1,179, 9 photos ¥1,379"
 fx: { rate: 0.8263, date: 2026-11-27, source: "frankfurter.dev (ECB reference rate)" }
 counts_against_budget: true
 
@@ -79,7 +79,7 @@ sources:
     title: Wikipedia, Chongqing climate table
     checked: 2026-11-30
 confidence: medium
-confidence_note: "Price, add-ons, outfit rules and store details from Himo's H5 pages and store list, 30 Nov 2026 (pick 重庆 first). '7天高效出片' is in the product data and shown as a graphic, not text. WeCom link decoded from the store's QR. Bundle prices need a +86 login. Foreign-WeChat booking, English, holiday hours unverified. Customer photos are from other cities."
+confidence_note: "Price, add-ons, outfit rules and store details from Himo's H5 pages and store list, 30 Nov 2026 (pick 重庆 first). '7天高效出片' is in the product data and shown as a graphic, not text. WeCom link decoded from the store's QR. Photo-bundle totals from Himo's price API. Foreign-WeChat booking, English, holiday hours unverified. Customer photos are from other cities."
 last_updated: 2026-11-30
 
 blocks:
@@ -92,7 +92,7 @@ blocks:
     time_needed: 2–3 h
     best_time: Sat Dec 26, 13:00 (UTC+8) slot
     extra:
-      - { label: Photos, value: 1 retouched, detail: "In ¥599; +¥160 each; no raw files" }
+      - { label: Photos, value: "4 retouched, ¥979", detail: "6 for ¥1,179, 9 for ¥1,379; no raw files" }
       - { label: Delivery, value: Within 7 days, detail: "Product page; later on holidays" }
       - { label: Language, value: Chinese; use a translator, detail: No English service mentioned anywhere }
   - type: highlights
@@ -110,9 +110,7 @@ blocks:
     text: |-
       The studio's own men's samples (the hero and the first four in the gallery) are **Korean-magazine portraits**: moody side light, soft grey, pink or warm-brown backdrops, black suits worn open, denim on denim, a white shirt. They read like a K-drama poster, and every one of them would work as an Instagram post or profile photo. The customer photos further down are less polished, because the men are ordinary, but they keep the same lighting and backdrops. That is the honest preview of what you will get.
 
-      **What ¥599 buys:** one look (hair, makeup, one outfit), about 100+ frames shot, one retouched JPG. You pick the frames in the store after the shoot. Changing outfit, hairstyle or backdrop counts as a **second set**. Raw files are never given.
-
-      **A real set costs more.** One photo is not a set. Extra retouched photos are **¥160 each** at list price, so 4 photos cost at most ¥1,079 and 6 at most ¥1,399. Himo sells 4, 6 and 9-photo bundles for less, but the bundle prices only show after a +86 login, so ask the staff for them. Plan on about **¥1,000–1,400 (R$830–1,160)** for 4–6 photos.
+      **What you buy:** one look (hair, makeup, one outfit), about 100+ frames shot, and the number of retouched JPGs you choose when you book: **4 photos ¥979 (R$809), 6 photos ¥1,179 (R$974), 9 photos ¥1,379 (R$1,139), 12 photos ¥1,559 (R$1,288)**. You pick the frames in the store after the shoot. Changing outfit, hairstyle or backdrop counts as a **second set**. Raw files are never given.
 
       **Why it is worth more than a day's budget:** you asked for photos you keep for good, with someone else doing hair, clothes and posing. This is the one studio in Chongqing where we could check men's samples, real male customers, the price and the rules on the seller's own pages.
   - type: gallery
@@ -128,23 +126,20 @@ blocks:
   - type: book_ahead
     steps:
       - days_before: 5
-        text: "In WeChat, open the store's WeCom link (button above) and send: **你好，我是外国游客，没有中国手机号。想预约大师肖像-男士（韩杂肖像），一人，12月26日下午1点。可以帮我预约吗？**"
+        text: "In WeChat, open the store's WeCom link (button above) and send: **你好，我是外国游客，没有中国手机号。想预约大师肖像-男士（韩杂肖像），一人，精修4张，12月26日下午1点。可以帮我预约吗？**"
       - days_before: 5
-        text: "Ask in the same chat for the **4-photo or 6-photo bundle price** and whether they take WeChat Pay or Alipay in the store."
+        text: "Ask in the same chat whether they take WeChat Pay or Alipay in the store, and confirm the 4-photo price of ¥979."
       - days_before: 1
         text: "Last day to cancel for free (24 h rule). Pack a fitted dark shirt or jacket of your own as a backup outfit."
       - days_before: 0
         text: "Arrive at IFS L1 on time. After the shoot you choose your frames in the store; retouched photos follow within 7 days."
   - type: cost_breakdown
     items:
-      - label: "Men's Master portrait: 1 look, 1 retouched photo"
-        local: 599
-        brl: 494.95
-      - label: "3 more retouched photos at the ¥160 list price (makes 4)"
-        local: 480
-        brl: 396.62
-        optional: true
-    note: "4–9 photo bundles are cheaper than the list price but were not visible without a +86 login. A second outfit or look is charged as a second set."
+      - { label: "One look, 4 retouched photos (4张精修)", local: 979, brl: 808.95 }
+      - { label: "Instead: 6 retouched photos (6张精修)", local: 1179, brl: 974.21, optional: true }
+      - { label: "Instead: 9 retouched photos (9张精修)", local: 1379, brl: 1139.47, optional: true }
+      - { label: "Instead: 12 retouched photos (12张精修)", local: 1559, brl: 1288.20, optional: true }
+    note: "Totals for one look, from Himo's price data for this city, read 30 Nov 2026. You choose the photo count in the mini-program when you book; a bundle can't be split or partly refunded."
   - type: map
     note: "Take Line 6 or 9 to Jiangbeicheng; the IFS fact sheet puts the mall at Exits 3 and 4. The Master store is shop L1-138b, on the mall's L1."
   - type: tips
