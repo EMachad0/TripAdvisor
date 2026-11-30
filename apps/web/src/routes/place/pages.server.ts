@@ -125,7 +125,10 @@ export function gameChrome(
 	out = out.includes('<p class="site-foot">')
 		? out.replace('<p class="site-foot">', () => `${qa}\n<p class="site-foot">`)
 		: out.replace('</main>', () => `${qa}</main>`);
-	out = out.replace('</head>', '<link rel="stylesheet" href="/embed/place.css">\n</head>');
+	out = out.replace(
+		'</head>',
+		'<link rel="stylesheet" href="/embed/place.css">\n<link rel="manifest" href="/manifest.webmanifest">\n</head>',
+	);
 	out = out.replace('</body>', '<script type="module" src="/embed/place.js"></script></body>');
 	if (embed) out = out.replace('<html lang="en"', '<html lang="en" data-embed="1"');
 	return out;

@@ -10,6 +10,12 @@
 			(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 		const next = current === 'dark' ? 'light' : 'dark';
 		root.setAttribute('data-theme', next);
+		// The browser's bars (the status bar of the installed app) follow the page background.
+		const background = getComputedStyle(root).getPropertyValue('--bg').trim();
+		for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+			meta.removeAttribute('media');
+			if (background !== '') meta.setAttribute('content', background);
+		}
 		try {
 			localStorage.setItem('atr-theme', next);
 		} catch {
