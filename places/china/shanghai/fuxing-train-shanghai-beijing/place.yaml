@@ -12,11 +12,11 @@ tags: [train, high-speed-rail, transport]
 kind: Do
 why: "4h26 at 350 km/h: the 08:00 or 09:00 Fuxing takes you from Shanghai Hongqiao to Beijing South by lunch, in daylight the whole way."
 cost:
-  local: 692
+  local: 740
   currency: CNY
-  brl: 587.44
-  note: "2nd class on the fastest trains, as 12306 showed on 14 Nov for Sun 22 Nov. Dec 13 fares appear when sales open"
-fx: { rate: 0.8489, date: 2026-11-13, source: "frankfurter.dev (ECB reference rate)" }
+  brl: 618.42
+  note: "Paid: G12 2nd class ¥692 + ¥48 Trip.com booking fee (Sun Dec 13 fare, 30 Nov). The card issuer adds IOF on top"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
 time_needed: "4h24–4h26 on the fastest trains"
 best_time: "G8 (08:00) or G10 (09:00): daylight all the way"
 
@@ -53,6 +53,9 @@ sources:
   - url: "https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&fs=%E4%B8%8A%E6%B5%B7%E8%99%B9%E6%A1%A5,AOH&ts=%E5%8C%97%E4%BA%AC%E5%8D%97,VNP&date=2026-11-22&flag=N,N,Y"
     title: "China Railway 12306: Shanghai Hongqiao → Beijing South, Sun 22 Nov 2026 (timetable, fares, sale times)"
     checked: 2026-11-14
+  - url: "https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&fs=%E4%B8%8A%E6%B5%B7%E8%99%B9%E6%A1%A5,AOH&ts=%E5%8C%97%E4%BA%AC%E5%8D%97,VNP&date=2026-12-13&flag=N,N,Y"
+    title: "China Railway 12306: Shanghai Hongqiao → Beijing South, Sun 13 Dec 2026 (fares, seats on sale)"
+    checked: 2026-11-30
   - url: https://seat61.com/beijing-to-shanghai-by-train.htm
     title: "Seat61: Beijing to Shanghai by high-speed train (2026 timetable, seats, food, luggage)"
     checked: 2026-11-14
@@ -108,8 +111,8 @@ sources:
     title: "Wikipedia: Beijing climate table (1991–2020 normals)"
     checked: 2026-11-14
 confidence: medium
-confidence_note: "Dec 13 not on sale until Nov 29 (12306 opens the 15th day at 13:45). Times/fares are 12306's for Sun 22 Nov, read 14 Nov; a timetable change before Dec 13 is possible and fares float. Trip.com pages read via atr render (bot-walled to link checks). CR450: no service report after Mar 2026. Trip.com fee and quiet-car number on 17-car sets unconfirmed."
-last_updated: 2026-11-14
+confidence_note: "Dec 13 fares confirmed on 12306 on 30 Nov 2026 (2nd ¥692, 1st ¥1,107, business ¥2,420, premium 1st ¥1,522 on G8/G10). G12 booked on Trip.com the same day; ticket issued, car 10 seat 07F. 12306 English would not take a seat request on G12 (random seat). Timetable for Dec 13 matches the Nov 22 one for G8–G14. CR450: no service report after Mar 2026."
+last_updated: 2026-11-30
 
 blocks:
   - type: hero
@@ -123,7 +126,7 @@ blocks:
     extra:
       - { label: Fast vs slow, value: "4h26 vs 5h47", detail: "2 stops (Nanjing S, Jinan W) vs 7 on G532, same Fuxing" }
       - { label: Window seats, value: "A and F", detail: "In every class. Avoid B, the 2nd-class middle seat" }
-      - { label: On sale, value: "Sun Nov 29, 13:45", detail: "Beijing time, 15 days ahead" }
+      - { label: Booked, value: "G12, car 10, seat 07F", detail: "Sun Dec 13, 10:00 UTC+8 from Hongqiao, window seat" }
   - type: highlights
     items:
       - title: 350 km/h, on a screen
@@ -161,11 +164,12 @@ blocks:
     passport_note: "Your **passport is the ticket**. Book and travel with the same passport; there's no paper ticket."
   - type: cost_breakdown
     items:
-      - { label: "2nd class, G8/G10/G12 (fastest)", local: 692, brl: 587.44 }
-      - { label: "Metro to Hongqiao (Line 2)", local: 5, brl: 4.24, estimate: true, optional: true }
-      - { label: "Or 1st class", local: 1107, brl: 939.73, optional: true }
-      - { label: "Or business class (meal included)", local: 2420, brl: 2054.34, optional: true }
-    note: "Fares from 12306 for Sun 22 Nov; they float by date and hour. The stopping G532 is ¥576 in 2nd class. It is over the daily budget because it is also your Shanghai → Beijing leg, which you would pay for anyway."
+      - { label: "2nd class, G8/G10/G12 (fastest)", local: 692, brl: 578.30 }
+      - { label: "Trip.com booking fee (paid)", local: 48, brl: 40.11 }
+      - { label: "Metro to Hongqiao (Line 2)", local: 5, brl: 4.18, estimate: true, optional: true }
+      - { label: "Or 1st class", local: 1107, brl: 925.12, optional: true }
+      - { label: "Or business class (meal included)", local: 2420, brl: 2022.39, optional: true }
+    note: "Fares from 12306 for Sun Dec 13, read 30 Nov. The stopping G532 is ¥576 in 2nd class. It is over the daily budget because it is also your Shanghai → Beijing leg, which you would pay for anyway."
   - type: tips
     variant: insider
     items:
