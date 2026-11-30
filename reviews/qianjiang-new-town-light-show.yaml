@@ -1,0 +1,22 @@
+# Independent review of qianjiang-new-town-light-show. Written by `./atr review`; do not edit by hand.
+id: qianjiang-new-town-light-show
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: a726944e213ac2fca5e6751bb59131238c5503c050081dc80c6ffb942e31dd2e
+facts:
+  supported: 8
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: hours.winter
+    problem: The page says the 2026–27 timetable is not out yet and dates every time to 2025–26. Bendibao published the 2026–27 winter show on 5 Nov 2026. It runs Nov 2026 to Feb 2027 at 19:30 Sun–Thu, with 18:30 and 19:30 on Fri–Sat, and keeps the same three-chapter West Lake, Song-winter and Lingfeng-plum programme. The quick_facts 'Shows' detail, hours.summary, highlights[0] and confidence_note repeat the stale claim.
+    evidence: Bendibao 173674 is now the first source. It is dated 2026-11-05 and says "本次灯光秀播放期为2026年11月至2027年2月", "周日至周四 每日19：30播放一场" and "周五至周六 每日18：30、19：30各播放一场", and it lists the same three chapters (boat through West Lake, Grand Canal and Fuchun; Song-dynasty winter; Lingfeng plum). hours.summary, hours.winter, quick_facts Shows, highlights[0] and confidence_note now give these dates and times.
+  - field: why
+    problem: The why says 'Fridays and Saturdays add an 18:30 show and a fountain', which reads as if the fountain plays only at weekends. The listed sources say the City Balcony fountain plays every night at 19:15, and Fri/Sat only add an 18:15 run. A weeknight visitor would skip a fountain that is on.
+    evidence: why now says "with an 18:30 show too on Fri and Sat, and a fountain nightly". https://post.smzdm.com/p/a7g5vdzd/ says "钱江新城音乐喷泉 19:15开始，周五六18:15有加场". hours.winter correctly marks the fountain times as 2025–26, because the 2026–27 notice (173674) does not mention the fountain.
+rereview_of: 98aa48234bce185c4b1118bb7a6622d592790f5532300e3ee403de65fdc58290
+summary: Both earlier findings are resolved. The 2026–27 show schedule (Nov 2026–Feb 2027; 19:30 daily, plus 18:30 Fri–Sat) and the three-chapter programme match Bendibao's 5 Nov 2026 notice. The page honestly flags the fountain times as 2025–26. The new SMZDM claim of about 60% fewer Sun–Thu crowds matches that source word for word ("周日至周四晚上观众数量减少约60%"). Bendibao 166868 showed a puzzle-check wall this time, so the fountain times were confirmed through SMZDM instead.
+model: claude-opus-5-5
+cost_usd: 0.397

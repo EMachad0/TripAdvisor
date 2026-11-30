@@ -1,0 +1,30 @@
+# Independent review of desti-youth-park-hangzhou. Written by `./atr review`; do not edit by hand.
+id: desti-youth-park-hangzhou
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: d63f4ed1cc20e1d42da021d8d4a86222ebae64afee02578ce4e05cf103fdf6e0
+facts:
+  supported: 11
+  unsupported: 1
+  contradicted: 0
+issues:
+  - severity: nit
+    field: why
+    problem: "'About 2 km north of the lake' (also in the prose, map note and pairs_well[1]) rests on an OpenStreetMap straight-line measure that no listed source shows. The page's own pin (30.2807, 120.1496) is roughly 2.4 km in a straight line from the Broken Bridge, and the trip by road is longer."
+    evidence: 'confidence_note: "a straight line between OpenStreetMap points"; no listed URL gives the distance'
+    fix: Write 'about 2.5 km (straight line)' or give a sourced walking or taxi distance.
+resolved:
+  - field: blocks[1].extra[1]
+    problem: "The quick fact 'Events: Every night', the stay block's 'drinking party every night', why's 'nightly drinking parties' and hours.winter's 'every evening of early December' all go further than the source. Hostelworld's Linkup calendar lists the drinking party on 30 Nov, 1 Dec and 2 Dec only. 3 Dec has just 'Free Billiards All Day', and nothing on the page says the events recur during the traveler's 7–12 Dec nights."
+    evidence: https://www.hostelworld.com/hostels/p/323636/hangzhou-desti-youth-hostel-shentangqiao-metro-station/ — Linkup Events still list "Drinking Party" on 30 Nov, 1 Dec and 2 Dec, and only "Free Billiards All Day" on 3 Dec. why, hours.winter, the Events quick fact, stay.social and highlights[0] now all say 3 of 4 nights, and hours.winter and highlights[0] tell the traveler to check the calendar for their own dates.
+  - field: blocks[0].hook
+    problem: "'The metro to the lake two stops away' suggests Fengqi Road station is on the lake. No listed source says so. Fengqi Road is inland, so the traveler still has a walk or a transfer after the two stops, and the page does not mention it."
+    evidence: https://en.wikipedia.org/wiki/Longxiangqiao_station — "a station on Line 1… located next to West Lake… a short walk away from the West Lake Musical Fountain". Its Line 1 neighbours are Ding'an Road and Fengqi Road, and the Line 2 table marks Fengqi Road as a Line 1 connection. The hook no longer implies a lakeside station, and the prose and map note give the change to Line 1 for Longxiangqiao.
+  - field: blocks[8].items[1]
+    problem: The tip says Onederz has 'dorms from ¥65 for the same dates', but no listed source shows a price. The Onederz Hostelworld page shows no dorm price, and HostelPunk gives only '$10/night'. The prose block also calls Desti 'the only Hangzhou hostel with a bar', yet Onederz's Hostelworld page lists a 'Rooftop Bar'.
+    evidence: https://www.hostelworld.com/pwa/hosteldetails.php/Onederz-Youth-Hotel-HangZhou-West-Lake/Hangzhou/331662?from=2026-12-08&to=2026-12-09&guests=1&currency=CNY — "Basic 8 Bed Male Dorm CN¥65.00", "Rooftop Bar". The 11–12 Dec query shows "Basic 8 Bed Male Dorm CN¥80.00". The 'only hostel with a bar' claim is gone, and the prose now mentions Onederz's rooftop bar.
+rereview_of: 604befcc63cdae25bcbe98a97c9afad2b14f177ffa50d13917e1eea37b0cfde4
+summary: "All three earlier shoulds are fixed and the listed sources support them. The event calendar, the Line 2 to Line 1 route to Longxiangqiao, the Onederz prices and rooftop bar, the Desti date-specific prices and the Ctrip policy all check out. The only thing left is a nit: the '2 km' distance is unsourced and slightly short."
+model: claude-opus-5-5
+cost_usd: 0.579

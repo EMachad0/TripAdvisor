@@ -1,0 +1,151 @@
+id: xiangshan-campus-china-academy-of-art
+name: "Xiangshan Campus, China Academy of Art"
+short_name: Xiangshan Campus
+name_local: 中国美术学院象山校区
+name_romanized: Xiàngshān Xiàoqū
+country: china
+city: hangzhou
+area: Xihu · Zhuantang
+category: views
+fame: hidden
+tags: [date, architecture, wang-shu, pritzker, campus, free, weekend-only]
+kind: See
+why: "Pritzker winner Wang Shu's art campus: wave roofs, walls of salvaged tiles, ponds around a wooded hill. Free on weekends, with a reservation."
+cost:
+  local: 0
+  currency: CNY
+  brl: 0
+  note: "Free for both of you. The China Design Museum inside was ¥20 a head in 2023 (¥40 for two)"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+time_needed: 3–4 h
+best_time: "Sat or Sun, 13:30 to dusk (sunset 17:00, UTC+8)"
+
+book_ahead:
+  required: true
+  lead_days: 1
+  lead_time: "Reserve the day before; weekends and public holidays only"
+  method: app
+  links:
+    - label: China Academy of Art (official)
+      url: https://www.caa.edu.cn/
+      note: "Booking is in apps, not on the website: Alipay mini-program 中国美术学院访客预约, or WeChat 中国美术学院 → 服务 → 进校预约"
+  notes: "For the June 2026 graduation show the school took campus bookings in Alipay (中国美术学院访客预约) or WeChat (中国美术学院 → 服务 → 进校预约). The 2023 rule: a day ahead or by QR code at the gate, weekends and holidays 08:00–20:00, daily cap, none in school breaks. No foreign-passport rule found: let your date book."
+
+hours:
+  summary: "Visitors Sat, Sun and public holidays 08:00–20:00 (2023 rule); museums Tue–Sun 09:30–16:30"
+  closed: "Weekdays for visitors; museums on Mondays"
+  winter: "The 2023 rule stops visitor bookings during the winter and summer breaks. Mid-December should still be term time, but no December 2026 notice was found, so check the booking page a few days before. The weekends while you are in Shanghai are Sun 6, Sat 12 and Sun 13 Dec."
+
+location:
+  address: 352 Xiangshan Road, Zhuantang, Xihu District, Hangzhou
+  address_local: 杭州市西湖区转塘象山路352号 中国美术学院象山校区
+  lat: 30.15447
+  lng: 120.07542
+  nearest_transit: "Xiangshan Campus, CAA (Line 6), short walk"
+
+sources:
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2023-10/23/content_8632868.htm
+    title: "杭州网 (23 Oct 2023): campus entry by 微国美 reservation, weekends/holidays 08:00–20:00, not in school breaks; museum hours, ¥20"
+    checked: 2026-11-30
+  - url: https://m.hz.bendibao.com/xiuxian/170765.shtm
+    title: "杭州本地宝 (29 May 2026): Xiangshan entry booked in Alipay 中国美术学院访客预约 or WeChat 中国美术学院 → 服务 → 进校预约 (graduation show)"
+    checked: 2026-11-30
+  - url: https://www.trip.com/moments/poi-china-academy-of-art-xiangshan-campus-10519715/
+    title: "Trip.com: Xiangshan Campus guide and visitor posts (WeChat booking, 3–4 h route, 水岸山居 closed to non-guests, up to 3 guests per booker)"
+    checked: 2026-11-30
+  - url: https://www.archdaily.com/966754/witnessing-the-growth-of-xiangshan-campus-of-china-academy-of-art-2007-vs-2021
+    title: "ArchDaily: Xiangshan Campus 2007 vs 2021, Wang Shu and Lu Wenyu, Phase 1 (2004) and Phase 2 (2007)"
+    checked: 2026-11-30
+  - url: https://arquitecturaviva.com/works/xiangshan-campus
+    title: "Arquitectura Viva: Xiangshan Campus, more than 7 million salvaged bricks and tiles"
+    checked: 2026-11-30
+  - url: https://www.dezeen.com/2015/10/16/china-academy-of-arts-folk-art-museum-kengo-kuma-recycled-tiles-roof/amp/
+    title: "Dezeen (2015): Kengo Kuma's Folk Art Museum on the Xiangshan campus, tiles hung on steel wires"
+    checked: 2026-11-30
+  - url: https://www.area-arch.it/en/?p=940
+    title: "Area: Wa Shan guesthouse, Amateur Architecture Studio, Xiangshan campus, 2013"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2018-03/21/content_6826353_0.htm
+    title: "杭州网 (2018): Álvaro Siza's China International Design Museum on the Xiangshan campus opens 8 April"
+    checked: 2026-11-30
+  - url: https://sunrise-sunset.org/search?location=Hangzhou
+    title: "Sunrise-sunset.org: Hangzhou, sunset about 17:00 in early December (matches ./atr sun)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Line_6_(Hangzhou_Metro)
+    title: "Hangzhou Metro Line 6 (Wikipedia): stations and interchanges from Xiangshan Campus to Hangzhou East"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou (Wikipedia): climate table, December normals 1991–2020"
+    checked: 2026-11-30
+confidence: low
+confidence_note: "Rules: a 2023 city news report, a May 2026 graduation-show guide (the booking apps) and undated Trip.com posts (web fetch; Trip.com blocks link checkers). No school notice for ordinary weekends in 2025–2026 was found, nor whether a foreign passport can book. The up-to-3-guests rule rests on one post. The ¥20 museum price is from 2023. The pin is the Design Museum by the south gate."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: wave-roof-building
+    caption: "A Phase 2 building: wave roofs of grey tile, timber stairs climbing the front"
+    hook: "Roofs that roll like hills, walls built from demolished villages, a hill in the middle. Still a working art school."
+  - type: quick_facts
+    time_needed: 3–4 h
+    best_time: "Sat or Sun, 13:30 to dusk (sunset 17:00, UTC+8)"
+    extra:
+      - { label: Open to visitors, value: Weekends only, detail: "Sat, Sun and public holidays, by reservation" }
+      - { label: Who books, value: Your date, detail: "Chinese ID in Alipay or WeChat; passports unconfirmed" }
+      - { label: Good in rain, value: Partly, detail: "Covered walkways and two museums" }
+  - type: highlights
+    items:
+      - title: The building that won a Pritzker
+        text: "Wang Shu and Lu Wenyu designed the whole campus: **Phase 1 (2004)** north of Xiangshan hill and **Phase 2 (2007)** south of it, about 20 large buildings. Wang Shu won the Pritzker Prize in 2012."
+      - title: Walls made of lost villages
+        text: "More than **7 million salvaged bricks and tiles** went into the walls and roofs. Up close every wall is a patchwork of different greys and reds."
+      - title: Two more famous architects
+        text: "Kengo Kuma's **Folk Art Museum** steps down a former tea field under a screen of tiles hung on wires. Álvaro Siza's **China Design Museum** sits by the south gate."
+      - title: Wa Shan (水岸山居)
+        text: "Wang Shu's 2013 guesthouse and reception centre under a huge tile roof (Wa Shan means Tile Mountain). Trip.com visitors say non-guests can't go inside; walk around it."
+  - type: prose
+    title: How to do it as a date
+    text: |-
+      This is a long walk with something to talk about at every corner, on a campus where students are still painting. Ask your date to book: she reserves the day before in the school's Alipay or WeChat booking page, and a Trip.com post says one booker can bring up to three guests. On the day she shows the pass or her ID at the gate.
+
+      Arrive around **13:30**. Start at the Folk Art Museum while it is open (last entry 16:00), then walk north around Xiangshan hill past the Phase 2 buildings and the ponds. Wang Shu's grey walls glow warm in low light, so be on the north side of the hill as the sun goes down at about **17:00 (UTC+8)**. Gates stay open to 20:00, but the paths are dark soon after 17:30.
+  - type: gallery
+    images:
+      - { file: pond-buildings, caption: "Phase 2 buildings beside the pond, with the hills behind" }
+      - { file: timber-courtyard, caption: "A lane between two timber-clad wave-roof buildings" }
+      - { file: white-building-ramps, caption: "Open ramps zigzag across a white studio building" }
+      - { file: garden-path, caption: "A stone path through the planted courtyards" }
+  - type: book_ahead
+    steps:
+      - { days_before: 3, text: "Open the booking page and check that weekend slots are on offer: bookings pause in school breaks and for events." }
+      - { days_before: 1, text: "Your date books in the Alipay mini-program **中国美术学院访客预约**, or WeChat **中国美术学院 → 服务 → 进校预约**, with her ID, and adds you." }
+      - { days_before: 0, text: "Walk in through the pedestrian gate with the pass code or her ID. No booking? The 2023 rule let visitors apply by QR code at the gate, within the daily cap." }
+    passport_note: "Carry your passport anyway. No source says how a foreign visitor is checked at the gate."
+  - type: cost_breakdown
+    items:
+      - { label: "Campus entry, two people", local: 0, brl: 0 }
+      - { label: "China Design Museum, two people (2023 price)", local: 40, brl: 33.43, optional: true, estimate: true }
+  - type: map
+    note: "Take Line 6 to **Xiangshan Campus, China Academy of Art**. Line 6 runs straight from Hangzhou East station, where Shanghai trains arrive, so you can come here directly from the train. From the lake, a taxi is simpler than the metro changes. The pin is the Design Museum by the south gate."
+  - type: tips
+    variant: insider
+    items:
+      - "**Comfortable shoes**: the route has many small slopes, steps and stone paths."
+      - "Visitors who post on Trip.com call it a 3–4 hour walk. Don't squeeze it before a dinner by the lake."
+      - "Keep it quiet near the studios and don't walk into classrooms. It is a working school."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Weekdays don't work**: visitor entry is Saturday, Sunday and holidays only."
+      - "Don't plan it for a foreign passport alone. Nothing confirms the booking page takes one, so go with your date or skip it."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Damp and grey; rain on about 10 days in December
+    note: "Almost all outdoors. In rain the covered walkways and the two museums help, but the stone paths get slippery. A dry afternoon is worth waiting for."
+    wear: Warm layers, waterproof shoes with grip
+  - type: pairs_well
+    items:
+      - { id: longjing-tea-village-teahouse, note: "Tea in the hills, the same afternoon by taxi" }
+      - { id: nine-creeks-misty-trees-walk, note: "Another quiet walk on the south side of the hills" }
+      - { id: tianmuli, note: "The rainy-weekday architecture date" }

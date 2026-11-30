@@ -1,0 +1,31 @@
+# Independent review of jz-club-hangzhou. Written by `./atr review`; do not edit by hand.
+id: jz-club-hangzhou
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: b507c81a0c11ced5c90dfdc84711cd9d0c94a953201f396e06041964a5565e76
+facts:
+  supported: 9
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[7].items[2].price_local
+    problem: The ¥120 door ticket is not on the listing the page cites. That listing gives only a ¥100 presale price, as a past reference price. The same ¥120 also appears in book_ahead.notes, cost.note, cost_breakdown[1].note and the quick_facts 'For two' line ("¥100–120").
+    evidence: No ¥120 remains on the page (book_ahead.notes, cost.note, cost_breakdown, menu and quick_facts now give only the ¥100 presale price). https://www.df962388.com/yanchu/252194.html says "￥100 单人预售" (历史票价参考) and gives no door price.
+  - field: cost.local
+    problem: ¥121 is Ctrip's average from user feedback. The only Ctrip review says the reviewer spent ¥300 a head and that weekend booths need a bottle. The Sep 2026 guide itself calls its ¥100–200 an estimated range. A weekend date could cost about 2.5× the figure shown.
+    evidence: 'cost.note now says "one reviewer spent ¥300 with a weekend booth. For two: about ¥240–600", and cost_breakdown[2].note says "a weekend booth can reach ¥300 a head". Both match the Ctrip review (https://you.ctrip.com/food/14/118678957.html: "人均消费：300元", "周末的卡座还有低消的要开一瓶酒").'
+  - field: hours.summary
+    problem: "Trip.com does not support 'Daily': it gives 19:00–02:00 with no days listed, and the listing has one review. WTG's \"live jazz nightly\" is undated, and a Sep 2026 guide counts only 4 shows a week."
+    evidence: hours.summary now reads "Listed 19:00–02:00 (UTC+8) on Trip.com; bands about four nights a week, ticketed sets 20:00–22:00". This matches Trip.com (19:00–翌日02:00), the Weibo guide (每周4场) and df962388 ("2025-05-03 20:00 ~ 22:00").
+  - field: blocks[7].items[3].note
+    problem: The page cites Tuniu for the Long Island Iced Tea, and blocks[8].note cites it for the 'opposite 青藤茶楼' landmark, but no Tuniu page is in sources. The part of the Ctrip page I read does not mention 青藤茶楼.
+    evidence: https://m.tuniu.com/entertainment/2048759/ is now in sources and loads. It gives the address as "柳营路6号(青藤茶楼对面)" and its drinks list includes "长岛冰茶,mojito,莫吉托".
+  - field: blocks[7].note
+    problem: No source I checked says the club takes Alipay.
+    evidence: 'The Alipay sentence has been removed from blocks[7].note. The replacement claim about outside drinks is supported by https://www.df962388.com/yanchu/252194.html: "进场谢绝自带酒水、饮料、食物等".'
+rereview_of: 52b95c40eeb5fbc33e119d6158abab2ecfd3edf7d9440e466a3dc64c99b66933
+summary: "All five earlier findings are resolved. The ¥120 door price and the Alipay claim are gone, cost and hours now give the sourced range, and Tuniu is cited for the 青藤茶楼 landmark and the menu. The new text checks out against its sources: sunset 16:58–17:00 and dusk 17:25–17:26 (UTC+8) on 7–13 Dec on sunrise-sunset.org, and no outside drinks per the 2025 ticket listing."
+model: claude-opus-5-5
+cost_usd: 0.66

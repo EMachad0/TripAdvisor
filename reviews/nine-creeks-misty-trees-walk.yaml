@@ -1,0 +1,38 @@
+# Independent review of nine-creeks-misty-trees-walk. Written by `./atr review`; do not edit by hand.
+id: nine-creeks-misty-trees-walk
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: e5ac26c99d585a7eddeea7a45a1c2ecc821e7cecdee88bd21b3efaa6a13b7458
+facts:
+  supported: 7
+  unsupported: 1
+  contradicted: 0
+issues:
+  - severity: nit
+    field: blocks[8].note
+    problem: "The map note says 'one guide adds bus 87', but both listed sources name bus 87 next to 27: the hiking guide ('served by buses 27 and 87') and Trip.com ('Take bus 27 or 87 … towards Longjing Village')."
+    evidence: https://hangzhou-hiking-guide.pages.dev/trails/longjing-to-nine-creeks/ — "served by buses 27 and 87"
+    fix: Write 'bus 27 or 87 (check Amap)' and put 87 back in nearest_transit.
+  - severity: nit
+    field: best_time
+    problem: The 17:00 sunset now drives best_time. It is correct for Hangzhou on 6–13 Dec (about 16:58), but no listed source gives it.
+    evidence: No listed source gives a sunset time.
+    fix: Cite a sunrise/sunset table for Hangzhou in December.
+resolved:
+  - field: hours.winter
+    problem: The page says a December 2025 visitor found the sun leaves the Nine Creeks valley floor about 15:30. The only source with a 15:30 figure is the Qunar trip note, and its author says they did not go to Nine Creeks; the 15:30 tip is about tree shade at West Lake maple spots. The same claim drives `best_time`, `quick_facts.best_time` and the prose start time of 13:00.
+    evidence: The 15:30 valley claim and the Qunar source are gone from hours.winter, best_time, quick_facts.best_time and the prose. best_time now reads 'Start by 14:00 (UTC+8) to finish before the 17:00 sunset', which follows from the 2–3 h walk in https://hangzhou-hiking-guide.pages.dev/trails/longjing-to-nine-creeks/ ('Easy ~5-6 km 2-3 hours').
+  - field: blocks[2].items[2].text
+    problem: The page says 'Hangzhou Net still showed them on 5 Dec 2025' (and hours.winter cites the same thing). That article is an undated autumn essay that happened to be published on 5 Dec, not a report of leaves seen on that date. So nothing supports maple colour in early December, which is when the traveler would be in Hangzhou (Dec 6–13).
+    evidence: The 'observed on 5 Dec 2025' claim is removed. Trip.com supports the Nov–early Dec season ('Mid-November to early December is the peak of autumn viewing in Hangzhou'; listing headers 'Nov 2026-Dec 2026'). The Hangzhou Net essay supports the late-autumn framing ('深秋时节，必须要去一次九溪' and '溪流两岸全是槭树，绚烂的红叶…'). The source title now calls it an autumn essay.
+  - field: blocks[7].items[0]
+    problem: The pitfall about taking the Yangmei Ling (杨梅岭) turn by mistake appears in no listed source. The hiking guide, Trip.com and GoChina never mention it as a wrong turn.
+    evidence: The Yangmei Ling pitfall is removed from blocks[7].items.
+  - field: hours.summary
+    problem: "'Open year-round, 24 h' comes only from a Trip.com listing header, a weak source that the link checker cannot open. No official West Lake scenic-area page is cited for access or the shuttle."
+    evidence: "hours.summary now names Trip.com as the only source and says 'no official page found'. That marks the hours as unverified, as the earlier fix allowed. Trip.com opened through web fetch: 'Open year-round, 24/7', 'Free admission'."
+rereview_of: 2e58b1f89d46bae34959458ab654419251b83a926b282a389c9a6ea304e47328
+summary: "All four earlier findings are resolved. The unsupported 15:30 and 5 Dec 2025 claims and the Yangmei Ling tip are gone, and the hours are marked as coming from Trip.com only. The new weather low (4 °C) matches Wikipedia's CMA December normals (min 4.3, max 11.3). Only two nits remain: the bus 87 wording and the uncited sunset time."
+model: claude-opus-5-5
+cost_usd: 0.495

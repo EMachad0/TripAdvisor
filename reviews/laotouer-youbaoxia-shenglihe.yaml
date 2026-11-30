@@ -1,0 +1,21 @@
+# Independent review of laotouer-youbaoxia-shenglihe. Written by `./atr review`; do not edit by hand.
+id: laotouer-youbaoxia-shenglihe
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: 52646bb5e4db5e319e34d79347d31c36611bb5c258fba6f6498037bef4319d53
+facts:
+  supported: 7
+  unsupported: 1
+  contradicted: 0
+issues:
+  - severity: nit
+    field: blocks[3].items[1].text
+    problem: The page says the Dianping banner 'dates the brand to 1987'. The banner only reads '39周年庆' (39th anniversary celebration), so 1987 is the curator's own sum and the banner never shows that year.
+    evidence: http://m.dianping.com/shop/H9MjcYwan5G7FVST?msource=applemaps — banner image reads "39周年庆" and shows no year
+    fix: Write 'its Dianping banner celebrates its 39th year (so it opened around 1987)', or drop the year.
+resolved: []
+rereview_of: 0b5315464c6b8288f4668707fdff77492750840c657a687fcc32ffa4b97c1600
+summary: "The changed facts hold up. The Shengli River branch's own Dianping page renders live with 4.4 stars, ¥88 a head, the repeat-customer list (rank 2), 霞湾巷27…, the 39th-anniversary banner and the listed dishes. ¥88 × 0.8357 = R$73.54 is correct, and the new gallery photo is the merchant's own photo and shows the house dish. The only open point is a nit: 1987 is worked out from the banner, which never shows that year. No blockers or shoulds."
+model: claude-opus-5-5
+cost_usd: 0.517

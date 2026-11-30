@@ -1,0 +1,27 @@
+# Independent review of longjing-tea-village-teahouse. Written by `./atr review`; do not edit by hand.
+id: longjing-tea-village-teahouse
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: 07af1fa13eb633bcc6a7ecc6480c1745eef3b67d5113cd59b6c27e9c9a7fe45b
+facts:
+  supported: 7
+  unsupported: 0
+  contradicted: 0
+issues:
+  - severity: nit
+    field: cost.note
+    problem: The ¥10 floor in "plain cups from ¥10–15" comes from a Trip.com line about Waitongwu (外桐坞), not Longjing Village. The only Longjing cup price the page can cite is the traveler's ¥15. The same range also appears in blocks[3].items[1], the menu note and confidence_note.
+    evidence: 'https://www.trip.com/guide/attraction/longjing-tea.html: "from about US$1.50 (CNY 10) a cup", attributed to Waitongwu via a Hangzhou Net report.'
+    fix: Write "plain cups from about ¥15" in all four places, or name Waitongwu as the place where ¥10 cups are found.
+resolved:
+  - field: cost.note / blocks[3].items[1] / blocks[6].items[0].note
+    problem: "The page gives ¥30–100 per person as the full price range. Two of its own sources show cheaper ways in: free tasting at the family tea rooms, and cups from about ¥10–15. The cheapest option for this budget traveler is missing."
+    evidence: cost.note, blocks[3].items[1] and the menu note now give free family tastings and cups from about ¥10–15. heavenlyhangzhou.com/eat/best-tea-houses/ says "Tasting is free; tea to take home ¥100–2,000/500g", and trip.com/guide/attraction/longjing-tea.html says a traveler paid "about US$2.25 (CNY 15) for a cup with pumpkin seeds".
+  - field: location.nearest_transit / blocks[4].text
+    problem: No listed source confirms that bus 87 runs from Lingyin and stops at 龙井茶室. Qunar names only route 27 for that stop, and GoChinaTravel says route 87 runs toward Meijiawu. The traveler could board the wrong bus.
+    evidence: 'Bus 87 is gone from location.nearest_transit, the date block, the map note and the Lingyin pairing. Only bus 27 with about a 600 m walk is left, and touch.travel.qunar.com/poi/23341108 supports it: "27路直通龙井茶室，走大概600米就可以上山".'
+rereview_of: ea7dd846a4b3d6d853afbdce5dded557b07abd53890ae833ac5a8bfe5cd5b6af
+summary: "Both earlier findings are fixed and backed by the listed sources: the free-tasting and cheap-cup option is on the page, and the directions now give bus 27 only. Sources also support the other changed facts: the late March–April harvest (GoChinaTravel, Trip.com), the December low of 4 °C (Wikipedia, about 4.3 °C, read from a summary of the page) and Charen Village's hours from 2020 Ctrip reviews. One nit remains: the ¥10 cup price belongs to Waitongwu, not Longjing Village."
+model: claude-opus-5-5
+cost_usd: 0.411

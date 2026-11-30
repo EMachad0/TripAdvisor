@@ -1,0 +1,165 @@
+id: laotouer-youbaoxia-shenglihe
+name: "Laotouer Oil-Fried Shrimp, Shengli River"
+short_name: Laotouer Youbaoxia
+name_local: 老头儿油爆虾（胜利河美食街店）
+name_romanized: Lǎotóur Yóubàoxiā
+country: china
+city: hangzhou
+area: "Gongshu · Shengli River"
+category: food
+fame: hidden
+tags: [date, hangzhou-cuisine, local-favourite, queue, youbao-xia, casual]
+kind: Eat
+why: "The Hangzhou chain locals grew up on, from one small shop at Meihuabei: glossy oil-fried river shrimp and crisp hairtail for about ¥88 a head."
+
+cost:
+  local: 88
+  currency: CNY
+  brl: 73.54
+  note: "Dianping diners' average a head (Ctrip says ¥86). For two, about ¥176 (R$147.08)"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "1–1.5 h, plus any wait"
+best_time: "Weekday at 16:30–17:00, before the dinner queue"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Daily 10:30–14:00 and 16:30–21:00 (UTC+8)"
+  winter: "No winter hours or December closures found. Ctrip and Qunar give the split hours above; Travel China Guide lists 10:00–22:00 all day for this address, so check on Amap before going. Dinner opens at 16:30, before the 17:00 sunset."
+
+location:
+  address: "272 Xiawan Lane, Shengli River Food Street, Gongshu District, Hangzhou"
+  address_local: 杭州市拱墅区霞湾巷272号 老头儿油爆虾（胜利河美食街店）
+  lat: 30.29981
+  lng: 120.1495
+  approximate: true
+  nearest_transit: "Shengli River bus stop (Shangtang River line), a short walk; easiest by taxi"
+
+sources:
+  - url: https://gs.ctrip.com/html5/you/foods/fooddetail/14/5142670.html
+    title: "老头儿油爆虾(胜利河美食街店) — Ctrip: ¥86 a head, 10:30–14:00 / 16:30–21:00, waiting area, 272 Xiawan Lane, recommended dishes"
+    checked: 2026-11-30
+  - url: https://you.ctrip.com/food/14/5142670.html
+    title: "老头儿油爆虾(胜利河美食街店) — Ctrip reviews (2021–2023): local chain, started from a small shop at Meihuabei"
+    checked: 2026-11-30
+  - url: https://touch.travel.qunar.com/smartlist/7524226
+    title: "杭州必吃的6家老字号餐厅 — Qunar 2026 list: the Shengli River branch, hours, famously long queues"
+    checked: 2026-11-30
+  - url: https://touch.travel.qunar.com/poi/5312500
+    title: "老头儿油爆虾(胜利河美食街店) — Qunar: ¥82 a head, phone, dishes, reviews of waiting for a table"
+    checked: 2026-11-30
+  - url: https://www.travelchinaguide.com/cityguides/zhejiang/hangzhou/local-snacks.htm
+    title: "Local Snack Restaurants in Hangzhou — Travel China Guide (Aug 2025): Old Folk's branches incl. 272 Xiawan Lane; shrimp, hairtail, duck"
+    checked: 2026-11-30
+  - url: https://www.wenxuecity.com/blog/202609/82791/4459.html
+    title: "《老头儿油爆虾》 — Wenxuecity blog (Mar 2025): 8 dishes and Shaoxing wine for ¥403; mobile pay failed, paid cash"
+    checked: 2026-11-30
+  - url: "http://m.dianping.com/shop/H9MjcYwan5G7FVST?msource=applemaps"
+    title: "老头儿油爆虾(胜利河美食街店) — Dianping: live listing, 4.4 stars, ¥88 a head, Xiawan Lane 27…, 39th-anniversary banner (1987)"
+    checked: 2026-12-01
+  - url: https://heavenlyhangzhou.com/eat/street-food/
+    title: "Hangzhou Street Food Guide — Heavenly Hangzhou: Shengli River Food Street is less touristy than Hefang Street"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou — Wikipedia (climate table, December normals)"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Open: this branch's Dianping page was live on 1 Dec 2026 (4.4 stars, ¥88 a head, ranked on a local repeat-customer list, a '39周年庆 · 1987' banner), showing 'resting' only because it was 06:40 in Hangzhou. Hours are Ctrip's and Qunar's; Dianping hides them, and Travel China Guide differs. No per-dish price for this branch. Meihuabei origin: a 2021 Ctrip review."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: hairtail-table
+    caption: "Dry-fried hairtail and a pepper stir-fry (photo from the branch's Ctrip page)"
+    hook: "Shrimp flash-fried in sweet soy until the shells crackle, in a busy room where Hangzhou families eat."
+  - type: quick_facts
+    time_needed: "1–1.5 h, plus any wait"
+    best_time: "Weekday 16:30–17:00"
+    extra:
+      - { label: For two, value: "About ¥176", detail: "Dianping average ×2; 4 dishes, rice and a drink" }
+      - { label: Locals or tourists, value: "Locals", detail: "A Hangzhou chain; the reviews are in Chinese, by residents" }
+      - { label: Noise, value: "Lively", detail: "A family restaurant at dinner, not a quiet room" }
+  - type: highlights
+    items:
+      - title: The dish in the name
+        text: "**油爆虾** (yóubào xiā): small river shrimp fried hot, then tossed in a sweet soy glaze. Ctrip regulars order it with the **dry-fried hairtail** (干炸带鱼) every time."
+      - title: Where Hangzhou eats
+        text: "A 2021 Ctrip reviewer says it started as one small shop at Meihuabei; its Dianping banner dates the brand to **1987** and marks its 39th year. Now there are branches across Hangzhou, and reviewers call it real Hangzhou home cooking."
+      - title: Cheap enough to order widely
+        text: "About **¥88 a head** on Dianping, so **about ¥176 for two**: four dishes, rice and a drink, and you both get to try everything."
+      - title: Away from the lake crowds
+        text: "Shengli River Food Street is a canal-side strip of local restaurants that Heavenly Hangzhou calls less touristy than Hefang Street."
+  - type: prose
+    title: How to do it as a date
+    dropcap: true
+    text: |-
+      This is the casual date: a second or third meeting, or the night your date wants to show you what Hangzhou people actually eat. It is busy and loud at peak hours, with family tables all around, so pick it for the food and the energy, not for quiet talk.
+
+      Arrive at **16:30–17:00**, when dinner opens. Reviews on Qunar describe waiting for a table at peak times, and the branch has a waiting area. Order to share: **oil-fried shrimp** (油爆虾), **dry-fried hairtail** (干炸带鱼), the **braised duck** (老头儿卤鸭), **tofu skin with greens** (腐皮青菜), rice, and **osmanthus sugar rice cakes** (桂花糖年糕) to finish.
+
+      After, take a taxi about 10 minutes north-west to the **Grand Canal at Xiaohe Street** for a walk along the lit-up water, or head back towards the lake for a drink.
+  - type: gallery
+    images:
+      - { file: oil-fried-shrimp, caption: "The house oil-fried shrimp (the restaurant's own photo on Dianping)" }
+      - { file: duck-and-greens, caption: "Braised duck, the pepper stir-fry, soup and hairtail on one table" }
+      - { file: dining-room, caption: "The dining room at lunchtime (diner photo with handwritten notes)" }
+  - type: quote
+    variant: vibe
+    text: "Sticky fingers, crackling shrimp shells, and a table of Hangzhou families talking over you."
+  - type: cost_breakdown
+    items:
+      - { label: "Dinner, per person (Dianping average)", local: 88, brl: 73.54, estimate: true }
+      - { label: "Your date's share, if you pay for both", local: 88, brl: 73.54, estimate: true, optional: true }
+  - type: menu
+    title: What to share for two
+    items:
+      - name: Oil-fried river shrimp
+        name_local: 老头儿油爆沼虾
+        note: "The house dish: sweet, glossy, eaten with your fingers"
+        tag: signature
+      - name: Dry-fried hairtail
+        name_local: 干炸带鱼
+        note: "Crisp fried ribbonfish; regulars order it every visit"
+        tag: must-try
+      - name: Braised duck
+        name_local: 老头儿卤鸭
+        note: "Sweet-savoury Hangzhou braise"
+      - name: Tofu skin with greens
+        name_local: 腐皮青菜
+        note: "The vegetable to balance the fried dishes"
+        tag: veg
+      - name: Stinky tofu with dried shrimp
+        name_local: 特色虾皮臭豆腐
+        note: "For the adventurous; on Ctrip's recommended list"
+      - name: Osmanthus sugar rice cakes
+        name_local: 桂花糖年糕
+        note: "Sweet, chewy dessert to share"
+    note: "No per-dish prices for this branch on any page I could open. Diners average **¥88 a head** (Dianping); a March 2025 blog dinner, 8 dishes plus Shaoxing wine at an unnamed Hangzhou branch, came to about ¥400."
+  - type: map
+    note: "On Xiawan Lane in the Shengli River food street, Gongshu, north of the old city. Show the taxi driver 霞湾巷272号 老头儿油爆虾. About 4–5 km north of West Lake."
+  - type: tips
+    variant: insider
+    items:
+      - "Come at **16:30**, when dinner service opens, to skip the queue."
+      - "On a weekend, check the branch on Dianping (大众点评) before the taxi: Qunar reviewers describe waiting for a table at peak times."
+      - "No Chinese? Point at the characters on this page. Your date will order faster, and that's part of the fun."
+      - "Want a second stop? The Grand Canal at Xiaohe Street is a short taxi ride away and lit at night."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "A diner in a 2025 blog post could not pay by phone and paid cash: carry some yuan, or let your date pay by phone and settle up."
+      - "Not a quiet dinner: weekend evenings are loud and full. For a talk-over-dinner date, pick 1913 by the lake."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: "Cold, damp evenings; drizzle is common"
+    note: "December normals. An indoor meal, so weather barely matters. If there is a queue, you may wait at the door, so come early on a wet night."
+    wear: "Warm jacket, umbrella"
+  - type: pairs_well
+    items:
+      - { id: grand-canal-xiaohe-street-night, note: "About 10 min by taxi: a canal walk after dinner" }
+      - { id: hefang-street-imperial-street-night-snacks, note: "The other old-Hangzhou food night, in the old city" }
+      - { id: new-hotel-1913-restaurant, note: "The dressy lakeside dinner, for a different night" }
+      - { id: chimney-hangzhou, note: "Cocktails on Zhongshan Road, about 15 min by taxi" }

@@ -1,0 +1,73 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: park-dusk
+  title: photo_by_goa大象设计_素材来源：goa大象设计_(1).jpg
+  author: goa / ArchDaily
+  license: All rights reserved (personal use)
+  source_url: https://www.archdaily.com/954260/ooeli-renzo-piano-building-workshop
+  original_url: https://images.adsttc.com/media/images/5fec/6213/63c0/1745/4e00/0190/large_jpg/photo_by_goa%E5%A4%A7%E8%B1%A1%E8%AE%BE%E8%AE%A1_%E7%B4%A0%E6%9D%90%E6%9D%A5%E6%BA%90%EF%BC%9Agoa%E5%A4%A7%E8%B1%A1%E8%AE%BE%E8%AE%A1_(1).jpg
+  width: 2000
+  height: 1070
+  widths:
+    - 640
+    - 1280
+    - 2000
+  fetched: 2026-11-30
+  origin: web
+- file: park-autumn
+  title: photo_by_goa大象设计_素材来源：goa大象设计_(2).jpg
+  author: goa / ArchDaily
+  license: All rights reserved (personal use)
+  source_url: https://www.archdaily.com/954260/ooeli-renzo-piano-building-workshop
+  original_url: https://images.adsttc.com/media/images/5fec/6215/63c0/17b1/fd00/01e1/large_jpg/photo_by_goa%E5%A4%A7%E8%B1%A1%E8%AE%BE%E8%AE%A1_%E7%B4%A0%E6%9D%90%E6%9D%A5%E6%BA%90%EF%BC%9Agoa%E5%A4%A7%E8%B1%A1%E8%AE%BE%E8%AE%A1_(2).jpg
+  width: 2000
+  height: 1195
+  widths:
+    - 640
+    - 1280
+    - 2000
+  fetched: 2026-11-30
+  origin: web
+- file: water-mirror
+  title: File:Tianmuli.jpg
+  author: Takashishin
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Tianmuli.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/5/50/Tianmuli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: ​杭州天目里
+  width: 4032
+  height: 3024
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
+- file: art-center-dusk
+  title: e0343396f0ce7ca7c780b8d7e07d905c1deeb92e-2048x1536.jpg
+  author: Renzo Piano Building Workshop
+  license: All rights reserved (personal use)
+  source_url: https://www.rpbw.com/project/the-ooeli-complex
+  original_url: https://cdn.sanity.io/images/zi3g9jaq/production/e0343396f0ce7ca7c780b8d7e07d905c1deeb92e-2048x1536.jpg
+  width: 2048
+  height: 1536
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-11-30
+  origin: web
+- file: park-walk
+  title: a2395c64d95a153da224591fe3b4195eed73a212-2048x1536.jpg
+  author: Renzo Piano Building Workshop
+  license: All rights reserved (personal use)
+  source_url: https://www.rpbw.com/project/the-ooeli-complex
+  original_url: https://cdn.sanity.io/images/zi3g9jaq/production/a2395c64d95a153da224591fe3b4195eed73a212-2048x1536.jpg
+  width: 2048
+  height: 1536
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-11-30
+  origin: web

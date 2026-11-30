@@ -1,0 +1,170 @@
+id: longjing-tea-village-teahouse
+name: "Longjing Village: tea on a farmhouse terrace"
+short_name: Longjing Village tea
+name_local: 龙井村 · 农家茶
+name_romanized: Lóngjǐng Cūn
+country: china
+city: hangzhou
+area: Xihu · Longjing tea hills
+category: food
+fame: popular
+tags: [date, tea, longjing, tea-fields, farmhouse, hills]
+kind: Eat
+why: Dragon Well tea where it grows. Pick a family terrace up the lane, pay about ¥50 each for a glass that keeps getting refilled, and talk over the tea rows.
+
+cost:
+  local: 50
+  currency: CNY
+  brl: 41.79
+  note: "Typical terrace seat; plain cups from about ¥15, family tastings free. For two about ¥100 (R$83.57); a farm lunch adds about ¥70–80 each."
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+counts_against_budget: false
+
+time_needed: 1.5–2.5 h (tea, or tea and lunch)
+best_time: "12:00–15:00 (UTC+8), while the terraces get light"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Village open all day; family teahouses roughly daytime, about 08:00–17:00 (UTC+8). Imperial Tea Garden 08:30–17:00"
+  winter: "Quiet and cold in December, with no picking in winter (the harvest runs late March to April) and some teahouses closed. The tea served is last spring's. Last buses back leave early, so check the return time when you arrive."
+
+location:
+  address: Longjing Village, Longjing Road, Xihu District, Hangzhou
+  address_local: 杭州市西湖区龙井路 龙井村
+  lat: 30.22187
+  lng: 120.09807
+  approximate: true
+  nearest_transit: "Longjing Tea Room stop 龙井茶室 (bus 27), about 600 m walk up"
+
+sources:
+  - url: https://www.trip.com/guide/attraction/longjing-tea.html
+    title: Longjing Tea and the Hangzhou Tea Fields, a guide for foreigners (Trip.com, Nov 2026)
+    checked: 2026-11-30
+  - url: https://www.gochinatravel.org/en/hangzhou/longjing-tea-village
+    title: Longjing Tea Village 2026, tea terraces and buying tea safely (verified Sep 2026)
+    checked: 2026-11-30
+  - url: https://www.hangzhou-travel.com/attractions/longjing-tea-plantation-guide
+    title: Longjing Tea Guide 2026 (Welcome to Hangzhou, Jul 2026)
+    checked: 2026-11-30
+  - url: https://touch.travel.qunar.com/poi/23341108
+    title: 龙井村 (Qunar, visitor reviews)
+    checked: 2026-11-30
+  - url: https://heavenlyhangzhou.com/eat/best-tea-houses/
+    title: Best Tea Houses in Hangzhou (Heavenly Hangzhou, 2026)
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: Hangzhou climate table, December normals (Wikipedia)
+    checked: 2026-11-30
+  - url: https://www.dahepiao.com/lvyounews1/20241223499093.html
+    title: 老龙井十八棵御茶园 ticket and hours (Dahepiao)
+    checked: 2026-11-30
+  - url: https://gs.ctrip.com/html5/you/comment/14/5552917-food.html
+    title: 茶人村 (Longjing Road) reviews and dish prices (Ctrip)
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "No village teahouse prints a tariff and Dianping/Ctrip shop pages are bot-walled, so no single terrace is verified. Seat prices are from 2026 guides plus Qunar. Charen Village prices and hours are from 2020–2024 Ctrip reviews; no 2025–26 source confirms it is open. Trip.com read by web fetch."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: village-terraces
+    caption: Longjing Village under its terraced tea hills
+    hook: The tea is grown on the slope behind your chair. In winter the rows are dark green and the lanes are quiet.
+  - type: quick_facts
+    time_needed: 1.5–2.5 h
+    best_time: "Early afternoon, 12:00–15:00 (UTC+8)"
+    extra:
+      - { label: Good in rain, value: "Yes, indoors", detail: "Sit at a window; mist on the tea hills is part of the view" }
+      - { label: Paying, value: QR code, detail: "Alipay or WeChat is the norm; a little cash helps" }
+      - { label: Locals or tourists?, value: Both, detail: "Narrow road jams at weekends; go on a weekday" }
+  - type: highlights
+    items:
+      - title: Tea where it grows
+        text: "Longjing Village sits in a bowl of hills with about **800 mu (53 ha)** of tea gardens. Families sell and pour their own Dragon Well (西湖龙井) from the slopes behind the house."
+      - title: Hours over one glass
+        text: "A farm-courtyard seat is **¥30–100 per person**, for a glass of tea with hot-water refills. Plain cups start around ¥15, and a tasting in a family tea room is free. It suits a date: nobody hurries you, and you can watch the hills while you talk."
+      - title: Go higher for the view
+        text: "Guides agree that **the higher up the lanes**, the better the view, and often the tea. The teahouses on the main road at the bottom push sales hardest."
+      - title: The Imperial Tea Garden
+        text: "A 25–30 minute walk up from the village, **老龙井** (Shifeng 148, ¥10, 08:30–17:00 UTC+8) holds the 18 bushes Emperor Qianlong is said to have picked from. It also has its own tea rooms."
+  - type: prose
+    title: How to do it as a date
+    text: |-
+      Come up for **lunch time**: from Lingyin by a short Didi, or from the lake on bus 27 or a Didi (¥25–50). Walk **up through the village** past the first houses at the road. Choose a family courtyard or terrace that looks out over the tea rows. Before you sit, ask whether the price is **per person, per pot or per tea**. Order Longjing for both of you, with pumpkin seeds if they come with it, and stay as long as you like: refills are the point.
+
+      For lunch, the small family kitchens **deeper in the village** cook for about ¥70–80 a head (one 2026 report). **Longjing shrimp** (龙井虾仁), river shrimp with tea leaves, is the dish guides tell you to try. For a proper sit-down lunch, **Charen Village** (茶人村, 99 Longjing Road, down the valley) is a sit-down Hangzhou-food restaurant, at about ¥130 a head. Its newest reviews are from 2024, so check on Amap that it is still open before you count on it.
+
+      Then walk **down Nine Creeks** to the river and leave by about 15:00 (UTC+8): it gets dark soon after 17:00. On a rainy day, sit indoors with the window open onto the misty hills and skip the walk.
+  - type: gallery
+    images:
+      - file: misty-tea-fields
+        caption: Tea rows and cypress trees in the mist above the village
+      - file: terraces-close
+        caption: Terraced Longjing bushes on the slopes around the village
+      - file: farmhouses
+        caption: Tea fields running right up to the farmhouses
+      - file: longjing-wencha-stone
+        caption: The 龙井问茶 stone on the road into the village
+  - type: menu
+    items:
+      - name: Longjing on a farm terrace
+        name_local: 西湖龙井 · 农家茶座
+        price_local: 50
+        price_brl: 41.79
+        note: "Per person, with refills; ¥30–100 on a terrace, plain cups from about ¥15, so ask first"
+        tag: must-try
+      - name: Longjing shrimp at Charen Village
+        name_local: 龙井虾仁
+        price_local: 98
+        price_brl: 81.9
+        note: River shrimp stir-fried with tea leaves, one plate to share
+      - name: Black-vinegar pork at Charen Village
+        name_local: 黑醋松板肉
+        price_local: 88
+        price_brl: 73.54
+      - name: Scallion pancake roll at Charen Village
+        name_local: 茶人葱包桧
+        price_local: 48
+        price_brl: 40.11
+      - name: Chicken-broth greens at Charen Village
+        name_local: 鸡汁蒿菜
+        price_local: 28
+        price_brl: 23.4
+    note: "Village tea has no printed menu. Charen Village prices are from 2020–2024 Ctrip reviews; 2020 reviews give 10:30–14:30 and 16:30–20:30 (UTC+8); check on arrival."
+  - type: cost_breakdown
+    items:
+      - { label: Tea seat on a farm terrace, local: 50, brl: 41.79, estimate: true }
+      - { label: Imperial Tea Garden ticket, local: 10, brl: 8.36, optional: true }
+      - { label: Farm lunch in the village, local: 75, brl: 62.68, estimate: true, optional: true }
+      - { label: Bus fare, local: 2, brl: 1.67, optional: true }
+    note: "For two: about ¥100 (R$83.57) for tea, or about ¥250 (R$208.93) with a farm lunch."
+  - type: map
+    note: "Bus 27 to **龙井茶室** (Longjing Tea Room), then walk about 600 m up into the village. A Didi or taxi from West Lake is ¥25–50; book the ride back early, since empty taxis are scarce in the hills."
+  - type: tips
+    variant: insider
+    items:
+      - "Ask **per person, per pot or per tea** before you sit. Most surprise bills come from skipping that question."
+      - "Drinking tea without buying any is normal. If you do buy, taste in two shops, compare the price per 500 g and look for the **origin label**: without it the tea can't legally be sold as West Lake Longjing."
+      - "Payment in the villages is mostly by **QR code** (Alipay or WeChat). Carry a little cash for any seller who can't take a foreign card."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "The tea houses on the **main village road** push sales the hardest. Walk 200 m or more uphill to a family place."
+      - "Tea sold as \"first pick\" in December is stored spring tea. Don't pay spring prices for it."
+      - "Extra fees can apply for a tea \"ceremony\", a reading or photos in a courtyard. Ask first."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Cold, damp, often misty in the hills
+    note: "Outdoor terraces get chilly once you sit still, and the hot tea helps. Rain does not spoil it if you sit inside facing the hills."
+    wear: A warm coat for sitting outside, shoes for wet lanes
+  - type: pairs_well
+    items:
+      - id: nine-creeks-misty-trees-walk
+        note: Walk down from the village to Nine Creeks after tea, 2–3 h to the river.
+      - id: lingyin-temple-feilai-feng
+        note: Temple in the morning, then a short Didi up to the village for lunch and tea.
+      - id: west-lake-hand-rowed-boat
+        note: Back down to the lake for a late-afternoon boat.

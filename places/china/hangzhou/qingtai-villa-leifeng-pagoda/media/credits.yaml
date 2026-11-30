@@ -1,0 +1,71 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: villa-night
+  title: 743667990.jpg
+  author: Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.viamichelin.com/maps/hotels/poi/hangzhou-310000-e44e14e1
+  original_url: https://q-xx.bstatic.com/xdata/images/hotel/max1920/743667990.jpg?k=961a22b3a0fddbcf9ac279bcfead6bb9bfefc18229bac4e8aa96c58ee9333923&o=&a=305168
+  width: 1920
+  height: 1373
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: web
+- file: balcony-hills
+  title: 844095630.jpg
+  author: Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.viamichelin.com/maps/hotels/poi/hangzhou-310000-e44e14e1
+  original_url: https://q-xx.bstatic.com/xdata/images/hotel/max1920/844095630.jpg?k=49cd48ebecc232c1c11613baea8e5892f71384113eae9dd762e1de261984f64a&o=&a=305168
+  width: 1705
+  height: 1279
+  widths:
+    - 640
+    - 1280
+    - 1705
+  fetched: 2026-11-30
+  origin: web
+- file: twin-room
+  title: 896255372.jpg
+  author: Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.viamichelin.com/maps/hotels/poi/hangzhou-310000-e44e14e1
+  original_url: https://q-xx.bstatic.com/xdata/images/hotel/max1920/896255372.jpg?k=df4e6b07b16edb6e85b20089063aac4767ac3020511f133bc4449b7453b9ae4a&o=&a=305168
+  width: 1920
+  height: 1074
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: web
+- file: swing-balcony
+  title: 896256155.jpg
+  author: Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.viamichelin.com/maps/hotels/poi/hangzhou-310000-e44e14e1
+  original_url: https://q-xx.bstatic.com/xdata/images/hotel/max1920/896256155.jpg?k=f4089ef5e337d3e39e2a5a22f163cef256e488b1e842944342e82555ada96a8b&o=&a=305168
+  width: 1920
+  height: 1280
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: web
+- file: terrace-room
+  title: 896255227.jpg
+  author: Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.viamichelin.com/maps/hotels/poi/hangzhou-310000-e44e14e1
+  original_url: https://q-xx.bstatic.com/xdata/images/hotel/max1920/896255227.jpg?k=91ff82fb8f0c66184e78fa7f5312c635c4746fdf0d057fe4da31dc4cae920345&o=&a=305168
+  width: 1920
+  height: 1053
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: web

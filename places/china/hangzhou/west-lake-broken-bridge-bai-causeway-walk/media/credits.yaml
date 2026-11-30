@@ -1,0 +1,49 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: causeway-and-bridge
+  title: File:West Lake 2025.06 03.jpg
+  author: Shujianyang
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:West_Lake_2025.06_03.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/2/23/West_Lake_2025.06_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Bai Causeway, Broken Bridge, Baoshi Mountain and Baochu Pagoda, West Lake, Hangzhou, China
+  width: 2400
+  height: 1350
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
+- file: broken-bridge-arch
+  title: File:Bai Causeway, West Lake 西湖白堤 - panoramio.jpg
+  author: lienyuan lee
+  license: CC BY 3.0
+  license_url: https://creativecommons.org/licenses/by/3.0
+  source_url: https://commons.wikimedia.org/wiki/File:Bai_Causeway,_West_Lake_%E8%A5%BF%E6%B9%96%E7%99%BD%E5%A0%A4_-_panoramio.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/d/d8/Bai_Causeway%2C_West_Lake_%E8%A5%BF%E6%B9%96%E7%99%BD%E5%A0%A4_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Bai Causeway, West Lake 西湖白堤
+  width: 4000
+  height: 3000
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
+- file: willow-path
+  title: File:Bai Causeway.jpg
+  author: 钉钉
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Bai_Causeway.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/b/b7/Bai_Causeway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Bai Causeway
+  width: 4000
+  height: 3000
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons

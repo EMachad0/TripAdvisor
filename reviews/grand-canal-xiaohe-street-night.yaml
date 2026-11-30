@@ -1,0 +1,27 @@
+# Independent review of grand-canal-xiaohe-street-night. Written by `./atr review`; do not edit by hand.
+id: grand-canal-xiaohe-street-night
+type: place
+reviewed: 2026-11-30
+verdict: fix
+content_hash: 73a8bac1e8a937ba928d503d2624ba7380c0bd523ec25482027428d7219def1f
+facts:
+  supported: 4
+  unsupported: 1
+  contradicted: 0
+issues:
+  - severity: should
+    field: blocks[2].items[1].text
+    problem: The new sentence says "a local guide calls it the point where the Grand Canal ends in Hangzhou", but no listed source says this. The China for Travelers transport guide calls Gongchen Bridge only the "North end of the Grand Canal walk", and the city page only places it "10 km north" of the lake.
+    evidence: https://chinafortravelers.com/guides/getting-around-hangzhou/ — "North end of the Grand Canal walk"; https://chinafortravelers.com/cities/hangzhou/ has no terminus claim
+    fix: Either cite a source that calls Gongchen Bridge the canal's southern end, or reword it to "the north end of the canal walk from Wulinmen" and cite the transport guide.
+resolved:
+  - field: blocks[9].items[0]
+    problem: The plan to be at Wulinmen 20 minutes early and board by 16:00 leaves out the queues. A Hangzhou news report from Oct 2026 measured waits of about 45 minutes on weekdays and up to 60 minutes on holidays at the main piers, Wulinmen included. With only 16:00–18:00 to play with, the traveler could miss the sunset boat.
+    evidence: 'The page now says to be at the pier by 15:00 in best_time, quick_facts, the prose and the pitfalls, and cites the article. https://hznews.hangzhou.com.cn/chengshi/content/2026-10/09/content_9330471.htm supports it: "经实测，工作日候船时间45分钟，节假日也不超过60分钟" (the measurement covers the 运河天地, 拱宸桥东, 武林门 and 濮家 piers). The article says the mini-program "提供就近码头班次时刻、码头等候人数、等候时长等信息", which shows sailings, how many people are waiting and the wait time. The ¥3 fare is also there: "票价3元的水上巴士".'
+  - field: blocks[3].text
+    problem: The page says "one 2026 guide files it under 'skip if tight'", but no listed source says that. The China for Travelers guide has no such line, so the claim behind the hidden-gem pitch is unsourced.
+    evidence: https://chinafortravelers.com/cities/hangzhou/ has a card titled "The Grand Canal & Gongchen Bridge" with the label "Skip if tight" and the text "lovely, and the first thing to cut". The page now names this source and lists it in sources.
+rereview_of: dc71389bf80fca6fc734139f4e8d7f41f56927c7066bde984fa87e789a28c85b
+summary: 'Both earlier findings are fixed: the 15:00 arrival, the 45–60 min queues, the mini-program and the "skip if tight" line are each backed by a listed source. One new problem: the reworded Gongchen Bridge sentence credits an unnamed "local guide" for a claim that no listed source makes.'
+model: claude-opus-5-5
+cost_usd: 0.394

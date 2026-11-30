@@ -1,0 +1,22 @@
+# Independent review of leifeng-pagoda-sunset. Written by `./atr review`; do not edit by hand.
+id: leifeng-pagoda-sunset
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: bb0d702eed6ffa0cb734f7ed8ccfb53186909eee9d36f6f04fff69deb83944c5
+facts:
+  supported: 3
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: hours.winter
+    problem: The plan depends on sunset at 16:59–17:00 and civil dusk at 17:25 (UTC+8), but none of the listed sources gives these times.
+    evidence: https://sunrise-sunset.org/search?location=Hangzhou%2C+China now listed; it gives Hangzhou Dec 6, 2026 sunset 4:58:36 pm and civil twilight end 5:24:50 pm, and Dec 10 sunset 4:59:11 pm and civil twilight end 5:25:32 pm (UTC+8). The API at the pagoda's own coordinates gives 16:58:52/17:24:58 for Dec 6 and 16:59:26/17:25:39 for Dec 10. ./atr sun gives 16:59–17:00 and 17:25–17:27 for Dec 6–14. These match the page's 'sunset 16:59–17:00, civil dusk 17:25'.
+  - field: hours.summary
+    problem: The 17:30 closing and the ≈17:00 last ticket set the whole 16:15 plan, but they rest on one third-party guide. The 17:00 cut-off is inferred from 'half an hour before closing', and confidence_note says no official notice was found.
+    evidence: The earlier finding allowed telling the traveler to arrive by 16:00 instead of finding an official source. The page now says 'Enter by 16:00' in why, best_time, quick_facts and pitfalls. The prose says plainly that the 17:30 close and ≈17:00 last ticket 'come from one travel guide, so leave a margin', and confidence_note says no official 2025–26 notice was found.
+rereview_of: ad9f6cd05d8a18d258020f08abaf2f8d73450662b059aa654bb834ae1dd0dd79
+summary: Both earlier shoulds are fixed. The new sunrise-sunset.org source matches the sunset and dusk times on the page, and the plan now says to arrive by 16:00 and admits the hours come from one guide. The edits add no new unsupported facts, and I found no blocker in the unchanged content.
+model: claude-opus-5-5
+cost_usd: 0.396

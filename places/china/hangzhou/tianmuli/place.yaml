@@ -1,0 +1,133 @@
+id: tianmuli
+name: "Tianmuli (OōEli)"
+short_name: Tianmuli
+name_local: 天目里
+name_romanized: Tiānmùlǐ
+country: china
+city: hangzhou
+area: Xihu · Tianmushan Road
+category: views
+fame: hidden
+tags: [date, architecture, renzo-piano, bookstore, rainy-day, free]
+kind: Do
+why: "Renzo Piano's white campus around a water mirror: mainland China's first Tsutaya bookstore, an art museum and cafés. Free to wander, for two, out of the rain."
+cost:
+  local: 0
+  currency: CNY
+  brl: 0
+  note: "Free to walk in, for one or two. Coffee and the art museum ticket are extra; their prices were not checked"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+time_needed: 2–3 h
+best_time: "Weekday 15:00 to dusk (sunset ~17:00, UTC+8)"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Open streets with no gate. Tsutaya Books 10:00–22:00 in a 2022 guide; check a current listing before going"
+  winter: "No winter closure was found for the complex. The paddleboard and boat activities at 15SONG PARK on the south bank were reported in September 2026; nothing says they run in December. No Tianmuli event for December 2026 had been announced when checked (30 Nov)."
+
+location:
+  address: 398 Tianmushan Road, Xihu District, Hangzhou
+  address_local: 杭州市西湖区天目山路398号 天目里
+  lat: 30.2688
+  lng: 120.0946
+  nearest_transit: "Gudun Road (Line 3), at Tianmushan Rd × Gudun Rd"
+
+sources:
+  - url: https://www.rpbw.com/project/the-ooeli-complex
+    title: "Renzo Piano Building Workshop: OōEli Complex, 16 buildings around a 90 × 120 m park with a water mirror (2013–2020)"
+    checked: 2026-11-30
+  - url: https://silverkris.singaporeair.com/guide/china/hgh/shop-hangzhou/ooeli/
+    title: "SilverKris (Singapore Airlines) guide to OōEli: China's first Tsutaya, B1OCK, cafés, rooftop tea gardens, 398 Tianmushan Road"
+    checked: 2026-11-30
+  - url: https://m.hz.bendibao.com/tour/121624.shtm
+    title: "杭州本地宝 (2022): Tsutaya at Tianmuli guide, complex 08:00–22:00, books and café stand 10:00–22:00"
+    checked: 2026-11-30
+  - url: https://zjnews.zjol.com.cn/zjnews/hznews/202010/t20201019_12364773.shtml
+    title: "浙江在线 (19 Oct 2020): Tsutaya's first mainland store opens at Tianmuli, Hangzhou"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Gudun_Road_station
+    title: "Gudun Road station (Wikipedia): Line 3, Tianmushan Road × Gudun Road, opened 2022"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2026-09/30/content_9324179.htm
+    title: "杭州日报 (30 Sep 2026): Tianmuli 3.0, pop-up boxes, 15SONG PARK water activities, CIALO Italian restaurant, jazz events until 8 Nov"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2025-06/13/content_9016036_0.htm
+    title: "杭州日报 (13 Jun 2025): Tianmuli district reopens as open streets, North Park, Tianmuli and South Bank; coffee and dessert tenants"
+    checked: 2026-11-30
+  - url: https://www.theartnewspaper.com/2021/07/05/by-art-mattershangzhous-new-contemporary-art-museumannounces-inaugural-programme
+    title: "The Art Newspaper (2021): By Art Matters museum in Building 1 of OōEli, directed by Francesco Bonami"
+    checked: 2026-11-30
+  - url: https://ropac.net/news/2492-alvaro-barrington-alex-katz-elizabeth-peyton-360-group-exhibition-at-by-art-matters/
+    title: "Thaddaeus Ropac: \"360°: why we paint?\" at By Art Matters, 16 May – 12 Oct 2025"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou (Wikipedia): climate table, December normals 1991–2020"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Opening hours come from a 2022 guide and a search snippet of the Amap listing; no 2026 page states them, so check the store on Dianping or Amap. No By Art Matters show for December 2026 was announced. Coffee and museum prices were not found, so the cost shows only the free walk. The station is at the junction beside the complex; no exit number was found."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: park-dusk
+    caption: "The central park at dusk: the water mirror, red autumn trees and lit offices"
+    hook: "A white-glass village around a shallow pool, with books, coffee and art on the ground floor. Nobody hurries you out."
+  - type: quick_facts
+    time_needed: 2–3 h
+    best_time: "Weekday 15:00 to dusk (sunset ~17:00, UTC+8)"
+    extra:
+      - { label: Good in rain, value: Mostly, detail: "Glass canopies, the bookstore and a basement level" }
+      - { label: Who goes, value: Locals, detail: "A Hangzhou hangout, not a tour-bus stop" }
+      - { label: For two, value: "Free walk", detail: "Coffee and museum tickets extra" }
+  - type: highlights
+    items:
+      - title: Architecture you can just walk into
+        text: "Renzo Piano Building Workshop's campus: **16 buildings around a 90 × 120 m park**, with glass fronts, coloured sunshades and a shallow water mirror that can be drained for events. No ticket, no gate."
+      - title: China's first Tsutaya Books
+        text: "The Japanese bookstore opened its first mainland branch here in 2020, with books on the ground floor and the basement and a café stand. Browsing the photo and design books is an easy thing to do side by side."
+      - title: A real art museum
+        text: "**By Art Matters**, in Building 1, is a contemporary art museum directed by Francesco Bonami. Its 2025 show had Alex Katz and Elizabeth Peyton. Check what is on before you pay."
+      - title: Where locals actually go
+        text: "In 2025–2026 the district was reopened as open streets with markets, jazz nights and outdoor films. Hangzhou people come here on weekends. It is a city hangout, not one of the West Lake postcards."
+  - type: prose
+    title: How to do it as a date
+    text: |-
+      Come on a grey or rainy afternoon, when the lake is miserable. Arrive around **15:00**, walk the edge of the water mirror first while it is still light, then go into Tsutaya and split up for ten minutes: each of you picks a book or a magazine for the other. Coffee at the café stand inside, or at one of the cafés along the park.
+
+      Stay until dusk. Sunset in early December is about **17:00 (UTC+8)**, and the offices light up around the pool soon after: that is the hero photo above. Then walk out to Gudun Road station at the junction. Nothing here needs booking and nothing needs a Chinese phone, so either of you can plan it.
+  - type: gallery
+    images:
+      - { file: park-autumn, caption: "The park from above in autumn, with the water mirror and the low pavilions" }
+      - { file: water-mirror, caption: "The office blocks reflected in the shallow pool" }
+      - { file: art-center-dusk, caption: "Glass fronts lit up around the park after dark" }
+      - { file: park-walk, caption: "The tree-lined piazza between the office blocks, early evening" }
+  - type: cost_breakdown
+    items:
+      - { label: "Walking the park and browsing Tsutaya (for two)", local: 0, brl: 0 }
+    note: "Coffee, cake and the By Art Matters ticket are extra. Their prices were not checked, so plan to pay by Alipay or WeChat Pay on the spot."
+  - type: map
+    note: "Take Line 3 to **Gudun Road**, at the Tianmushan Road × Gudun Road junction, beside the complex. The bookstore is in the southwest corner."
+  - type: tips
+    variant: insider
+    items:
+      - "**Pay**: shops and cafés take Alipay and WeChat Pay. Both work with a foreign card once linked."
+      - "Weekends and holidays bring the markets and events, and the crowds that come with them. A weekday afternoon is calmer."
+      - "The South Bank (南岸) across the river has the 15SONG PARK waterfront. In September 2026 it ran paddleboards and boats; don't count on that in December."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Don't come only for the art museum without checking its programme: no December 2026 show had been announced on 30 Nov."
+      - "It is roughly 4–5 km west of the lake shore (straight line), so it does not combine with a lakeside walk on foot. Plan it as its own afternoon."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Damp and grey; rain on about 10 days in December
+    note: "This is the rainy-day plan: walkways are under glass canopies, and the bookstore and basement are indoors. The open plaza is cold and windy after dark."
+    wear: Warm layers and a small umbrella
+  - type: pairs_well
+    items:
+      - { id: jz-club-hangzhou, note: "Live jazz after dinner, back toward the lake" }
+      - { id: west-lake-broken-bridge-bai-causeway-walk, note: "The lakeside walk for a dry day" }
+      - { id: xiangshan-campus-china-academy-of-art, note: "The other architecture date, on a weekend" }

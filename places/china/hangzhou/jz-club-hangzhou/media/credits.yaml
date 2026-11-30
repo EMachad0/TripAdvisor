@@ -1,0 +1,27 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: live-set
+  title: sina-mw2000.jpg
+  author: "@x一七 via Sina"
+  license: All rights reserved (personal use)
+  source_url: https://www.sina.cn/news/detail/5354802903256853.html
+  width: 2000
+  height: 1333
+  widths:
+    - 640
+    - 1280
+    - 2000
+  fetched: 2026-11-30
+  origin: web
+- file: stage
+  title: 0106g12000d5djeucFE93.jpg
+  author: Trip.com
+  license: All rights reserved (personal use)
+  source_url: https://hk.trip.com/restaurant/china/hangzhou/detail/jz-club-118678957/
+  original_url: https://ak-d.tripcdn.com/images/0106g12000d5djeucFE93.jpg
+  width: 1034
+  height: 704
+  widths:
+    - 640
+    - 1034
+  fetched: 2026-11-30
+  origin: web

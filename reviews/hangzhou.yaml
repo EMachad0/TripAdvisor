@@ -1,0 +1,29 @@
+# Independent review of area hangzhou. Written by `./atr review`; do not edit by hand.
+id: hangzhou
+type: area
+reviewed: 2026-11-30
+verdict: fix
+content_hash: 354eb144634dc9ea93c4cd51080f58b7b9628737f850f37dad60aa3a7c44cc13
+facts:
+  supported: 5
+  unsupported: 2
+  contradicted: 0
+issues:
+  - severity: should
+    field: getting_around
+    problem: "\"West Lake's shore is free, open 24 h\" (repeated in blocks[1].items[0].text as \"free and open 24 hours\") is new text that no listed source supports. A render of the cited Wikivoyage page has no \"24 h\" or \"24 hours\" text and does not say the lakeside is free."
+    evidence: https://en.wikivoyage.org/wiki/Hangzhou (rendered with ./atr render; no 24-hour or free-entry wording for West Lake)
+    fix: Cite a source that says the West Lake shore is open round the clock (e.g. the West Lake scenic area or Hangzhou tourism site), or drop "open 24 h".
+  - severity: should
+    field: getting_around
+    problem: The new claim "the full loop is about 12 km" has no listed source. Wikipedia gives West Lake's shore length as 15 km, so a walk around the whole lake is likely closer to 15 km than 12.
+    evidence: https://en.wikipedia.org/wiki/West_Lake — "Shore length 15 km (9.3 mi)"
+    fix: Write "about 15 km around the shore" and cite the Wikipedia West Lake page, or give the shorter causeway route with a source.
+resolved:
+  - field: getting_there
+    problem: The page says Hongqiao → Hangzhou East takes 45–68 min. In the cited Ctrip timetable for 2 Dec 2026, 14 of the 109 Hangzhou East trains take 69–87 min, and the ¥56 fare at the bottom of the quoted range is one of the slow ones (D3145, 87 min). The same 45–68 range appears in blocks[2].text.
+    evidence: getting_there now says "45–87 min (most G under 1h10)" and blocks[2].text adds that "the cheapest ¥56 seats are on slower D trains". A fresh ./atr render of https://trains.ctrip.com/trainbooking/shanghai-hangzhou/ still lists "06:27 上海虹桥 1时27分 D3145 07:54 杭州东 二等座 56", the 87-minute upper bound with the ¥56 fare. The ¥45 D3145 fare on the same page leaves from 上海松江, not Hongqiao, so ¥56 is correct as the Hongqiao low.
+rereview_of: 19196cd36d8a80fbb54ec6272237c952ffa4e77297cef545c61433032f4d70b7
+summary: The earlier train-time finding is fixed and the Ctrip timetable supports it. The new metro count (6 stops), the No. 3 Park fountain spot, sunrise and sunset times and the Leifeng dusk hero all check out. Two new getting_around facts have no source (lake open 24 h, 12 km loop), and Wikipedia puts the shore at 15 km.
+model: claude-opus-5-5
+cost_usd: 0.742

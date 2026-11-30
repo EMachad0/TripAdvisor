@@ -1,0 +1,22 @@
+# Independent review of tianmuli. Written by `./atr review`; do not edit by hand.
+id: tianmuli
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: 498228b7df923b5548241414dd1f62c15f039cc390fc1566b8ed366ca5d3afaf
+facts:
+  supported: 6
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: hours.summary
+    problem: The only listed source for the hours is a Bendibao guide dated 9 June 2022. It was written before the restaurants opened (it says they were "在筹备期间"), and it gives 8:00-22:00 under the address block without saying it covers the plaza. The Amap snippet named in confidence_note is not cited.
+    evidence: "The 08:00–22:00 plaza hours are gone. 'Open streets with no gate' is supported by https://hznews.hangzhou.com.cn/chengshi/content/2025-06/13/content_9016036_0.htm: \"将周边楼宇曾经包裹着的绿化带、围墙等空间壁垒打开，让所有人都可以在这里自由穿行\". Tsutaya 10:00–22:00 is labelled as a 2022 figure with an instruction to check before going. The 10:00 opening is also in https://zjnews.zjol.com.cn/zjnews/hznews/202010/t20201019_12364773.shtml (\"每天10点开门\"). A search on 30 Nov found no 2026 listing that gives the hours, so the page's caveat is as far as a source allows."
+  - field: location.nearest_transit
+    problem: No listed source names a metro station. Gudun Road station is on Line 3 under Tianmushan Road, but the claim that it sits at the complex's southeast corner comes only from reading map coordinates. Bendibao gives only a bus stop, 天目山路古墩路口站.
+    evidence: The page no longer gives the 'southeast corner' position. It now cites https://en.wikipedia.org/wiki/Gudun_Road_station, whose infobox says Line 3 at "Tianmushan Road × Gudun Road". Bendibao's bus stop 天目山路古墩路口站 puts the complex at that junction. The page has no exit number, and confidence_note says none was found. Wikipedia lists exits A–D but does not say which one is nearest Tianmuli.
+rereview_of: ebce0ba765054a97d56e539005fc198d777b69f70c429e468864425f16c9db9f
+summary: "Both earlier findings are resolved. The hours now say 'open streets, no gate', backed by the 2025 Hangzhou Daily report, and the Tsutaya hours are flagged as from 2022. The metro station is cited to Wikipedia at the Tianmushan Rd × Gudun Rd junction. The changed text checks out: RPBW confirms the 16 buildings around a 90 × 120 m park, and Zhejiang Online confirms Tsutaya's first mainland store opened here in October 2020."
+model: claude-opus-5-5
+cost_usd: 0.422

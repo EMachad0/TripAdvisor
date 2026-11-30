@@ -1,0 +1,21 @@
+# Independent review of xiangshan-campus-china-academy-of-art. Written by `./atr review`; do not edit by hand.
+id: xiangshan-campus-china-academy-of-art
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: 5ed59b6e17b74e17996ab572d448705bed1de542bb431f14eb4de1607a065123
+facts:
+  supported: 3
+  unsupported: 1
+  contradicted: 0
+issues:
+  - severity: nit
+    field: book_ahead.notes
+    problem: The note says that in 2026 the school took campus bookings in Alipay or WeChat. The only source for this is a guide to the 1–21 June 2026 graduation show, and that guide does not say the same booking flow covers ordinary weekend visits.
+    evidence: https://m.hz.bendibao.com/xiuxian/170765.shtm (2026-05-29). Section "三、预约方式" gives "支付宝搜索"中国美术学院访客预约"→游客预约" and "公众号"中国美术学院"→服务→进校预约" for the 毕业展 (graduation show), 2026年6月1日—6月21日.
+    fix: Change the wording to "for the June 2026 graduation show the school took bookings in …" so the note matches its source.
+resolved: []
+rereview_of: 8cb8676fb84c5e699963b86c495b74d5f3176b277b37aa0188ea33762f028d02
+summary: "The new booking route has a source: the Alipay 中国美术学院访客预约 mini-program and the WeChat path 中国美术学院 → 服务 → 进校预约 both appear in a May 2026 杭州本地宝 article. That article covers only the graduation show, so the note should say so. The page has no blockers and no shoulds."
+model: claude-opus-5-5
+cost_usd: 0.348

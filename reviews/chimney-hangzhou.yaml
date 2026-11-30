@@ -1,0 +1,25 @@
+# Independent review of chimney-hangzhou. Written by `./atr review`; do not edit by hand.
+id: chimney-hangzhou
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: 2c6aa102621e7565d27d4c265df0eaac784a03925587daa59af6f049c0f5a6e7
+facts:
+  supported: 8
+  unsupported: 1
+  contradicted: 0
+issues: []
+resolved:
+  - field: cost.local
+    problem: The ≈¥95-a-cocktail figure, and the ¥190 a person built on it, comes from a Zhihu snippet that is not a listed source. The only listed price is En Primeur's "$10–20 per person", about ¥71–142, which is below the page's ¥190 a person.
+    evidence: "The headline cost is now En Primeur's band: https://www.enprimeurclub.com/bars/chimney-hangzhou-01e47a45 says \"$10–20 per person\" (last reviewed 2026-11-24). At frankfurter.dev's 2026-11-30 rate of USD→CNY 6.6525, US$20 is ¥133, and at CNY→BRL 0.83567, ¥133 is R$111.15. The page now marks ¥95 as an unverified Zhihu snippet."
+  - field: book_ahead.links[0].url
+    problem: The page gives only 159 6885 5939 (Trip.com, which does show it). En Primeur, reviewed 24 Nov 2026, and The Paper both list a different number, 173 6706 1849, so the one number given may be the wrong line.
+    evidence: Both numbers are now in book_ahead.links and in the day-before step. 173 6706 1849 matches En Primeur ("+86 173 6706 1849") and The Paper, 2022 ("电话：17367061849"), and 159 6885 5939 is labelled as the Trip.com number.
+  - field: cost.note
+    problem: There is no budget angle. One person's two drinks are 93% of the daily budget, and the page never gives a cheaper way to do it, such as one drink each, a weeknight counter seat, or which drinks cost less.
+    evidence: "cost.note and cost_breakdown now give the cheapest way in: one drink each, about ¥140 for two, labelled rough. The figure sits inside the En Primeur band of ¥67–133 a head."
+rereview_of: 4e5fff340feaaca006a5e225a2ec123d53d1ac347585e3a7959311605405c6c3
+summary: All three earlier findings are fixed. The cost is now the sourced En Primeur band, converted at the correct 2026-11-30 rate; both phone numbers appear with their sources; and the page gives a cheapest way in. The new gooood claims (booths, private rooms, egg-shaped holes in the door) are supported. Only the ¥140 for one drink each is an estimate, and the page labels it as rough.
+model: claude-opus-5-5
+cost_usd: 0.367

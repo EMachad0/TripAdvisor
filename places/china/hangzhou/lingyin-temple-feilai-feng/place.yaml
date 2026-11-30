@@ -1,0 +1,165 @@
+id: lingyin-temple-feilai-feng
+name: "Lingyin Temple, Feilai Feng and Yongfu Temple"
+short_name: Lingyin and Feilai Feng
+name_local: 灵隐寺 · 飞来峰 · 永福寺
+name_romanized: Língyǐn Sì · Fēilái Fēng · Yǒngfú Sì
+country: china
+city: hangzhou
+area: Xihu · Lingyin valley
+category: culture
+fame: iconic
+tags: [date, temple, buddhist, grottoes, free, real-name-booking]
+kind: See
+why: "Free since Dec 2025: a 1,700-year-old temple, 470+ cliff carvings, and quieter Yongfu Temple up the slope. Book a day ahead."
+
+cost:
+  local: 0
+  currency: CNY
+  brl: 0
+  note: "Free entry for both of you since 1 Dec 2025 (was ¥75 a head). You still need a free real-name booking."
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 3–4 h (half a day)
+best_time: "Weekday morning slot, in by 08:00 (UTC+8)"
+
+book_ahead:
+  required: true
+  lead_days: 1
+  lead_time: "1–7 days ahead from 08:00 (UTC+8); no same-day booking"
+  method: passport-registered
+  links:
+    - label: 杭州灵隐飞来峰 mini-program
+      url: https://tidenews.com.cn/news.html?id=3303249
+      note: "Search 杭州灵隐飞来峰 in Alipay or WeChat; this official notice explains the rules"
+  rules_changed:
+    date: 2026-02-01
+    note: "Free entry with real-name booking since 1 Dec 2025. Since 1 Feb 2026 there's no on-site registration, only an online waitlist until 20:00 (UTC+8) the day before."
+  passport: true
+  notes: "Booking with a passport is allowed. One account can book for others, so whoever has a working Alipay or WeChat can book both of you. Cancel by 17:00 (UTC+8) the day before. A no-show blocks the account and both people from booking for 30 days."
+
+hours:
+  summary: "Daily 07:30–17:30, last entry 17:00 (UTC+8). Morning slot 07:30–12:00, afternoon slot 12:00–17:00"
+  winter: "No winter closure. The 2025 notice sets the weekday cap at 35,000 visitors and 50,000 at weekends, so weekdays are calmer. A late-2025 visitor's 30 Nov – 6 Dec autumn-leaf route included Yongfu Temple."
+
+location:
+  address: 1 Fayun Lane, Lingyin, Xihu District, Hangzhou
+  address_local: 杭州市西湖区灵隐法云弄1号 灵隐寺
+  lat: 30.2428
+  lng: 120.0968
+  nearest_transit: "Lingyin bus stop (7, 27, Y1 from Longxiangqiao, Line 1)"
+
+sources:
+  - url: https://www.news.cn/local/20251119/6cc1e4a98a6448249f60cb9727d721bb/c.html
+    title: 灵隐飞来峰景区12月1日起免票 (Xinhua, 19 Nov 2025)
+    checked: 2026-11-30
+  - url: https://tidenews.com.cn/news.html?id=3303249
+    title: 灵隐飞来峰景区自2025年12月1日起实行免票 预约须知 (Tide News)
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2026-01/26/content_9168669.htm
+    title: 灵隐飞来峰预约机制优化 from 1 Feb 2026 (Hangzhou Net, 26 Jan 2026)
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Feilai_Feng
+    title: Feilai Feng (Wikipedia)
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Lingyin_Temple
+    title: Lingyin Temple (Wikipedia)
+    checked: 2026-11-30
+  - url: https://au.trip.com/guide/attraction/lingyin-temple.html
+    title: Lingyin Temple guide (Trip.com, Sep 2026)
+    checked: 2026-11-30
+  - url: https://hangzhou-hiking-guide.pages.dev/trails/longjing-to-nine-creeks/
+    title: Longjing to Nine Creeks hike (Hangzhou Hiking Guide)
+    checked: 2026-11-30
+  - url: https://www.klook.com/en-US/activity/53617-hangzhou-lingyin-temple-feilai-peak-ticket
+    title: Hangzhou Lingyin Temple Feilaifeng ticket (Klook reseller listing)
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: Hangzhou climate table, December normals (Wikipedia)
+    checked: 2026-11-30
+  - url: https://touch.travel.qunar.com/youji/7904227
+    title: 杭州赏秋游记, 30 Nov – 6 Dec 2025 (Qunar)
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Free entry and booking rules come from official notices via Xinhua, Tide News and Hangzhou Net (Nov 2025 – Jan 2026); no later change found. Trip.com's ¥30 temple fee and 07:00 opening are stale; the notices win. Untested whether the mini-program takes a foreign Alipay account, so let the local book both. The link is the notice; mini-programs have no URL."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: laughing-buddha
+    caption: The Song-dynasty laughing Budai and his arhats, carved into Feilai Feng
+    hook: Wander under a cliff of carved faces, then climb away from the crowd to a small temple in the trees.
+  - type: quick_facts
+    time_needed: 3–4 h (half a day)
+    best_time: "Weekday, morning slot, in by 08:00 (UTC+8)"
+    extra:
+      - { label: Good in rain, value: Partly, detail: "Grotto overhangs and halls; the cliff path is open-air" }
+      - { label: Locals or tourists?, value: Both, detail: "Lingyin is the set piece; Yongfu is smaller, uphill" }
+      - { label: Walking, value: Gentle, detail: "Paths and some steps; Yongfu is a short climb uphill" }
+  - type: highlights
+    items:
+      - title: Feilai Feng, the hill that flew in
+        text: "Legend says the hill flew here from India overnight. Its face holds **more than 470 carvings**, mostly Northern Song and Yuan. The largest shrine is a **Budai** (the laughing Buddha) with the Eighteen Arhats: 9.9 m long. The path runs right beneath the carved cliff."
+      - title: Lingyin Temple itself
+        text: "Founded in **328 AD** by the Indian monk Huili. The main hall is 33.6 m tall and holds a **24.6 m** seated Buddha, including the throne. Incense smoke, monks and chanting: a working temple."
+      - title: Yongfu Temple, the calmer half
+        text: "Free on the same booking: **永福寺** is a smaller temple up the slope west of Lingyin, away from the main halls. Head there to talk once you've seen the big sights."
+      - title: Free now, ¥150 saved for two
+        text: "The ¥45 scenic-area ticket and ¥30 temple ticket were both **scrapped on 1 Dec 2025**. The booking is free, it just has to be made a day ahead."
+  - type: prose
+    title: How to do it as a date
+    text: |-
+      Book the **morning slot** (07:30–12:00, entry until 13:00 UTC+8) on a weekday, and arrive around 08:00. Walk the **Feilai Feng** path first: hundreds of carved figures, each with its own face, give you plenty to talk about. Then cross to **Lingyin Temple** for the great halls.
+
+      When the crowd gets heavy, walk **uphill to Yongfu Temple**. It is in the same scenic area on the same booking, and it is where the visit slows down. In early December the maples around it may still have colour. A Hangzhou visitor in late 2025 put Yongfu on their autumn-leaf route.
+
+      Honest note: Lingyin is the biggest tourist set piece in Hangzhou, and a local has almost certainly been. Yongfu and the walk under the carvings are what make it a good date. Finish around noon and take a short Didi on to the tea village for lunch.
+  - type: gallery
+    images:
+      - file: hall-late-november
+        caption: Lingyin's Hall of the Medicine Buddha, late November
+      - file: temple-gate
+        caption: The Lingyin Temple gate under old trees
+      - file: grotto-path
+        caption: The path along Feilai Feng, carvings in the rock
+  - type: book_ahead
+    steps:
+      - days_before: 7
+        text: "Booking for each date opens at **08:00 (UTC+8) seven days before**. Search **杭州灵隐飞来峰** in Alipay or WeChat, pick the date and the morning slot, and add each person by ID: a **passport number** for a foreigner."
+      - days_before: 1
+        text: "Last chance: no same-day booking. If the slot is full, join the **online waitlist** before 20:00 (UTC+8). A confirmed waitlist place can't be cancelled."
+      - days_before: 0
+        text: "Bring the **original passport** you booked with. It is checked at the gate."
+    passport_note: "Book with the same passport you will carry. Each ID gets one entry a day."
+  - type: cost_breakdown
+    items:
+      - { label: "Scenic area and temples, both of you", local: 0, brl: 0 }
+      - { label: Bus there (per person), local: 2, brl: 1.67, estimate: true, optional: true }
+    note: "Total for two: free, plus about ¥4 (R$3.34) for two bus fares or a Didi from the lake."
+  - type: map
+    note: "Ask for **灵隐寺**. From the lake, take Metro Line 1 to Longxiangqiao, then bus 7, 27 or Y1 to the Lingyin stop."
+  - type: tips
+    variant: insider
+    items:
+      - "Arrive at the **start of the morning slot**: the daily cap is large (35,000 on weekdays), and the paths fill up as the morning goes on."
+      - "**Yongfu Temple** is the part to save time for: smaller, uphill, and on the same booking."
+      - "Longjing tea village is a short Didi away, so this pairs naturally with tea in the hills. Bus 27 serves both the Lingyin and Longjing Tea Room stops; check its direction on Amap."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Turning up without a booking no longer works: on-site registration ended on 1 Feb 2026."
+      - "A **no-show** that wasn't cancelled by 17:00 (UTC+8) the day before blocks both the booker and the guest for 30 days."
+      - "Resellers still list paid \"Lingyin tickets\". Entry is free, so pay only for a guided tour if you want one."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Cool and damp in a shaded valley, often grey
+    note: "Mostly outdoors under trees. Light rain is fine under the overhangs and in the halls, but the paths and stone steps get slick."
+    wear: Warm layers, a scarf, shoes with grip
+  - type: pairs_well
+    items:
+      - id: longjing-tea-village-teahouse
+        note: "A short Didi to the tea village for lunch and tea after."
+      - id: nine-creeks-misty-trees-walk
+        note: Make it a full day in the hills by walking down Nine Creeks from Longjing.
+      - id: xiangshan-campus-china-academy-of-art
+        note: Another quiet half-day on the west side of the lake.

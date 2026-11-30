@@ -1,0 +1,25 @@
+# Independent review of qingtai-villa-leifeng-pagoda. Written by `./atr review`; do not edit by hand.
+id: qingtai-villa-leifeng-pagoda
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: f03c381335c92713a14b4894fd47dfe90f3d9902c3eef7486c711f644b0721ee
+facts:
+  supported: 6
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[2].beds[1]
+    problem: The page puts the Double Room with Balcony at ¥408, or ¥600 at the normal rate. The page's own booking link (the 11–12 Dec search) shows ¥428, or ¥630 normally. ¥408/¥600 is the price for 8 Dec, and on 11 Dec it belongs to the Standard Twin and Superior Queen rooms.
+    evidence: blocks[2].beds[1].note now gives both dates. The 8–9 Dec Booking.com render shows "Double Room with Balcony … Original price CNY 600 Current price CNY 408", and the 11–12 Dec render shows "Original price CNY 630 Current price CNY 428". The BRL figure is correct for ¥408 (408 × 0.8357 = 340.97). book_ahead.notes now says ¥600–630.
+  - field: blocks[2].good_to_know[2]
+    problem: The page says every room has heating, and hours.winter says Booking.com lists heating. Neither rendered Booking.com page mentions heating. Its amenities list has air conditioning, kettles, slippers and so on, but no heating. For a stay at 4–11 °C, this is a comfort fact the traveler would rely on.
+    evidence: The Booking.com 11–12 Dec page, rendered with --expand, has a full facilities list. Under "General" it lists "Air conditioning … Heating … Soundproofing". The new good_to_know text says heating is in the property's facilities list, which matches.
+  - field: hours.winter
+    problem: '"Bookable for every night checked (8, 11 and 12 Dec 2026)": the sources only cover the nights of 8 and 11 Dec. No listed search covers the night of 12 Dec.'
+    evidence: hours.winter now reads "Bookable for both nights checked (8 and 11 Dec 2026)". That matches sources[0] (11–12 Dec) and sources[1] (8–9 Dec).
+rereview_of: f61ee3bc8dc1a63fe5a793c5734d1eee25d55e4544a3c15999330e1bcef5312c
+summary: All three earlier findings are fixed, and the new text matches Booking.com. The balcony room is ¥408 on 8 Dec and ¥428 on 11 Dec (¥600 and ¥630 at the normal rate). Heating appears under Facilities → General. The review summary says "Generally quiet spaces, although traffic noise can sometimes be heard inside". No blocker was found on the unchanged text.
+model: claude-opus-5-5
+cost_usd: 0.511

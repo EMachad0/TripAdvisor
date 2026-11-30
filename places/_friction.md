@@ -462,3 +462,39 @@
 - **Trip.com is now bot-walled for this machine**: `curl` and `./atr render` on `trip.com/things-to-do/detail/<id>/` (www., uk., us., sg.) all land on `verify.trip.com` (slider captcha), so the `__NEXT_DATA__` route from earlier briefs no longer works. WebFetch on the same URLs returns a generic listing, not the product.
 - **Sogou web search captchas after one curl**; `weixin.sogou.com` renders no text. **so.com (360 search) works with `./atr render`** and is good for Chinese studio names; **`image.so.com/j?q=<q>&pn=30`** returns JSON (image URL, size, source page) that works as a Chinese image search where `./atr media web` returns 0 results for Chinese queries.
 - **Himo (海马体) has open JSON APIs** behind its H5 site (`api-gateway.hzmantu.com`: store list by city, `bsc-guide/spu/getBaseDetail`, `bsc-guide/sku/getSkuSelectorDetail`, `bsc-guide/search/accessWhiteUrls/spuList`, buyer-show posts). Bundle prices need a +86 phone login. *Would help:* nothing to change; noting it for the next curator.
+
+## 2026-11-30 — media web returned unrelated results (Hangzhou batch)
+- Tried: `./atr media web "Bai Causeway Broken Bridge Hangzhou winter sunset"` returned ten "Black Friday" font/vector images; `./atr media web "西湖 断桥 白堤 冬日"` returned 0 usable images.
+- Worked around with Commons (`media preview`/`fetch`), so all West Lake photos are summer/autumn Commons shots, not December.
+- Would help: a warning when none of the result titles share a word with the query, so a hijacked/irrelevant result set is flagged instead of shown as candidates.
+- Also: `./atr shot <id> --only phone --theme dark` took over 6 minutes with several curators running at once (moved to background).
+
+## 2026-11-30 · hangzhou date batch (jz-club, chimney, light show, canal)
+- `./atr media web` returned unrelated results for several queries: "JZ Club Hangzhou" gave Luan Santana press photos, "Hangzhou JZ Club jazz bar West Lake" gave Michelle Trachtenberg news, "JZ黄楼 杭州" gave Xi'an Jiaotong University. Chinese venue names often gave 0 results. Scouting the venue's Trip.com / Sina / gooood pages worked instead. Would help: drop results whose page title shares no word with the query.
+- A one-image gallery with `feature: false` still warns that the photo "is full-width (feature) and needs ≥ 1280 px". Either honour `feature: false` for a single image or say a single image is always full-width.
+- On a phone hero, `focus: "50% 75%"` on a landscape photo changed nothing visible (the crop is horizontal on a tall screen). A hint in `./atr blocks hero` on which axis matters per device would help.
+
+## 2026-11-30 · hangzhou date batch (baoshi / lingyin / longjing / nine-creeks)
+- `./atr media web "Baoshi Hill Hangzhou sunset West Lake view"` returned only unrelated hex-colour-chart images (Etsy, Nike, Nvidia hosts), and `./atr media web "宝石山 日落 俯瞰西湖 保俶塔"` returned 0 usable images. Fell back to Commons. A relevance filter (drop results whose page title shares no word with the query) would help.
+- Dianping (login wall) and m.ctrip.com sight pages (slider captcha) can't be read with `./atr render`, so village teahouse prices in mainland China can't be checked against a shop listing.
+
+## 2026-11-30 · hangzhou date batch (tianmuli / xiangshan campus / qingtai villa / desti hangzhou)
+- `./atr media web` gave junk again: "OōEli Hangzhou Renzo Piano park" and "杭州天目里 茑屋书店" returned 0 usable images, "Tsutaya Books Hangzhou Tianmuli" a Shopee Grinch ornament, "天目里 茑屋 书店 内部" only Ultraman videos, "Xiangshan Campus Wang Shu" a Brazilian paint tin. Scouting ArchDaily / Arquitectura Viva / Divisare / ViaMichelin pages worked instead.
+- `./atr media scout` on a Booking.com hotel page only returns 3 hotel photos (the rest are site-wide attraction images); the ViaMichelin page for the same hotel exposes the full Booking gallery at max1920. Worth a line in the guide.
+- Hostelworld (and Booking) coordinates for mainland China are GCJ-02: Onederz Hangzhou is 30.23982,120.168 on Hostelworld vs 30.2421,120.16337 on OSM. A `./atr geo --from-gcj lat,lng` converter would save the hand shift.
+- Baidu and Bing search pages can't be read with `./atr render` (captcha / empty), and Amap `ssr/place` pages render "未能获取到该地点信息", so shop hours in mainland China can only come from old guides or search snippets.
+
+## 2026-11-30 — Hangzhou date batch (food: 1913, Laotouer, Hefang)
+- `./atr media web` returned unrelated junk for every query I tried ("New Hotel Hangzhou 1913 restaurant" → YouTube thumbnails; "Xinxin Hotel Hangzhou West Lake" → a Mexican HR firm). Chinese-script queries returned 0 results. I fell back to `media scout` on Ctrip pages and Commons. A working web image search (or a Baidu/Bing-CN backend for Chinese venues) would help.
+- Ctrip dimg04 originals: `media grab` and `curl` got different images for the same URL (grab saved a 1827×2436 collage, curl a 548×730 photo). Cropping had to start from the saved WebP. Worth recording the actual fetched image dimensions/hash in credits.
+- Cropped local files get no `original_url` in credits.yaml; the reviewer flagged the hero as untraceable until I added it by hand. `media grab <local file>` could take an `--original <url>` flag.
+- Dianping (m.dianping.com with ?msource=applemaps) worked once, then hit the Meituan slider; Amap search always shows a slider. No way to confirm a branch is open in 2026 from here.
+
+## 2026-11-30 · hangzhou date batch, finishing pass (same four pages)
+- `./atr geo` with a Chinese POI name and `--country china` returns matches in the wrong city: "中国美术学院象山校区" gave a bank in Hefei, "莲花峰路" Suzhou and Fuzhou, "龙翔桥站" a Kunming flyover. A `--city hangzhou` (or near lat,lng) filter would help.
+- Ctrip hotel pages' 政策 tab (可接待人群, e.g. "接待来自任何国家/地区的客人") only appears via `./atr render --expand`; WebFetch sees nothing. Worth a line in "Stay cards" as the source for whether foreigners can check in.
+
+## 2026-12-01 · Hangzhou date batch, checker pass (1913, Laotouer, Hefang)
+- Confirming a mainland branch is open: `./atr render "http://m.dianping.com/shop/<id>?msource=applemaps"` renders the live shop card (stars, ¥/head, "休息中"/"营业中", promo banner) without login. The shop id came from 360 image search JSON (`image.so.com/j?q=<name>&pn=60`, rows whose link is `dianping.com/shop/<id>`). Dianping search, review pages and so.com web search (after 2–3 queries) hit login walls or captchas; Baidu Maps JSON asks for a recaptcha.
+- `./atr media prune <id> --yes` run straight after a failed scripted YAML edit deleted photos I had just grabbed (the page still pointed at the old ones). A warning when prune removes media fetched in the last few minutes would help.
+- No image-compositing tool in the worktree (no PIL, ImageMagick or worktree sharp). Contact sheets for a set of scouted Ctrip originals needed the main checkout's `node_modules/sharp`. `media scout --download` with a contact sheet of the originals would save that.

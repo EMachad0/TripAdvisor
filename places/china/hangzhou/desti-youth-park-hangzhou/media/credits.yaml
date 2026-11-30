@@ -1,0 +1,69 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: bar-night
+  title: hzcp7yibvjwmxsl9dixe.jpg
+  author: Hostelworld
+  license: All rights reserved (personal use)
+  source_url: https://www.hostelworld.com/hostels/p/323636/hangzhou-desti-youth-hostel-shentangqiao-metro-station/
+  original_url: https://a.hwstatic.com/propertyimages/3/323636/hzcp7yibvjwmxsl9dixe.jpg
+  width: 4032
+  height: 3024
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-11-30
+  origin: web
+- file: guests-mural
+  title: ynq09qsdukh5bcpwzfm4.jpg
+  author: Hostelworld
+  license: All rights reserved (personal use)
+  source_url: https://www.hostelworld.com/hostels/p/323636/hangzhou-desti-youth-hostel-shentangqiao-metro-station/
+  original_url: https://a.hwstatic.com/propertyimages/3/323636/ynq09qsdukh5bcpwzfm4.jpg
+  width: 3840
+  height: 2160
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-11-30
+  origin: web
+- file: pool-stage
+  title: v4swexylsgveg8ida1ua.jpg
+  author: Hostelworld
+  license: All rights reserved (personal use)
+  source_url: https://www.hostelworld.com/hostels/p/323636/hangzhou-desti-youth-hostel-shentangqiao-metro-station/
+  original_url: https://a.hwstatic.com/propertyimages/3/323636/v4swexylsgveg8ida1ua.jpg
+  width: 3520
+  height: 1980
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-11-30
+  origin: web
+- file: coworking
+  title: ybtylaxlck3yojqo89ft.jpg
+  author: Hostelworld
+  license: All rights reserved (personal use)
+  source_url: https://www.hostelworld.com/hostels/p/323636/hangzhou-desti-youth-hostel-shentangqiao-metro-station/
+  original_url: https://a.hwstatic.com/propertyimages/3/323636/ybtylaxlck3yojqo89ft.jpg
+  width: 1024
+  height: 683
+  widths:
+    - 640
+    - 1024
+  fetched: 2026-11-30
+  origin: web
+- file: pod-dorm
+  title: qmfhaxrnil1j1gg2u4js.jpg
+  author: Hostelworld
+  license: All rights reserved (personal use)
+  source_url: https://www.hostelworld.com/hostels/p/323636/hangzhou-desti-youth-hostel-shentangqiao-metro-station/
+  original_url: https://a.hwstatic.com/propertyimages/3/323636/qmfhaxrnil1j1gg2u4js.jpg
+  width: 1024
+  height: 683
+  widths:
+    - 640
+    - 1024
+  fetched: 2026-11-30
+  origin: web

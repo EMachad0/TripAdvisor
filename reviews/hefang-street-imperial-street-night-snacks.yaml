@@ -1,0 +1,32 @@
+# Independent review of hefang-street-imperial-street-night-snacks. Written by `./atr review`; do not edit by hand.
+id: hefang-street-imperial-street-night-snacks
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: cd3494a39cf259ad987a7f00c41c6e6c2e9ed666048ebf30a19f8978a343a4ee
+facts:
+  supported: 10
+  unsupported: 2
+  contradicted: 0
+issues:
+  - severity: nit
+    field: location.nearest_transit
+    problem: "'About 6 min walk' from Wushan Square: OSM puts the Line 7 station near lng 120.1596 and the Drum Tower at 120.1668. That is about 700 m, so nearer 9 min on foot."
+    evidence: https://nominatim.openstreetmap.org/search?format=json&q=吴山广场 — station 30.24214, 120.15962
+    fix: Change it to 'about 700 m, 9 min walk east along Hefang Street'.
+  - severity: nit
+    field: blocks[8].note
+    problem: The map note puts Jiang Shunfa 'about 400 m west' of the Drum Tower, while the prose places No. 236 'near Wushan Square', which is about 700 m west. Neither distance is in a listed source.
+    evidence: https://gs.ctrip.com/html5/you/foods/fooddetail/14/18551629.html — gives only '236 Hefang Street', no position
+    fix: Drop the distance, or measure it from a geocoded No. 236 and make the prose and the map note agree.
+resolved:
+  - field: cost_breakdown.items[2]
+    problem: Pian'er chuan at ¥29 is the biggest item in the ¥47 per head, and the only source is a June 2023 newspaper comparison. No current price was found. Kuiyuan Guan's Trip.com page shows no prices, and the Michelin page returned an empty response.
+    evidence: No newer price was found, but the page now labels the ¥29 as a June 2023 price in cost.note, cost_breakdown.items[2] and the menu note ('¥29 in June 2023, no newer price found; check the board'). confidence_note gives the 2023 range of ¥25–29. That meets the second option of the asked fix.
+  - field: sources[6]
+    problem: The China Travel Places guide returns HTTP 404. It is the only listed source for 'free, no gate', the lanterns at dusk and the quiet lanes towards Wu Hill, so those claims are unsupported.
+    evidence: "The free-entry and lantern claims now cite https://chinafortravelers.com/guides/qinghefang-hangzhou/ (HTTP 200): 'free to wander', 'Nothing here has a gate', lanterns 'around 18:00 in winter'. The 'lanes towards Wu Hill' text is replaced by Dajing Alley, which the same page calls 'the quieter lane along the south'. The old chinatravelplaces.com URL now returns HTTP 200 as well."
+rereview_of: 7847f33590afc931df7e56a8e5aeea29179f71318f09fba921b8ce49dcc57987
+summary: "All three earlier findings are fixed. The pin is on the Drum Tower and the route prose is corrected, the noodle price is clearly labelled as June 2023, and the free-entry, lantern and quiet-lane claims now rest on a live China for Travelers guide, which also supports the new by-weight and free-tasting warnings and the 17:00 museum close. Only two distance nits remain: the 6 min walk from the metro, and Jiang Shunfa's 400 m, which nothing confirms."
+model: claude-opus-5-5
+cost_usd: 0.448

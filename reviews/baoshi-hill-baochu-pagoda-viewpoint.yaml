@@ -1,0 +1,27 @@
+# Independent review of baoshi-hill-baochu-pagoda-viewpoint. Written by `./atr review`; do not edit by hand.
+id: baoshi-hill-baochu-pagoda-viewpoint
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: 271a9f9b35e13453128190420d6585172ad46e5ba01bd25b02363ee1412fc874
+facts:
+  supported: 3
+  unsupported: 1
+  contradicted: 0
+issues:
+  - severity: nit
+    field: cost.note
+    problem: Qunar does show a ¥9 ticket ('门票今日最低价 ¥9 起 预订'), but no source says what that ticket covers or that it is a reseller product. 'Reseller ticket you don't need' is the curator's own reading. Free entry is still supported by the other listed guides.
+    evidence: https://touch.travel.qunar.com/poi/7648089 — "门票今日最低价 ¥9 起" (the ticket scope is not named)
+    fix: Change it to 'Qunar shows a ¥9 ticket listing; entry to the hill is free, so skip it'. That drops the reseller claim.
+resolved:
+  - field: blocks[7].items[0]
+    problem: The pitfall calls Chuyang Terrace (初阳台) 'the highest point' and says trees block the lake view there. No listed source says either. Top China Travel puts the terrace 'at the southern foot of Baoshi Mountain', and the only mention of trees is one 2015 Qunar review.
+    evidence: The Chuyang Terrace pitfall is gone from blocks[7]. The only pitfall left is the weekend-crowd one, so the page no longer makes the unsupported 'highest point / trees block the view' claim.
+  - field: blocks[0].image
+    problem: The hero is a wide lakeshore shot with the pagoda as a thin spike at the far left. On the phone the title covers it, so the hero shows trees, water and downtown towers instead of this place. The page sells the view from the rocks, and the only photo of that view is a small 1280 px Panoramio shot in the gallery.
+    evidence: The hero is now pagoda-hill (Commons File:Baochu_Pagoda.jpg, 'Baoshi Hill, Baochu Pagoda') with focus 80% 35%. In phone-light-s01.png and desktop-dark-s01.png the pagoda stands out clearly on the wooded hill to the right of the title and is not covered. The view from the rocks is still only in the gallery, but the hero now shows this place.
+rereview_of: 3c16b49e598c54e95f7a208efd1f9458d89bab750a6be4d8a3d3a659559d19a4
+summary: "Both earlier findings are resolved: the unsupported Chuyang Terrace pitfall is gone, and the new hero clearly shows the pagoda on Baoshi Hill. The new December low of 4 °C matches Wikipedia (4.3 °C, 1991–2020), and the ¥9 Qunar listing is real. Calling it a 'reseller ticket' is unsourced, which is a nit only."
+model: claude-opus-5-5
+cost_usd: 0.463

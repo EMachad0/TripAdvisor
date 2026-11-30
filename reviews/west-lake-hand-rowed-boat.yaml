@@ -1,0 +1,24 @@
+# Independent review of west-lake-hand-rowed-boat. Written by `./atr review`; do not edit by hand.
+id: west-lake-hand-rowed-boat
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: 5ff5a5ac3cc62f6607cd6d8172b075dbd102755a6dc83d9e6027409168d5a94a
+facts:
+  supported: 5
+  unsupported: 0
+  contradicted: 0
+issues:
+  - severity: nit
+    field: location.nearest_transit
+    problem: '"Longxiangqiao, about 900 m north along the shore" reads as if the station is to the north. OSM puts Longxiangqiao about 860 m SOUTH of the pier, and Fengqi Road (Line 1/2) about 810–860 m to the north, which is just as close.'
+    evidence: "Overpass: 龙翔桥 station 30.25711,120.15939 (≈862 m S of pin); 凤起路 station 30.26547,120.15901 (≈861 m N)"
+    fix: Say "Longxiangqiao (Line 1), then walk about 900 m north along the shore; Fengqi Road is as close from the north".
+resolved:
+  - field: location.lat
+    problem: The map pin at 30.2603, 120.1488 is in open water, about 300 m off the Broken Bridge. It is not on any pier. The page's own map shows a separate 手划船码头 label on the east shore. Someone walking to the pin would have no boarding point to find.
+    evidence: "The new pin (30.26104, 120.15164) matches OSM node 1254131927, leisure=marina, name 手划船码头 on 湖滨路 by 大华饭店 (Nominatim reverse lookup at 30.2610448, 120.1516361). In the phone map slice s07 the pin is now at the east-shore jetty by Hubin Road. It was not 300 m out in open water. The address, address_local and map note all name this pier, and approximate: true was correctly dropped."
+rereview_of: 9e5834361f57cd3785504f6c2b54eb08e6b1398e1def97794b8615009e6331e3
+summary: The pin is now on the hand-rowed boat pier that OpenStreetMap marks on Hubin Road, so the earlier location finding is resolved. sunrise-sunset.org confirms the new December sunset times (16:58–17:00, civil dusk about 17:25, UTC+8). Only a wording nit about the metro direction remains.
+model: claude-opus-5-5
+cost_usd: 0.465

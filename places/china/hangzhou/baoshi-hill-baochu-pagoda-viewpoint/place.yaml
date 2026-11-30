@@ -1,0 +1,135 @@
+id: baoshi-hill-baochu-pagoda-viewpoint
+name: "Baoshi Hill and Baochu Pagoda at sunset"
+short_name: Baoshi Hill
+name_local: 宝石山 · 保俶塔
+name_romanized: Bǎoshí Shān · Bǎochù Tǎ
+country: china
+city: hangzhou
+area: Xihu · North shore
+category: views
+fame: popular
+tags: [date, free, sunset, viewpoint, short-hike, west-lake]
+kind: See
+why: A free 15-minute climb from Beishan Road to bare rocks above West Lake. Sit for the 17:00 sunset, stay for the city lights. Locals climb it at night too.
+
+cost:
+  local: 0
+  currency: CNY
+  brl: 0
+  note: "Free for both of you, day or night (Qunar shows a ¥9 ticket; the hill is free, so skip it). Only a ¥2 bus there."
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 1–1.5 h with the sunset
+best_time: "16:20–17:30 (UTC+8): sunset, then blue hour"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Open-access hillside, no gate or ticket: listed as open all day"
+  winter: "No winter closure listed. Early–mid December sunset is 16:59–17:00 and dusk ends about 17:26 (UTC+8), so be on the rocks by 16:30. Skip it in rain: the bare rock tops get slippery and fog hides the lake."
+
+location:
+  address: Baoshi Hill, off Beishan Road, Xihu District, Hangzhou (climb from the Beishan Road side)
+  address_local: 杭州市西湖区北山街 宝石山 保俶塔
+  lat: 30.26334
+  lng: 120.14337
+  nearest_transit: "Geling bus stop (7, 27, 177), then about 300 m"
+
+sources:
+  - url: https://www.travelchinaguide.com/attraction/zhejiang/hangzhou/baochu-pagoda.htm
+    title: Baochu Pagoda (Travel China Guide)
+    checked: 2026-11-30
+  - url: https://www.topchinatravel.com/china-attractions/baoshi-hill-and-baochu-pagoda.htm
+    title: Baoshi Hill and Baochu Pagoda (Top China Travel)
+    checked: 2026-11-30
+  - url: https://hangzhou-hiking-guide.pages.dev/trails/baoshi-mountain-west-lake-view/
+    title: View of West Lake from Baoshi Mountain (Hangzhou Hiking Guide)
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: Hangzhou climate table, December normals (Wikipedia)
+    checked: 2026-11-30
+  - url: https://touch.travel.qunar.com/poi/7648089
+    title: 宝石山 (Qunar, visitor reviews incl. night climbs)
+    checked: 2026-11-30
+  - url: https://sunrise-sunset.org/search?location=Hangzhou
+    title: Sunrise and sunset times, Hangzhou (sunrise-sunset.org; matches ./atr sun for 6–13 Dec 2026)
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Free, open-all-day access and the 45.3 m solid pagoda are on two guides. The night-climb notes come from Qunar reviews from 2016–2019; none of them mentions path lighting and no official source does, so the page says to bring a phone torch. Checker cut an unsourced 'Toad Peak at sunrise' line and a 'best-lit route' claim. Sunset times are computed for 8–12 Dec 2026."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: pagoda-hill
+    focus: "80% 35%"
+    caption: Baochu Pagoda on top of Baoshi Hill, seen from the lake below
+    hook: The pagoda is the needle you see from all over the lake. The view from up there is the reward.
+  - type: quick_facts
+    time_needed: 1–1.5 h with the sunset
+    best_time: "On the rocks by 16:30 (UTC+8)"
+    extra:
+      - { label: The climb, value: 10–20 min of stone steps, detail: "The hill is only about 78 m high; steady, not hard" }
+      - { label: Good in rain, value: "No", detail: "Smooth rock tops turn slippery; fog hides the lake" }
+      - { label: For a date, value: Talk while you climb, detail: "Then sit side by side and watch the lake go dark" }
+  - type: highlights
+    items:
+      - title: The whole lake below you
+        text: "From the rock platforms past the pagoda you look south over West Lake, the **Bai Causeway** and Broken Bridge at your feet."
+      - title: A sunset that ends in city lights
+        text: "In December the sun goes down about **17:00 (UTC+8)** off to the right, behind the western hills. Stay 25 minutes more, until the downtown skyline on the east shore lights up."
+      - title: Free and short
+        text: "No ticket, no booking, no gate, and **10–20 minutes** of steps from Beishan Road. An easy plan to suggest, and easy to stretch into dinner."
+      - title: Where locals go
+        text: "This is a **local habit**, not a tour stop: Hangzhou people climb it at night too (Chinese reviews call it 夜爬宝石山, \"the night climb\"). A local date will know it, and that is part of its charm."
+  - type: prose
+    title: How to do it as a date
+    text: |-
+      Meet on **Beishan Road** around 16:00 (UTC+8), after walking the Bai Causeway or Broken Bridge just below. Take the stone steps up from the Beishan Road side: they lead through a rocky outcrop to **Baochu Pagoda** (保俶塔). The pagoda is 45.3 m of solid brick, so you can't go inside. Walk past it to the smooth rock tops facing the lake. The path below **Toad Peak** (蛤蟆峰) is narrow, one person wide, and it jams when the top is busy.
+
+      Sit there by 16:30. The sun drops about 17:00 and the sky keeps its colour until around 17:25 (UTC+8), when the lights come on around the lake. Leave by the same Beishan Road steps you came up, with a phone torch. Then go down to dinner on the north shore or by the lake.
+
+      The top is crowded at sunset on weekends. On a weekday it is calmer.
+  - type: gallery
+    images:
+      - file: lake-from-rocks
+        caption: West Lake and the Bai Causeway from the rocks on Baoshi Hill
+      - file: hill-at-night
+        caption: Baoshi Hill and its lit pagoda after dark, across the lake
+      - file: stone-steps
+        caption: Stone steps and an old gateway on the way up
+      - file: pagoda-skyline
+        caption: The hill and pagoda from the water, with the downtown towers to the right
+  - type: cost_breakdown
+    items:
+      - { label: Climb and viewpoint (both of you), local: 0, brl: 0 }
+      - { label: Bus there (per person), local: 2, brl: 1.67, estimate: true, optional: true }
+    note: "Total for two: free. Add about ¥4 (R$3.34) if you both take the bus."
+  - type: map
+    note: "Ask for **保俶塔** or get off at the Geling (葛岭) bus stop on Beishan Road and walk about 300 m. The climb starts from the Beishan Road side."
+  - type: tips
+    variant: insider
+    items:
+      - "Go **up in daylight** and come down by the same Beishan Road steps. Don't wander onto the back ridge paths after dark."
+      - "Bring a **phone torch** and shoes with grip. The rock tops are smooth, and slippery when damp."
+      - "Bring something warm to drink. None of the guides mention anything to buy at the top."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Weekend sunsets** draw crowds to the best rocks, so get there 30 minutes early."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Cool, damp, often grey; clear days give the best colour
+    note: "It is warm while you climb and cold once you sit still after dark. Go on a dry, clear evening. In drizzle the climb is fine but the rocks are not, and fog flattens the view."
+    wear: A warm layer for sitting, grippy shoes, gloves after dark
+  - type: pairs_well
+    items:
+      - id: west-lake-broken-bridge-bai-causeway-walk
+        note: Walk the causeway first in the afternoon; Broken Bridge is right below the hill.
+      - id: west-lake-hand-rowed-boat
+        note: A boat earlier in the afternoon, then climb for the sunset.
+      - id: hefang-street-imperial-street-night-snacks
+        note: "A taxi to the south side of the lake for street snacks after dark."
+      - id: jz-club-hangzhou
+        note: Live jazz later in the evening to finish the date.

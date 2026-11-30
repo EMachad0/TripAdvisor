@@ -1,0 +1,191 @@
+id: hefang-street-imperial-street-night-snacks
+name: "Hefang Street Night Snack Walk"
+short_name: Hefang Street snack walk
+name_local: 河坊街 · 南宋御街 · 鼓楼
+name_romanized: Héfāng Jiē · Nán Sòng Yùjiē · Gǔlóu
+country: china
+city: hangzhou
+area: "Shangcheng · Old City"
+category: food
+fame: popular
+tags: [date, street-food, evening-walk, old-town, free, cong-bao-hui, pian-er-chuan]
+kind: Eat
+why: "Three named snacks for about ¥50 a head on a 3 km evening walk: scallion rolls at the Drum Tower, Dingsheng cake on Hefang, noodles at a 1867 shop."
+
+cost:
+  local: 47
+  currency: CNY
+  brl: 39.28
+  note: "One of each snack per person (noodles at a 2023 price); ¥94 (R$78.56) for two. The streets are free"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "2.5 h"
+best_time: "Start 16:30 at the Drum Tower; the cake shop shuts at 20:30"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Streets always open. Dingsheng cake shop 09:00–20:30; Kuiyuan Guan 07:00–21:00 (UTC+8)"
+  winter: "No winter changes found for these shops. Grandma Sun's scallion-roll stall now opens only on weekends and public holidays (Hangzhou Daily, July 2026); Aunt Wu's stall next door works daily into the late evening. Sunset is about 17:00 (UTC+8) in mid-December, and the Hefang lanterns come on at about 18:00 in winter (China for Travelers, 2026)."
+
+location:
+  address: "Drum Tower (Gulou), Zhongshan Road by Hefang Street, Shangcheng District, Hangzhou"
+  address_local: 杭州市上城区中山中路 鼓楼（河坊街口）
+  lat: 30.24034
+  lng: 120.16679
+  nearest_transit: "Wushan Square (Line 7), then about 700 m (9 min) east along Hefang Street"
+
+sources:
+  - url: https://hznews.hangzhou.com.cn/shehui/content/2026-07/09/content_9251846.htm
+    title: "Hangzhou Daily (9 Jul 2026): Aunt Wu's and Grandma Sun's cong bao hui stalls on Zhongshan South Road, prices and days"
+    checked: 2026-11-30
+  - url: https://gs.ctrip.com/html5/you/foods/fooddetail/14/18551629.html
+    title: "定胜糕小店-蒋顺发 — Ctrip: 236 Hefang Street, 09:00–20:30, ¥6 a head, flavours"
+    checked: 2026-11-30
+  - url: https://news.qq.com/rain/a/20250525A05M6900
+    title: "Chao News via Tencent (25 May 2025): queue at Jiang Shunfa's Dingsheng cake shop on Hefang Street; cakes made by hand daily"
+    checked: 2026-11-30
+  - url: https://au.trip.com/restaurant/china/hangzhou/detail/KUIYUANGUAN-288373
+    title: "Kuiyuan Guan — Trip.com: 154 Jiefang Road, 07:00–21:00, pian'er chuan, English menu, Visa"
+    checked: 2026-11-30
+  - url: https://zjnews.zjol.com.cn/zjnews/202306/t20230627_25903497.shtml
+    title: "Zhejiang News (Jun 2023): pian'er chuan prices by shop, Kuiyuan Guan ¥29"
+    checked: 2026-11-30
+  - url: https://tidenews.com.cn/news.html?id=3451005
+    title: "Chao News (2026): Kuiyuan Guan, founded 1867, opens a banchuan shop next door on Jiefang Road"
+    checked: 2026-11-30
+  - url: https://www.chinatravelplaces.com/hangzhou-hefang-street-guide/
+    title: "Hefang Street Hangzhou Guide — China Travel Places (updated Nov 2026): free, lanterns at dusk, snacks by the Drum Tower, quiet lanes"
+    checked: 2026-11-30
+  - url: https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm
+    title: "Hefang Street and Southern Song Imperial Street — eHangzhou: drum tower, Huqingyu pharmacy, Wu Hill"
+    checked: 2026-11-30
+  - url: https://chinafortravelers.com/guides/qinghefang-hangzhou/
+    title: "Qinghefang guide — China for Travelers (Nov 2026): free, lanterns ~18:00 in winter, by-weight stall warning, Dajing Alley, Gaoyin St"
+    checked: 2026-11-30
+  - url: https://govt.chinadaily.com.cn/s/201804/02/WS5b7884f9498e855160e8f5b6/southern-song-imperial-street.html
+    title: "Southern Song Imperial Street — China Daily: Southern Song main avenue, 199 Zhongshan South Road, now a commercial street"
+    checked: 2026-11-30
+  - url: https://guide.michelin.com/sg/zh_CN/zhe-jiang/hangzhou_1027184/restaurant/kui-yuan-guan-jiefang-road
+    title: "奎元馆 (解放路) — MICHELIN Guide: since 1867, ¥ band, pian'er chuan with pork leg, bamboo shoots, pickled greens"
+    checked: 2026-11-30
+  - url: https://heavenlyhangzhou.com/eat/street-food/
+    title: "Hangzhou Street Food Guide — Heavenly Hangzhou: Hefang prices are higher"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2022-04/01/content_8215100_0.htm
+    title: "Hangzhou Daily (Apr 2022): Line 7 opens with Wushan Square station"
+    checked: 2026-11-30
+  - url: https://www.smartshanghai.com/articles/essentials/how-to-pay-in-china-as-a-foreign-tourist
+    title: "How to pay in China as a foreign tourist — SmartShanghai (2026): foreign cards in Alipay/WeChat; small stalls can refuse"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Scallion-roll prices and days: July 2026 Hangzhou Daily. Dingsheng cake: ¥6 a head on Ctrip, no per-piece price found. Pian'er chuan ¥29 is a June 2023 price (¥25–29 in 2023 reports); no 2025–26 price found. Grandma Sun's No. 391 is from older posts; the 2026 story says only Zhongshan South Road. Trip.com blocks the link checker; read with atr render, 30 Nov."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: hefang-lanterns
+    caption: "Hefang Street: restored shopfronts and red lanterns"
+    hook: "Eat your way from the Drum Tower to a 159-year-old noodle shop, with the lanterns coming on around you."
+  - type: quick_facts
+    time_needed: "2.5 h, about 3 km"
+    best_time: "16:30 start; cake shop closes 20:30"
+    extra:
+      - { label: For two, value: "About ¥94", detail: "One of each snack each; share the noodles to spend less" }
+      - { label: Locals or tourists, value: "Mostly tourists", detail: "The main street is a set piece; the snacks below are the real ones" }
+      - { label: In rain, value: "Partly", detail: "Open streets; the noodle shop is a warm sit-down end" }
+  - type: highlights
+    items:
+      - title: Scallion rolls at the Drum Tower
+        text: "**葱包桧** (cōng bāo huì): a fried dough stick rolled in a thin pancake with scallion. Aunt Wu sells it for **¥7**, ¥12 with vegetarian goose; Grandma Sun, ten steps south, for ¥6 / ¥10 (2026 prices)."
+      - title: Dingsheng cake, made by hand
+        text: "Jiang Shunfa's shop at **236 Hefang Street** steams **定胜糕**, a soft pink rice cake with red-bean filling that Hangzhou students eat before exams. It drew a queue in May 2025."
+      - title: Noodles at a 1867 shop
+        text: "**Kuiyuan Guan** (奎元馆) on Jiefang Road is the city's old noodle house. Its **片儿川** (pian'er chuan): pork, bamboo shoots and pickled greens over noodles. English menu, Visa at the till. Use the main shop, not the new 拌川 shop next door."
+      - title: A free walk with lanterns
+        text: "No gate, no ticket. The lanterns come on at about 18:00 in winter. When the main street gets crowded, **Dajing Alley** (大井巷) on the south side is the quieter lane."
+  - type: prose
+    title: The route, as a date
+    dropcap: true
+    text: |-
+      **16:30, the Drum Tower** (鼓楼), on Zhongshan Road just south of the Hefang Street crossing. The scallion-roll stalls are close by on Zhongshan South Road. **Aunt Wu** (吴阿姨) sells every day into the late evening; **Grandma Sun** (孙奶奶) now opens only on weekends and holidays, so if it's a weekday, Aunt Wu's it is. Get one with vegetarian goose (素烧鹅) and split it while it's hot.
+
+      **17:00, west along Hefang Street** as the sun goes down. Walk past the by-weight stalls (fruit cups, jerky) and the souvenir cake shops: China for Travelers flags them as the pricey part. Stop at **Jiang Shunfa** (No. 236, near Wushan Square) for Dingsheng cake before it closes at **20:30**. Come back along **Dajing Alley**, the quieter lane on the south side, past the old **Hu Qing Yu Tang** pharmacy (its museum closes at 17:00, so it's the façade by now). The lanterns come on at about 18:00.
+
+      **18:00, north up the Imperial Street.** Zhongshan Road follows the Southern Song capital's main avenue and is now a commercial street. Walk it about 1.4 km north from the Drum Tower to **Kuiyuan Guan** at 154 Jiefang Road and share a bowl of pian'er chuan before it closes at 21:00. Cocktails at Chimney, a little further up Zhongshan Road, finish the night.
+
+      Will a local date find this touristy? Yes, the main street is. These three snacks are the part locals still rate, and the walk from the Drum Tower to Kuiyuan Guan gives you two hours of easy talking.
+  - type: gallery
+    images:
+      - { file: imperial-street, caption: "The Southern Song Imperial Street (Zhongshan Road)" }
+      - { file: snack-stall-january, caption: "A Hefang Street snack stall at dusk in January" }
+      - { file: drum-tower-gate, caption: "The Drum Tower gate, where the walk starts" }
+      - { file: jiang-shunfa-queue, caption: "The queue at Jiang Shunfa, No. 236 Hefang Street, May 2025" }
+      - { file: kuiyuan-pianerchuan, caption: "Pian'er chuan at Kuiyuan Guan's main shop (2023)" }
+  - type: quote
+    variant: vibe
+    text: "A hot scallion roll split in two, pink rice cake on the walk, and a bowl of noodles to warm up at the end."
+  - type: cost_breakdown
+    items:
+      - { label: "Cong bao hui with vegetarian goose, Aunt Wu", local: 12, brl: 10.03 }
+      - { label: "Dingsheng cake, Jiang Shunfa (Ctrip average spend)", local: 6, brl: 5.01, estimate: true }
+      - { label: "Pian'er chuan, Kuiyuan Guan (June 2023 price)", local: 29, brl: 24.24, estimate: true }
+      - { label: "The same again for your date", local: 47, brl: 39.28, estimate: true, optional: true }
+  - type: menu
+    title: What to order on the walk
+    items:
+      - name: Scallion roll, plain (Aunt Wu)
+        name_local: 葱包桧
+        price_local: 7
+        price_brl: 5.85
+        note: "Zhongshan South Road by the Drum Tower; daily, into the late evening"
+        tag: cheap
+      - name: Scallion roll with vegetarian goose (Aunt Wu)
+        name_local: 葱包桧 加素烧鹅
+        price_local: 12
+        price_brl: 10.03
+        note: "The fuller version; Grandma Sun's is ¥10, weekends and holidays only"
+        tag: must-try
+      - name: Dingsheng cake (Jiang Shunfa)
+        name_local: 定胜糕 豆沙
+        price_local: 6
+        price_brl: 5.01
+        note: "236 Hefang Street, 09:00–20:30. Ctrip average spend; also salty and osmanthus versions"
+        tag: cheap
+      - name: Pian'er chuan noodles (Kuiyuan Guan)
+        name_local: 片儿川
+        price_local: 29
+        price_brl: 24.24
+        note: "154 Jiefang Road, 07:00–21:00. ¥29 in June 2023, no newer price found; check the board"
+        tag: signature
+      - name: Shrimp and eel noodles (Kuiyuan Guan)
+        name_local: 虾爆鳝面
+        note: "The house's richer bowl; price not found on a page I could open"
+    note: "Snack stalls want a phone payment; a foreign card in Alipay usually works, but small stalls can refuse it. Carry ¥50 in cash."
+  - type: map
+    note: "The pin is the Drum Tower, where the walk starts. Jiang Shunfa is west along Hefang Street, towards Wushan Square; Kuiyuan Guan is about 1.4 km north up Zhongshan Road at Jiefang Road."
+  - type: tips
+    variant: insider
+    items:
+      - "On a **weekday**, Grandma Sun's stall is shut; Aunt Wu, next door, is open daily."
+      - "Buy the Dingsheng cake **before 20:30**, then walk north; Kuiyuan Guan serves until 21:00."
+      - "When Hefang gets crowded, walk back along **Dajing Alley** on the south side, the quieter lane."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Walk past the by-weight stalls and \"free tasting\" offers on the main strip: China for Travelers calls them upsell traps."
+      - "Don't plan this for late: the cake shop closes at 20:30 and Kuiyuan Guan at 21:00."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: "Cold, damp evenings; drizzle is common"
+    note: "All outdoors except the noodle shop. Hot snacks make the cold part of it. In steady rain, cut the walk short and go straight to Kuiyuan Guan."
+    wear: "Warm coat, comfortable shoes, umbrella"
+  - type: pairs_well
+    items:
+      - { id: chimney-hangzhou, note: "Cocktails on Zhongshan Middle Road, a short walk past Kuiyuan Guan" }
+      - { id: jz-club-hangzhou, note: "Live jazz on Nanshan Road, a short taxi west" }
+      - { id: leifeng-pagoda-sunset, note: "Sunset at the pagoda first, then taxi here for the lanterns" }
+      - { id: laotouer-youbaoxia-shenglihe, note: "The sit-down local dinner, for another night" }
+      - { id: west-lake-hand-rowed-boat, note: "A daytime boat, then this walk in the evening" }

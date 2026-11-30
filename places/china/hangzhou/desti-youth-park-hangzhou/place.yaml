@@ -1,0 +1,155 @@
+id: desti-youth-park-hangzhou
+name: "Desti Youth Park Hostel Hangzhou"
+short_name: Desti Hangzhou
+name_local: 背包十年青年旅舍
+name_romanized: Bēibāo Shínián Qīngnián Lǚshè
+country: china
+city: hangzhou
+area: Gongshu · Shentangqiao
+category: stay
+tags: [date, hostel, social, bar, capsule-beds, pool-table]
+kind: Stay
+why: "Hangzhou's most social hostel: a bar, drinking-party nights on its event calendar, pod bunks from ¥58, a 9.2 score. About 2.5 km north of the lake."
+
+cost:
+  local: 58
+  currency: CNY
+  brl: 48.47
+  note: "8-bed male dorm, Tue–Thu 8–10 Dec 2026 on Hostelworld; ¥66 on Mon 7 Dec, ¥68 Fri–Sat"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Reception 24 h · check-in 14:00–23:00 · check-out by 12:00 · no curfew"
+  winter: "Beds on sale for every night of 7–12 Dec 2026 when checked (30 Nov), with no minimum stay. Hostelworld's event calendar for 30 Nov – 3 Dec listed a drinking party on three of the four nights, plus free billiards and foosball; check it for your own dates."
+
+location:
+  address: 419 Wenhui Road, Gongshu District, Hangzhou
+  address_local: 杭州市拱墅区文晖路419号 背包十年青年旅舍（武林广场沈塘桥地铁站店）
+  lat: 30.2807
+  lng: 120.1496
+  nearest_transit: "Shentangqiao (Line 2 / 19), about 410 m"
+  approximate: true
+
+sources:
+  - url: https://www.hostelworld.com/hostels/p/323636/hangzhou-desti-youth-hostel-shentangqiao-metro-station/
+    title: "Hostelworld: Desti Youth Park Hangzhou, 9.2 from 58 reviews, atmosphere 8.3, nightly events, house rules, passport rule, 2026 reviews"
+    checked: 2026-11-30
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Hangzhou-Desti-Youth-Hostel-Shentangqiao-Metro-Station/Hangzhou/323636?from=2026-12-08&to=2026-12-09&guests=1&currency=CNY"
+    title: "Hostelworld, 8–9 Dec 2026: 8-bed dorm ¥58, private double ensuite ¥158"
+    checked: 2026-11-30
+  - url: https://m.ctrip.com/html5/hotel/hoteldetail/104349247.html
+    title: "Ctrip: 背包十年青年旅舍 (武林广场沈塘桥地铁站店), opened 2023, 4.6 from 1,881 reviews, bar, laundry, 410 m from the metro, guests from any country"
+    checked: 2026-11-30
+  - url: https://hostelpunk.com/en/city/hangzhou-cn
+    title: "HostelPunk: Hangzhou hostels ranked by social reviews; Desti Youth Park first"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Line_2_(Hangzhou_Metro)
+    title: "Hangzhou Metro Line 2 (Wikipedia): Shentangqiao – Wulinmen – Fengqi Road"
+    checked: 2026-11-30
+  - url: https://www.hostelworld.com/hostels/p/331662/onederz-youth-hotel-hangzhou-west-lake/
+    title: "Hostelworld: Onederz Youth Hotel West Lake (Hefang Street), the lakeside alternative in the tips"
+    checked: 2026-11-30
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Onederz-Youth-Hotel-HangZhou-West-Lake/Hangzhou/331662?from=2026-12-08&to=2026-12-09&guests=1&currency=CNY"
+    title: "Hostelworld, Onederz West Lake 8–9 Dec 2026: 8-bed dorm ¥65 (same on 7–10 Dec; ¥80 on 11–12 Dec)"
+    checked: 2026-11-30
+  - url: https://se.trip.com/hotels/hangzhou-hotel-detail-6110235/onederz-hostel-hangzhou/review.html
+    title: "Trip.com: Onederz Hostel Hangzhou reviews, 7.7 from 353, mixed 2026 comments on the common area"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Longxiangqiao_station
+    title: "Longxiangqiao station (Wikipedia): Line 1, next to West Lake, between Fengqi Road and Ding'an Road"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou (Wikipedia): climate table, December normals 1991–2020"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Prices: Hostelworld feed, 30 Nov; they will move. Events: only what Hostelworld listed for 30 Nov – 3 Dec; nothing shows the 7–12 Dec calendar yet. Reviews split on how social it is. Onederz Trip.com reviews read by web fetch (bot wall). Pin approximate (Hostelworld GCJ shifted to WGS84). The 2.5 km to the Broken Bridge is a straight line on OpenStreetMap; by road it is longer."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: bar-night
+    caption: "An event night at the hostel bar, with the mezzanine lounge above"
+    hook: "A bar full of guests on event nights, curtained pod bunks, and Line 2 into the centre at the corner."
+  - type: quick_facts
+    extra:
+      - { label: Hostelworld, value: "9.2 / 10", detail: "58 reviews; atmosphere 8.3, staff 10" }
+      - { label: Events, value: "Party 3 of 4 nights", detail: "Hostelworld calendar, 30 Nov–3 Dec; free pool" }
+      - { label: To the lake, value: "3 metro stops", detail: "Line 2, change to Line 1 for Longxiangqiao" }
+  - type: stay
+    style: hostel
+    beds:
+      - label: Bed in 8-bed male dorm
+        local: 58
+        brl: 48.47
+        note: "Tue–Thu 8–10 Dec 2026; ¥66 on Mon 7 Dec, ¥68 Fri 11 and Sat 12 Dec"
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Hangzhou-Desti-Youth-Hostel-Shentangqiao-Metro-Station/Hangzhou/323636?from=2026-12-08&to=2026-12-09&guests=1&currency=CNY"
+      - label: Private double, ensuite
+        local: 158
+        brl: 132.04
+        note: "Whole room (¥79 each for two), Mon–Wed 7–9 Dec; ¥178 on Thu 10, ¥188 Fri–Sat"
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Hangzhou-Desti-Youth-Hostel-Shentangqiao-Metro-Station/Hangzhou/323636?from=2026-12-07&to=2026-12-08&guests=1&currency=CNY"
+    rating:
+      score: 9.2
+      out_of: 10
+      source: Hostelworld
+      reviews: 58
+      checked: 2026-11-30
+    social:
+      - "**A bar on the ground floor** with a stage, pool table, projector. Hostelworld listed a **drinking party** on 3 of 4 nights checked, plus free pool."
+      - "HostelPunk ranks it the most social hostel in Hangzhou on review signals, on a small sample."
+      - "The hostel's own photos show mixed groups of foreign and Chinese guests at the bar on event nights."
+      - "**Honest caveat:** Hostelworld's summary says some recent guests found it not social. An October 2026 guest called it standoffish but liked the bar."
+    good_to_know:
+      - "**Foreigners**: check in with your passport (house rules). Ctrip's policy: guests from any country (接待来自任何国家/地区的客人)."
+      - "Hostelworld takes only a deposit; pay the rest on arrival by cash, card, Alipay or WeChat Pay."
+      - "Curtained pod bunks with lockers in the room. Dorms are split male and female."
+      - "Coworking space and free luggage storage; Ctrip lists a laundry room. No smoking in rooms; there is a smoking area."
+      - "Opened in 2023; Ctrip guests give it 4.6 from 1,881 reviews."
+  - type: highlights
+    items:
+      - title: The one with events
+        text: "It has a bar and an event calendar: a **drinking party on 3 of the 4 nights** Hostelworld listed, plus free pool. Check the calendar for your dates."
+      - title: Cheap enough to splurge on dinners
+        text: "A pod bunk costs **¥58 (R$48)** on weeknights, which leaves the budget for evenings out for two."
+      - title: Late nights, no curfew
+        text: "Reception is open 24 hours and there is no curfew, so you can come back whenever the date ends."
+      - title: A private room if you want one
+        text: "An ensuite double was **¥158–188** a night for the same dates, booked on the same page."
+  - type: prose
+    title: Why this one, and not by the lake
+    text: |-
+      The brief was a social hostel near West Lake for the days you go alone and meet your date in the evenings. The hostels right by the lake didn't pass. Onederz on Hefang Street is five minutes from the water and lists a rooftop bar, but it has no event calendar and its 2026 Trip.com reviews are lukewarm about the common area. Desti has the bar, the events and the score, and it is about 2.5 km (straight line) north of the Broken Bridge.
+
+      In practice that is fine. Fengqi Road, two stops south on Line 2, is not on the lake: change there to Line 1 for one stop to **Longxiangqiao**, which sits next to West Lake by the musical fountain. After a late dinner, a taxi back is a short ride. Spend the afternoon at the bar or in the coworking room, meet her by the lake at dusk, and come back to a lobby that is still awake.
+  - type: gallery
+    images:
+      - { file: pod-dorm, caption: "A pod dorm: curtained bunks with shelves and lights" }
+      - { file: guests-mural, caption: "Guests in front of the Hangzhou mural at the bar" }
+      - { file: pool-stage, caption: "The pool table and the small stage on a music night" }
+      - { file: coworking, caption: "The coworking room by the windows" }
+  - type: map
+    note: "Take Line 2 or 19 to **Shentangqiao** and walk about 410 m to 419 Wenhui Road. To the lake: Line 2 south two stops to Fengqi Road, then Line 1 one stop to Longxiangqiao, by the shore. Or a taxi to the Broken Bridge, about 2.5 km in a straight line."
+  - type: tips
+    variant: insider
+    items:
+      - "Go to the bar at the start of the evening and ask staff what tonight's event is."
+      - "Want to be by the lake instead? **Onederz Youth Hotel** off Hefang Street, 5 min from the lake: dorms ¥65 on 7–10 Dec, ¥80 Fri–Sat, rooftop bar, no event calendar."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Not a lakeside walk home. Budget a metro ride or a short taxi each evening."
+      - "Hostelworld's free cancellation ends two days before check-in; the hostel's own rule charges the first night for later cancellations."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Damp and grey; rain on about 10 days in December
+    note: "Cold, wet evenings fill the bar. The 410 m from the metro has no cover."
+    wear: Warm layers and a rain jacket
+  - type: pairs_well
+    items:
+      - { id: grand-canal-xiaohe-street-night, note: "The canal is in the same district, a short taxi ride" }
+      - { id: west-lake-broken-bridge-bai-causeway-walk, note: "About 2.5 km: meet at the Broken Bridge at dusk" }
+      - { id: jz-club-hangzhou, note: "Live jazz for a later evening" }
