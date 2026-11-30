@@ -6,7 +6,6 @@ import { asLeg } from '#lib/features/trip/types.js';
 import { parseTile } from '#lib/server/tiles.js';
 import {
 	allNightsBooked,
-	arrowTo,
 	bookedStays,
 	categoryCounts,
 	chooseOnlyBooked,
@@ -426,13 +425,6 @@ describe('geometry', () => {
 			expect(Math.hypot(a.dx - b.dx, a.dy - b.dy)).toBeGreaterThanOrEqual(44);
 		}
 		expect(Math.hypot(fanOffsets(2, true)[0]?.dx ?? 0, fanOffsets(2, true)[0]?.dy ?? 0)).toBe(56);
-	});
-
-	it('points an arrow from the view to a hub', () => {
-		const c = { lat: 31.23, lng: 121.47 };
-		expect(arrowTo(c, { lat: 31.23, lng: 121.8 })).toBe('→');
-		expect(arrowTo(c, { lat: 31.6, lng: 121.47 })).toBe('↑');
-		expect(arrowTo(c, { lat: 31.0, lng: 121.2 })).toBe('↙');
 	});
 });
 

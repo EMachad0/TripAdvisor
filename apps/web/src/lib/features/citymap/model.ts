@@ -192,7 +192,7 @@ const KIND_WORDS =
 const DIRECTION = /^(north|south|east|west|central)$/i;
 
 /**
- * A hub's short name for the map (its edge chip and its tag): the code when it has one ("PVG"), else the name
+ * A hub's short name for the map (its tag): the code when it has one ("PVG"), else the name
  * without the city and the kind ("Shanghai Hongqiao railway station" → "Hongqiao"). A bare direction keeps the city
  * ("Huangshan North"); when nothing is left, the city and the kind word ("Shanghai station").
  */
@@ -508,17 +508,6 @@ export function boundsOf(points: readonly LatLng[]): Bounds | null {
 		north: Math.max(...points.map((p) => p.lat)),
 		east: Math.max(...points.map((p) => p.lng)),
 	};
-}
-
-const ARROWS = ['→', '↗', '↑', '↖', '←', '↙', '↓', '↘'] as const;
-
-/** One of eight arrows pointing from `from` to `to` (screen directions: north is up). */
-export function arrowTo(from: LatLng, to: LatLng): string {
-	const dx = (to.lng - from.lng) * Math.cos(((from.lat + to.lat) / 2) * RAD);
-	const dy = to.lat - from.lat;
-	const a = Math.atan2(dy, dx);
-	const i = ((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8;
-	return ARROWS[i] ?? '→';
 }
 
 // ---------------------------------------------------------------- route stops → cities

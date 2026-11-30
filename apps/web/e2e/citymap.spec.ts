@@ -127,15 +127,15 @@ test.describe('owner', () => {
 		await expect(map(page).getByText('OpenStreetMap')).toBeVisible();
 	});
 
-	test('the airport outside the view gets an edge chip that brings it in', async ({ page }) => {
+	test('an airport outside the view has no chip on the map; its list row brings it in', async ({
+		page,
+	}) => {
 		await openCity(page);
-		const chip = page.getByRole('button', { name: /^Show PVG .*km on the map$/ });
-		await expect(chip).toBeVisible();
-		await chip.click();
+		await expect(page.getByRole('button', { name: /^Show PVG .*on the map$/ })).toHaveCount(0);
+		await page.locator('[data-hub="pvg"]').click();
 		await expect(
 			page.getByRole('dialog', { name: 'Shanghai Pudong International Airport' }),
 		).toContainText('Arrive Sun 6 Dec');
-		await expect(chip).toBeHidden();
 	});
 
 	test('category chips and the hubs toggle hide and show pins', async ({ page }) => {
