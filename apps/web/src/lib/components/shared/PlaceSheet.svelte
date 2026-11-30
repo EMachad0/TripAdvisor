@@ -204,7 +204,8 @@
 	<Sheet.Content
 		side="bottom"
 		showCloseButton={false}
-		class="top-0 mx-auto max-w-6xl overflow-hidden min-[72rem]:top-12 min-[72rem]:rounded-t-2xl"
+		class="top-0 mx-auto max-w-6xl overflow-hidden min-[72rem]:top-12"
+		data-panel
 		onEscapeKeydown={(e: KeyboardEvent) => {
 			// Escape in the note finishes the note; it does not close the sheet.
 			if (e.target instanceof HTMLTextAreaElement) e.preventDefault();
@@ -214,10 +215,10 @@
 			: undefined}
 		data-sheet={view === null ? undefined : `${view.kind}:${view.id}`}
 	>
-		<div class="flex min-h-0 flex-1 flex-col">
+		<div class="flex min-h-0 flex-1 flex-col bg-card pt-safe">
 			<!-- On a phone the call gets its own full-width row under the name, so the name is not cut short. -->
 			<div
-				class="flex flex-wrap items-center gap-x-3 gap-y-2.5 border-b border-border/70 bg-card px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 md:flex-nowrap md:px-4"
+				class="flex flex-wrap items-center gap-x-3 gap-y-2.5 border-b border-border/70 bg-card px-3 py-3 md:flex-nowrap md:px-4"
 			>
 				<Button variant="outline" size="icon" aria-label="Close (Esc)" onclick={close}>
 					<XIcon />
