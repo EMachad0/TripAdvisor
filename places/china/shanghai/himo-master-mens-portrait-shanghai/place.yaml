@@ -1,0 +1,192 @@
+id: himo-master-mens-portrait-shanghai
+name: "Himo Master: men's magazine portrait"
+short_name: Himo Master Jing'an
+name_local: 海马体大师 上海静安大师店
+country: china
+city: shanghai
+area: Jing'an · CP Jing'an mall
+category: odd-local
+fame: hidden
+tags: [photo-studio, mens-portrait, studio-portrait, korean-style, black-and-white]
+kind: Do
+why: "Korean-magazine or light-and-shadow portraits for men, Line 2 from East Nanjing Road: hair and makeup done, posed for you, 4 retouched shots."
+cost:
+  local: 1129
+  currency: CNY
+  brl: 932.89
+  note: "Himo's 4-shot option (4张精修): ¥699 + ¥430. One look, one outfit. Extra shots one by one: ¥180 each"
+fx: { rate: 0.8263, date: 2026-11-27, source: "frankfurter.dev (ECB reference rate)" }
+counts_against_budget: true
+
+time_needed: 2–3 h (3–4 h at weekends)
+best_time: "A weekday 10:00 (UTC+8) slot"
+
+book_ahead:
+  required: recommended
+  lead_days: 2
+  lead_time: Reserve a time slot in the Himo mini-program a couple of days before
+  method: app
+  links:
+    - label: "Korean-magazine style (韩杂肖像)"
+      url: "https://m.haimati.cn/#/skuDetail/338671/gold"
+      note: "Himo's product page: samples, add-ons, rules. Choose 上海 as the city. Booking there needs a +86 login"
+    - label: "Light-and-shadow style (光影肖像)"
+      url: "https://m.haimati.cn/#/skuDetail/319646/gold"
+      note: "Same price and rules; moodier, darker light"
+  notes: "Book in the WeChat or Alipay mini-program 海马体照相馆. Not checked from here: whether it accepts a foreign-number account. If it insists on a Chinese number, call the store on 021-6257 5606 (or have the hostel call) to reserve a slot."
+
+hours:
+  summary: "Daily 10:00–22:00 (UTC+8), appointment slots across the whole day"
+  winter: "No December closures listed. Dec 6 is a Sunday; Himo warns of waits at weekends and on holidays."
+
+location:
+  address: "Units L310–311, 3rd floor, CP Jing'an, 68 Yuyuan Road (near Changde Road), Jing'an, Shanghai"
+  address_local: 上海市静安区愚园路68号CP静安3楼L310-311 海马体照相馆
+  lat: 31.22758
+  lng: 121.44192
+  nearest_transit: "Jing'an Temple (Lines 2/7/14); Line 2 from East Nanjing Rd"
+  approximate: true
+
+sources:
+  - url: "https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=133417&storeId=1892"
+    title: "Himo: 大师肖像-男士 at 上海静安大师店: 5 styles, ¥699, +¥180; 1 print, no raw files, wardrobe, mailing"
+    checked: 2026-11-30
+  - url: "https://m.haimati.cn/#/skuDetail/338671/gold"
+    title: "Himo H5: 韩杂肖像, 大师肖像-男士 product page (choose 上海 in the city picker first): ¥699, +¥180 per extra retouch, samples"
+    checked: 2026-11-30
+  - url: "https://m.haimati.cn/#/skuDetail/319646/gold"
+    title: "Himo: 光影肖像 (light and shadow), 大师肖像-男士: same rules, samples, customer posts"
+    checked: 2026-11-30
+  - url: "https://cdn-qn.hzmantu.com/pbc-product/upload/2026/09/21/Fi6SxDv0cF-kd75h1Wlwr9qR2UgN.jpg"
+    title: "Himo 大师肖像-男士 service highlights image: 1V1 service, Profoto lights, 7天高效出片, no hidden costs, free reshoot if unhappy"
+    checked: 2026-11-30
+  - url: "https://cdn-qn.hzmantu.com/pbc-product/upload/2026/06/30/Fv9YF0wOXaofHPaR8sJQpK9v81MD.jpg"
+    title: "Himo 韩杂肖像 product image: bring clothes you like; each store's wardrobe differs, ask ahead"
+    checked: 2026-11-30
+  - url: "https://api-gateway.hzmantu.com/himo_content_community/content/content_community/paginateBuyerShowContent?spuId=133417&cityId=310000000&page=1&pageSize=20&version=2"
+    title: "Himo customer posts for 大师肖像-男士 (photos posted by male clients)"
+    checked: 2026-11-30
+  - url: "https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=115832&storeId=1892"
+    title: "Himo booking platform: 男士形象照 at 上海静安大师店: ¥599, 4-shot package ¥1,031, +¥180, package text"
+    checked: 2026-11-30
+  - url: "https://cdn.haimati.cn/himo/FgsEnsHUcy0KldNx-ITG0YQEURnX.jpg"
+    title: "Himo 男士形象照 product image: close to 100 outfits (近百款服饰) to choose from"
+    checked: 2026-11-30
+  - url: "https://www.haimati.cn/#/problem"
+    title: "Himo official site, FAQ (session length, download in the Orders page, retouch but no reshoot, shared slots)"
+    checked: 2026-11-30
+  - url: "https://www.woshipm.com/user-research/5949706.html"
+    title: "Woshipm (Nov 2023): a man's own Himo portrait session (regular line): posing guidance, files in the mini-program next morning"
+    checked: 2026-11-30
+  - url: "https://www.haimati.cn/#/storeInfo"
+    title: "Himo official site, store list (pick 上海): 上海静安大师店, 愚园路68号CP静安3楼L310-311, 021-62575606, 10:00–22:00"
+    checked: 2026-11-30
+  - url: "https://www.smartshanghai.com/venue/12458/crystal_galleria"
+    title: "SmartShanghai: Crystal Galleria (now CP Jing'an), 68 Yuyuan Rd near Changde Rd, 5 min from Jing'an Temple"
+    checked: 2026-11-30
+  - url: "https://en.wikipedia.org/wiki/Jing%27an_Temple_station"
+    title: "Wikipedia: Jing'an Temple station (Lines 2, 7, 14)"
+    checked: 2026-11-30
+  - url: "https://en.wikipedia.org/wiki/Line_2_(Shanghai_Metro)"
+    title: "Wikipedia: Shanghai Metro Line 2 (People's Square, East Nanjing Road, Jing'an Temple)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Shanghai#Climate
+    title: Wikipedia, Shanghai climate table
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Prices, 7-day delivery, 2–3 h and wardrobe rules are Himo's own pages and data, read 30 Nov 2026. The ¥430 4-shot option is in Himo's price API (POST bsc-guide/sku/getSkuSelectorDetail, spuId 133417), not on a page that opens without login. Not verified: foreign-number login, English on site, the metro exit. Samples are chain-wide; customer posts are from unnamed stores."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: white-shirt-jeans-floor
+    focus: "50% 25%"
+    caption: "Himo's 韩杂肖像 men's sample: open white shirt, wide jeans"
+    hook: "White shirt, wide jeans, pale backdrop: the Korean-magazine look, three Line 2 stops from East Nanjing Road."
+  - type: quick_facts
+    time_needed: 2–3 h (3–4 h at weekends)
+    best_time: "Weekday, 10:00 (UTC+8)"
+    extra:
+      - { label: Styles, value: Korean magazine, detail: "Or light & shadow; five men's styles here, all ¥699, one per booking" }
+      - { label: Delivery, value: Within 7 days, detail: "Not guaranteed before you leave Shanghai; online either way" }
+      - { label: Clothes, value: Some on the rack, detail: "Store wardrobes differ; bring denim, a white tee, a black shirt" }
+  - type: highlights
+    items:
+      - title: The look you asked for
+        text: "**韩杂肖像** (Korean magazine): denim, white tanks and open white shirts on a pale backdrop, messy hair, sitting on a chair or the floor. **光影肖像** (light and shadow): dark backgrounds, a slice of light, black-and-white close-ups. Instagram portraits, not office headshots."
+      - title: Real men, not only models
+        text: "Himo's product page shows posts from male customers who shot this line: a brown knit, a black tee with folded hands. They look close to the samples, which is the best sign the result works on an ordinary face."
+      - title: Hair, makeup and a plan for you
+        text: "Included: a free styling consultation (妆造诊断) with a colour test, hair and custom makeup (妆造), and a shoot plan built around you. You choose your frames at the studio; Himo retouches them to \"magazine level\" (人像杂志级精修)."
+      - title: Posing done for you
+        text: "A man who wrote up his own Himo shoot (regular line, 2023) says the photographer directed every pose. The Master line promises one-to-one service throughout (全程1V1服务)."
+  - type: prose
+    title: What you are buying
+    text: |-
+      **Himo (海马体)** is a portrait-studio chain; Shanghai has ten of its gold-label **大师 (Master)** stores, the premium line. Himo lists **大师肖像-男士** (Master portrait, men) at all ten. The Jing'an store sells five of its styles: 时尚 (fashion), **韩杂 (Korean magazine)**, **光影 (light and shadow)**, 经典 (classic) and 情绪 (mood). The **Jing'an store** (上海静安大师店) in the CP Jing'an mall is the easy one from People's Square and East Nanjing Road: Line 2 runs straight to Jing'an Temple, and the mall is a short walk from there.
+
+      **The price.** ¥699 covers one styling, one outfit, **one retouched JPG** and one print. At booking you pick how many retouched shots: Himo's **4-shot option (4张精修) adds ¥430**, so ¥1,129 for four, enough to post a set. There are 6- and 9-shot options too, and these one-price bundles can't be split. Adding shots one by one at the studio costs ¥180 each. No unedited files are given.
+
+      **When the files arrive.** This line promises the retouched files **within 7 days** (7天高效出片), not on the day. They land in the mini-program's Orders (订单) page, so they reach you online wherever you are. You are in Shanghai Dec 6–9 and Dec 11–13: a shoot on **Sun Dec 6** is the only one whose 7-day window ends while you are still here (Dec 13, the day you leave), and even that is not guaranteed: Himo says weekend shoots deliver later, so ask the store on the day. You land at 05:10 (UTC+8) that day and the store opens at 10:00 (UTC+8), so it is possible but tiring. A later shoot may still deliver before you leave, but that is not promised; either way the files reach you online. Prints wait at the store; Himo mails them at your cost.
+
+      **Clothes.** Each Master store keeps some outfits in some sizes, and Himo asks you to bring clothes you like and to ask the store ahead if you want something specific. The samples use simple pieces: a denim jacket, a white tank or tee, an open white shirt, a black shirt. Bring two of those, fitted. The makeup artist styles hair and face to match.
+
+      **The cheaper, same-day alternative: 男士形象照** (men's image portrait) at the same store. ¥599 for one shot, or **¥1,031 for a 4-shot package** with 4 prints and an ID photo. Himo says it has close to 100 suits, shirts and knits to pick from. The look is clean grey or beige backdrops and suits, closer to a LinkedIn profile, and its photos follow Himo's standard process: ready to download the same day (Himo's FAQ gives 2–3 h for the whole visit). Pick it if having the photos in hand in Shanghai matters more than the magazine look.
+
+      Either way it is several days of your China budget. What the money buys is what you asked for: someone else styles you, poses you and retouches the shots.
+  - type: gallery
+    images:
+      - { file: denim-ice-cubes, caption: "韩杂肖像: denim jacket, head on the table", focus: top }
+      - { file: denim-folding-chair, caption: "韩杂肖像: denim on denim, folding chair", focus: top }
+      - { file: shadow-profile-dark, caption: "光影肖像: profile in a slice of light", focus: top }
+      - { file: grey-knit-hand, caption: "光影肖像: grey knit, hand to the mouth", focus: top }
+      - { file: grey-suit-light-stripe, caption: "光影肖像: light grey suit, a stripe of light", focus: top }
+      - { file: client-brown-knit, caption: "A customer's post: brown knit polo (Himo product page)", focus: top }
+      - { file: client-black-tee, caption: "A customer's post: black tee, hands folded", focus: top }
+      - { file: image-photo-grey-suit, caption: "The cheaper 男士形象照: grey suit, open collar", focus: top }
+  - type: book_ahead
+    steps:
+      - days_before: 3
+        text: "In **WeChat** (or Alipay), search the mini-program **海马体照相馆**. Set the city to 上海. Open **大师肖像-男士**, pick **韩杂肖像** or **光影肖像**, and the store **上海静安大师店**."
+      - days_before: 3
+        text: "Pick a date and time slot and pay in the mini-program. If login rejects your number, call **021-6257 5606** with a translation app, or ask your hostel to book. Say which samples you like and what you will bring."
+      - days_before: 0
+        text: "Line 2 to **Jing'an Temple**, then walk to CP Jing'an, 68 Yuyuan Rd, 3rd floor. Arrive with clean hair, no product in it, and your two outfits."
+      - days_before: 0
+        text: "Pick your frames at the end; add extra retouched shots there. Check the order shows in the mini-program's **Orders** (订单) page; the files arrive there within 7 days."
+  - type: cost_breakdown
+    items:
+      - label: "Master portrait: styling, 1 retouched shot, 1 print"
+        local: 699
+        brl: 577.58
+      - label: "4-shot option (4张精修): 3 more retouched shots"
+        local: 430
+        brl: 355.31
+      - label: "Each extra shot added at the studio"
+        local: 180
+        brl: 148.73
+        optional: true
+      - label: "Cheaper: 男士形象照 4-shot package (suits, same day)"
+        local: 1031
+        brl: 851.92
+        optional: true
+    note: "Prices from Himo's Shanghai product data, read 30 Nov 2026. The 4-shot option is chosen in the mini-program when you book."
+  - type: map
+    note: "Taxi: show 愚园路68号 CP静安, then go up to the 3rd floor, units L310–311. Himo's own store list gives this address."
+  - type: tips
+    variant: insider
+    items:
+      - "Save two or three sample photos from the product page and show them at the styling consultation; it is the fastest way past the language gap."
+      - "Tell the makeup artist **自然一点** (\"keep it natural\") if you do not want the skin smoothed too much. The Master line promises a free reshoot if you are not happy (不满意无条件重拍)."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Your booked time only holds your place. Himo says up to 2–3 clients share a slot and are served in order of arrival, so you may wait."
+      - "No unedited files are given; what you choose at the studio is what you get."
+      - "Shanghai also has two \"love\"-themed Master stores (大师爱情店); the plain Jing'an store is the simpler pick."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Cool, damp and grey
+    note: "Everything happens indoors in a mall, so the weather does not matter. Bring a cap or hood: rain on the way there undoes the hair."
+    wear: A warm jacket over the outfits you bring

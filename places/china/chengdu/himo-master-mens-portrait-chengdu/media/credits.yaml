@@ -1,30 +1,4 @@
 # Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
-- file: beige-suit-seated
-  title: Ftk7OkZ_LKziKaMmUXbG0J3VbwFi.jpg
-  author: HIMO 海马体
-  license: All rights reserved (personal use)
-  source_url: https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=115832&storeId=1059
-  original_url: https://cdn.haimati.cn/himo/Ftk7OkZ_LKziKaMmUXbG0J3VbwFi.jpg
-  width: 1125
-  height: 1686
-  widths:
-    - 640
-    - 1125
-  fetched: 2026-11-30
-  origin: web
-- file: grey-suit-leather-chair
-  title: FmWv6YvU5WSmJz0bVOwSZS5NU9Hm.jpg
-  author: HIMO 海马体
-  license: All rights reserved (personal use)
-  source_url: https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=115832&storeId=1059
-  original_url: https://cdn.haimati.cn/himo/FmWv6YvU5WSmJz0bVOwSZS5NU9Hm.jpg
-  width: 1125
-  height: 1686
-  widths:
-    - 640
-    - 1125
-  fetched: 2026-11-30
-  origin: web
 - file: grey-suit-glasses
   title: Frq8VWZBz6JBbAem-UfqDrx-6YEQ.jpg
   author: HIMO 海马体
@@ -38,55 +12,104 @@
     - 1125
   fetched: 2026-11-30
   origin: web
-- file: waistcoat-seated
-  title: Fnsy917kRV49hz2RgffhseQIpggG.jpg
-  author: HIMO 海马体
+- file: denim-chair-hero
+  title: FhW8UYoEkCeuS7jW-MsIJMPVWOAm.jpg
+  author: HIMO 海马体大师
   license: All rights reserved (personal use)
-  source_url: https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=115832&storeId=1059
-  original_url: https://cdn.haimati.cn/himo/Fnsy917kRV49hz2RgffhseQIpggG.jpg
+  source_url: https://m.haimati.cn/#/skuDetail/338671/gold
+  original_url: https://cdn-qn.hzmantu.com/pbc-product/upload/2026/06/30/FhW8UYoEkCeuS7jW-MsIJMPVWOAm.jpg
   width: 1125
-  height: 1686
+  height: 1687
   widths:
     - 640
     - 1125
   fetched: 2026-11-30
   origin: web
-- file: polo-blue-backdrop
-  title: FpZ0zVkkToZFtIisN1st-_bPLn9e.jpg
-  author: HIMO 海马体
+- file: white-shirt-jeans-floor
+  title: Fvx-GR5yQVu4thGOMK5yb4Iv6RmQ.jpg
+  author: HIMO 海马体大师
   license: All rights reserved (personal use)
-  source_url: https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=115832&storeId=1059
-  original_url: https://cdn.haimati.cn/himo/FpZ0zVkkToZFtIisN1st-_bPLn9e.jpg
+  source_url: https://m.haimati.cn/#/skuDetail/338671/gold
+  original_url: https://cdn-qn.hzmantu.com/pbc-product/upload/2026/06/30/Fvx-GR5yQVu4thGOMK5yb4Iv6RmQ.jpg
   width: 1125
-  height: 1686
+  height: 1687
   widths:
     - 640
     - 1125
   fetched: 2026-11-30
   origin: web
-- file: navy-three-piece
-  title: Fs3lV_sji7qDKVZCdVUmNw0tERj4.jpg
-  author: HIMO 海马体
+- file: white-shirt-hands-up
+  title: Frae6X39wfTHBlhyuzEVbEgjvgJK.jpg
+  author: HIMO 海马体大师
   license: All rights reserved (personal use)
-  source_url: https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=115832&storeId=1059
-  original_url: https://cdn.haimati.cn/himo/Fs3lV_sji7qDKVZCdVUmNw0tERj4.jpg
+  source_url: https://m.haimati.cn/#/skuDetail/338671/gold
+  original_url: https://cdn-qn.hzmantu.com/pbc-product/upload/2026/06/30/Frae6X39wfTHBlhyuzEVbEgjvgJK.jpg
   width: 1125
-  height: 1686
+  height: 1687
   widths:
     - 640
     - 1125
   fetched: 2026-11-30
   origin: web
-- file: beige-suit-close
-  title: FkFY0Qd0IYCYmgkA9WqoumNn6hTl.jpg
-  author: HIMO 海马体
+- file: bw-black-shirt
+  title: FrdllJDoDXHYHKRMT0CqKmN0wHUY.jpg
+  author: HIMO 海马体大师
   license: All rights reserved (personal use)
-  source_url: https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=115832&storeId=1059
-  original_url: https://cdn.haimati.cn/himo/FkFY0Qd0IYCYmgkA9WqoumNn6hTl.jpg
-  width: 800
-  height: 800
+  source_url: https://m.haimati.cn/#/skuDetail/319646/gold
+  original_url: https://cdn-qn.hzmantu.com/pbc-product/upload/2026/09/22/FrdllJDoDXHYHKRMT0CqKmN0wHUY.jpg
+  width: 1125
+  height: 1687
   widths:
     - 640
-    - 800
+    - 1125
+  fetched: 2026-11-30
+  origin: web
+- file: light-glass-shadow
+  title: FsMxBhDzpfQN8SulTJYq1k3k6hVa.jpg
+  author: HIMO 海马体大师
+  license: All rights reserved (personal use)
+  source_url: https://m.haimati.cn/#/skuDetail/319646/gold
+  original_url: https://cdn-qn.hzmantu.com/pbc-product/upload/2026/09/22/FsMxBhDzpfQN8SulTJYq1k3k6hVa.jpg
+  width: 1125
+  height: 1687
+  widths:
+    - 640
+    - 1125
+  fetched: 2026-11-30
+  origin: web
+- file: client-denim-glasses
+  title: lnGO6LRleBclOL94_VhhwZ9IfHk_.jpg
+  author: HIMO 海马体大师
+  license: All rights reserved (personal use)
+  source_url: https://api-gateway.hzmantu.com/himo_content_community/content/content_community/paginateBuyerShowContent?spuId=133417&cityId=510100000&page=1&pageSize=20&version=2
+  original_url: https://cloud.cdn-qn.hzmantu.com/compress/2025/09/26/lnGO6LRleBclOL94_VhhwZ9IfHk_.jpg
+  width: 667
+  height: 1000
+  widths:
+    - 640
+  fetched: 2026-11-30
+  origin: web
+- file: client-black-suit-red
+  title: liwRMlCGUmul9lC8XxXD09OtDP1Y.jpg
+  author: HIMO 海马体大师
+  license: All rights reserved (personal use)
+  source_url: https://api-gateway.hzmantu.com/himo_content_community/content/content_community/paginateBuyerShowContent?spuId=133417&cityId=510100000&page=1&pageSize=20&version=2
+  original_url: https://cloud.cdn-qn.hzmantu.com/compress/2026/01/28/liwRMlCGUmul9lC8XxXD09OtDP1Y.jpg
+  width: 667
+  height: 1000
+  widths:
+    - 640
+  fetched: 2026-11-30
+  origin: web
+- file: client-denim-closeup
+  title: lhWVpuyPzLk9kGpnMJhDLXw_UaXY.jpg
+  author: HIMO 海马体大师
+  license: All rights reserved (personal use)
+  source_url: https://api-gateway.hzmantu.com/himo_content_community/content/content_community/paginateBuyerShowContent?spuId=133417&cityId=510100000&page=1&pageSize=20&version=2
+  original_url: https://cloud.cdn-qn.hzmantu.com/compress/2026/11/15/lhWVpuyPzLk9kGpnMJhDLXw_UaXY.jpg
+  width: 667
+  height: 1000
+  widths:
+    - 640
   fetched: 2026-11-30
   origin: web
