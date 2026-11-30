@@ -1,6 +1,6 @@
 <!--
 	The place / area sheet (FROZEN props; filled by slice E from old game.js openPlace / openArea / closeSheet): a
-	bottom sheet with the platform's full page in an iframe (/place/<id>?embed=1 or /area/<id>?embed=1, slice H),
+	sheet (full height when it spans the screen, a panel with a gap above on wide screens) with the platform's full page in an iframe (/place/<id>?embed=1 or /area/<id>?embed=1, slice H),
 	and above it a bar with Close, the name and the Skip / Maybe / Must call, then the note editor.
 	- Shallow routing: opening pushes a history entry, so the phone's Back button closes the sheet.
 	- Until the page's text is there ({atr:'ready'} from the page, or the iframe's load event) a skeleton covers the
@@ -204,7 +204,7 @@
 	<Sheet.Content
 		side="bottom"
 		showCloseButton={false}
-		class="top-12 mx-auto max-w-6xl overflow-hidden"
+		class="top-0 mx-auto max-w-6xl overflow-hidden min-[72rem]:top-12 min-[72rem]:rounded-t-2xl"
 		onEscapeKeydown={(e: KeyboardEvent) => {
 			// Escape in the note finishes the note; it does not close the sheet.
 			if (e.target instanceof HTMLTextAreaElement) e.preventDefault();
@@ -217,7 +217,7 @@
 		<div class="flex min-h-0 flex-1 flex-col">
 			<!-- On a phone the call gets its own full-width row under the name, so the name is not cut short. -->
 			<div
-				class="flex flex-wrap items-center gap-x-3 gap-y-2.5 border-b border-border/70 bg-card px-3 py-3 md:flex-nowrap md:px-4"
+				class="flex flex-wrap items-center gap-x-3 gap-y-2.5 border-b border-border/70 bg-card px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 md:flex-nowrap md:px-4"
 			>
 				<Button variant="outline" size="icon" aria-label="Close (Esc)" onclick={close}>
 					<XIcon />
