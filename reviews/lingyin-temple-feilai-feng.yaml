@@ -1,0 +1,19 @@
+# Independent review of lingyin-temple-feilai-feng. Written by `./atr review`; do not edit by hand.
+id: lingyin-temple-feilai-feng
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: 2cb5958ca4d209d24288aeca983135d75dda718076ac714b4e477fcb132bab56
+facts:
+  supported: 4
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: why
+    problem: "`why` and the hero `hook` make the same three points: Buddhas carved into the hill, a 1,700-year-old temple, and free entry since Dec 2025. The page says them twice, back to back."
+    evidence: "place.yaml: `why` keeps free entry, the 1,700-year temple, the cliff Buddhas, Yongfu and the day-ahead booking. `blocks[0].hook` is now \"Wander under a cliff of carved faces, then climb away from the crowd to a small temple in the trees.\" It no longer repeats the free entry or the temple's age and gives the date angle the earlier review asked for."
+rereview_of: c3aa4c6a6040f448fc523fa3e5181c5aef196c3dcbd7a19fabf73b9a07188460
+summary: "The repeated hook is fixed. The new facts check out: Wikipedia's 1991–2020 December normals give 4.3/11.3 °C for the page's 4/11. Trip.com lists bus 27 to the Lingyin stop, and the hiking guide lists bus 27 at 龙井茶室站. Dropping bus 87 and the unsupported stream-path claims also removed weak text. Nothing is still open."
+model: claude-opus-5-5
+cost_usd: 0.362

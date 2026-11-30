@@ -1,0 +1,134 @@
+id: nine-creeks-misty-trees-walk
+name: "Nine Creeks walk to Misty Trees"
+short_name: Nine Creeks walk
+name_local: 九溪烟树 · 九溪十八涧
+name_romanized: Jiǔxī Yānshù · Jiǔxī Shíbā Jiàn
+country: china
+city: hangzhou
+area: Xihu · Longjing to Jiuxi
+category: nature
+fame: hidden
+tags: [date, walk, stream, tea-fields, autumn-leaves, free]
+kind: Do
+why: "A free, gentle 2–3 h walk down a stream valley from the tea village, across about 18 stepping-stone fords, ending at a pond ringed with maples."
+
+cost:
+  local: 2
+  currency: CNY
+  brl: 1.67
+  note: "The walk is free. ¥2 is the bus home; for two about ¥4 (R$3.34), or ¥5–8 each for the electric shuttle."
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 2–3 h one way
+best_time: "Start by 14:00 (UTC+8) to finish before the 17:00 sunset"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Open-access valley with no gate, free. Trip.com lists it as open 24/7 (no official page found). Walk it in daylight"
+  winter: "Visitor posts give the maple season as mid-November to early December, so 6–13 Dec may catch the last of it, or none. Otherwise it is quiet: the pond loses colour and the wet stepping stones get treacherous. Sunset is about 17:00 (UTC+8)."
+
+location:
+  address: Jiuxi Yanshu, Jiuxi Road, near Longjing Village, Xihu District, Hangzhou
+  address_local: 杭州市西湖区九溪路 九溪烟树
+  lat: 30.20462
+  lng: 120.10854
+  nearest_transit: "Jiuxi bus stop (4, 39, 308) at the bottom; Longjing Tea Room (27, 87) at top"
+
+sources:
+  - url: https://hangzhou-hiking-guide.pages.dev/trails/longjing-to-nine-creeks/
+    title: Longjing to Nine Creeks hike (Hangzhou Hiking Guide)
+    checked: 2026-11-30
+  - url: https://uk.trip.com/moments/poi-nine-creeks-in-the-misty-forest-75755/
+    title: Nine Creeks in the Misty Forest (Trip.com, visitor posts)
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/content/2025-12/05/content_9137925.htm
+    title: 杭州深秋, 九溪的槭树叶 (Hangzhou Net autumn essay, published 5 Dec 2025)
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: Hangzhou climate table, December normals (Wikipedia)
+    checked: 2026-11-30
+  - url: https://www.gochinatravel.org/en/hangzhou/longjing-tea-village
+    title: Longjing Tea Village 2026, incl. the Nine Creeks trail (verified Sep 2026)
+    checked: 2026-11-30
+  - url: https://sunrise-sunset.org/search?location=Hangzhou
+    title: Sunrise and sunset times, Hangzhou (sunrise-sunset.org; matches ./atr sun for 8–12 Dec 2026)
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Route, distance, crossings, toilets and buses come from one hiking guide plus Trip.com posts. Bus numbers differ between sources, so check Amap on the day. The shuttle is ¥5 in one post and ¥8 in the guide. Dec 2026 leaf colour is unknown until the season comes. Trip.com read by web fetch."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: autumn-pond
+    caption: The Misty Trees pond at Nine Creeks in late autumn
+    hook: Water at your feet the whole way down, tea bushes above, and red maples at the end if the season holds.
+  - type: quick_facts
+    time_needed: 2–3 h, about 5–6 km
+    best_time: "Start 13:00–14:00 (UTC+8), done before dark"
+    extra:
+      - { label: Direction, value: Downhill from Longjing, detail: "Gentle descent, ends at the buses by the river" }
+      - { label: Good in rain, value: "No", detail: "The ford stones are slippery when wet" }
+      - { label: For a date, value: Side by side, detail: "An easy pace, and you'll help each other over the stones" }
+  - type: highlights
+    items:
+      - title: Eighteen little fords
+        text: "The path crosses the creek **about 18 times** on flat stone slabs, ankle-deep at most. It's a small adventure that keeps you laughing, without being hard."
+      - title: Misty Trees pond
+        text: "**九溪烟树**, one of the West Lake scenes, is a still pond with a pavilion where the valley opens. After rain, mist rises off the hills around it, which gives it the name."
+      - title: The last maples
+        text: "Nine Creeks' **maples** turn red and yellow in late autumn. Trip.com posts put the season at mid-November to early December, and a Hangzhou Net autumn essay calls the red maples the reason to come in late autumn."
+      - title: Hardly a tourist site
+        text: "Hangzhou people walk and paddle here; few foreign visitors ever hear of it. It is free, has no gate, and is quiet on weekdays."
+  - type: prose
+    title: How to do it as a date
+    text: |-
+      Do it **after tea in Longjing Village**. From the Longjing Tea Room stop (bus 27), walk the lane down the valley toward **Jiuxi** (九溪). Going downhill keeps it easy and ends at the bottom near the buses and taxis. The path is gravel and stone, past Li'an Temple halfway, then along the stream across the fords to the **Misty Trees** pond.
+
+      Start by **14:00 (UTC+8)** at the latest: the walk takes 2–3 hours and it is dark soon after 17:00. The valley is shady, so earlier means more sun on the water. Stop at the pond: it is the prettiest point and the end of the walk. From there, take the electric shuttle (¥5–8) or walk on to the **Jiuxi bus stop**.
+
+      Not in rain: the slabs get slick. On a grey dry day it is still a good, quiet walk.
+  - type: gallery
+    images:
+      - file: pavilion-pond
+        caption: The pavilion and maples on the Misty Trees pond
+      - file: stele-pavilion
+        caption: The 九溪烟树 stele in its pavilion
+      - file: stream-path
+        caption: The shallow creek beside the path
+      - file: stepping-stones
+        caption: Stepping-stone fords across the stream
+  - type: cost_breakdown
+    items:
+      - { label: The walk, local: 0, brl: 0 }
+      - { label: Bus back to town, local: 2, brl: 1.67 }
+      - { label: "Electric shuttle, pond to bus stop", local: 8, brl: 6.69, optional: true }
+      - { label: Water near the pond, local: 8, brl: 6.69, optional: true }
+    note: "For two: about ¥4 (R$3.34) in bus fares, or take a Didi back to the lake from the Jiuxi stop."
+  - type: map
+    note: "Start at the top: bus 27 or 87 to **龙井茶室** (check Amap). Finish at **九溪** bus stop (buses 4, 39, 308), or Metro Line 4 Shuichengqiao by bus 308 or 314. The pin is the Misty Trees pond."
+  - type: tips
+    variant: insider
+    items:
+      - "Carry **water**: there is none along the stream path, only vendors near the pond (about ¥8)."
+      - "Toilets: at the Longjing Village entrance, at **Li'an Temple** halfway, at the pond and at the Jiuxi bus stop."
+      - "Shoes with grip that can take a splash. The fords are shallow, but the stones can be slick with algae."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Weekends are crowded. Go on a weekday or start early."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Cold and damp in a shaded valley; mist after rain
+    note: "The valley floor is shady and cool, and once the sun goes behind the hills it gets cold fast. A dry day after rain is ideal: the creeks run and mist hangs on the hills."
+    wear: Warm layers, grippy shoes, a spare pair of socks
+  - type: pairs_well
+    items:
+      - id: longjing-tea-village-teahouse
+        note: Tea and lunch in the village first, then walk down.
+      - id: lingyin-temple-feilai-feng
+        note: "Temple in the morning, a Didi to Longjing, then this walk: a full day in the hills."
+      - id: leifeng-pagoda-sunset
+        note: A Didi from Jiuxi to Leifeng Pagoda in time for dusk.

@@ -1,0 +1,79 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: pagoda-skyline
+  title: File:Baochu Pagoda with Hangzhou Skyline.jpg
+  author: Yinweichen
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Baochu_Pagoda_with_Hangzhou_Skyline.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/4/40/Baochu_Pagoda_with_Hangzhou_Skyline.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: "West Lake, Hangzhou: Baochu Pagoda, Skyline of Downtown Hangzhou"
+  width: 5472
+  height: 3078
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
+- file: lake-from-rocks
+  title: File:杭州.宝石山. 西湖（中秋夜.赏明月） - panoramio (1).jpg
+  author: zhiyin586@163.com
+  license: CC BY 3.0
+  license_url: https://creativecommons.org/licenses/by/3.0
+  source_url: https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E.%E5%AE%9D%E7%9F%B3%E5%B1%B1._%E8%A5%BF%E6%B9%96%EF%BC%88%E4%B8%AD%E7%A7%8B%E5%A4%9C.%E8%B5%8F%E6%98%8E%E6%9C%88%EF%BC%89_-_panoramio_(1).jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/1/13/%E6%9D%AD%E5%B7%9E.%E5%AE%9D%E7%9F%B3%E5%B1%B1._%E8%A5%BF%E6%B9%96%EF%BC%88%E4%B8%AD%E7%A7%8B%E5%A4%9C.%E8%B5%8F%E6%98%8E%E6%9C%88%EF%BC%89_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: 杭州.宝石山. 西湖（中秋夜.赏明月）
+  width: 1280
+  height: 960
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-11-30
+  origin: commons
+- file: hill-at-night
+  title: File:西湖 宝石山 夜景.JPG
+  author: No machine-readable author provided
+  license: CC BY-SA 3.0
+  license_url: http://creativecommons.org/licenses/by-sa/3.0/
+  source_url: https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E6%B9%96_%E5%AE%9D%E7%9F%B3%E5%B1%B1_%E5%A4%9C%E6%99%AF.JPG
+  original_url: https://upload.wikimedia.org/wikipedia/commons/2/21/%E8%A5%BF%E6%B9%96_%E5%AE%9D%E7%9F%B3%E5%B1%B1_%E5%A4%9C%E6%99%AF.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: 宝石山夜景，摄于2006-04-21. Photo by Aquoibon
+  width: 2576
+  height: 1932
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
+- file: stone-steps
+  title: File:杭州.宝石山 - panoramio.jpg
+  author: zhiyin586@163.com
+  license: CC BY 3.0
+  license_url: https://creativecommons.org/licenses/by/3.0
+  source_url: https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E.%E5%AE%9D%E7%9F%B3%E5%B1%B1_-_panoramio.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/3/32/%E6%9D%AD%E5%B7%9E.%E5%AE%9D%E7%9F%B3%E5%B1%B1_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: 杭州.宝石山
+  width: 1280
+  height: 960
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-11-30
+  origin: commons
+- file: pagoda-hill
+  title: File:Baochu Pagoda.jpg
+  author: Yinweichen
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Baochu_Pagoda.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/e/e2/Baochu_Pagoda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: "West Lake, Hangzhou: Baoshi Hill, Baochu Pagoda"
+  width: 5433
+  height: 3056
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons

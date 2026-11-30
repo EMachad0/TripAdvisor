@@ -1,0 +1,19 @@
+# Independent review of west-lake-broken-bridge-bai-causeway-walk. Written by `./atr review`; do not edit by hand.
+id: west-lake-broken-bridge-bai-causeway-walk
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: da9be79560ef3ce90992a38974c3d02d9a3d9cfc23b882afe60e58708bbfc929
+facts:
+  supported: 4
+  unsupported: 1
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[9].items[0]
+    problem: The page's main drink plan sends the couple up 236 steps to 纯真年代书吧 right before a sunset walk on a fixed clock, but it has no opening hours, no prices and no proof the café is open in December 2026. The only source is a Sept 2025 article about an evening reading, and confidence_note admits the hours were never checked.
+    evidence: blocks[9].items[0] now sends them to buy a drink to carry from the Hubin shopping area by Longxiangqiao. The bookbar is an optional aside that says its hours are not online, and the cost_breakdown no longer prices a stop there. The sunset plan no longer depends on the café's unverified hours. confidence_note explains that the hours are not published online.
+rereview_of: 2537bd16ea900cab5a2b00a7c9ab23db2397a5a085c6ed465cb5e325602947b4
+summary: "The earlier café finding is resolved: the plan no longer depends on the bookbar's unverified hours. The changed facts hold up against their sources. The White Snake meeting on a West Lake ferry is in Wikipedia (\"on a ferry-boat in West Lake… lends them his umbrella\"). sunrise-sunset.org gives a 16:58–17:00 sunset and 17:25 civil dusk for 6–13 Dec 2026. Hangzhou News gives the fountain at 19:30 daily, and its 2016 article puts the fountain crowds at Hubin No. 3 Park. The page passes."
+model: claude-opus-5-5
+cost_usd: 0.438

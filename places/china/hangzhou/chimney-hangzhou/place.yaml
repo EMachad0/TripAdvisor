@@ -1,0 +1,163 @@
+id: chimney-hangzhou
+name: "Chimney"
+name_local: "烟囱 Chimney"
+name_romanized: "Yāncōng"
+country: china
+city: hangzhou
+area: "Zhongshan Middle Road"
+category: nightlife
+fame: hidden
+tags: [date, cocktail-bar, bar, asias-50-best, late-night, rainy-day]
+kind: Do
+why: "Asia's 50 Best Bars No. 91 (2026): a small neighbourhood cocktail bar in a 1920s loft, built for conversation. Book the booths upstairs."
+cost:
+  local: 133
+  currency: CNY
+  brl: 111.15
+  note: "Top of En Primeur's US$10–20 a head (≈¥67–133); about ¥270 for two. One drink each keeps it near ¥140 for two"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "1.5–2 h, two drinks each"
+best_time: "21:00–23:00 (UTC+8), after dinner"
+
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: "The day before for an upstairs booth on Fri or Sat"
+  method: phone
+  links:
+    - label: "Call Chimney (Trip.com number)"
+      url: "tel:+86 159 6885 5939"
+      note: "Chinese-speaking, so your date calls. Ask for Bar Eg. upstairs"
+    - label: "Call Chimney (En Primeur number)"
+      url: "tel:+86 173 6706 1849"
+      note: "Listed by En Primeur (Nov 2026) and The Paper (2022); try it if the first fails"
+    - label: "Pearl app listing (walk-ins welcome)"
+      url: "https://www.enprimeurclub.com/bars/chimney-hangzhou-01e47a45"
+      note: "Lists walk-ins as welcome and a casual dress code"
+  notes: "Walk-ins are welcome (Pearl listing, Nov 2026), but the downstairs counter is small. A Sep 2026 guide says you can request the upstairs **Bar Eg.** room when booking: that is where the booths are."
+
+hours:
+  summary: "19:00–02:00 (UTC+8) per Trip.com and The Paper; no closed day listed"
+  winter: "Indoors. No December, Christmas or New Year changes found on Trip.com or the bar's listings; check the bar's Instagram (@chimney_hangzhou) the week you go."
+
+location:
+  address: "524 Zhongshan Middle Road, Hubin, Shangcheng, Hangzhou"
+  address_local: "杭州市上城区中山中路524号 烟囱Chimney"
+  lat: 30.2589
+  lng: 120.1652
+  approximate: true
+  nearest_transit: "Fengqi Road (Lines 1/2), under 1 km; or a short taxi from the lake"
+
+sources:
+  - url: https://www.the50.com/stories/News/asias-50-best-bars-2026-the-51-100-list-revealed.html
+    title: "Asia's 50 Best Bars 2026: the 51-100 list revealed (14 Jul 2026): Chimney No. 91, new entry, Winter Melon Highball, Bar Eg."
+    checked: 2026-11-30
+  - url: https://barmagazine.com/bars/chimney
+    title: "Chimney, Hangzhou (Bar Magazine): 2019, 1920s loft at 524 Zhongshan Middle Rd, owner-bartender Ellen Xu, Bar Eg. upstairs since 2024"
+    checked: 2026-11-30
+  - url: https://sg.trip.com/restaurant/china/hangzhou/detail/chimney-78245038/
+    title: "Chimney 烟囱 on Trip.com: 19:00–02:00, phone, booths, reviews (menu named after academic subjects)"
+    checked: 2026-11-30
+  - url: https://www.enprimeurclub.com/bars/chimney-hangzhou-01e47a45
+    title: "Chimney Bar, Hangzhou (En Primeur Club / Pearl, reviewed 24 Nov 2026): US$10–20 a head, walk-ins welcome, casual, Fried Green Tomato"
+    checked: 2026-11-30
+  - url: https://www.mothertonguemedia.org/thelounge/ellenxu/chimney/bareg
+    title: "Interview with Ellen Xu (Mother Tongue Media, 2025): the T-shaped bar, communal table, Bar Eg., Fried Green Tomato"
+    checked: 2026-11-30
+  - url: https://www.gooood.cn/chimney-bar-by-fununit-design-more.htm
+    title: "Chimney Bar by Fununit Design & More (gooood, 2025): ground-floor bar, upstairs Bar Eg. with booths and private rooms; photos"
+    checked: 2026-11-30
+  - url: https://localchinatours.com/travel-guides/hangzhou-bars/
+    title: "Hangzhou Bars: 4 Cocktail Picks (Local China Tours, Oct 2026): request Bar Eg. when booking"
+    checked: 2026-11-30
+  - url: https://www.thepaper.cn/newsDetail_forward_20612387
+    title: "杭州的中山中路，凭什么火了这么多年？ (The Paper, Nov 2022): Zhongshan Middle Road as a going-out street; Chimney 19:00–02:00"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Fengqi_Road_station
+    title: "Fengqi Road station (Wikipedia): Lines 1 and 2, coordinates"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou (Wikipedia): climate table, December normals"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Ranking, concept, address and hours are well sourced (The 50, Bar Magazine, Trip.com, read with ./atr render). No priced menu is online: cost is En Primeur's US$10–20 band at ¥6.65 per dollar; ¥95 a drink is an unverified Zhihu snippet. Two phone numbers circulate. The pin is a 360 Map point converted to WGS84."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: ground-bar
+    caption: "Chimney's ground-floor bar, with egg-shaped holes in the inner wooden door"
+    focus: "50% 70%"
+    hook: "A narrow 1920s loft on Zhongshan Middle Road, an L-shaped bar by the window and a menu written to tell a story."
+  - type: quick_facts
+    time_needed: "1.5–2 h"
+    best_time: "21:00 (UTC+8) on, after dinner"
+    extra:
+      - { label: For two, value: "≈ ¥140–270", detail: "One or two drinks each (US$10–20 a head)" }
+      - { label: Locals or tourists, value: "Locals' bar", detail: "A neighbourhood bar on a street locals go out on" }
+      - { label: Sit, value: "Upstairs booths", detail: "Bar Eg. upstairs; ask for it when booking" }
+  - type: highlights
+    items:
+      - title: Built for talking
+        text: "The 50 Best describes Chimney as a **neighbourhood bar designed to encourage conversation**, opened in 2019 by bartender Ellen Xu. Not a club."
+      - title: Ranked, but relaxed
+        text: "A **new entry at No. 91** on Asia's 50 Best Bars 2026, yet the dress code is casual and walk-ins are welcome. Trip.com reviewers say everyone who comes in feels like a friend."
+      - title: Drinks with Hangzhou in them
+        text: "Cocktails lean on **local Chinese ingredients**, like the **Winter Melon Highball** (The 50). The menu is split into school subjects, a good thing to read together."
+      - title: Two rooms, two moods
+        text: "Downstairs is the tight L-shaped bar by the window. Upstairs, **Bar Eg.** has booths, small private rooms and egg-shaped lamps (gooood), better for two people talking."
+  - type: prose
+    title: How to do it as a date
+    dropcap: true
+    text: |-
+      Make it the second half of an evening. Eat first around the Southern Song Imperial Street, which meets Zhongshan Middle Road (The Paper), or at Hefang Street, then walk north up the road (about 2 km) or take a short taxi to Chimney for about **21:00 (UTC+8)**.
+
+      Sit upstairs in a booth if you booked; if you walk in, take two stools at the counter and let the bartender explain the menu, which also breaks the ice. Order two different drinks and swap halfway: one local-ingredient drink like the Winter Melon Highball and one house favourite like the Fried Green Tomato.
+
+      It suits a wet December night: the walk is short and everything is indoors. On a dry night, end with a taxi to the lake. Locals do come here: it is a neighbourhood bar on a street that has drawn Hangzhou's young crowd for years, not a hotel lounge.
+  - type: gallery
+    images:
+      - { file: upstairs-booths, caption: "Booths upstairs in Bar Eg." }
+      - { file: bar-eg, caption: "Bar Eg., the bar-within-a-bar upstairs" }
+      - { file: facade, focus: bottom, caption: "The street door on Zhongshan Middle Road, with egg-shaped holes in the wooden door" }
+  - type: book_ahead
+    steps:
+      - { days_before: 1, text: "Have your date call **159 6885 5939** (or **173 6706 1849**) and ask for a booth in **Bar Eg.** upstairs for two." }
+      - { days_before: 0, text: "Arrive by 21:00 (UTC+8). Without a booking, a weeknight walk-in is the safe bet." }
+  - type: cost_breakdown
+    items:
+      - { label: "An evening's drinks, one person", local: 133, brl: 111.15, estimate: true, note: "Top of US$10–20 a head (En Primeur)" }
+      - { label: "The same for two", local: 266, brl: 222.3, optional: true, estimate: true }
+      - { label: "Cheapest: one drink each, for two", local: 140, brl: 117, optional: true, estimate: true, note: "Rough; no price list is published" }
+      - { label: "Taxi to the lake after", local: 15, brl: 12.54, optional: true, estimate: true, note: "A short ride; rough figure" }
+  - type: menu
+    title: Drinks to order
+    items:
+      - { name: "Winter Melon Highball", name_local: "冬瓜 Highball", note: "Local-ingredient signature named by The 50 Best", tag: signature }
+      - { name: "Fried Green Tomato", note: "House drink inspired by the film (Mother Tongue, En Primeur)", tag: signature }
+      - { name: "An evening, per person", note: "US$10–20 (≈¥67–133), En Primeur, Nov 2026", tag: drink }
+    note: "No price list is published; a 2025 Zhihu post (seen only as a search snippet) put the average drink near ¥95. A Trip.com reviewer says the list is named after disciplines; the menu changes, so ask the bartender."
+  - type: map
+    note: "**524 Zhongshan Middle Road**, a black, low-key storefront (The Paper). The pin is approximate: check the number on the door."
+  - type: tips
+    variant: insider
+    items:
+      - "Ask for **Bar Eg.** upstairs when you book: the booths and private rooms are there."
+      - "Ask the bartender to pick: the owner writes the menu to tell a story (Mother Tongue), and it changes."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "The storefront is black and quiet; people walk past. Look for 524 and the egg-shaped door windows."
+      - "Booking is by phone only, in Chinese: without your date, walk in on a weeknight."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: "Cool and damp; rain about one day in three"
+    note: "Fully indoors and a short walk from dinner. Good on a rainy night."
+    wear: "A coat and a scarf for the walk"
+  - type: pairs_well
+    items:
+      - { id: hefang-street-imperial-street-night-snacks, note: "Street-food dinner first, then walk north" }
+      - { id: jz-club-hangzhou, note: "Live jazz by the lake earlier in the evening" }
+      - { id: west-lake-broken-bridge-bai-causeway-walk, note: "The lake walk before dinner" }

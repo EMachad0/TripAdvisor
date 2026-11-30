@@ -1,0 +1,144 @@
+id: grand-canal-xiaohe-street-night
+name: "Grand Canal by Night: Gongchen to Xiaohe"
+short_name: "Grand Canal at night"
+name_local: "京杭大运河 · 拱宸桥 · 小河直街"
+name_romanized: "Gǒngchén Qiáo · Xiǎohé Zhíjiē"
+country: china
+city: hangzhou
+area: "Gongshu · Grand Canal"
+category: culture
+fame: hidden
+tags: [date, free, canal, night-walk, historic-street, boat, lanterns]
+kind: Do
+why: "Ride the ¥3 water bus up the Grand Canal at sunset, cross a 1631 stone bridge, then walk the lantern-lit canal lanes to Xiaohe Street."
+cost:
+  local: 3
+  currency: CNY
+  brl: 2.51
+  note: "Water bus, any distance; ¥6 for two. The streets, bridge and bookshops are free"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "3 h, boat at dusk to late drink"
+best_time: "At Wulinmen pier by 15:00 (UTC+8); lanterns lit ~18:30"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Streets open all the time. Water bus about 07:00–18:00 (UTC+8), ~16 boats a day at uneven intervals"
+  winter: "No winter closure found for the streets. The water bus's last boat is around 18:00 (UTC+8) and the timetable is irregular, so check the board at the pier. The canal night cruise is listed as year-round, 18:00–20:30, with no separate winter schedule."
+
+location:
+  address: "Gongchen Bridge, Qiaoxi Historic Block, Gongshu District, Hangzhou"
+  address_local: "杭州市拱墅区 拱宸桥（桥西历史街区）"
+  lat: 30.32047
+  lng: 120.13472
+  nearest_transit: "East Gongchen Bridge (Line 5); water bus pier at the bridge"
+
+sources:
+  - url: https://chinafortravelers.com/guides/getting-around-hangzhou/
+    title: "Getting Around Hangzhou 2026 (China for Travelers, updated 26 Nov 2026): water bus Wulinmen–Gongchen Bridge ¥3, ~16 boats, last ~18:00"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2026-10/09/content_9330471.htm
+    title: "杭州水上巴士 (Hangzhou.com.cn, 9 Oct 2026): weekday queues ~45 min, holidays ≤60, 水上巴士 mini-program with live waits, ¥3"
+    checked: 2026-11-30
+  - url: https://chinafortravelers.com/cities/hangzhou/
+    title: "Hangzhou 2026, a foreigner's guide (China for Travelers): Grand Canal & Gongchen Bridge under 'Skip if tight'"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Gongchen_Bridge
+    title: "Gongchen Bridge (Wikipedia): built 1631, rebuilt 1885, 92.1 m, pedestrians and bikes, coordinates"
+    checked: 2026-11-30
+  - url: https://tidenews.com.cn/short_news.html?id=chihuo_10113039
+    title: "两街一桥 night route (Tide News, Jan 2022): Xiaohe St to Gongchen Bridge, ~30 min walk, lanterns, bridge as the canal's end in Hangzhou"
+    checked: 2026-11-30
+  - url: https://heidihihi.com/xiaohe-street-hangzhou/
+    title: "杭州小河直街全攻略 (雙妡媽咪, Apr 2025): lights ~18:30, quieter after 21:00, 寒煙咖啡 folk music, taxis, Line 10 Beidaqiao"
+    checked: 2026-11-30
+  - url: https://travelnews.qunar.com/ugc/hangzhou-xiaohe-street-night-9751
+    title: "杭州小河直街值得晚上去吗？(Qunar, Aug 2026): lanterns fully lit ~18:30, 17:00–21:00 best window"
+    checked: 2026-11-30
+  - url: https://www.dahepiao.com/lvyounews1/20250826527523.html
+    title: "2025杭州运河夜游票价 (大河票务网, 26 Aug 2025): canal night cruise from Wulinmen, adult from ¥118, ~60 min, 18:00–20:30"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/East_Gongchen_Bridge_station
+    title: "East Gongchen Bridge station (Wikipedia): Hangzhou Metro Line 5"
+    checked: 2026-11-30
+  - url: https://sunrise-sunset.org/china/hangzhou/2026/12
+    title: "Hangzhou sunrise and sunset, December 2026 (sunrise-sunset.org)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou (Wikipedia): climate table, December normals"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Water bus fare, last boat and payment from a guide updated 26 Nov 2026 (no official 2026 timetable found; older pages give 18:00–18:36 last boats). Night-cruise price from a 2025 ticket site; other sites say ¥90–138. Café names are from a 2025 blog; check they are still open. The Tide News route is from 2022."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: xiaohe-night
+    caption: "Xiaohe Straight Street after dark: lit shopfronts along the canal and a stone bridge"
+    hook: "A commuter boat, a Ming-era bridge at dusk, and a canal lane of lanterns that fills with strollers after dark."
+  - type: quick_facts
+    time_needed: "About 3 h"
+    best_time: "Pier 15:00, bridge by sunset (UTC+8)"
+    extra:
+      - { label: For two, value: "¥6 by water bus", detail: "Streets free; a drink or dinner on top" }
+      - { label: Locals or tourists, value: "Off the first-visit route", detail: "A foreigners' guide files it under 'skip if tight'" }
+      - { label: Good in rain, value: "Partly", detail: "Cafés and bookshops to duck into" }
+  - type: highlights
+    items:
+      - title: The ¥3 boat at sunset
+        text: "Line 1 of the water bus runs up the canal from **Wulinmen to Gongchen Bridge** for **¥3**, any distance. It is a commuter boat, not a tour, and the last one goes around 18:00 (UTC+8)."
+      - title: A 1631 bridge at dusk
+        text: "**Gongchen Bridge** was built in 1631 and rebuilt in 1885: 92 m of stone arches over the canal, for walkers and bikes only. Tide News calls it the end point of the Grand Canal in Hangzhou (\"京杭大运河到杭州的终点\")."
+      - title: Lanterns and old bookshops
+        text: "Across the bridge, the **Qiaoxi** block hangs out red lanterns at night. It has small bookshops, including a **Xiaofeng Bookstore** where you can write and mail a postcard."
+      - title: Xiaohe Street after dark
+        text: "A half-hour walk along the canal brings you to **Xiaohe Straight Street**: white walls, black tiles, quiet lanes. Its lights come on around 18:30, and after 21:00 it is calmest."
+  - type: prose
+    title: How to do it as a date
+    dropcap: true
+    text: |-
+      Sunset on 7–13 Dec 2026 is about **17:00 (UTC+8)** (sunrise-sunset.org). Be at **Wulinmen pier** by about **15:00**: the timetable is irregular, the last boat leaves around 18:00, and in Oct 2026 local press measured weekday queues of about 45 minutes. Your date can check sailings and the queue in the **水上巴士** mini-program. Then sit by the window as the city slides past (no published ride time). Get off at Gongchen Bridge and climb the bridge as the light goes.
+
+      Walk west into the **Qiaoxi** lanes as the lanterns come on, write a postcard together at the Xiaofeng bookshop, then follow the canal south for about half an hour to **Xiaohe Street**, fully lit by 18:30. Eat at one of the Hangzhou-style places on the street, then end with a drink at a canal-side café; a 2025 blog says 寒烟咖啡 has folk music in the evening. After 21:00 the crowds thin out.
+
+      It is off the usual first-visit route (China for Travelers files it under "skip if tight"), so even if your date knows West Lake by heart, this is a different Hangzhou. It is also cheap: ¥6 for two to get there. Go home by metro (Line 10 Beidaqiao near Xiaohe Street, or Line 5 East Gongchen Bridge), or take a taxi from the end of the street, not the busy middle.
+  - type: gallery
+    images:
+      - { file: gongchen-dusk, caption: "Gongchen Bridge as the evening comes in, boats below" }
+      - { file: gongchen-sunset, caption: "The bridge in silhouette at sunset" }
+      - { file: xiaohe-lanterns, caption: "Lanterns over Xiaohe Straight Street, February 2025", focus: center }
+  - type: quote
+    variant: vibe
+    text: "Lanterns on black water, two people on an old stone bridge, and nobody in a hurry."
+  - type: cost_breakdown
+    items:
+      - { label: "Water bus, Wulinmen to Gongchen Bridge", local: 3, brl: 2.51, note: "Pay on board with Alipay or a transit card" }
+      - { label: "Water bus for two", local: 6, brl: 5.01, optional: true }
+      - { label: "Canal night cruise, one adult", local: 118, brl: 98.61, optional: true, estimate: true, note: "From Wulinmen pier, ~60 min; 2025 price" }
+  - type: map
+    note: "The pin is **Gongchen Bridge**, where the water bus stops. Xiaohe Street is about half an hour south on foot along the canal. The boat leaves from **Wulinmen pier**, 208 Huancheng North Road."
+  - type: tips
+    variant: insider
+    items:
+      - "Weekday queues at the main piers were about 45 min in Oct 2026 (60 min on holidays); the 水上巴士 mini-program shows timetables and how many people are waiting."
+      - "Want to be on the water after dark instead? The canal night cruise leaves Wulinmen between 18:00 and 20:30 (UTC+8), about an hour, passing Xiaohe Street."
+      - "Taxis are hard to get on Xiaohe Street around 18:00 and at the busy entrance (2025 blog): walk to the far end of the street before calling one."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Miss the ~18:00 (UTC+8) last boat and you go by metro or taxi: with the queue, be at the pier by 15:00."
+      - "Weekends are crowded; a weekday evening or after 21:00 is much calmer."
+      - "The stone lanes are uneven and slippery when wet: flat shoes."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: "Cool and damp; rain about one day in three"
+    note: "Mostly outdoors by the water, which feels colder after dark. Cafés and bookshops break up the walk."
+    wear: "Warm coat, scarf, waterproof flat shoes, an umbrella"
+  - type: pairs_well
+    items:
+      - { id: qianjiang-new-town-light-show, note: "The modern night out: LED skyline on the river" }
+      - { id: chimney-hangzhou, note: "A cocktail in the old town after, a taxi south" }
+      - { id: jz-club-hangzhou, note: "Live jazz by West Lake to end the night" }

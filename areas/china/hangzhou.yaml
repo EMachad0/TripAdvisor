@@ -1,0 +1,121 @@
+id: hangzhou
+country: china
+name: "Hangzhou"
+name_local: 杭州
+region: Zhejiang · 1 h from Shanghai
+scope: city
+cities: [hangzhou]
+why: "Not on the route: an optional date from Shanghai, a day trip or one night. Under an hour by train for ¥56–87, then a free lake walk, a boat at sunset and a long dinner for two."
+best_for: [views, food, nature, culture]
+highlights: ["Bai Causeway at dusk", "Hand-rowed boat on West Lake", "Leifeng Pagoda sunset", "Longjing tea village", "Qianjiang light show", "Hefang Street snacks"]
+days_suggested: { min: 1, max: 2 }
+cost_level: medium
+fame: popular
+lat: 30.2592
+lng: 120.1530
+getting_there: "Hongqiao → Hangzhou East: ~110 trains/day, 45–87 min (most G under 1h10), 2nd class ¥56–87. Last back G7526 22:51 → 23:36. Trip.com or 12306, by passport."
+getting_around: "Metro Line 1 runs Hangzhou East → Longxiangqiao (lakeside Hubin) in 6 stops. Most of West Lake's shore has been free to walk since 2002; it is about 15 km around."
+winter_note: "Early–mid December: about 4–11 °C, damp, around 10 rainy days a month, sunset ≈17:00 (UTC+8). The lake is open and free all winter. Leifeng Pagoda keeps winter hours to 17:30; boats run 07:00–18:00 but may be suspended in bad weather. The 19:30 West Lake fountain and the Qianjiang light show run daily until 14 Apr 2027."
+image: leifeng-dusk
+sources:
+  - url: https://trains.ctrip.com/trainbooking/shanghai-hangzhou/
+    title: "Shanghai–Hangzhou trains — Ctrip (timetable for 2026-12-02): 112 Hongqiao→Hangzhou East/Hangzhou trains, 45 min–1h08, 2nd class ¥56–87"
+    checked: 2026-11-30
+  - url: https://trains.ctrip.com/trainbooking/hangzhou-shanghai/
+    title: "Hangzhou–Shanghai trains — Ctrip (2026-12-02): 108 Hangzhou East→Hongqiao, last G7526 22:51 → 23:36, ¥48–87"
+    checked: 2026-11-30
+  - url: https://www.trip.com/trains/china/route/shanghai-to-hangzhou/
+    title: "Shanghai to Hangzhou trains — Trip.com (345 daily trains from all Shanghai stations, sales open 15 days ahead, foreigners book by passport)"
+    checked: 2026-11-30
+  - url: https://www.enghunan.gov.cn/hneng/Services/QuickLinks/QA/202606/t20260608_33679940.html
+    title: "Q&A for foreign visitors — Hunan provincial government (2026-06): buying train tickets on the 12306 English site/app with a passport"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Line_1_(Hangzhou_Metro)
+    title: "Line 1 (Hangzhou Metro) — Wikipedia (Hangzhou East to Longxiangqiao, 7 stations; Chengzhan for Hangzhou station)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou — Wikipedia (December normals 1991–2020: 11.3 °C high, 4.3 °C low, 9.7 rain days, 113 h sunshine)"
+    checked: 2026-11-30
+  - url: https://en.wikivoyage.org/wiki/Hangzhou
+    title: "Hangzhou — Wikivoyage (West Lake free and open 24 h; metro easiest; Hubin parks; Hefang Street at the foot of Wushan)"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2026-10/11/content_9333325.htm
+    title: "Autumn–winter fountain and light-show schedule — Hangzhou News (2026-10-11): fountain 19:30 daily; Qianjiang show 19:30, Fri–Sat also 18:30"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2026-02/14/content_9178447_0.htm
+    title: "West Lake boat guide — Hangzhou News (2026-02-14): hand-rowed boats ¥150/h, 07:00–18:00; island ferry ¥70"
+    checked: 2026-11-30
+  - url: https://www.travelchinaguide.com/attraction/zhejiang/hangzhou/leifeng-pagoda.htm
+    title: "Leifeng Pagoda — TravelChinaGuide (updated 2026-07-24): ¥40, Nov–Mar 15 open 08:00–17:30"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2016-04/26/content_6148350_0.htm
+    title: "West Lake music fountain reopens — Hangzhou News (2016-04-26): the fountain plays off Hubin No. 3 Park"
+    checked: 2026-11-30
+  - url: https://sunrise-sunset.org/search?location=Hangzhou%2C+China
+    title: "Sunrise and sunset times, Hangzhou — sunrise-sunset.org (Dec 6–13, 2026: sunrise ≈06:45, sunset 16:59–17:00, UTC+8)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/West_Lake
+    title: "West Lake — Wikipedia (shore length 15 km; most lakeside areas free since 2002; Lingyin and a few sites still charge)"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Train counts and fares are Ctrip’s timetable for 2 Dec 2026, read with ./atr render (the Trip.com route page too; it blocks link checks); Ctrip shows a lowest fare per train, and December fares can move. Sunset from ./atr sun. Neighbourhood advice is my judgement from the map and the sources, not a single guide. Not on the trip route: nothing in the plan changes."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    hook: "A lake city an hour from Shanghai: willow causeways, pagodas on the hills, and a five o’clock sunset made for a date."
+    caption: Leifeng Pagoda on its hill across West Lake at dusk
+    image: leifeng-dusk
+    focus: "77% 60%"
+  - type: highlights
+    title: Why go, for a date
+    items:
+      - title: The lake is free
+        text: "Most of West Lake's shore has been free since the park walls came down in 2002. The **Bai Causeway** from Broken Bridge to Gushan is a one-hour walk with a love story attached (the White Snake)."
+      - title: Sunset on the water
+        text: "A **hand-rowed boat** is ¥150 per boat per hour, not per person. Board at 16:00, and the hour ends with the ≈17:00 sunset on the water."
+      - title: The pagoda at dusk
+        text: "**Leifeng Pagoda** closes at 17:30 in winter, so a December sunset fits inside opening hours: ¥40 each, lift to the top."
+      - title: Evenings after dark
+        text: "The **West Lake fountain** plays at 19:30 every evening until April, and the **Qianjiang light show** on the river skyline runs at 19:30 (Fri–Sat also 18:30)."
+  - type: prose
+    title: What it is, honestly
+    dropcap: true
+    text: |-
+      Hangzhou is **not on the route**. It is an option for one of the Shanghai days (Dec 6–13): a day trip, or one night if the date goes well. Trains from **Shanghai Hongqiao** to **Hangzhou East** leave every few minutes from 05:52 to about 21:20, take 45–87 minutes (most G trains under 1 h 10; the cheapest ¥56 seats are on slower D trains) and cost **¥56–87** (R$47–73) in second class; the last train back leaves Hangzhou East at **22:51** and reaches Hongqiao at 23:36 (Ctrip timetable for 2 Dec 2026). A round trip is roughly **¥104–174** (R$87–145) per person, ¥208–348 for two.
+
+      **Buying the ticket as a foreigner:** Trip.com sells to any passport in English with a foreign card; tickets open 15 days ahead. The official **12306** app and site have an English mode that registers foreign passports. Either way, your passport is your ticket at the gate. From Hangzhou East, Metro Line 1 reaches **Longxiangqiao** on the lake in six stops.
+
+      **Where to base, for a date:** stay by the lake, not near the station. **Hubin** (east shore, Longxiangqiao) is the practical pick: metro, shops, the 19:30 fountain at No. 3 Park and a short walk to Broken Bridge. **Nanshan Road** and the Leifeng end of the south shore are quieter and prettier at night, with the pagoda lit up, but you rely on taxis. Hotels around Hangzhou East are convenient and soulless.
+
+      **A December day there** is grey-gold and damp, around 4–11 °C, light by 06:45 and dark soon after 17:00. Rain is frequent but light, and the lake in mist is arguably the most beautiful version of it.
+  - type: prose
+    title: One evening, or one full day, for two
+    text: |-
+      **One evening (train out after lunch):** arrive Hangzhou East around 15:00, metro to Longxiangqiao. **16:00** hand-rowed boat from a Hubin or Broken Bridge pier; the hour ends with the **≈17:00** sunset on the water. Walk the **Bai Causeway** to Gushan as the lamps come on. **19:30** fountain off Hubin No. 3 Park, then dinner and a bar, and the 22:51 train back (or stay).
+
+      **One full day:** morning in the tea hills (**Longjing village** or the **Nine Creeks** path) with a pot of Dragon Well tea; lunch in town; afternoon at **Lingyin Temple** or the **Xiangshan art campus**; **Leifeng Pagoda by 16:00** for the sunset from the top, or the free view from Changqiao Park; dinner, then the **Qianjiang light show** or a jazz set; a lakeside room for the night.
+  - type: gallery
+    images:
+      - { file: west-lake-city, caption: "West Lake, the Bai Causeway and the city from the hills to the north" }
+      - { file: qianjiang-skyline, caption: "Qianjiang New Town on the Qiantang River, where the evening light show plays" }
+      - { file: longjing-tea, caption: "Tea terraces at Longjing, in the hills west of the lake" }
+  - type: quote
+    variant: vibe
+    text: "Mist on the lake, a boatman's oar, and the last train at 22:51 that you may or may not take."
+  - type: tips
+    variant: insider
+    items:
+      - "Book the train on **Trip.com** with your passport; sales open 15 days ahead. With about 110 trains a day each way there is plenty of choice."
+      - "Use Hangzhou East, not Hangzhou station (城站): most Hongqiao trains go there, and it is on Metro Line 1 to the lake."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Don't plan the boat or Leifeng for after 17:00: boats stop taking orders at 17:10 and Leifeng stops selling tickets around 17:00."
+      - "The last train back to Hongqiao is **22:51**. Check it again on the day: timetables change."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Cool, damp and often grey; about 10 rainy days in December
+    note: "Mostly outdoor plans, all short and walkable, with warm places in between. Light rain suits the lake; bad weather can suspend the boats, and strong wind or heavy rain the light show."
+    wear: Warm coat, scarf, waterproof shoes, one umbrella for two

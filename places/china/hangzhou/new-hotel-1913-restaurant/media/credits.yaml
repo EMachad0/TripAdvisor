@@ -1,0 +1,45 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: hotel-west-building
+  title: File:Hangzhou The New Hotel 20 2014-03.jpg
+  author: 猫猫的日记本
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  source_url: https://commons.wikimedia.org/wiki/File:Hangzhou_The_New_Hotel_20_2014-03.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/d/d4/Hangzhou_The_New_Hotel_20_2014-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: ​杭州新新饭店，西楼南面。
+  width: 4320
+  height: 3240
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
+- file: dining-room-windows
+  title: 0100m120008729gro0C08.jpg
+  author: Trip.com / Ctrip diner photo
+  license: All rights reserved (personal use)
+  source_url: https://gs.ctrip.com/html5/you/foods/fooddetail/14/5546454.html
+  original_url: https://dimg04.c-ctrip.com/images/0100m120008729gro0C08.jpg
+  width: 1920
+  height: 1440
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: web
+- file: braised-duck
+  title: 100a1b000001a7cmb0C6E.jpg
+  author: Trip.com / Ctrip diner photo
+  license: All rights reserved (personal use)
+  source_url: https://gs.ctrip.com/html5/you/foods/fooddetail/14/5546454.html
+  original_url: https://dimg04.c-ctrip.com/images/100a1b000001a7cmb0C6E.jpg
+  width: 1920
+  height: 1438
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: web

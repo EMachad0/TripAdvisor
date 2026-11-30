@@ -1,0 +1,140 @@
+id: qianjiang-new-town-light-show
+name: "Qianjiang New Town Light Show"
+short_name: "Qianjiang light show"
+name_local: "钱江新城灯光秀 · 城市阳台"
+name_romanized: "Qiánjiāng Xīnchéng Dēngguāngxiù"
+country: china
+city: hangzhou
+area: "Qianjiang New Town"
+category: views
+fame: popular
+tags: [date, free, skyline, light-show, night, architecture, fountain]
+kind: See
+why: "Free: a riverfront of towers becomes one animated screen at 19:30 (UTC+8), with an 18:30 show too on Fri and Sat, and a fountain nightly."
+cost:
+  local: 0
+  currency: CNY
+  brl: 0
+  note: "Free for both of you; only the metro there (a few yuan each)"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "1.5 h, dusk to the last show"
+best_time: "Fri or Sat: fountain 18:15, show 18:30 (UTC+8)"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Nov 2026 – Feb 2027: show daily 19:30 (UTC+8), plus 18:30 on Fri and Sat; fountain 19:15 nightly"
+  winter: "The winter-themed show is on from Nov 2026 to Feb 2027: Sun–Thu 19:30, Fri–Sat 18:30 and 19:30 (UTC+8) (Bendibao, 5 Nov 2026). Fountain times are from the 2025–26 winter mode (19:15 nightly, plus 18:15 Fri/Sat). Shows can be cancelled for extreme weather or official events."
+
+location:
+  address: "City Balcony (Chengshi Yangtai), Zhijiang Road, Qianjiang New Town, Shangcheng, Hangzhou"
+  address_local: "杭州市上城区之江路 钱江新城城市阳台"
+  lat: 30.2442
+  lng: 120.2125
+  nearest_transit: "Civic Center (Lines 4/7), exits K, L or N2"
+
+sources:
+  - url: https://m.hz.bendibao.com/xiuxian/173674.shtm
+    title: "钱江新城冬主题灯光秀 (Hangzhou Bendibao, 5 Nov 2026): Nov 2026 – Feb 2027, Sun–Thu 19:30, Fri–Sat 18:30 and 19:30, three chapters"
+    checked: 2026-11-30
+  - url: https://m.hz.bendibao.com/xiuxian/166868.shtm
+    title: "2025杭州灯光秀冬令模式时间安排 (Hangzhou Bendibao, 10 Oct 2025): winter 9 Oct 2025–14 Apr 2026; show 19:30 (+18:30 Fri/Sat); fountain 19:15 (+18:15)"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2025-12/07/content_9138900.htm
+    title: "钱江新城灯光秀，上新'冬'主题！亮灯时间收好 (Hangzhou.com.cn, 7 Dec 2025): winter theme from 6 Dec, Sun–Thu 19:30, Fri–Sat 18:30 and 19:30"
+    checked: 2026-11-30
+  - url: https://m.hz.bendibao.com/mip/ly144546.shtm
+    title: "杭州钱江新城灯光秀观赏攻略 (Hangzhou Bendibao, Dec 2023): main balcony, south bank, Civic Center exits, wind, weather cancellations"
+    checked: 2026-11-30
+  - url: https://post.smzdm.com/p/a7g5vdzd/
+    title: "杭州2025–2026冬令时夜游音乐喷泉灯光秀全攻略 (SMZDM): fountain-then-show route, quieter Sun–Thu, windproof layers"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Qianjiang_New_City
+    title: "Qianjiang New City (Wikipedia): golden-egg InterContinental, moon-shaped Grand Theater, City Balcony, Raffles City"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Raffles_City_Hangzhou
+    title: "Raffles City Hangzhou (Wikipedia): two 256 m towers by UNStudio, completed 2017, mall and hotel"
+    checked: 2026-11-30
+  - url: https://chinafortravelers.com/guides/getting-around-hangzhou/
+    title: "Getting Around Hangzhou 2026 (China for Travelers, updated 26 Nov 2026): Alipay with a foreign card at metro gates"
+    checked: 2026-11-30
+  - url: https://sunrise-sunset.org/china/hangzhou/2026/12
+    title: "Hangzhou sunrise and sunset, December 2026 (sunrise-sunset.org)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou (Wikipedia): climate table, December normals"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Show times for Nov 2026 – Feb 2027 from Bendibao (5 Nov 2026), the same pattern as winter 2025–26 and Dec 2023. Fountain times are the 2025–26 ones; no 2026–27 fountain notice found. Show length is not published. Metro exits are from a 2023 guide."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: skyline-blue
+    caption: "The Qianjiang skyline in blue, mid-show"
+    hook: "The towers along the Qiantang river play one synchronised film, and the best seat is a free riverside terrace."
+  - type: quick_facts
+    time_needed: "About 1.5 h"
+    best_time: "Fri 11 / Sat 12 Dec, from 17:00 (UTC+8)"
+    extra:
+      - { label: Shows, value: "19:30 daily", detail: "Plus 18:30 Fri/Sat (UTC+8); Nov 2026 – Feb 2027" }
+      - { label: For two, value: "Free", detail: "No ticket, no booking; metro fare only" }
+      - { label: Crowds, value: "Busiest Fri–Sat", detail: "Sun–Thu about 60% fewer people (SMZDM guide)" }
+  - type: highlights
+    items:
+      - title: A skyline that tells a story
+        text: "The winter programme on from Nov 2026 to Feb 2027 has three chapters: a boat through **West Lake, the Grand Canal and the Fuchun River**, Song-dynasty winter life, and plum blossoms at Lingfeng."
+      - title: The sun, the moon and the golden egg
+        text: "Facing the river: the **golden egg** of the InterContinental hotel and the **moon-shaped Grand Theatre**, with Raffles City's two twisting **256 m** towers by UNStudio behind."
+      - title: A fountain first on weekends
+        text: "The City Balcony fountain in front of the Grand Theatre plays at **19:15**, plus **18:15** on Fri and Sat (UTC+8, 2025–26), so a weekend gives you fountain then show."
+      - title: Free, and no app needed
+        text: "No ticket, no real-name booking, nothing for a foreigner to set up. Tap into the metro with Alipay on a foreign card and walk out to the river."
+  - type: prose
+    title: How to do it as a date
+    dropcap: true
+    text: |-
+      Come early. Sunset on 7–13 Dec 2026 is about **17:00 (UTC+8)** (sunrise-sunset.org) and dusk ends 17:25: stand on the City Balcony as the towers go from grey to lit, which they do from 18:00 in winter mode (2025–26 lighting schedule). Eat in between, then be back on the terrace at **18:15** on a Friday or Saturday for the fountain and the **18:30** show; on other nights the only show is **19:30**.
+
+      Stand on the **main balcony** for the close-up view. The guides say it is crowded and windy, so arrive a few minutes early, hold a spot at the rail and bring a hot drink. If you want the whole skyline in one frame, the south bank (Olympic Expo City, Century City) is the panoramic side.
+
+      Honestly, this is a set piece, not a local hangout: your date has probably seen it. It still works as a date because it is short, free and spectacular. Go on a weeknight if you would rather skip the weekend crowd, or turn it into the start of a longer night with jazz by the lake or a cocktail in the old town.
+  - type: gallery
+    images:
+      - { file: golden-ball, caption: "The golden egg of the InterContinental against the lit towers" }
+      - { file: crowd-balcony, caption: "Watching from the riverside terrace as the towers animate" }
+      - { file: raffles-city, caption: "Raffles City's twin towers by UNStudio, completed 2017", focus: center }
+  - type: quote
+    variant: vibe
+    text: "Cold wind off the river, a whole city lit up, and somebody to stand close to."
+  - type: cost_breakdown
+    items:
+      - { label: "Light show and fountain", local: 0, brl: 0 }
+      - { label: "Metro there and back, one person", local: 8, brl: 6.69, optional: true, estimate: true, note: "A rough fare from the West Lake area" }
+      - { label: "Hot drink each, for two", local: 50, brl: 41.79, optional: true, estimate: true, note: "A café in the area; rough figure" }
+  - type: map
+    note: "Metro **Civic Center** (Lines 4/7), exit K, L or N2, then walk to the river. The fountain is on the square between the InterContinental and the Grand Theatre."
+  - type: tips
+    variant: insider
+    items:
+      - "On Fri and Sat, watch the 18:15 fountain and the 18:30 show, then have dinner while the crowd waits for 19:30."
+      - "Check '杭州发布' or Bendibao on the day: shows can be paused for official events or bad weather."
+      - "Use the toilet before you go: the guides say there are few near the terrace."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "The riverfront is windy at night and feels colder than the 4–11 °C forecast: gloves and a scarf."
+      - "Weekend shows are the busiest; the SMZDM guide estimates Sun–Thu crowds at about 60% fewer."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: "Cool and damp; rain about one day in three"
+    note: "Outdoors on an exposed river terrace. Extreme weather can cancel it; check on the day."
+    wear: "Windproof coat, scarf, gloves"
+  - type: pairs_well
+    items:
+      - { id: jz-club-hangzhou, note: "Taxi to the lake for a 20:00 jazz set after the 18:30 show" }
+      - { id: chimney-hangzhou, note: "A cocktail in the old town afterwards" }
+      - { id: grand-canal-xiaohe-street-night, note: "The other night walk: lanterns instead of LEDs" }

@@ -1,0 +1,139 @@
+id: west-lake-hand-rowed-boat
+name: "Hand-rowed boat on West Lake"
+short_name: West Lake rowing boat
+name_local: 西湖手划船
+name_romanized: Xīhú shǒuhuáchuán
+country: china
+city: hangzhou
+area: West Lake · Hubin piers
+category: odd-local
+fame: popular
+tags: [date, boat, west-lake, sunset]
+kind: Do
+why: "A boatman rows the two of you across West Lake under a little canopy for an hour: ¥150 a boat, not per person, and boarding at 16:00 ends in the sunset."
+
+cost:
+  local: 75
+  currency: CNY
+  brl: 62.68
+  note: "Your half of ¥150 per boat per hour. For two: ¥150 (R$125); ¥190 (R$159) if you also land on the island."
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 1–1.5 h
+best_time: "Board ≈16:00 for sunset 17:00 (UTC+8)"
+
+book_ahead:
+  required: false
+  notes: "No source lists online booking; hire and pay at the pier. Last orders 17:10 in the Feb 2026 notice. Boats stop in bad weather on the West Lake Water Area office's orders."
+
+hours:
+  summary: "Hand-rowed boats 07:00–18:00, no new orders after 17:10 (Feb 2026 notice). Island-boat tickets on sale 08:00–16:00."
+  winter: "The Feb 2026 Spring Festival notice gives 07:00–18:00 with last orders at 17:10; no separate December timetable is published. December sunset is 16:59–17:00 (UTC+8), so a 16:00 boarding ends in the last light. Wind, heavy rain or fog can suspend all boats; check at the pier."
+
+location:
+  address: "Hand-rowed boat pier on the Hubin Road lakeshore, about 900 m north of Longxiangqiao station, Hangzhou (also at Broken Bridge and Hubin No. 2 / No. 5 Park)"
+  address_local: 杭州西湖 湖滨路沿湖 手划船码头（龙翔桥站以北约900米）
+  lat: 30.26104
+  lng: 120.15164
+  nearest_transit: "Longxiangqiao (Line 1), then 900 m north on the shore; Fengqi Road as close"
+
+sources:
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2026-02/14/content_9178447_0.htm
+    title: "West Lake boat guide — Hangzhou News (2026-02-14): hand-rowed ¥150/h per boat, 07:00–18:00, last order 17:10, piers, island ticket extra"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2025-03/26/content_8960700.htm
+    title: "West Lake boat prices — Hangzhou News (2025-03-26): hand-rowed ¥150/h, ¥75 per extra half hour, 6 seats; self-row ¥30/h"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2025-01/27/content_8850502.htm
+    title: "West Lake boats at New Year — Hangzhou News (2025-01-27): island boat ¥55 / ¥70 incl. ¥20 island ticket, ring route ¥6–8 a stop"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/West_Lake
+    title: "West Lake — Wikipedia (Three Pools Mirroring the Moon by Lesser Yingzhou islet; Ten Scenes; free shoreline)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou — Wikipedia (December normals 1991–2020: 11.3 °C high, 4.3 °C low, 9.7 rain days)"
+    checked: 2026-11-30
+  - url: https://en.wikivoyage.org/wiki/Hangzhou
+    title: "Hangzhou — Wikivoyage (Hubin parks: sit, and hire a boat; Longxiangqiao metro for the east shore)"
+    checked: 2026-11-30
+  - url: https://sunrise-sunset.org/search?location=Hangzhou%2C+China
+    title: "Sunrise and sunset times, Hangzhou — sunrise-sunset.org (Dec 6–13, 2026: sunset 16:59–17:00, civil dusk 17:25, UTC+8; matches ./atr sun)"
+    checked: 2026-11-30
+  - url: https://www.openstreetmap.org/?mlat=30.26104&mlon=120.15164#map=17/30.26104/120.15164
+    title: "手划船码头 (hand-rowed boat pier) on Hubin Road — OpenStreetMap"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Prices and piers from the city news site's official boat guides (Jan 2025, Mar 2025, Feb 2026), all agreeing on ¥150/h. No December 2026 timetable published: hours are the Feb 2026 ones. Payment at the booth (Alipay/WeChat with a foreign card, or cash) is not stated in any source; bring both. A 2026 English guide quotes ¥180/h, unconfirmed."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: boat-leifeng
+    focus: "35% 50%"
+    hook: "One oar, one boatman, two of you under the canopy, and Leifeng Pagoda drifting past."
+    caption: A hand-rowed boat on West Lake with Leifeng Pagoda behind
+  - type: quick_facts
+    time_needed: 1 h (minimum hire)
+    best_time: "Board 16:00, sunset ≈17:00 (UTC+8)"
+    extra:
+      - { label: For two, value: "¥150 · R$125", detail: Per boat for 1 hour; up to 6 people per boat }
+      - { label: Locals or tourists?, value: Mostly visitors, detail: "My judgement: a guest outing more than a local habit" }
+      - { label: Good in rain, value: Light rain yes, detail: "Canopy overhead; boats stop in storms" }
+  - type: highlights
+    items:
+      - title: The price is per boat
+        text: "**¥150 per boat per hour**, then **¥75 per extra half hour**, whether you are two or six (official 2025–2026 guides). For two, that is ¥75 each for an hour on the water with someone else doing the work."
+      - title: The quietest hour of the day
+        text: "Sitting face to face in a small wooden boat, away from the shore crowds, is the closest West Lake gets to privacy. The boatman rows; you talk."
+      - title: Sunset from the water
+        text: "Board at about 16:00 and ask for a loop toward the **Su Causeway** and the south shore. The sun drops behind the western hills at ≈17:00; Leifeng Pagoda turns into a silhouette."
+      - title: Land on the island, or don't
+        text: "Hand boats can drop you at **Lesser Yingzhou** (Three Pools Mirroring the Moon), but the island needs its own ticket and the boat's waiting time counts toward your hire."
+  - type: prose
+    title: How to do it as a date
+    dropcap: true
+    text: |-
+      Pick a pier: **Broken Bridge** (start of the Bai Causeway walk) or **Hubin No. 2 / No. 5 Park** (next to the metro and the shopping streets). You hire the boat at the pier itself. In the official list the hand-rowed boats also leave from Majiawan, the Hangfan pier and Lesser Yingzhou's north pier.
+
+      An hour is enough to cross the Outer Lake, slide past the three little stone pagodas of **Three Pools Mirroring the Moon** and come back with the lights of Hubin coming on. Leave the island landing out unless you want to walk; staying on the water keeps the clock simpler and the hour yours.
+
+      Honestly, a local will see this as a visitor's thing. That is fine: it is the one West Lake classic where she gets to be the guest too, and the slow pace does the work. If she has done it with family as a kid, let her choose the route.
+  - type: gallery
+    images:
+      - { file: hand-boats-dusk, caption: "Canopied hand-rowed boats moored on a hazy evening" }
+      - { file: boatmen-waiting, caption: "Boatmen waiting with their boats at a lakeside pier" }
+      - { file: three-pools-boats, caption: "Hand boats near the stone lanterns of Three Pools Mirroring the Moon" }
+      - { file: boats-at-pier, caption: "Boats at the pier on the north shore, Baochu Pagoda above" }
+      - { file: xiaoyingzhou-november, caption: "Lesser Yingzhou island in November, if you land" }
+  - type: cost_breakdown
+    items:
+      - { label: "Your half of a 1-hour hand-rowed boat (¥150 per boat)", local: 75, brl: 62.68 }
+      - { label: "Extra half hour, your half (¥75 per boat)", local: 37.5, brl: 31.34, optional: true }
+      - { label: "Lesser Yingzhou island ticket, if you land (each)", local: 20, brl: 16.71, optional: true }
+    note: "Total for two: ¥150 (R$125) for the hour; ¥190 (R$159) with the island landing. Cheaper: island ferry ¥70 each including the ¥20 island ticket (¥140 for two), or a self-row boat ¥30 an hour per boat (Hubin No. 6 Park, 08:30–15:30)."
+  - type: map
+    note: "The pin is the hand-boat pier OpenStreetMap marks on Hubin Road, between Longxiangqiao and Broken Bridge. Other hand-boat piers: Broken Bridge, Hubin No. 2 and No. 5 Park, Majiawan, Hangfan, Lesser Yingzhou north."
+  - type: tips
+    variant: insider
+    items:
+      - "Cheaper options for two: the **island ferry** (上岛游) is ¥70 each return including the island ticket, 08:00–16:00, from Hubin, Yue Temple and other piers; the **self-row boat** is ¥30 an hour per boat at Hubin No. 6 Park if you would rather row yourselves."
+      - "Agree the route before you push off: point at the Su Causeway, the stone lanterns, and back. Your date can say it in Chinese; a map on the phone works too."
+      - "Pair it with the walk: boat from the Broken Bridge pier at 15:30–16:00, then walk the Bai Causeway as the lamps come on."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "One hour is the minimum; after that, any started half hour is billed as a full one (¥75 per boat)."
+      - "If you land on the island, the boat waits on your clock. One hour disappears fast."
+      - "No new orders after **17:10**: if you arrive at 17:00 you get a short, dark ride."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Cool and damp, often grey or misty; about 10 rainy days in a December
+    note: "Colder on the water than on the shore, and the wind picks up at dusk. A canopy covers you in drizzle, and mist on the lake is beautiful. Strong wind or heavy rain stops the boats."
+    wear: Warm coat, scarf and gloves; dress for sitting still for an hour
+  - type: pairs_well
+    items:
+      - { id: west-lake-broken-bridge-bai-causeway-walk, note: "Right after: walk the causeway from the Broken Bridge pier at dusk" }
+      - { id: leifeng-pagoda-sunset, note: "Same sunset from above; do the boat one day, the pagoda the other" }
+      - { id: baoshi-hill-baochu-pagoda-viewpoint, note: "Before: the hill above Broken Bridge for the view of where you'll row" }
+      - { id: hefang-street-imperial-street-night-snacks, note: "After: snacks and dinner south of Hubin" }

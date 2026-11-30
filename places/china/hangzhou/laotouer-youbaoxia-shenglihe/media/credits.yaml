@@ -1,0 +1,55 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: dining-room
+  title: 1me5b12000cowvk1n9A67.jpg
+  author: Trip.com / Ctrip diner photo
+  license: All rights reserved (personal use)
+  source_url: https://gs.ctrip.com/html5/you/foods/fooddetail/14/5142670.html
+  original_url: https://dimg04.c-ctrip.com/images/1me5b12000cowvk1n9A67.jpg
+  width: 1440
+  height: 1920
+  widths:
+    - 640
+    - 1280
+    - 1440
+  fetched: 2026-11-30
+  origin: web
+- file: duck-and-greens
+  title: 1me6i12000cox2jh9A661.jpg
+  author: Trip.com / Ctrip diner photo
+  license: All rights reserved (personal use)
+  source_url: https://gs.ctrip.com/html5/you/foods/fooddetail/14/5142670.html
+  original_url: https://dimg04.c-ctrip.com/images/1me6i12000cox2jh9A661.jpg
+  width: 1440
+  height: 1920
+  widths:
+    - 640
+    - 1280
+    - 1440
+  fetched: 2026-11-30
+  origin: web
+- file: hairtail-table
+  title: spread-land.jpg
+  author: Trip.com / Ctrip diner photo
+  license: All rights reserved (personal use)
+  source_url: https://gs.ctrip.com/html5/you/foods/fooddetail/14/5142670.html
+  width: 1440
+  height: 1000
+  widths:
+    - 640
+    - 1280
+    - 1440
+  fetched: 2026-11-30
+  origin: web
+- file: oil-fried-shrimp
+  title: fa80fea942f316c9c09748026b2d3d99299313.jpg
+  author: Laotouer on Dianping
+  license: All rights reserved (personal use)
+  source_url: https://www.dianping.com/shop/H9MjcYwan5G7FVST
+  original_url: https://img.meituan.net/msmerchant/fa80fea942f316c9c09748026b2d3d99299313.jpg
+  width: 1280
+  height: 800
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-11-30
+  origin: web

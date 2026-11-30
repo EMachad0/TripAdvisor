@@ -1,0 +1,67 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: wave-roof-building
+  title: av_imagen.webp
+  author: Arquitectura Viva
+  license: All rights reserved (personal use)
+  source_url: https://arquitecturaviva.com/works/xiangshan-campus
+  original_url: https://arquitecturaviva.com/assets/uploads/obras/41479/av_imagen.webp?h=834c0f8d
+  width: 1600
+  height: 900
+  widths:
+    - 640
+    - 1280
+    - 1600
+  fetched: 2026-11-30
+  origin: web
+- file: pond-buildings
+  title: amateur-architecture-studio-lv-hengzhong-lu-wenyu-china-academy-of-art.jpg
+  author: Divisare
+  license: All rights reserved (personal use)
+  source_url: https://divisare.com/projects/192267-amateur-architecture-studio-lv-hengzhong-lu-wenyu-china-academy-of-art
+  original_url: https://images.divisare.com//images/f_jpg,q_90,w_2000/v1/project_images/3051955/wang-shu-caa-p2-03_0/amateur-architecture-studio-lv-hengzhong-lu-wenyu-china-academy-of-art.jpg
+  width: 1000
+  height: 522
+  widths:
+    - 640
+    - 1000
+  fetched: 2026-11-30
+  origin: web
+- file: garden-path
+  title: amateur-architecture-studio-lv-hengzhong-lu-wenyu-china-academy-of-art.jpg
+  author: Divisare
+  license: All rights reserved (personal use)
+  source_url: https://divisare.com/projects/192267-amateur-architecture-studio-lv-hengzhong-lu-wenyu-china-academy-of-art
+  original_url: https://images.divisare.com//images/f_jpg,q_90,w_2000/v1/project_images/3051940/wang-shu-caa-p1-04/amateur-architecture-studio-lv-hengzhong-lu-wenyu-china-academy-of-art.jpg
+  width: 1000
+  height: 750
+  widths:
+    - 640
+    - 1000
+  fetched: 2026-11-30
+  origin: web
+- file: white-building-ramps
+  title: amateur-architecture-studio-lv-hengzhong-lu-wenyu-china-academy-of-art.jpg
+  author: Divisare
+  license: All rights reserved (personal use)
+  source_url: https://divisare.com/projects/192267-amateur-architecture-studio-lv-hengzhong-lu-wenyu-china-academy-of-art
+  original_url: https://images.divisare.com//images/f_jpg,q_90,w_2000/v1/project_images/3051950/wang-shu-caa-p2-2_r/amateur-architecture-studio-lv-hengzhong-lu-wenyu-china-academy-of-art.jpg
+  width: 1000
+  height: 400
+  widths:
+    - 640
+    - 1000
+  fetched: 2026-11-30
+  origin: web
+- file: timber-courtyard
+  title: amateur-architecture-studio-lv-hengzhong-lu-wenyu-china-academy-of-art.jpg
+  author: Divisare
+  license: All rights reserved (personal use)
+  source_url: https://divisare.com/projects/192267-amateur-architecture-studio-lv-hengzhong-lu-wenyu-china-academy-of-art
+  original_url: https://images.divisare.com//images/f_jpg,q_90,w_2000/v1/project_images/3051980/wang-shu-caa-p2-08/amateur-architecture-studio-lv-hengzhong-lu-wenyu-china-academy-of-art.jpg
+  width: 1000
+  height: 750
+  widths:
+    - 640
+    - 1000
+  fetched: 2026-11-30
+  origin: web

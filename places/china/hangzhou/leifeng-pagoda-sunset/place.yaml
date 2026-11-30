@@ -1,0 +1,145 @@
+id: leifeng-pagoda-sunset
+name: "Leifeng Pagoda at sunset"
+short_name: Leifeng Pagoda
+name_local: 雷峰塔
+name_romanized: Léifēng Tǎ
+country: china
+city: hangzhou
+area: West Lake · south shore
+category: views
+fame: iconic
+tags: [date, sunset, pagoda, west-lake, legend, lift]
+kind: See
+why: "Ride the lift up the White Snake's pagoda by 16:00 and watch West Lake turn gold at ≈17:00 from the galleries; ¥40 each, closes 17:30 in winter."
+
+cost:
+  local: 40
+  currency: CNY
+  brl: 33.43
+  note: "Adult ticket. For two: ¥80 (R$67). The same light from Changqiao Park below is free."
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 1–1.5 h
+best_time: "Enter by 16:00; sunset ≈17:00 (UTC+8)"
+
+book_ahead:
+  required: false
+  links:
+    - { label: Qunar ticket page, url: "https://touch.piao.qunar.com/touch/detail.htm?id=8172", note: "Combo tickets bookable same day; Chinese only" }
+  notes: "Same-day tickets at the gate; no source mentions a reservation or passport rule. Last tickets ≈17:00 in winter, so don't arrive at sunset."
+
+hours:
+  summary: "Nov 1 – Mar 15: 08:00–17:30, ticket sales stop ≈17:00. Mar 16 – Apr: to 19:00. May – Oct: to 20:00."
+  winter: "Winter hours 08:00–17:30 apply all of December, ticket sales end about half an hour before closing. Sunset is 16:59–17:00 and civil dusk 17:25 (UTC+8) in early–mid December, so you see the sunset and the first lights from the top, then leave at closing. No December closures found."
+
+location:
+  address: 15 Nanshan Road, Xihu District, Hangzhou (south shore of West Lake)
+  address_local: 杭州市西湖区南山路15号 雷峰塔景区
+  lat: 30.23388
+  lng: 120.14501
+  nearest_transit: "Bus 4, 1314 or West Lake Shuttle 4 to Jingsi (净寺)"
+
+sources:
+  - url: https://www.travelchinaguide.com/attraction/zhejiang/hangzhou/leifeng-pagoda.htm
+    title: "Leifeng Pagoda — TravelChinaGuide (updated 2026-07-24): ¥40, Nov–Mar 15 08:00–17:30, sales stop 30 min before close, two lifts, Jingsi buses"
+    checked: 2026-11-30
+  - url: https://touch.piao.qunar.com/touch/detail.htm?id=8172
+    title: "雷峰塔门票 — Qunar (address 南山路15号; same-day combo tickets, e.g. with Yue Temple ¥60)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Leifeng_Pagoda
+    title: "Leifeng Pagoda — Wikipedia (built 975–977, collapsed 25 Sep 1924, rebuilt 2002, on Sunset Hill; 'Leifeng Pagoda in Evening Glow')"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/wghz/content/2024-09/26/content_8793006.htm
+    title: "雷峰夕照 人间天堂 — Hangzhou News (2024-09-26): history, Sunset Hill name, 'Baochu like a beauty, Leifeng like an old monk'"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Legend_of_the_White_Snake
+    title: "Legend of the White Snake — Wikipedia (Fahai imprisons Bai Suzhen under Leifeng Pagoda; endings vary)"
+    checked: 2026-11-30
+  - url: https://gs.ctrip.com/html5/you/travels/14/4071509.html
+    title: "西湖 dusk travelogue — Ctrip: watching the sunset from the Su Causeway, Leifeng Pagoda to the south"
+    checked: 2026-11-30
+  - url: https://gs.ctrip.com/html5/you/travels/14/3975498.html
+    title: "Leifeng Pagoda travelogue — Ctrip (2021-02-09): the view from the top in drizzle, Su Causeway, Lesser Yingzhou, Baochu Pagoda"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou — Wikipedia (December normals 1991–2020: 11.3 °C high, 4.3 °C low, 9.7 rain days)"
+    checked: 2026-11-30
+  - url: https://sunrise-sunset.org/search?location=Hangzhou%2C+China
+    title: "Sunrise and sunset times, Hangzhou — sunrise-sunset.org (Dec 6–13, 2026: sunset 16:59–17:00, civil dusk 17:25, UTC+8; matches ./atr sun)"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Price and winter hours: TravelChinaGuide (Jul 2026) and older guides agree; no official 2025–26 notice found. No source mentions a passport or reservation rule; bring the passport anyway. No crowd data for December. The carving photo's own label reads 'Bai Suzhen longs for the world of mortals', so it is the White Snake panel. The Changqiao and Su Causeway alignments are from my map, not a guide."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: pagoda-dusk
+    focus: "62% 50%"
+    hook: "The pagoda the White Snake was buried under, glowing at dusk; from the top, the whole lake goes gold at five."
+    caption: Leifeng Pagoda on Sunset Hill against a pink evening sky
+  - type: quick_facts
+    time_needed: 1–1.5 h
+    best_time: "Enter by 16:00; sunset ≈17:00 (UTC+8)"
+    extra:
+      - { label: For two, value: "¥80 · R$67", detail: "Free alternative: Changqiao Park below" }
+      - { label: Locals or tourists?, value: Mostly visitors, detail: "A set piece; the free shore spots are where locals stop" }
+      - { label: Good in rain, value: Yes, detail: "Indoors, lift to the top; the view goes misty" }
+  - type: highlights
+    items:
+      - title: Sunset is the point
+        text: "**雷峰夕照**, 'Leifeng Pagoda in Evening Glow', is one of the Ten Scenes of West Lake: the hill itself is called Sunset Hill. In December the sun sets at ≈17:00, just before the 17:30 close, so you see it and walk out into the dusk."
+      - title: A lift, not 200 stairs
+        text: "Two lifts carry you to the top. The floors below hold murals and carvings, including the **White Snake story in six parts** on the first floor."
+      - title: The ruins under your feet
+        text: "The original 10th-century pagoda collapsed in **1924**; relics of it are kept under glass on two basement levels of the 2002 rebuild. Worth five minutes on the way out."
+      - title: A conversation piece
+        text: "A Ming-dynasty Hangzhou scholar paired the two pagodas: **Baochu**, slim on the north hill, 'like a beauty'; **Leifeng**, squat and red, 'like an old monk'. From the top you can see both."
+  - type: prose
+    title: How to do it as a date
+    dropcap: true
+    text: |-
+      Arrive at the gate by **16:00**: the 17:30 close and ≈17:00 last ticket come from one travel guide, so leave a margin. Take the lift up, walk round the gallery once to get your bearings (Su Causeway west, the city east, the Baochu Pagoda on its hill to the north), then pick the west side and stay there. The sun goes behind the hills at ≈17:00 and the lake holds the colour for another twenty minutes.
+
+      On the way down, the first floor's White Snake carvings are the cue for the story. The legend ends with Bai Suzhen imprisoned under this very pagoda; ask your date how she heard it told as a kid. It pairs naturally with Broken Bridge, the legend's other famous landmark.
+
+      If the ticket feels like a tourist tax, or it's sold out of light, walk about 500 m east (by my map) to **Changqiao Park** (长桥公园), free. On the map the pagoda stands almost due west of it, so in December the sun drops just to its left and the pagoda turns into a black silhouette: the postcard 'Leifeng Xizhao' shot, seen from below.
+  - type: gallery
+    images:
+      - { file: pagoda-dusk-lake, caption: "The pagoda on its hill across the lake at dusk" }
+      - { file: lake-sunset, caption: "Sunset over West Lake with the pagoda on the left" }
+      - { file: pagoda-lit-night, caption: "After closing: the pagoda lit gold and reflected in the lake" }
+      - { file: white-snake-carving, caption: "Inside: the White Snake legend carved in wood" }
+      - { file: old-pagoda-1911, caption: "The old brick pagoda in 1911, thirteen years before it fell" }
+  - type: quote
+    variant: vibe
+    text: "Wind on the gallery, the lake going from silver to copper, and the city switching on all at once behind you."
+  - type: cost_breakdown
+    items:
+      - { label: Adult ticket, local: 40, brl: 33.43 }
+      - { label: "Bus to Jingsi (each, one way)", local: 2, brl: 1.67, estimate: true, optional: true }
+    note: "Total for two: ¥80 (R$67). Changqiao Park and the Su Causeway are free."
+  - type: map
+    note: "Buses stop at Jingsi (净寺) on Nanshan Road. Changqiao Park, the free sunset spot, is 500 m east along the shore."
+  - type: tips
+    variant: insider
+    items:
+      - "**Free alternatives for the same light:** Changqiao Park (500 m east, pagoda in silhouette at sunset); the **Su Causeway** (2.8 km), where a Ctrip travelogue watched the sunset with the pagoda to the south."
+      - "After closing, stay on the shore: the pagoda is floodlit gold after dark, a good backdrop for walking toward dinner."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Arriving at 17:00 for the sunset is too late: ticket sales stop around then. Plan for 16:00."
+      - "On a grey day there is no sunset to see. Check the sky at 15:30 and switch to the free shoreline or to dinner if it's solid cloud."
+      - "The galleries are exposed to the wind at the top; it is several degrees colder than the shore."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Cool and damp; about 10 rainy days in a December, often hazy
+    note: "Indoors except for the galleries, so it works in rain. A December haze softens the sunset rather than killing it, but a solid overcast does. In winter the sunset falls just before closing, so there is no waiting around after it."
+    wear: Warm coat, scarf and gloves for the wind on the galleries
+  - type: pairs_well
+    items:
+      - { id: qingtai-villa-leifeng-pagoda, note: "Stay at the foot of the pagoda" }
+      - { id: west-lake-hand-rowed-boat, note: "The same sunset from the water on another day" }
+      - { id: west-lake-broken-bridge-bai-causeway-walk, note: "The legend's bridge; this is where Bai Suzhen ends up" }
+      - { id: hefang-street-imperial-street-night-snacks, note: "After: a short taxi to snacks and dinner" }

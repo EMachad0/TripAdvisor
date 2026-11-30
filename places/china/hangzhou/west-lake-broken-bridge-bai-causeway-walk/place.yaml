@@ -1,0 +1,151 @@
+id: west-lake-broken-bridge-bai-causeway-walk
+name: "Broken Bridge & Bai Causeway at dusk"
+short_name: Bai Causeway walk
+name_local: 断桥 · 白堤 · 孤山
+name_romanized: Duànqiáo · Báidī · Gūshān
+country: china
+city: hangzhou
+area: West Lake · north shore
+category: nature
+fame: iconic
+tags: [date, free, walk, west-lake, sunset, legend]
+kind: Do
+why: "A free one-hour walk for two across West Lake on a willow causeway, from the White Snake legend's bridge to the island hill at sunset (≈17:00)."
+
+cost:
+  local: 0
+  currency: CNY
+  brl: 0
+  note: "Free, open 24 h, so ¥0 for two as well. A hot drink on the way is the only optional spend."
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 1–2 h
+best_time: "Start 16:15, reach Gushan for sunset ≈17:00 (UTC+8)"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Open 24 hours, free. Bus WE1314 or the West Lake Outer Ring Line stops at Baidi (白堤)."
+  winter: "No seasonal closures: West Lake's shore is free and open all day. In early–mid December sunset is 16:59–17:00 (UTC+8) and civil dusk 17:25. The music fountain off Hubin No. 3 Park plays daily at 19:30 until 14 Apr 2027, weather allowing."
+
+location:
+  address: Broken Bridge, east end of Bai Causeway, Beishan Road, Xihu District, Hangzhou
+  address_local: 杭州市西湖区北山街 断桥（白堤东端）
+  lat: 30.2609
+  lng: 120.14703
+  nearest_transit: "Longxiangqiao (Metro Line 1), about 1.6 km south along the lakeshore"
+
+sources:
+  - url: https://en.wikipedia.org/wiki/West_Lake
+    title: "West Lake — Wikipedia (Bai Causeway and Bai Juyi, Broken Bridge at its east end, Gushan the only natural island, free shoreline since 2002)"
+    checked: 2026-11-30
+  - url: https://www.chinahangzhoutour.com/attractions/show/bai-causeway.htm
+    title: "Bai Causeway — China Hangzhou Tour (Broken Bridge to Pinghu Qiuyue, Brocade Ribbon Bridge midway, willows, the way to Gushan)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Broken_Bridge_(Hangzhou)
+    title: "Broken Bridge (Hangzhou) — Wikipedia (not really broken: winter snow melting on one side; current bridge from 1922)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Legend_of_the_White_Snake
+    title: "Legend of the White Snake — Wikipedia (Bai Suzhen and Xu Xian meet at Broken Bridge in the rain over an umbrella; Fahai; Leifeng Pagoda)"
+    checked: 2026-11-30
+  - url: https://www.ehangzhou.gov.cn/2018-08/03/c_260165.htm
+    title: "Bai Causeway — eHangzhou, city government (White Sand Causeway, Bai Juyi's line about strolling under the willows)"
+    checked: 2026-11-30
+  - url: https://chinatripedia.com/?p=17490
+    title: "Bai Causeway, West Lake — Chinatripedia (free, open 24 hours all year; bus WE1314 or the West Lake Outer Ring Line to Baidi stop)"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2026-10/11/content_9333325.htm
+    title: "Hangzhou autumn–winter light and fountain schedule — Hangzhou News (2026-10-11): West Lake music fountain daily 19:30 to 14 Apr 2027"
+    checked: 2026-11-30
+  - url: https://www.ehangzhou.gov.cn/2025-09/18/c_295041.htm
+    title: "Xiling Seal Art Society: Stamps on culture — eHangzhou (2025-09-18), on Gushan at the causeway's west end"
+    checked: 2026-11-30
+  - url: https://i.ifeng.com/c/8wt9lRwy1hC
+    title: "纯真年代书吧 25th-anniversary reading night — ifeng (Sept 2025): the bookbar up 236 steps on Baoshi Hill is still open and lit at night"
+    checked: 2026-11-30
+  - url: https://gs.ctrip.com/html5/you/travels/14/4071509.html
+    title: "West Lake dusk travelogue — Ctrip: Bai Causeway about 1 km, Su Causeway 2.8 km, most people walk the Bai"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou — Wikipedia (December normals 1991–2020: 11.3 °C high, 4.3 °C low, 9.7 rain days)"
+    checked: 2026-11-30
+  - url: https://en.wikivoyage.org/wiki/Hangzhou
+    title: "Hangzhou — Wikivoyage (West Lake free and open 24 h; metro Longxiangqiao for the east shore; Bai Causeway starts at Beishan Road)"
+    checked: 2026-11-30
+  - url: https://sunrise-sunset.org/search?location=Hangzhou%2C+China
+    title: "Sunrise and sunset times, Hangzhou — sunrise-sunset.org (Dec 6–13, 2026: sunset 16:59–17:00, civil dusk 17:25, UTC+8; matches ./atr sun)"
+    checked: 2026-11-30
+  - url: https://hznews.hangzhou.com.cn/chengshi/content/2016-04/26/content_6148350_0.htm
+    title: "West Lake music fountain reopens — Hangzhou News (2016-04-26): the fountain plays off Hubin No. 3 Park"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "The walk itself is free and fixed. Length (about 1 km) is from a Ctrip travelogue and matches my map; the 1.6 km to Longxiangqiao is my map measurement. Sunset from ./atr sun. The bookbar's hours and menu are not published online. The arch photo is captioned generically: the Commons file does not say which bridge it is."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: causeway-and-bridge
+    hook: "Willows, a stone arch and the Baochu Pagoda on its hill: the lake's most famous kilometre, walked side by side."
+    caption: Bai Causeway and Broken Bridge from the water, Baochu Pagoda on Baoshi Hill behind
+  - type: quick_facts
+    time_needed: 1–2 h
+    best_time: "16:15 start, sunset ≈17:00 (UTC+8)"
+    extra:
+      - { label: For two, value: "Free", detail: "Plus a hot drink each if you want one" }
+      - { label: Locals or tourists?, value: Both, detail: "Crowded set piece by day; locals walk it after dark" }
+      - { label: Good in rain, value: "Yes, with an umbrella", detail: "The legend literally starts with one" }
+  - type: highlights
+    items:
+      - title: A walk with a built-in story
+        text: "In the **Legend of the White Snake**, Bai Suzhen meets Xu Xian on a West Lake ferry in the rain and he lends her his umbrella; Broken Bridge is the legend's famous bridge. Ask your date how her version ends: the monk Fahai, the pagoda, the son. Endings differ."
+      - title: Why the bridge is 'broken'
+        text: "It isn't. The name comes from winter days when snow melts on the sunny side of the arch and stays on the shady side, so from a distance the bridge seems cut in two: 断桥残雪, one of the Ten Scenes of West Lake."
+      - title: Water on both sides
+        text: "The causeway splits the open Outer Lake (south) from the quieter Back Lake (north). Halfway, at the **Brocade Ribbon Bridge**, both sides open up with the city behind you."
+      - title: Gushan at the far end
+        text: "The only natural island in the lake, joined by the causeway. Walk on past **Pinghu Qiuyue** and the Xiling Seal Art Society's hillside to Xiling Bridge, where the crowd thins and the lake turns west toward the sunset."
+  - type: prose
+    title: How to do it as a date
+    dropcap: true
+    text: |-
+      Go from east to west, late afternoon. Meet at **Broken Bridge** around 16:15, cross it, and walk the causeway slowly; it is about a kilometre and takes 20 minutes without stopping, so stop often. The sun sets behind the western hills at about **17:00** in early December, so you reach Gushan's lake edge right in the warm light, with the city lighting up behind you as you turn round.
+
+      The best stretch at dusk is the **west half**: from the Brocade Ribbon Bridge to Pinghu Qiuyue and on along Gushan Road to Xiling Bridge. The east end at Broken Bridge is where everyone stops for the photo; the Gushan end has more room and lakeside benches.
+
+      Be honest with yourself about who knows more here. To a local this is the walk every visitor does, the way Copacabana is for a carioca. It still works because it is easy, free and beautiful, and because she can show you the lake rather than the other way round. Ask her which bench or which view she likes; that is the conversation.
+  - type: gallery
+    images:
+      - { file: broken-bridge-arch, caption: "A stone arch bridge on the Bai Causeway" }
+      - { file: willow-path, caption: "Willows along the lakeside path toward Gushan" }
+  - type: quote
+    variant: vibe
+    text: "Lamps coming on along the causeway, the lake going pewter, and someone saying “in my version, she wins.”"
+  - type: cost_breakdown
+    items:
+      - { label: The walk, local: 0, brl: 0 }
+    note: "Total for two: free. The only spend is whatever hot drink you pick up on the way."
+  - type: map
+    note: "Start at the **Broken Bridge** end on Beishan Road (east) and walk west. From Gushan, Beishan Road back east past Baoshi Hill is the way home."
+  - type: tips
+    variant: insider
+    items:
+      - "**Warm drink:** pick one up to carry in the Hubin shopping area by Longxiangqiao before you walk north. Up 236 steps on Baoshi Hill, the **纯真年代书吧 (Innocent Age bookbar)** was still holding reading nights in 2025; its hours are not online, so ask your date or check Dianping."
+      - "Do it in reverse after dark if you start late: Gushan → Broken Bridge, facing the lit city, and finish at Hubin No. 3 Park for the **19:30 music fountain** (daily until 14 Apr 2027, cancelled in strong wind or heavy rain)."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Bring the hot drink with you: the causeway is a path between two lakes, and stopping points are few until Gushan."
+      - "It gets dark fast: civil dusk is about **17:25**, and the lakeside paths on Gushan are dim. Keep the phone torch handy for the steps."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Cool, damp, often grey; about 10 rainy days in a December
+    note: "Fully outdoors and unsheltered on the causeway, but short. In drizzle the lake goes misty and the walk is arguably prettier; share one umbrella. Wind off the water makes it feel a few degrees colder at dusk."
+    wear: Warm coat, scarf, shoes that don't mind wet stone; one umbrella for two
+  - type: pairs_well
+    items:
+      - { id: baoshi-hill-baochu-pagoda-viewpoint, note: "Before: the hill right above Broken Bridge, 30 min up for the view" }
+      - { id: west-lake-hand-rowed-boat, note: "Boats leave from the Broken Bridge pier; take one at 15:30, walk after" }
+      - { id: hefang-street-imperial-street-night-snacks, note: "After: snacks and dinner, a short taxi south" }
+      - { id: leifeng-pagoda-sunset, note: "The other sunset: same light, from the south shore" }

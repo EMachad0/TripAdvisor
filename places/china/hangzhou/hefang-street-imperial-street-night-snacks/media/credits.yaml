@@ -1,0 +1,92 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: hefang-lanterns
+  title: File:Hefang Street, Hangzhou.jpg
+  author: 钉钉
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Hefang_Street,_Hangzhou.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/c/c4/Hefang_Street%2C_Hangzhou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Hefang Street, Hangzhou
+  width: 3264
+  height: 2448
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
+- file: snack-stall-january
+  title: File:Chinese Snack Foods (40693892792).jpg
+  author: David Stanley from Nanaimo, Canada
+  license: CC BY 2.0
+  license_url: https://creativecommons.org/licenses/by/2.0
+  source_url: https://commons.wikimedia.org/wiki/File:Chinese_Snack_Foods_(40693892792).jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/7/7f/Chinese_Snack_Foods_%2840693892792%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: A wide variety of Chinese snack foods are sold on Hefang Street, the old night market of Hangzhou, China.
+  width: 1024
+  height: 768
+  widths:
+    - 640
+    - 1024
+  fetched: 2026-11-30
+  origin: commons
+- file: imperial-street
+  title: File:Southern Song Imperial Street, 2014-10-12 01.JPG
+  author: Siyuwj
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Southern_Song_Imperial_Street,_2014-10-12_01.JPG
+  original_url: https://upload.wikimedia.org/wikipedia/commons/4/40/Southern_Song_Imperial_Street%2C_2014-10-12_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: ​杭州南宋御街
+  width: 5472
+  height: 3648
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
+- file: drum-tower-gate
+  title: File:杭州鼓楼.jpg
+  author: 钉钉
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E9%BC%93%E6%A5%BC.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/c/c3/%E6%9D%AD%E5%B7%9E%E9%BC%93%E6%A5%BC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: ​浙江杭州鼓楼
+  width: 3264
+  height: 2448
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
+- file: kuiyuan-pianerchuan
+  title: t0129f25cc18a13bef9.jpg
+  author: Flyteatea on Bilibili
+  license: All rights reserved (personal use)
+  source_url: https://www.bilibili.com/video/av662482070
+  original_url: http://p0.qhimg.com/t0129f25cc18a13bef9.jpg
+  width: 1575
+  height: 985
+  widths:
+    - 640
+    - 1280
+    - 1575
+  fetched: 2026-11-30
+  origin: web
+- file: jiang-shunfa-queue
+  title: dsz-crop.jpg
+  author: "Chao News (photo: Jin Meng)"
+  license: All rights reserved (personal use)
+  source_url: http://cs.zjol.com.cn/kzl/202505/t20250526_31016341.shtml
+  original_url: https://meizi-zjol-1577-pub.zjol.com.cn/kzl/202505/1926839183204302848_1280px.jpg
+  description: Cropped (top 800 px, removing the outlet logo) from a Chao News photo of Jiang Shunfa's shopfront at No. 236
+  width: 1280
+  height: 800
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-11-30
+  origin: web

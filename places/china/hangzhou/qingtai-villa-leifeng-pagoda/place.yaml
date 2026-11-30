@@ -1,0 +1,164 @@
+id: qingtai-villa-leifeng-pagoda
+name: "Qingtai Villa (Leifeng Pagoda)"
+short_name: Qingtai Villa
+name_local: 清台别院（雷峰塔店）
+name_romanized: Qīngtái Biéyuàn
+country: china
+city: hangzhou
+area: West Lake · Nanshan
+category: stay
+tags: [date, guesthouse, private-room, west-lake, family-run, quiet]
+kind: Stay
+why: "A family-run guesthouse in the hills on the south shore: 10 minutes' walk to West Lake, rooms with balconies from ¥320, rated 9.6. Quiet, not social."
+
+cost:
+  local: 320
+  currency: CNY
+  brl: 267.42
+  note: "Whole Queen Room for two (¥160 each), Booking.com Black Friday rate for 8 and 11 Dec 2026; ¥470 at the normal rate"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+book_ahead:
+  required: recommended
+  lead_days: 7
+  lead_time: "Book a week ahead; Booking.com showed 1–2 rooms left per type"
+  method: platform
+  links:
+    - label: Booking.com (11–12 Dec search)
+      url: "https://www.booking.com/hotel/cn/qing-tai-bie-yuan.en-gb.html?checkin=2026-12-11&checkout=2026-12-12&group_adults=2&no_rooms=1&selected_currency=CNY"
+      note: "Pay online by foreign card; the house itself takes only Chinese cards, no cash"
+  notes: "The cheap rates seen on 30 Nov were a non-refundable Black Friday deal, 32% off. If it has ended, expect about ¥470 for the Queen Room and ¥600–630 for a balcony room."
+
+hours:
+  summary: "Front desk 24 h · check-in from 14:00 · check-out by 12:00 · quiet hours 22:00–09:00"
+  winter: "Bookable for both nights checked (8 and 11 Dec 2026). Booking.com lists heating (Facilities, General) and air conditioning. No winter closure or minimum stay was shown."
+
+location:
+  address: "18 Lianhuafeng Road, Xihu District, Hangzhou (West Lake Scenic Area, near the China National Silk Museum)"
+  address_local: 杭州市西湖区莲花峰路18号 杭州清台别院（西湖风景区雷峰塔店）
+  lat: 30.2240
+  lng: 120.1444
+  nearest_transit: "Bus stop at the door; Shuichengqiao metro station is 2.2 km"
+  approximate: true
+
+sources:
+  - url: "https://www.booking.com/hotel/cn/qing-tai-bie-yuan.en-gb.html?checkin=2026-12-11&checkout=2026-12-12&group_adults=2&no_rooms=1&selected_currency=CNY"
+    title: "Booking.com, 11–12 Dec 2026 for 2 adults: room prices, 9.6 from 121 reviews, house rules, cards, guest reviews"
+    checked: 2026-11-30
+  - url: "https://www.booking.com/hotel/cn/qing-tai-bie-yuan.en-gb.html?checkin=2026-12-08&checkout=2026-12-09&group_adults=2&no_rooms=1&selected_currency=CNY"
+    title: "Booking.com, 8–9 Dec 2026 for 2 adults: same rates (Queen ¥320, balcony ¥408)"
+    checked: 2026-11-30
+  - url: https://m.ctrip.com/html5/hotel/hoteldetail/6083970.html
+    title: "Ctrip: 杭州清台别院民宿（西湖风景区雷峰塔店）, 莲花峰路18号, 4.8 from 460 reviews; policy 可接待人群: 接待来自任何国家/地区的客人"
+    checked: 2026-11-30
+  - url: https://www.viamichelin.com/maps/hotels/poi/hangzhou-310000-e44e14e1
+    title: "ViaMichelin: the same property's Booking.com photos"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou (Wikipedia): climate table, December normals 1991–2020"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Prices are from Booking.com date searches on 30 Nov and include a Black Friday discount that may end. Foreign guests: Ctrip's policy tab (read with ./atr render) says guests from any country are accepted, and Booking.com reviewers come from seven countries. ViaMichelin (the photo source) blocks link checkers but opened in a browser session. The pin is Lianhuafeng Road, approximate."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: villa-night
+    caption: "The guesthouse at night, stone terraces up to the lit front"
+    hook: "Hills behind, the lake ten minutes down the road, and a family who hands you their WeChat for restaurant tips."
+  - type: quick_facts
+    extra:
+      - { label: Booking.com, value: "9.6 / 10", detail: "121 reviews; couples rate the location 9.5" }
+      - { label: To the lake, value: "10 min walk", detail: "Leifeng Pagoda is 1.6 km" }
+      - { label: Vibe, value: Quiet, detail: "A guesthouse for two, not a hostel" }
+  - type: stay
+    style: guesthouse
+    beds:
+      - label: Queen Room, mountain view
+        local: 320
+        brl: 267.42
+        note: "26 m², whole room. Black Friday rate for 8 and 11 Dec, non-refundable; ¥470 normally"
+        url: "https://www.booking.com/hotel/cn/qing-tai-bie-yuan.en-gb.html?checkin=2026-12-11&checkout=2026-12-12&group_adults=2&no_rooms=1&selected_currency=CNY"
+      - label: Double Room with Balcony
+        local: 408
+        brl: 340.97
+        note: "32 m², garden view. Black Friday rate, 8 Dec (¥600 normally); ¥428 on 11 Dec (¥630 normally)"
+        url: "https://www.booking.com/hotel/cn/qing-tai-bie-yuan.en-gb.html?checkin=2026-12-08&checkout=2026-12-09&group_adults=2&no_rooms=1&selected_currency=CNY"
+      - label: Queen Room with Balcony
+        local: 503
+        brl: 420.36
+        note: "33 m², terrace. Black Friday rate; ¥740 normally"
+        url: "https://www.booking.com/hotel/cn/qing-tai-bie-yuan.en-gb.html?checkin=2026-12-11&checkout=2026-12-12&group_adults=2&no_rooms=1&selected_currency=CNY"
+      - label: Double Room with Terrace
+        local: 530
+        brl: 442.92
+        note: "38 m², patio and courtyard view. Black Friday rate; ¥780 normally"
+        url: "https://www.booking.com/hotel/cn/qing-tai-bie-yuan.en-gb.html?checkin=2026-12-11&checkout=2026-12-12&group_adults=2&no_rooms=1&selected_currency=CNY"
+    rating:
+      score: 9.6
+      out_of: 10
+      source: Booking.com
+      reviews: 121
+      checked: 2026-11-30
+    social:
+      - "**Not social, on purpose.** It is a small family guesthouse with quiet hours from 22:00. That is the point for a date weekend."
+      - "Guests praise the host's son, Xiao Ma: English good enough to help, restaurant tips, and his WeChat for questions during the stay."
+      - "A coffee shop, a garden and a sun terrace for a slow breakfast coffee."
+    good_to_know:
+      - "**Foreign guests**: Ctrip's policy says it takes guests from any country (接待来自任何国家/地区的客人); Booking.com reviewers come from seven."
+      - "**Pay online through Booking.com.** At the house, only Chinese bank cards are accepted and no cash."
+      - "Private bathroom and air conditioning in every room; heating is in the property's facilities list. Kettle, tea and coffee maker, slippers."
+      - "Booking.com's review summary says rooms are generally quiet, though traffic noise can sometimes be heard. Some rooms have balconies or a terrace."
+      - "Free parking nearby. No pets, no parties."
+  - type: highlights
+    items:
+      - title: Inside the scenic area, for less
+        text: "A whole room inside the scenic area starts at **¥320 (R$267)** on the Black Friday rate, or about ¥470 normally, ¥160–235 each for two."
+      - title: Walk to the lake
+        text: "The owners and reviewers put the lake **10 minutes on foot** away. Leifeng Pagoda is 1.6 km, so the south-shore sunset is a walk, not a taxi."
+      - title: Rooms with a view of the hills
+        text: "Pay a little more for a balcony or terrace room: garden and mountain views, some with a hanging swing chair."
+      - title: Hosts who help
+        text: "Staff score **10/10**. Reviewers mention luggage help, booking tips and a WeChat contact for the whole stay."
+  - type: prose
+    title: Why this one for a date weekend
+    text: |-
+      I wanted a private room you would be happy to come back to: inside the West Lake scenic area, quiet at night, under ¥600, and bookable with a foreign passport. Qingtai sits on Lianhuafeng Road in the hills behind the south shore, next to the China National Silk Museum. The lake shore is a 10-minute walk and Leifeng Pagoda 1.6 km; the owners put Lingyin Temple 15 minutes away by taxi.
+
+      It is not a design hotel and not a party. Reviewers describe a family-run house in Chinese-Zen style, clean, calm and generous with advice. For a walk at dusk and a late dinner, that is what you want to come back to.
+  - type: gallery
+    images:
+      - { file: balcony-hills, caption: "A balcony over the wooded hills behind the house" }
+      - { file: twin-room, caption: "A twin room with a window on the trees" }
+      - { file: swing-balcony, caption: "A swing chair on one of the upper balconies" }
+      - { file: terrace-room, caption: "Terrace rooms facing the hillside" }
+  - type: book_ahead
+    steps:
+      - { days_before: 7, text: "Book on Booking.com for **2 adults** and pay online by card. Pick a balcony room if the Black Friday rate is gone; the gap shrinks." }
+      - { days_before: 1, text: "Send your arrival time through Booking.com. The host's son speaks English." }
+      - { days_before: 0, text: "Check in from 14:00 with your **passport**." }
+    passport_note: "Bring the passport itself, not a photo: Chinese guesthouses register guests by ID."
+  - type: map
+    note: "From Hangzhou East station a taxi is the simplest. On foot: down Lianhuafeng Road to the lake shore near Leifeng Pagoda, about 10 minutes."
+  - type: tips
+    variant: insider
+    items:
+      - "Book a **balcony or terrace room**: on a December evening a terrace with tea is the date after dinner."
+      - "Ask Xiao Ma for a restaurant nearby; reviewers say his tips are the best part of the stay."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Non-refundable**: the cheapest rates can't be cancelled. If the plan may change, check for a refundable rate before paying."
+      - "Quiet hours start at **22:00**: come back softly after a late night out."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: Damp and grey; rain on about 10 days in December
+    note: "Rooms have heating and air conditioning. The road down to the lake has no cover, so take an umbrella for the walk to Leifeng Pagoda."
+    wear: Warm layers and a rain jacket
+  - type: pairs_well
+    items:
+      - { id: leifeng-pagoda-sunset, note: "1.6 km: the sunset over the lake" }
+      - { id: west-lake-hand-rowed-boat, note: "On the lake, 10 minutes' walk down the road" }
+      - { id: longjing-tea-village-teahouse, note: "Tea in the hills, a short taxi ride" }
+      - { id: nine-creeks-misty-trees-walk, note: "A morning walk in the hills behind" }

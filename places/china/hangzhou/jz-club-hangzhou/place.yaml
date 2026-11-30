@@ -1,0 +1,169 @@
+id: jz-club-hangzhou
+name: "JZ Club Hangzhou (Huanglou)"
+short_name: "JZ Club"
+name_local: "爵士黄楼 · 黄楼爵士俱乐部"
+name_romanized: "Juéshì Huánglóu"
+country: china
+city: hangzhou
+area: "Nanshan Road · West Lake"
+category: nightlife
+fame: hidden
+tags: [date, jazz, live-music, bar, rainy-day, late-night]
+kind: Do
+why: "Live jazz in an early-1900s yellow villa by West Lake: a dark room, a band and a drink, so a date never runs out of things to say."
+cost:
+  local: 121
+  currency: CNY
+  brl: 101.12
+  note: "Ctrip average ¥121 a head; one reviewer spent ¥300 with a weekend booth. For two: about ¥240–600"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "2–3 h"
+best_time: "Arrive 19:30 (UTC+8) for a 20:00 set, after a lake walk"
+
+book_ahead:
+  required: recommended
+  lead_days: 2
+  lead_time: "A couple of days ahead for a weekend booth or a touring band"
+  method: phone
+  links:
+    - label: "Call the club"
+      url: "tel:+86 571 8702 8298"
+      note: "Chinese-speaking line; let your date call, or ask on WeChat 爵士黄楼"
+    - label: "爵士黄楼 on Weibo (this week's acts)"
+      url: "https://weibo.com/2/detail/5370238575052203"
+      note: "The club posts each night's band here; a 28 Nov 2026 post announces a quintet"
+  notes: "A Ctrip review says weekend **booths carry a minimum spend** (a bottle) and that you should book ahead for a good seat. Touring acts are sold as presale tickets on Chinese ticket sites (¥100 presale for a May 2025 trio)."
+
+hours:
+  summary: "Listed 19:00–02:00 (UTC+8) on Trip.com; bands about four nights a week, ticketed sets 20:00–22:00"
+  winter: "Indoors, so December changes nothing. No Christmas or New Year closure found, and the December 2026 line-up was not yet posted on 30 Nov 2026: check the club's Weibo or WeChat 爵士黄楼 the week you go."
+
+location:
+  address: "6 Liuying Road, at Nanshan Road (next to 266 Nanshan Rd), Shangcheng, Hangzhou"
+  address_local: "杭州市上城区柳营路6号（南山路266号旁）爵士黄楼"
+  lat: 30.2512
+  lng: 120.1568
+  approximate: true
+  nearest_transit: "Taxi or Didi to 柳营路6号; the lakeshore is a short walk away"
+
+sources:
+  - url: https://weibo.com/2/detail/5370238575052203
+    title: "爵士黄楼 official Weibo, 28 Nov 2026: \"明晚黄楼\" Xu Feiyu Quintet night (proof it is open now)"
+    checked: 2026-11-30
+  - url: https://www.sina.cn/news/detail/5354802903256853.html
+    title: "在黄楼爵士俱乐部微醺，转身跳进西湖夜色 (Sina, Oct 2026): the Nanshan Road club, a live set"
+    checked: 2026-11-30
+  - url: https://weibo.com/2/detail/comos:nitmzhp3092345
+    title: "爵士乐现场Livehouse推荐：全国6城实测 (Weibo article, 29 Sep 2026): 杭州JZ黄楼 4+ shows a week, ¥100–200 a head, run separately from Shanghai JZ"
+    checked: 2026-11-30
+  - url: https://hk.trip.com/restaurant/china/hangzhou/detail/jz-club-118678957/
+    title: "黃樓爵士俱樂部（柳營路店）on Trip.com: 6 Liuying Rd, 19:00–02:00, phone, booths"
+    checked: 2026-11-30
+  - url: https://you.ctrip.com/food/14/118678957.html
+    title: "黄楼爵士俱乐部(柳营路店) JZ Club on Ctrip: average spend ¥121, 2021 review on weekend booth minimums and booking"
+    checked: 2026-11-30
+  - url: https://www.df962388.com/yanchu/252194.html
+    title: "杭州黄楼 No Jazz Police trio, 3 May 2025 (东方演出网): 20:00–22:00, doors 19:00, ¥100 presale, no outside drinks, 6 Liuying Rd"
+    checked: 2026-11-30
+  - url: https://worldtravelguide.net/guides/asia/china/hangzhou/nightlife
+    title: "Hangzhou nightlife (World Travel Guide, undated): Huanglou JZ Club, three-floor villa near the lake, 6 Liuying Lu"
+    checked: 2026-11-30
+  - url: https://blog.sina.com.cn/s/blog_616c89f20100qn5e.html
+    title: "【Jazz酒吧】黄楼Club，西湖边的慵懒调调 (Sina blog, 2011): the early-1900s yellow house, history, ~300 cocktails"
+    checked: 2026-11-30
+  - url: https://m.tuniu.com/entertainment/2048759/
+    title: "黄楼爵士俱乐部 on Tuniu: 柳营路6号 opposite 青藤茶楼, phone, drinks list (长岛冰茶, mojito…)"
+    checked: 2026-11-30
+  - url: https://sunrise-sunset.org/china/hangzhou/2026/12
+    title: "Hangzhou sunrise and sunset, December 2026 (sunrise-sunset.org)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou (Wikipedia): climate table, December normals"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Open now: the club's own Weibo announced a band on 28 Nov 2026 and a Sina piece from Oct 2026 names it. No weekly programme, cover policy or drink list is published; spend is Ctrip's user average and a Sep 2026 guide's ¥100–200 range. Ticket prices are from a May 2025 listing. Pin: Liuying/Nanshan Rd corner. WTG's 'run by Shanghai JZ' is dropped: a Sep 2026 guide says the two are run separately."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: live-set
+    caption: "A vocal-and-bass set on the red-curtained stage at Huanglou"
+    hook: "A red-curtained stage in an old yellow house off Nanshan Road, a short walk from the dark edge of West Lake."
+  - type: quick_facts
+    time_needed: "2–3 h, one or two sets"
+    best_time: "Fri 11 / Sat 12 Dec, 19:30 (UTC+8)"
+    extra:
+      - { label: Good in rain, value: "Yes, fully indoors", detail: "The best plan B for a wet December night" }
+      - { label: For two, value: "≈ ¥240 + tickets", detail: "Ctrip average ¥121 a head; touring-band presale ¥100 each" }
+      - { label: Locals or tourists, value: "Mostly locals", detail: "Reviews are in Chinese; a jazz venue since at least 2011" }
+  - type: highlights
+    items:
+      - title: The band does the talking
+        text: "A first or second date has silences; here a live set fills them. A Sep 2026 guide counts **about four shows a week**, with presale tickets on touring-band nights."
+      - title: A house with a story
+        text: "The yellow European-style villa dates from the early 20th century and was once the **Sansan Hospital** (Sina blog). Despite the name, it is run separately from Shanghai's JZ Club (Sep 2026 guide)."
+      - title: The lake is a block away
+        text: "Liuying Road meets **Nanshan Road** at the club's door; the West Lake shore is a short walk west. Walk the lake at dusk, step into the warm, walk it again at midnight."
+      - title: Locals' night out, not a set piece
+        text: "Reviews are in Chinese from people who came for the music. Your date may know it; if not, it is a find for both of you."
+  - type: prose
+    title: How to do it as a date
+    dropcap: true
+    text: |-
+      Sunset in Hangzhou on 7–13 Dec 2026 is about **17:00 (UTC+8)** (sunrise-sunset.org), dusk about 17:25. Watch it from Leifeng Pagoda or a rowing boat, eat dinner, then walk up Nanshan Road and arrive at **19:30** for a **20:00** set (ticketed nights run 20:00–22:00 and let presale holders in from 19:00).
+
+      Ask for a table or booth near the stage but not under the speakers, so you can still talk between songs. Share one cocktail each and something small from the bar; the house has long been known for its cocktail list. After the set, the lakeshore is a short walk west. If you want one more drink, Chimney on Zhongshan Middle Road is open until 02:00.
+
+      You can't book by phone in English, so let your date call or message the club's WeChat. Without a booking, a weekday walk-in is the safer bet; weekend booths may need a bottle.
+  - type: gallery
+    feature: false
+    images:
+      - { file: stage, caption: "The stage at Huanglou: piano, drum kit and red velvet curtain" }
+  - type: quote
+    variant: vibe
+    text: "Low light, a double bass, two drinks on a small table, and a lake waiting outside."
+  - type: book_ahead
+    steps:
+      - { days_before: 3, text: "Check the club's **Weibo / WeChat 爵士黄楼** for who plays that night; touring bands sell presale tickets." }
+      - { days_before: 2, text: "Have your date call **0571-8702 8298** to hold a table; ask about any booth minimum on a weekend." }
+      - { days_before: 0, text: "Arrive by 19:30 (UTC+8). Look for the yellow house on the Liuying Rd / Nanshan Rd corner; the door is easy to miss." }
+  - type: cost_breakdown
+    items:
+      - { label: "Typical spend, one person", local: 121, brl: 101.12, note: "Ctrip users' average" }
+      - { label: "Touring-band presale ticket", local: 100, brl: 83.57, optional: true, note: "May 2025 trio" }
+      - { label: "The same night for two", local: 242, brl: 202.24, optional: true, note: "Two at the average; a weekend booth can reach ¥300 a head" }
+  - type: menu
+    title: What things cost
+    items:
+      - { name: "Average spend a head", price_local: 121, price_brl: 101.12, note: "Ctrip user average", tag: drink }
+      - { name: "Presale ticket, touring band", price_local: 100, price_brl: 83.57, note: "May 2025 listing" }
+      - { name: "Long Island Iced Tea", name_local: "长岛冰茶", note: "Named by Ctrip and Tuniu; price not published", tag: signature }
+      - { name: "Mojito / Moscow Mule", name_local: "莫吉托 / 莫斯科骡子", note: "House favourites per Ctrip; price not published" }
+    note: "No drink prices are published online. A Sep 2026 guide puts a night at **¥100–200 a head**. Outside drinks are not allowed (May 2025 ticket listing)."
+  - type: map
+    note: "The **yellow house on the corner** of Liuying Road and Nanshan Road, opposite 青藤茶楼 (Tuniu). The door is closed and unmarked from the street (Ctrip review)."
+  - type: tips
+    variant: insider
+    items:
+      - "The club posts no weekly programme: check which nights have a band that week. A Ctrip reviewer says to book ahead on weekends for a good seat, so a weeknight is the easier walk-in."
+      - "Have your date check that night's act on **爵士黄楼**'s Weibo or WeChat: a touring band changes the price and the crowd."
+      - "Pair it with the lake: Leifeng Pagoda or a boat at 17:00 (UTC+8), dinner, then the 20:00 set."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Weekend booths may come with a **bottle minimum** (Ctrip review): ask before you sit."
+      - "The door is closed and plain; people walk past it. Look for the yellow villa, not a sign."
+      - "No foreign-language booking channel: without your date, walk in on a weekday."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: "Cool and damp; rain about one day in three"
+    note: "Fully indoors. A cold, wet night at the lake becomes the reason to go in."
+    wear: "A coat you can hang up and something you'd go out in"
+  - type: pairs_well
+    items:
+      - { id: leifeng-pagoda-sunset, note: "Sunset about 17:00 (UTC+8), then a taxi up Nanshan Road" }
+      - { id: west-lake-hand-rowed-boat, note: "A boat at dusk before the first set" }
+      - { id: chimney-hangzhou, note: "One more drink after, open until 02:00" }
+      - { id: hefang-street-imperial-street-night-snacks, note: "Street snacks for dinner first, about 2 km east" }

@@ -1,0 +1,190 @@
+id: new-hotel-1913-restaurant
+name: "1913 Restaurant at The New Hotel"
+short_name: "1913 Restaurant"
+name_local: 杭州新新饭店·1913餐厅
+name_romanized: Xīnxīn Fàndiàn · 1913 Cāntīng
+country: china
+city: hangzhou
+area: "Xihu · Beishan Street"
+category: food
+fame: popular
+tags: [date, hangzhou-cuisine, lake-view, historic-hotel, dinner-for-two]
+kind: Eat
+why: "Hangzhou classics at a window over the lake, in a hotel open since 1913, a 15-minute walk from Broken Bridge: the sit-down dinner of a Hangzhou date."
+
+cost:
+  local: 333
+  currency: CNY
+  brl: 278.29
+  note: "Ctrip average a head (Dianping says ¥318). For two, about ¥640–670; the Ctrip set lunch for two is ¥765"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "1.5–2 h"
+best_time: "Book 17:30, after sunset (about 17:00) on the causeway"
+
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: "Call a day or more ahead and ask for a window table"
+  method: phone
+  links:
+    - label: "Call the restaurant (Chinese)"
+      url: "tel:+86 571 8766 0007"
+      note: "The booking line on the hotel's own site. Ask for 临窗位 (a window seat)"
+    - label: "Ctrip page and set menus"
+      url: "https://gs.ctrip.com/html5/you/foods/fooddetail/14/5546454.html"
+      note: "Lists the hours and two set menus (¥765 and ¥955). Buying needs a Ctrip login"
+  notes: "Diners on Trip.com say tables run short at peak meal times and booking is safer. Window seats are the reason to come, so ask for one when you call."
+
+hours:
+  summary: "Lunch 11:00–14:00, dinner 17:00–21:00 (UTC+8). The 1913 lounge next door is open 09:00–23:00"
+  winter: "The hotel's site lists no seasonal changes or December closures. Dinner starts at 17:00, right as the sun sets (about 16:59–17:00 UTC+8 on 8–12 Dec), so the lake view is dusk and city lights, not daylight."
+
+location:
+  address: "The New Hotel, 58 Beishan Street, Xihu District, Hangzhou"
+  address_local: 杭州市西湖区北山街58号 新新饭店 1913餐厅
+  lat: 30.25816
+  lng: 120.13904
+  nearest_transit: "Xinxin Hotel bus stop (新新饭店) at the door; Longxiangqiao (Line 1) is about 2.5 km"
+
+sources:
+  - url: https://www.thenewhotel.com/diningfood.html
+    title: "餐饮美食 — The New Hotel: 1913 Restaurant 11:00–14:00 / 17:00–21:00, booking 0571-87660007; lounge 09:00–23:00"
+    checked: 2026-11-30
+  - url: https://www.thenewhotel.com/
+    title: "The New Hotel official site — address 58 Beishan Street"
+    checked: 2026-11-30
+  - url: https://gs.ctrip.com/html5/you/foods/fooddetail/14/5546454.html
+    title: "1913餐厅 — Ctrip: ¥333 a head, set menus ¥765/¥955, dish prices ¥88/¥298, reviews (window seats over the inner lake, ¥500 a head)"
+    checked: 2026-12-01
+  - url: "http://m.dianping.com/shop/20774912?msource=applemaps"
+    title: "杭州新新饭店·1913餐厅 — Dianping: live listing, 4.7 stars, ¥318 a head; most-recommended dishes"
+    checked: 2026-12-01
+  - url: https://nz.trip.com/restaurant/china/hangzhou/detail/1913-restaurant-the-new-hotel-11697494/
+    title: "1913 Restaurant @ The New Hotel — Trip.com: English menu, Visa/UnionPay; reviews on peak-time waits and the vinegar fish"
+    checked: 2026-11-30
+  - url: https://touch.travel.qunar.com/comment/10156666717
+    title: "Qunar diner review (Sept 2018) — three-dish minimum and a 10% service charge, poor service"
+    checked: 2026-11-30
+  - url: https://www.smartshanghai.com/articles/essentials/how-to-pay-in-china-as-a-foreign-tourist
+    title: "How to pay in China as a foreign tourist — SmartShanghai (2026): Alipay and WeChat Pay take Visa, Mastercard, AmEx, JCB"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Hangzhou
+    title: "Hangzhou — Wikipedia (climate table, December normals)"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Spend: ¥333 a head on Ctrip, ¥318 on Dianping, one Ctrip review ¥500. Only two dish prices are published (Ctrip: ¥88, ¥298), so the dinner-for-two total is an estimate from those averages. Three-dish minimum and 10% service charge: one 2018 Qunar review, not confirmed since. Lead time is my estimate; sources say booking is safer at peak times. Trip.com blocks the link checker; read via atr render."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: dining-room-windows
+    focus: "30% 70%"
+    caption: "The 1913 dining room and its lake windows (diner photo on its Ctrip page)"
+    hook: "A window table over the inner lake, Republican-era rooms, and Dongpo pork to split after a walk on the causeway."
+  - type: quick_facts
+    time_needed: "1.5–2 h"
+    best_time: "17:30 table, after the causeway at sunset"
+    extra:
+      - { label: For two, value: "About ¥640–670", detail: "Dianping/Ctrip average ×2; skip the ¥298 whole fish" }
+      - { label: Can you hear each other, value: "Yes", detail: "A quiet room with classical music on, per the hotel" }
+      - { label: Pay alone, value: "Visa works", detail: "Trip.com lists Visa and UnionPay; English menu" }
+  - type: highlights
+    items:
+      - title: The window is the point
+        text: "Diners on Ctrip book a **临窗位** (window seat) for the view over Beishan Street and the inner West Lake. In December, a 17:30 table means the lake at dusk and after dark."
+      - title: A 1913 hotel, not a banquet hall
+        text: "The hotel opened in 1913 and keeps the period rooms: wood panelling, red chairs, old lamps. Quiet enough for a first or second date, with classical music on, per the hotel's own description."
+      - title: The walk is built in
+        text: "Broken Bridge and the Bai Causeway are about 1.2 km east along the same lakefront. Walk them at sunset (about **17:00**, UTC+8), then sit down to dinner as the lights come on."
+      - title: English menu and a foreign card
+        text: "Trip.com lists an **English menu** and Visa/UnionPay, so you can order and pay without help. Your date will still read the specials faster."
+  - type: prose
+    title: How to do it as a date
+    dropcap: true
+    text: |-
+      Meet at **Broken Bridge** around 16:30 and walk west along the Bai Causeway or Beishan Street while the sun goes down at about 17:00 (UTC+8). The New Hotel is on Beishan Street, about 1.2 km west of the bridge. Book for **17:30** so you sit down just after dusk (about 17:25).
+
+      Order three or four dishes to share. The ones diners name most are **Dongpo pork** (东坡肉), **hand-peeled Longjing shrimp** (手剥龙井虾仁), **crab-meat tofu** (蟹粉豆腐) and **braised Hangzhou duck** (杭州卤鸭). **West Lake vinegar fish** (西湖醋鱼) is the famous one, and the honest view is that it divides people: it is poached fish under a sweet-sour sauce, and one Trip.com regular who liked everything else "can't get used to" it. Order it if you are curious; skip it if you want a sure thing.
+
+      **What it costs for two.** Diners average ¥318 (Dianping) to ¥333 (Ctrip) a head, so a sensible order lands near **¥640–670 for two**, about ¥320–335 each: Dongpo pork, the Longjing shrimp, the crispy tofu-skin rolls (¥88 on Ctrip), a vegetable, rice and tea. That fits a ¥300–400-a-head ceiling. Add the squirrel fish (¥298) and you pass it. The only fixed price for two is Ctrip's **set lunch at ¥765** (about ¥383 each). Ask about a service charge when you book: a 2018 review reported 10%, which would put the dinner near ¥700–740.
+
+      After dinner, the hotel's **1913 lounge** (1913客厅) is open until 23:00 with floor-to-ceiling lake windows, for tea or a drink without leaving the building. Is this somewhere locals go? It is a historic hotel restaurant: locals book it for occasions, visitors for the view. Not a hidden neighbourhood spot, and the price shows it.
+  - type: gallery
+    images:
+      - { file: braised-duck, caption: "Hangzhou braised duck at 1913 (diner photo)" }
+      - { file: hotel-west-building, caption: "The New Hotel's west building on Beishan Street" }
+  - type: quote
+    variant: vibe
+    text: "Dusk on the causeway, then a warm window, lacquered pork and the lake going dark outside."
+  - type: book_ahead
+    steps:
+      - { days_before: 1, text: "Call **0571-8766-0007** (or ask your date to) and book a table for two at 17:30. Ask for **临窗位** (lín chuāng wèi, a window seat)." }
+      - { days_before: 0, text: "Walk the causeway at sunset, then give the name at the door. If you're late, call; peak tables are short." }
+  - type: cost_breakdown
+    items:
+      - { label: "Dinner, per person (Ctrip average)", local: 333, brl: 278.29, estimate: true }
+      - { label: "Your date's share, if you pay for both", local: 333, brl: 278.29, estimate: true, optional: true }
+      - { label: "Taxi back to Hubin or a metro station", local: 25, brl: 20.89, estimate: true, optional: true }
+  - type: menu
+    title: What to share for two
+    items:
+      - name: Dongpo pork
+        name_local: 东坡肉
+        note: "Slow-braised pork belly in soy and Shaoxing wine; named by Trip.com diners. One piece each"
+        tag: must-try
+      - name: Hand-peeled Longjing shrimp
+        name_local: 手剥龙井虾仁
+        note: "River shrimp with Longjing tea leaves; on Ctrip's recommended list"
+        tag: signature
+      - name: Crab-meat tofu
+        name_local: 蟹粉豆腐
+        note: "Praised by a Trip.com regular; good with rice"
+      - name: West Lake vinegar fish
+        name_local: 西湖醋鱼
+        note: "The famous one. Sweet-sour sauce over poached fish; divisive, order out of curiosity"
+      - name: Hangzhou braised duck
+        name_local: 杭州卤鸭
+        note: "Sweet-savoury; a Ctrip diner found the half duck generous"
+      - name: Crispy tofu-skin rolls
+        name_local: 干炸响铃
+        price_local: 88
+        price_brl: 73.54
+        note: "Fried tofu-skin rolls; Ctrip's price. The classic filling is minced pork"
+      - name: Squirrel-shaped mandarin fish
+        name_local: 松鼠桂鱼
+        price_local: 298
+        price_brl: 249.04
+        note: "A whole fried fish in sweet-sour sauce, Ctrip's price: the dish that pushes the bill up"
+      - name: Set lunch for two
+        name_local: 1913 双人套餐(午市)
+        price_local: 765
+        price_brl: 639.31
+        note: "Sold on Ctrip (login needed). Lunch only, so it suits a daytime date"
+    note: "Only two prices are published (Ctrip): **¥88** rolls, **¥298** squirrel fish. Pork, shrimp, rolls, greens and rice: about ¥640–670 for two at diners' averages. A 2018 review reports a **three-dish minimum** and **10% service**; nothing newer does, so ask when you book."
+  - type: map
+    note: "On the lake side of Beishan Street, west of Broken Bridge (about 1.2 km) and below Baoshi Hill. Show the taxi driver 新新饭店, 北山街58号."
+  - type: tips
+    variant: insider
+    items:
+      - "Ask for a **window seat** (临窗位) when you book; the inside tables lose the view, which is half the point."
+      - "To keep the bill down, order three dishes and rice, and skip the whole fish (the squirrel fish is ¥298 on Ctrip)."
+      - "The **1913 lounge** in the same hotel stays open until 23:00: a place to keep talking after dinner."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "If you're paying for both, budget beyond ¥670: one Ctrip diner reported ¥500 a head, which is ¥1,000 for two."
+      - "Mobile payment can fail on a new foreign card; have the Visa card itself as a backup (Trip.com lists Visa at the till)."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 11
+    conditions: "Cool, damp evenings; drizzle is common in December"
+    note: "Dinner is indoors and warm. The walk before it is the cold part: the causeway is open to the wind off the lake. In rain, take a taxi straight here and watch the lake from the window."
+    wear: "Warm coat, scarf, an umbrella for the walk"
+  - type: pairs_well
+    items:
+      - { id: west-lake-broken-bridge-bai-causeway-walk, note: "About 1.2 km east: walk it at sunset, then dinner" }
+      - { id: baoshi-hill-baochu-pagoda-viewpoint, note: "The hill right behind the hotel; climb before 17:00 for the view" }
+      - { id: west-lake-hand-rowed-boat, note: "A daytime boat, then dinner on the same shore" }
+      - { id: chimney-hangzhou, note: "Cocktails after, about 15 min by taxi" }
+      - { id: jz-club-hangzhou, note: "Live jazz on Nanshan Road after dinner" }

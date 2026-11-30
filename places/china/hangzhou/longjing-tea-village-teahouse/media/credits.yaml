@@ -1,0 +1,81 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: village-terraces
+  title: File:Longjing tea village Hangzhou.jpg
+  author: Niklas Dougherty
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Longjing_tea_village_Hangzhou.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/b/b1/Longjing_tea_village_Hangzhou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Longjing (龙井) tea district, Hangzhou, China.
+  width: 5616
+  height: 3744
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
+- file: terraces-close
+  title: File:Tea plantations in Longjing, Hangzhou.jpg
+  author: Wishva de Silva
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  source_url: https://commons.wikimedia.org/wiki/File:Tea_plantations_in_Longjing,_Hangzhou.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/8/8f/Tea_plantations_in_Longjing%2C_Hangzhou.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: 杭州龙井茶田
+  width: 4032
+  height: 3024
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
+- file: misty-tea-fields
+  title: File:Dragon Well Tea Plantation, Hangzhou (3020076220).jpg
+  author: Dave Proffer
+  license: CC BY 2.0
+  license_url: https://creativecommons.org/licenses/by/2.0
+  source_url: https://commons.wikimedia.org/wiki/File:Dragon_Well_Tea_Plantation,_Hangzhou_(3020076220).jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/9/94/Dragon_Well_Tea_Plantation%2C_Hangzhou_%283020076220%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Dragon Well Tea Plantation, Hangzhou
+  width: 3264
+  height: 2448
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
+- file: longjing-wencha-stone
+  title: File:20260424 Longjing Village.jpg
+  author: Windmemories
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:20260424_Longjing_Village.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/2/2c/20260424_Longjing_Village.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Longjing Village, Hangzhou
+  width: 1800
+  height: 1200
+  widths:
+    - 640
+    - 1280
+    - 1800
+  fetched: 2026-11-30
+  origin: commons
+- file: farmhouses
+  title: File:Tea field & tea farm houses in Hangzhou.JPG
+  author: 螺钉
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  source_url: https://commons.wikimedia.org/wiki/File:Tea_field_%26_tea_farm_houses_in_Hangzhou.JPG
+  original_url: https://upload.wikimedia.org/wikipedia/commons/d/db/Tea_field_%26_tea_farm_houses_in_Hangzhou.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Tea field & tea farm houses in Hangzhou
+  width: 2032
+  height: 1524
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-11-30
+  origin: commons
