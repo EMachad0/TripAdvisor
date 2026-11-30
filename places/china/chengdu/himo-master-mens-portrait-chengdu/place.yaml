@@ -1,0 +1,168 @@
+id: himo-master-mens-portrait-chengdu
+name: "Himo Master: men's studio portrait"
+short_name: Himo Master portrait
+name_local: 海马体大师 男士形象照
+country: china
+city: chengdu
+area: High-Tech Zone · in99 mall
+category: odd-local
+fame: hidden
+tags: [photo-studio, mens-portrait, studio-portrait, smart-casual]
+kind: Do
+why: "A big portrait chain's premium line: hair and light makeup, a suit or smart-casual outfit off their rack, and a photographer who poses you. 4 retouched shots."
+cost:
+  local: 883
+  currency: CNY
+  brl: 729.62
+  note: "4-shot package, one outfit and one look. A single retouched shot is ¥499; extra retouched shots ¥160 each"
+fx: { rate: 0.8263, date: 2026-11-27, source: "frankfurter.dev (ECB reference rate)" }
+counts_against_budget: true
+
+time_needed: 2–3 h (3–4 h on busy days)
+best_time: "A weekday morning, 10:00 (UTC+8) slot"
+
+book_ahead:
+  required: recommended
+  lead_days: 2
+  lead_time: Reserve a time slot in the Himo mini-program a couple of days before
+  method: app
+  links:
+    - label: Himo mini-program (WeChat / Alipay)
+      url: https://m.haimati.cn/
+      note: "In WeChat or Alipay search 海马体照相馆. This web version only takes +86 numbers"
+  notes: "Not checked from here: whether the mini-program accepts a foreign-number WeChat or Alipay account. Pay inside the mini-program. If it insists on a Chinese number, call the store on 028-6203 3533 (or have the hostel call) to reserve a slot."
+
+hours:
+  summary: "Daily 10:00–22:00 (UTC+8), appointment slots across the whole day"
+  winter: "No Christmas closure is listed, and Himo is advertising Christmas shoots this season. Check that your Dec 24–25 slot shows as open when you book. Dec 26, 2026 is a Saturday, when Himo says the session runs 3–4 h instead of 2–3 h."
+
+location:
+  address: "Unit 401a, 4th floor, Yintai Center in99, 1199 Tianfu Avenue North, High-Tech Zone, Chengdu"
+  address_local: 成都市高新区天府大道北段1199号银泰中心in99 4层401a号 海马体照相馆大师店
+  lat: 30.58722
+  lng: 104.06718
+  nearest_transit: "Jinrongcheng North (金融城北) metro, about 7 min on foot"
+  approximate: true
+
+sources:
+  - url: "https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=115832&storeId=1059"
+    title: "Himo booking platform: 男士形象照 (men's portrait) at 成都银泰in99大师店: prices, package text, men's sample photos"
+    checked: 2026-11-30
+  - url: "https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=115832&storeId=1557"
+    title: "Himo booking platform: the same men's portrait at 成都IFS国金中心大师爱情店 (same prices)"
+    checked: 2026-11-30
+  - url: "https://www.haimati.cn/#/problem"
+    title: "Himo official site, FAQ (session length, where to download the photos, retouch policy)"
+    checked: 2026-11-30
+  - url: "https://cdn.haimati.cn/himo/Fku0hBDKprmk5ltIg8d4CdEK0TlM.jpg"
+    title: "Himo men's portrait product image: outfit size range (165–185 cm, 55–80 kg) and pose coaching (动作指导)"
+    checked: 2026-11-30
+  - url: "https://cdn.haimati.cn/himo/Ful9ZaTjZZTCcK8_TVzTGsk9iq0J.jpg"
+    title: "Himo men's portrait product image: 4-shot package contents and its four framings"
+    checked: 2026-11-30
+  - url: "https://cdn.haimati.cn/himo/Fl8exe0skzP7k5HRjwNFLXlMspFH.jpg"
+    title: "Himo men's portrait product image: four men's hairstyles (男士发型推荐)"
+    checked: 2026-11-30
+  - url: "https://cdn.haimati.cn/himo/FgsEnsHUcy0KldNx-ITG0YQEURnX.jpg"
+    title: "Himo men's portrait product image: service intro, close to 100 outfits (近百款服饰)"
+    checked: 2026-11-30
+  - url: "https://www.haimati.cn/#/storeInfo"
+    title: "Himo official site, store list (pick 成都): in99 address, phone 028-62033533, hours 10:00–22:00"
+    checked: 2026-11-30
+  - url: "https://m.haimati.cn/"
+    title: "Himo mobile booking site: Chengdu home page with Christmas shoots, login screen with +86 phone field"
+    checked: 2026-11-30
+  - url: "https://m.ctrip.com/html5/hotel/hoteldetail/10480527.html"
+    title: "Ctrip: serviced apartment in Yintai Center, 420 m (7 min) from 金融城北 metro, exit B"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Chengdu#Climate
+    title: Wikipedia, Chengdu climate table
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Prices, package rules, outfit sizes and pose coaching are Himo's own (booking-platform data and product images, read 30 Nov 2026). Not verified: foreign-number login in the mini-program, English on site, Christmas-week slots. The men's photos are Himo's chain-wide samples, not this branch's; no independent men's reviews could be opened (Xiaohongshu and Dianping block this machine)."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: beige-suit-seated
+    focus: "50% 8%"
+    caption: "Himo men's sample, 绅士漫步 style"
+    hook: "Pick a suit off their rack, sit in the chair, and let someone else decide where your hands go."
+  - type: quick_facts
+    time_needed: 2–3 h (3–4 h on busy days)
+    best_time: "Weekday, 10:00 (UTC+8) slot"
+    extra:
+      - { label: You get, value: 4 retouched JPGs, detail: "Plus 4 prints and a free ID photo. No unedited files" }
+      - { label: Outfits, value: From their rack, detail: "Some sizes only (men 165–185 cm, 55–80 kg); or bring your own" }
+      - { label: Photos ready, value: Same day, detail: "Download in the mini-program's Orders page" }
+  - type: highlights
+    items:
+      - title: The men's samples, honestly
+        text: "Plain grey, beige or dusty-blue backdrops, soft even light. Three looks: **商务通勤** (dark suit, tie), **绅士漫步** (light suit, white tee), **大咖格调** (polo or knit). The last two would work on Instagram; the dark suit reads as a LinkedIn headshot. Skin is smoothed."
+      - title: They do the posing
+        text: "Himo's product page promises **动作指导** (pose coaching) and shows the cues: weight on the right leg, right shoulder down, eyes just below the lens. Its FAQ says the makeup artist and photographer check each step with you before moving on."
+      - title: Hair, makeup and clothes are in the price
+        text: "One styling (\"1组造型\") and one outfit are included. Himo shows four men's hairstyles to choose from (Korean parted fringe, textured slick-back, textured crop, side part) and says it has close to a hundred suits, shirts and knits to pick from."
+      - title: You leave with the files
+        text: "Himo's FAQ puts the whole visit, from makeup through shooting, choosing, retouching and printing, at **2–3 hours**, 3–4 h on weekends and holidays. The retouched files are downloaded from the **Orders** (订单) page of the booking app before you leave Chengdu."
+  - type: prose
+    title: What you are buying
+    text: |-
+      **Himo (海马体)** is a portrait-studio chain with stores in most big Chinese cities; Chengdu alone has about twenty. Its gold-label **大师 (Master)** stores are the premium line. The product to book is **男士形象照** (men's image portrait). It is sold as a career portrait, but two of its three styles are smart-casual and suit a social profile.
+
+      **The package.** ¥499 buys one retouched JPG and one print. The **4-shot package** (【职场4连拍-送证件】套餐, ¥883) gives four retouched JPGs in four framings: full body, half body, close-up and a shot at a desk. It also comes with four 6-inch prints and a free ID photo. All of it uses **one outfit, one hairstyle and one backdrop**. A second outfit or backdrop is charged as a second shoot, at a price not listed on the package page. Extra retouched shots from the same set cost ¥160 each in Chengdu. Himo never hands over the unedited files.
+
+      **What a good set costs.** The ¥883 package is the realistic minimum for an Instagram set. Adding four more retouched shots brings it to ¥1,523 (R$1,258.46). It is more than four days of your China budget. What the money buys is what you asked for: someone else styles you, poses you and retouches the shots. You said yourself the photos are kept for good.
+
+      **The same product at two other Chengdu Master stores**, with the same prices: **IFS (国金中心大师爱情店)**, 6th floor of the IFS mall at 1 Hongxing Road Section 3, the most central, and **MixC (万象城大师店)** in Chenghua. The IFS store is a "love"-themed (爱情店) branch, so in99, the plain Master store, is the default pick here.
+  - type: gallery
+    images:
+      - { file: grey-suit-leather-chair, caption: "商务通勤: three-piece suit and tie on a leather chair", focus: top }
+      - { file: polo-blue-backdrop, caption: "大咖格调: knitted polo against the dusty-blue backdrop", focus: top }
+      - { file: grey-suit-glasses, caption: "A grey suit and open collar, glasses on", focus: top }
+      - { file: waistcoat-seated, caption: "Waistcoat and tie, seated on a cane chair", focus: top }
+      - { file: navy-three-piece, caption: "Navy three-piece, full-length standing pose", focus: top }
+      - { file: beige-suit-close, caption: "绅士漫步 close-up: the half-body framing in the 4-shot package", focus: top }
+  - type: book_ahead
+    steps:
+      - days_before: 3
+        text: "In **WeChat** (or Alipay), search the mini-program **海马体照相馆**. Set the city to 成都 and the store to **成都银泰in99大师店**. Open **男士形象照** and pick the **【职场4连拍-送证件】套餐** (¥883). Choose 绅士漫步 or 大咖格调 if you want the Instagram look."
+      - days_before: 3
+        text: "Pick a date and a time slot and pay inside the mini-program. If login asks for a Chinese mobile number and rejects yours, call **028-6203 3533** with a translation app, or ask your hostel to book for you."
+      - days_before: 0
+        text: "Arrive on time with clean hair, no product in it. Bring a fitted shirt or jacket of your own if you have one. Himo's sizes run 165–185 cm and 55–80 kg."
+      - days_before: 0
+        text: "Before you leave, download the retouched files from the mini-program's **Orders** (订单) page and check that they open on your phone."
+  - type: cost_breakdown
+    items:
+      - label: "4-shot package: styling, outfit, 4 retouched JPGs"
+        local: 883
+        brl: 729.62
+      - label: 4 more retouched shots from the same set (¥160 each)
+        local: 640
+        brl: 528.83
+        optional: true
+      - label: Only one shot instead of the package
+        local: 499
+        brl: 412.32
+        optional: true
+    note: "Prices from Himo's booking platform for the Chengdu Master stores, read 30 Nov 2026. Check the price at checkout in the mini-program."
+  - type: map
+    note: "Taxi: show 银泰中心in99, then take the lift to the 4th floor, unit 401a. Himo's own store list gives this address."
+  - type: tips
+    variant: insider
+    items:
+      - "Tell the makeup artist **自然一点** (\"keep it natural\") if you do not want the skin smoothed too much. Himo's FAQ says you can ask for re-retouching at the viewing stage, but not for a reshoot."
+      - "At the viewing stage, choose your 4 frames from what they show you; extra frames are ¥160 each, so decide which ones you would really post."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Your booked time only holds your place. Himo says up to 2–3 clients share a slot and are served in order of arrival, so you may wait."
+      - "No unedited files are given, so you cannot retouch them yourself later."
+      - "Himo does not let you bring your own camera gear into the studio to shoot, so plan on their photos only."
+  - type: weather
+    temp_low_c: 5
+    temp_high_c: 11
+    conditions: Grey and damp, rarely below freezing
+    note: "Everything happens indoors in a mall, so the weather does not matter. Bring a cap or hood: rain on the way there undoes the hair."
+    wear: A warm jacket over whatever you plan to shoot in

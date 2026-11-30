@@ -1,0 +1,167 @@
+id: himo-master-mens-portrait-guomao
+name: "HIMO Master Men's Portrait, Guomao"
+short_name: HIMO Master men's portrait
+name_local: 海马体大师 · 国贸商城大师店
+country: china
+city: beijing
+area: Chaoyang · Guomao CBD
+category: odd-local
+fame: hidden
+tags: [photo-studio, mens-portrait, korean-style, black-and-white, indoor]
+kind: Do
+why: "Studio portraits for men: the studio does your hair, light makeup and outfit, then shoots Korean-magazine or black-and-white looks. From ¥699."
+
+cost:
+  local: 1599
+  currency: CNY
+  brl: 1321.25
+  note: "One look, 6 retouched photos: ¥699 base (1 photo) + 5 × ¥180. The app's 6-photo one-price deal can be cheaper"
+fx: { rate: 0.8263, date: 2026-11-27, source: "frankfurter.dev (ECB reference rate)" }
+counts_against_budget: true
+
+time_needed: 2–3 h
+best_time: "Weekday (Mon 14 – Wed 16 Dec), late morning"
+
+book_ahead:
+  required: true
+  lead_days: 3
+  lead_time: "No lead time published; book 3+ days ahead for a weekday slot"
+  method: app
+  links:
+    - label: "Light & Shadow (men) on Himo"
+      url: "https://m.haimati.cn/#/skuDetail/319646/gold"
+      note: "Prices and samples open to all; booking there asked me for a +86 phone login"
+    - label: "China World store WeChat QR"
+      url: "https://cdn.haimati.cn/himo/FguLGFZ515T3JAYDyXbQ9OSIA2OG.jpg"
+      note: "The store's WeChat QR from Himo's store list: scan it, then book by chat with a translation app"
+  notes: "Himo sells through its own app and WeChat mini-program, not Trip.com. Its web booking asked for a +86 number when tried on 30 Nov, so plan to book by chatting with the store on WeChat. Fallback: call the store, 010-65820071 (Chinese). Free cancellation up to 24 h before."
+
+hours:
+  summary: "Daily 10:00–22:00 (UTC+8), by appointment"
+  winter: "Himo lists no closures for 13–16 Dec. It says weekends and holidays are peak times with waits and slower photo delivery, which is why a weekday slot (14–16 Dec) is the better pick. The studio is inside a heated mall."
+
+location:
+  address: "China World Mall, B2, units 3B205–3B206, 1 Jianguomenwai Ave, Chaoyang (down the escalator from the Palace cinema)"
+  address_local: "北京市朝阳区建国门外大街1号国贸商城 负2层3B205、3B206号（百丽宫影城下扶梯即到）"
+  lat: 39.91118
+  lng: 116.45333
+  approximate: true
+  nearest_transit: "Guomao (Lines 1 and 10)"
+
+sources:
+  - url: "https://m.haimati.cn/#/skuDetail/319646/gold"
+    title: "Himo: Light & Shadow portrait, Master men's line (¥699, add-ons, clothing, 2–3 h, 7-day delivery)"
+    checked: 2026-11-30
+  - url: "https://m.haimati.cn/#/skuDetail/338671/gold"
+    title: "Himo: Korean-magazine portrait, Master men's line (samples, customer posts)"
+    checked: 2026-11-30
+  - url: "https://m.haimati.cn/#/skuDetail/319676/gold"
+    title: "Himo: Classic portrait, Master men's line (customer posts from men)"
+    checked: 2026-11-30
+  - url: "https://m.haimati.cn/#/spuDetail/100000310/gold"
+    title: "Himo: Portrait bundle (2 outfits, 15 retouched, from ¥2,299, 5–7 h)"
+    checked: 2026-11-30
+  - url: "https://m.haimati.cn/#/store"
+    title: "Himo: Beijing store list (China World Mall Master store address, hours, phone, WeChat contact)"
+    checked: 2026-11-30
+  - url: "https://www.36kr.com/p/2252832315404418"
+    title: "36Kr: how Himo works (booking by WeChat, choosing photos in the store), May 2023"
+    checked: 2026-11-30
+  - url: "https://thesmartlocal.com/read/china-photoshoot-experiences/"
+    title: "TheSmartLocal: China photo studios and how foreigners book them (Himo has ~600 stores)"
+    checked: 2026-11-30
+  - url: "https://en.wikipedia.org/wiki/Guomao_station_(Beijing_Subway)"
+    title: "Wikipedia: Guomao station, Lines 1 and 10, at the China World Trade Center"
+    checked: 2026-11-30
+  - url: "https://en.wikipedia.org/wiki/Beijing#Climate"
+    title: "Wikipedia: Beijing climate (December averages)"
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Prices, inclusions, session length and address: Himo's pages and their data (30 Nov). Clothing sizes, one-to-one, reshoot, Profoto, 7 days and the bundle's 2 outfits/15 photos are in the pages' image panels. Lead time is my advice. Unconfirmed: foreign WeChat/Alipay login, English-speaking staff, how files are sent, any review on coaching shy men."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: korean-denim-sample
+    focus: top
+    caption: "Himo's own sample for the men's Korean-magazine portrait"
+    hook: Two hours in a Beijing mall basement, and you leave with the kind of portrait K-drama actors post.
+  - type: quick_facts
+    time_needed: 2–3 h
+    best_time: Weekday, late morning
+    extra:
+      - { label: Photos, value: "1 retouched, +¥180 each", detail: "100+ frames shot; no unedited originals given" }
+      - { label: Clothes, value: Studio wardrobe for men, detail: "Fits 165–185 cm, 60–80 kg; bring your own too" }
+      - { label: Language, value: Expect Chinese, detail: "A translation app; English not confirmed" }
+  - type: highlights
+    items:
+      - title: The look is modern, not costume
+        text: "Six men's **Master portrait** styles at ¥699 each, including Light & Shadow (光影) and Korean magazine (韩杂). Samples: clean backdrops, window-light shadows, denim and white tees, black shirts, **black-and-white** close-ups. All Instagram-ready."
+      - title: Real men, not only models
+        text: "The product pages carry customers' own posts: a man in a beige double-breasted suit, one in a black blazer on deep red, one in denim on a clear chair, one in a plain black tee. They are ordinary-looking guys, some with glasses, and the results still look like magazine portraits."
+      - title: Hair, makeup and outfit done for you
+        text: "Each look includes a style consultation, hair styling, light makeup and one outfit from the studio's wardrobe. Himo says its men's clothes fit **165–185 cm and 60–80 kg** and invites you to bring your own pieces and accessories as well."
+      - title: One-to-one, with a reshoot promise
+        text: "The Master line is run by a certified stylist-photographer team, **one-to-one for the whole session**, with a shooting plan worked out with you. Himo promises a reshoot if you are not happy, and you approve each stage (styling, shoot, retouching) before moving on."
+  - type: prose
+    title: What you actually get
+    text: |-
+      Himo (海马体) is China's biggest chain of portrait studios. Its **Master (大师)** stores are the higher tier, with bigger sets, Profoto lighting and more time per person. The China World Mall store in the Guomao business district is one of ten Beijing Master stores that sell the men's portrait line.
+
+      One "look" means one hairstyle, one outfit and one background. The ¥699 price buys that look and **one** retouched photo plus a 6-inch print. The photographer shoots 100+ frames; you pick which ones get retouched, at ¥180 each, and Himo never hands over the unedited originals. Changing outfit or background counts as a second look at a second product price. For Instagram, six retouched frames from one look (about ¥1,599) is a sensible set. If you want two outfits, Himo's Portrait bundle starts at ¥2,299 for 2 outfits and 15 retouched photos, over 5–7 hours.
+
+      This is about eight days of the daily budget. It is worth it because you keep the photos for good, and here the hair, makeup, wardrobe and posing are handled by a team that shoots this men's line every day, which is exactly the help a non-model needs.
+
+      Retouched photos arrive within **7 days**, by Himo's own count, later at weekends. You leave Beijing within days and China on 2 Jan, so ask at the end of the shoot for the files to be sent digitally, and skip or mail the print (Himo mails prints at your cost).
+  - type: gallery
+    title: Men photographed at Himo
+    images:
+      - { file: client-black-suit, caption: "Customer post: black blazer on a deep-red backdrop (Korean-magazine)", focus: top }
+      - { file: client-beige-suit, caption: "Customer post: beige double-breasted suit, full length (Classic)", focus: top }
+      - { file: client-denim, caption: "Customer post: denim set on a clear chair (Korean-magazine)", focus: top }
+      - { file: client-black-tee, caption: "Customer post: black tee, hands at the chin, dark grey backdrop (Classic)", focus: top }
+      - { file: bw-sample, caption: "Himo sample: black-and-white close-up in a black shirt (Light & Shadow)", focus: top }
+      - { file: white-shirt-sample, caption: "Himo sample: white shirt, warm smile, grey wall (Light & Shadow)", focus: top }
+      - { file: window-light-sample, caption: "Himo sample: window-shadow light, black shirt (Light & Shadow)", focus: top }
+      - { file: guomao-storefront, caption: "The China World Mall Master store on B2" }
+  - type: book_ahead
+    steps:
+      - days_before: 7
+        text: "Open the [Light & Shadow](https://m.haimati.cn/#/skuDetail/319646/gold) and [Korean-magazine](https://m.haimati.cn/#/skuDetail/338671/gold) pages, pick a style, and screenshot the sample you want."
+      - days_before: 4
+        text: "In WeChat, scan the store's QR code (or search the mini-program **海马体照相馆**). Write, with a translation app: **想预约国贸商城大师店，大师肖像-男士，光影肖像，1人，12月15日上午，精修6张。** Pay the deposit or the full price in WeChat Pay as the store instructs."
+      - days_before: 1
+        text: "You can still cancel for a full refund up to 24 hours before. Shave the evening before; bring a fitted plain shirt or jacket of your own if you like."
+      - days_before: 0
+        text: "Arrive 10 minutes early at B2. Styling, shooting and choosing photos take 2–3 hours. Before leaving, ask for the retouched files by WeChat or online, since you will not be back to collect prints."
+    passport_note: "No passport needed. The web booking asks for a **+86** mobile number; a WeChat chat with the store avoids that."
+  - type: cost_breakdown
+    items:
+      - { label: "Master men's portrait, 1 look, 1 retouched photo", local: 699, brl: 577.58 }
+      - { label: "5 more retouched photos at ¥180", local: 900, brl: 743.67 }
+      - { label: "Cheaper: 4 photos (¥699 + 3 × ¥180; app deal may be less)", local: 1239, brl: 1023.79, optional: true }
+      - { label: "Cheapest: men's image photo (男士形象照), from", local: 599, brl: 494.95, optional: true }
+      - { label: "Portrait bundle instead: 2 outfits, 15 retouched", local: 2299, brl: 1899.66, optional: true }
+  - type: map
+    note: "Inside China World Mall: go to B2 and take the escalator down from the Palace cinema."
+  - type: tips
+    variant: insider
+    items:
+      - "Pick **Light & Shadow** for moody window-light and black-and-white, **Korean magazine** for clean bright backdrops, **Classic** for a suit."
+      - "Say at the start that you are not used to posing and ask to be shown each pose; it is a one-to-one session, so there is time."
+      - "Choose your retouched frames slowly in the store: you cannot get the unedited ones later."
+      - "On a budget: stop at 4 photos (at most ¥1,239; Himo's 4-photo one-price deal, shown only after login, may be less), and this store also sells a plainer men's image photo (男士形象照) from ¥599. It lists ¥30 off each extra item you add to a shoot."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Changing outfit or background mid-shoot is charged as a **second product**, not as an extra photo."
+      - "The 6-photo one-price deal can't be partly refunded; buying photos one by one costs ¥180 each."
+      - "Weekend slots are busier and photo delivery is slower, by Himo's own notice."
+  - type: weather
+    temp_low_c: -5
+    temp_high_c: 4
+    conditions: Dry, cold, often clear
+    note: "Everything happens indoors, inside a mall. Go straight there by metro and skip the beanie on the way: styled hair is done at the studio, but arriving with flat hair adds work."
+    wear: "A warm coat over the clothes you want to be shot in"
+  - type: sources
+    note: "Himo's pages (m.haimati.cn) are a Chinese app-style site: open one, choose 北京 in the city picker, then reopen the link. Prices, add-ons and notices are under 拍前须知; the store list is under 门店. Read 30 Nov 2026."
