@@ -49,7 +49,7 @@ location:
 
 sources:
   - url: "https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=133417&storeId=1059"
-    title: "Himo: 大师肖像-男士 at 成都银泰in99大师店: 6 styles, ¥599, +¥160; 1 print, no raw files, wardrobe, mailing"
+    title: "Himo: 大师肖像-男士 at 成都银泰in99大师店: 6 styles, ¥599, +¥160; no raw files, wardrobe, mailing"
     checked: 2026-11-30
   - url: "https://m.haimati.cn/#/skuDetail/338671/gold"
     title: "Himo H5: 韩杂肖像, 大师肖像-男士 product page (choose 成都 in the city picker first): ¥599, +¥160 per extra retouch, samples"
@@ -65,12 +65,6 @@ sources:
     checked: 2026-11-30
   - url: "https://api-gateway.hzmantu.com/himo_content_community/content/content_community/paginateBuyerShowContent?spuId=133417&cityId=510100000&page=1&pageSize=20&version=2"
     title: "Himo customer posts for 大师肖像-男士 (photos posted by male clients)"
-    checked: 2026-11-30
-  - url: "https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=115832&storeId=1059"
-    title: "Himo booking platform: 男士形象照 at 成都银泰in99大师店: ¥499, 4-shot package ¥883, +¥160, package text"
-    checked: 2026-11-30
-  - url: "https://cdn.haimati.cn/himo/FgsEnsHUcy0KldNx-ITG0YQEURnX.jpg"
-    title: "Himo 男士形象照 product image: close to 100 outfits (近百款服饰) to choose from"
     checked: 2026-11-30
   - url: "https://www.haimati.cn/#/problem"
     title: "Himo official site, FAQ (session length, download in the Orders page, retouch but no reshoot, shared slots)"
@@ -122,15 +116,13 @@ blocks:
     text: |-
       **Himo (海马体)** is a portrait-studio chain with about twenty stores in Chengdu. Its gold-label **大师 (Master)** stores are the premium line. The product to book is **大师肖像-男士** (Master portrait, men). It comes in six styles: 时尚 (fashion), **韩杂 (Korean magazine)**, **光影 (light and shadow)**, 经典 (classic), 油画 (oil painting) and 情绪 (mood). All four Chengdu Master stores sell it: in99 (this page), IFS, MixC, and the 东郊记忆 workshop.
 
-      **The price.** ¥599 covers one styling, one outfit, **one retouched JPG** and one print. At booking you pick how many retouched shots: Himo's **4-shot option (4张精修) adds ¥380**, so ¥979 for four, enough to post a set. There are 6- and 9-shot options too, and these one-price bundles can't be split. Adding shots one by one at the studio costs ¥160 each. No unedited files are given.
+      **The price.** ¥599 covers one styling, one outfit, **one retouched JPG**. At booking you pick how many retouched shots: Himo's **4-shot option (4张精修) adds ¥380**, so ¥979 for four, enough to post a set. There are 6- and 9-shot options too, and these one-price bundles can't be split. Adding shots one by one at the studio costs ¥160 each. No unedited files are given.
 
       **Delivery.** This line promises the retouched files **within 7 days** (7天高效出片), not on the day. You choose your frames at the studio; the finished files land in the mini-program's Orders (订单) page, so they reach you online wherever you are. A shoot on Wed Dec 23 is due by Dec 30. Dec 26 is a Saturday, and Himo says weekend shoots deliver later, so that one may land after you leave China on Jan 2.
 
       **Clothes.** Each Master store keeps some outfits in some sizes, and Himo asks you to bring clothes you like and to ask the store ahead if you want something specific. The samples use simple pieces: a denim jacket, a white tank or tee, an open white shirt, a black shirt. Bring two of those, fitted, and you have the look. The makeup artist styles hair and face to match.
 
-      **The cheaper alternative: 男士形象照** (men's image portrait) at the same stores. ¥499 for one shot, or **¥883 for a 4-shot package** with 4 prints and an ID photo. Himo says it has close to 100 suits, shirts and knits to pick from, so you need to bring nothing. The look is clean grey or beige backdrops and suits, closer to a LinkedIn profile, and its photos follow Himo's standard process: retouched and ready to download the same day (Himo's FAQ gives 2–3 h for the whole visit).
-
-      Either way it costs several days of your China budget. What the money buys is what you asked for: someone else styles you, poses you and retouches the shots.
+      It costs several days of your China budget. What the money buys is what you asked for: someone else styles you, poses you and retouches the shots.
   - type: gallery
     feature: false
     images:
@@ -141,7 +133,6 @@ blocks:
       - { file: client-denim-glasses, caption: "A customer's post: denim set with glasses (Himo product page)", focus: top }
       - { file: client-black-suit-red, caption: "A customer's post: black suit on a red backdrop", focus: top }
       - { file: client-denim-closeup, caption: "A customer's post: denim close-up", focus: top }
-      - { file: grey-suit-glasses, caption: "The cheaper 男士形象照: grey suit, open collar", focus: top }
   - type: book_ahead
     steps:
       - days_before: 3
@@ -154,7 +145,7 @@ blocks:
         text: "Before you leave, check that the order shows in the mini-program's **Orders** (订单) page; the retouched files arrive there within 7 days."
   - type: cost_breakdown
     items:
-      - label: "Master portrait: styling, 1 retouched shot, 1 print"
+      - label: "Master portrait: styling, 1 retouched shot"
         local: 599
         brl: 494.95
       - label: "4-shot option (4张精修): 3 more retouched shots"
@@ -163,10 +154,6 @@ blocks:
       - label: "Each extra shot added at the studio"
         local: 160
         brl: 132.21
-        optional: true
-      - label: "Cheaper: 男士形象照 4-shot package (suits, same day)"
-        local: 883
-        brl: 729.62
         optional: true
     note: "Prices from Himo's Chengdu product data, read 30 Nov 2026. The 4-shot option is chosen in the mini-program when you book."
   - type: map

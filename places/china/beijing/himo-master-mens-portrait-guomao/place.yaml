@@ -108,11 +108,11 @@ blocks:
     text: |-
       Himo (海马体) is China's biggest chain of portrait studios. Its **Master (大师)** stores are the higher tier, with bigger sets, Profoto lighting and more time per person. The China World Mall store in the Guomao business district is one of ten Beijing Master stores that sell the men's portrait line.
 
-      One "look" means one hairstyle, one outfit and one background. The ¥699 price buys that look and **one** retouched photo plus a 6-inch print. The photographer shoots 100+ frames; you pick which ones get retouched, at ¥180 each, and Himo never hands over the unedited originals. Changing outfit or background counts as a second look at a second product price. For Instagram, six retouched frames from one look (about ¥1,599) is a sensible set. If you want two outfits, Himo's Portrait bundle starts at ¥2,299 for 2 outfits and 15 retouched photos, over 5–7 hours.
+      One "look" means one hairstyle, one outfit and one background. The ¥699 price buys that look and **one** retouched photo. The photographer shoots 100+ frames; you pick which ones get retouched, at ¥180 each, and Himo never hands over the unedited originals. Changing outfit or background counts as a second look at a second product price. For Instagram, six retouched frames from one look (about ¥1,599) is a sensible set. If you want two outfits, Himo's Portrait bundle starts at ¥2,299 for 2 outfits and 15 retouched photos, over 5–7 hours.
 
       This is about eight days of the daily budget. It is worth it because you keep the photos for good, and here the hair, makeup, wardrobe and posing are handled by a team that shoots this men's line every day, which is exactly the help a non-model needs.
 
-      Retouched photos arrive within **7 days**, by Himo's own count, later at weekends. You leave Beijing within days and China on 2 Jan, so ask at the end of the shoot for the files to be sent digitally, and skip or mail the print (Himo mails prints at your cost).
+      Retouched photos arrive within **7 days**, by Himo's own count, later at weekends. You leave Beijing within days and China on 2 Jan, so ask at the end of the shoot for the files to be sent digitally.
   - type: gallery
     title: Men photographed at Himo
     images:
@@ -133,14 +133,13 @@ blocks:
       - days_before: 1
         text: "You can still cancel for a full refund up to 24 hours before. Shave the evening before; bring a fitted plain shirt or jacket of your own if you like."
       - days_before: 0
-        text: "Arrive 10 minutes early at B2. Styling, shooting and choosing photos take 2–3 hours. Before leaving, ask for the retouched files by WeChat or online, since you will not be back to collect prints."
+        text: "Arrive 10 minutes early at B2. Styling, shooting and choosing photos take 2–3 hours. Before leaving, ask for the retouched files by WeChat or online, since you will have left Beijing by then."
     passport_note: "No passport needed. The web booking asks for a **+86** mobile number; a WeChat chat with the store avoids that."
   - type: cost_breakdown
     items:
       - { label: "Master men's portrait, 1 look, 1 retouched photo", local: 699, brl: 577.58 }
       - { label: "5 more retouched photos at ¥180", local: 900, brl: 743.67 }
       - { label: "Cheaper: 4 photos (¥699 + 3 × ¥180; app deal may be less)", local: 1239, brl: 1023.79, optional: true }
-      - { label: "Cheapest: men's image photo (男士形象照), from", local: 599, brl: 494.95, optional: true }
       - { label: "Portrait bundle instead: 2 outfits, 15 retouched", local: 2299, brl: 1899.66, optional: true }
   - type: map
     note: "Inside China World Mall: go to B2 and take the escalator down from the Palace cinema."
@@ -150,7 +149,7 @@ blocks:
       - "Pick **Light & Shadow** for moody window-light and black-and-white, **Korean magazine** for clean bright backdrops, **Classic** for a suit."
       - "Say at the start that you are not used to posing and ask to be shown each pose; it is a one-to-one session, so there is time."
       - "Choose your retouched frames slowly in the store: you cannot get the unedited ones later."
-      - "On a budget: stop at 4 photos (at most ¥1,239; Himo's 4-photo one-price deal, shown only after login, may be less), and this store also sells a plainer men's image photo (男士形象照) from ¥599. It lists ¥30 off each extra item you add to a shoot."
+      - "On a budget: stop at 4 photos (at most ¥1,239; Himo's 4-photo one-price deal, shown only after login, may be less)."
   - type: tips
     variant: pitfalls
     items:
