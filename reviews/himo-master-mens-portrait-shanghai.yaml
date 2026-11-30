@@ -1,0 +1,19 @@
+# Independent review of himo-master-mens-portrait-shanghai. Written by `./atr review`; do not edit by hand.
+id: himo-master-mens-portrait-shanghai
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: 052d02a1fd4f879c5b2c9622297af166a0f79ee1dcde6d056251a53e1b19df35
+facts:
+  supported: 4
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[4].text
+    problem: The edited text says a Sunday Dec 6 shoot 'should deliver by Dec 13 at the latest', and quick_facts says 'Shoot Dec 6 to have them in Shanghai'. Himo's own product terms say files come late after weekend and holiday shoots, and Dec 6 is a Sunday, so the 7-day promise already ends on the day the traveler leaves.
+    evidence: "blocks[4].text now says the Dec 6 delivery 'is not guaranteed: Himo says weekend shoots deliver later, so ask the store on the day'. The quick_facts detail now reads 'Not guaranteed before you leave Shanghai; online either way'. Both match https://api-gateway.hzmantu.com/appointment_platform/product/product/category_product?categoryId=133417&storeId=1892, re-fetched 2026-11-30: \"周末及节假日高峰，取片时间会有延迟，具体取片时间可在拍摄当日咨询门店伙伴\"."
+rereview_of: b35e568d98c0e6a07e53050d970351313b1225aa927b075cc7a119c4edf95664
+summary: "The one earlier should is resolved. The page now says a Sunday Dec 6 shoot may deliver late and tells the traveler to ask the store, which matches Himo's own product terms. The changed facts hold up: weekend delay (Himo API), Dec 6 2026 is a Sunday, the Shanghai stays Dec 6–9 and Dec 11–13 match config/trip.yaml, and 7-day delivery comes from the listed Himo highlights image. No blockers or shoulds remain. The only validate warning is that the hero photo is portrait."
+model: claude-opus-5-5
+cost_usd: 0.371
