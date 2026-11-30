@@ -61,6 +61,16 @@ The content area is everything right of the rail or sidebar. On the monitor that
 column wastes it. Use `page-wide` (max 104 rem) with a grid for boards, maps, dashboards and lists of cards; use
 `page` (72 rem) for mixed pages and `page-narrow` (46 rem) only for forms and pure reading.
 
+### Installed app
+
+The site installs from the browser menu ("Install app" in Chrome and Brave on Android) and then opens in its own
+window with no tab strip or address bar: `apps/web/static/manifest.webmanifest` (`display: standalone`, start and
+scope `/`), linked from `src/app.html` and from the place and area pages. Standalone keeps Android's status bar, so
+the clock and battery stay visible on the road; the bar takes the page background through the `theme-color` metas,
+which the theme toggle keeps in step. The icons in `static/icons/` are drawn from the "A" tile by
+`node apps/web/scripts/pwa-icons.ts`. The manifest and icons are static files, served without a sign-in (the browser
+fetches a manifest without cookies).
+
 ## Visual language
 
 Warm paper, ink, and one accent. An editorial travel journal, not a dashboard kit.
