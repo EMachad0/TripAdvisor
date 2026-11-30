@@ -1,0 +1,22 @@
+# Independent review of himo-master-ifs-mens-portrait. Written by `./atr review`; do not edit by hand.
+id: himo-master-ifs-mens-portrait
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: 0f15889924f309fba78d74892f79af7bbf04a85211e4fc204efdfb197567b518
+facts:
+  supported: 8
+  unsupported: 1
+  contradicted: 0
+issues: []
+resolved:
+  - field: book_ahead.links[1].url
+    problem: "The 'Product page: 大师肖像-男士' button, which is also sources[0], loads a blank page in a phone browser even after 重庆 is picked. The H5 app logs \"Error: /spuDetail 路径无法在路由表中找到\" (route not found), so the traveler never reaches prices or samples."
+    evidence: book_ahead.links[1].url now points to https://m.haimati.cn/#/skuDetail/100000958/gold. After picking 重庆, the page renders "韩杂肖像 ¥599.00起 · 可拍门店 重庆IFS国金中心大师店 · 共2家可拍", plus the add-on prices (加精修 +160元/张) and the cancellation rule (24小时前取消，将全额退款). The broken spuDetail URL has been removed from sources.
+  - field: blocks[0].image
+    problem: The hero is a smiling business headshot on grey, taken from the haimati.cn homepage. That is the plain 形象照 office style the prose itself calls 'not the magazine look'. It shows neither the Master men's line this page sells nor the IFS store. On phone it is also cropped to a blurry, face-filling close-up.
+    evidence: The hero is now denim-korean. media/credits.yaml gives its source_url as https://m.haimati.cn/#/skuDetail/100000958/gold, which is the Master men's Korean-magazine product page. In the phone-light build (s01) the hero shows a styled model in denim, the face is sharp and there is no blurry crop. The gallery no longer repeats this image.
+rereview_of: ceed9fa69d7dc4d5e415f31e871b8e4ff903e32bbc90273669805e770b28975e
+summary: "Both earlier findings are fixed. The product button opens a working SKU page with ¥599 and the IFS Master store. The hero is now a Master men's sample from that page. On the new text: ¥599 on all four Master SKUs (958/955/953/957), the ¥339 regular-store portrait at 10 Chongqing stores and \"562 studios\" (store list: \"全国92城 · 562家门店\") all check out against Himo's own pages. Only the WeCom-link-from-QR claim was not re-verified (the QR image loads, but I did not decode it). That link is unchanged, so this is not an issue."
+model: claude-opus-5-5
+cost_usd: 0.894

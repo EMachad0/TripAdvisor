@@ -1,0 +1,172 @@
+id: himo-master-ifs-mens-portrait
+name: "Himo Master IFS: men's portrait shoot"
+short_name: Himo Master IFS
+name_local: 海马体大师店（重庆IFS国金中心店）
+country: china
+city: chongqing
+area: Jiangbei · IFS mall
+category: odd-local
+fame: hidden
+tags: [photo-studio, mens-portrait, korean-style, studio-portrait]
+kind: Do
+why: "The top tier of Himo (562 studios in China): a men's magazine-style shoot with hair, makeup and an outfit from their racks, posed for you. ¥599 per look."
+cost:
+  local: 599
+  currency: CNY
+  brl: 494.95
+  note: "1 look, 1 outfit, 1 retouched JPG + 1 print. Each extra retouched photo ¥160; 4/6/9-photo bundles cost less but need login"
+fx: { rate: 0.8263, date: 2026-11-27, source: "frankfurter.dev (ECB reference rate)" }
+counts_against_budget: true
+
+time_needed: 2–3 h
+best_time: Sat Dec 26, 13:00 (UTC+8) slot
+
+book_ahead:
+  required: true
+  lead_days: 3
+  lead_time: Appointment only; ask 3+ days ahead, more for a weekend slot
+  method: app
+  links:
+    - label: "Store's WeChat (WeCom) contact"
+      url: https://work.weixin.qq.com/ct/wcdef2ab2098b885c474801d8907297a1b6c
+      note: "IFS Master store's own WeCom QR link. Open it in WeChat and ask staff to book you"
+    - label: "Product page: 韩杂肖像 (men)"
+      url: https://m.haimati.cn/#/skuDetail/100000958/gold
+      note: "Price, samples, rules. Pick 重庆 when asked. Booking here needs a +86 phone login"
+  notes: "The web booking page logs in with a +86 phone number only. The WeChat mini-program 海马体照相馆 is the usual channel; whether it accepts a foreign WeChat account was not tested. Cancel free up to 24 h before."
+
+hours:
+  summary: "Daily 10:00–22:00 (UTC+8), by appointment"
+  winter: "No December or New Year hours are published. Himo's own product notes say weekends and public holidays are peak days: expect waits, and photos come later than usual. Jan 1 is a public holiday; Dec 26–27 is a weekend."
+
+location:
+  address: "IFS mall, shop L1-138b, 1 Qingyun Rd, Jiangbeizui, Jiangbei District, Chongqing"
+  address_local: 重庆市江北区IFS国金中心商场L1-138b 海马体照相馆大师店
+  lat: 29.5786
+  lng: 106.5697
+  nearest_transit: "Jiangbeicheng (Lines 6 / 9), Exits 3 and 4 (IFS fact sheet)"
+  approximate: true
+
+sources:
+  - url: https://m.haimati.cn/#/skuDetail/100000955/gold
+    title: "Himo H5: 时尚肖像 (men's Master fashion portrait), Chongqing: ¥599, samples"
+    checked: 2026-11-30
+  - url: https://m.haimati.cn/#/skuDetail/100000953/gold
+    title: "Himo H5: 光影肖像 (men's Master light-and-shadow portrait), Chongqing: ¥599, samples"
+    checked: 2026-11-30
+  - url: https://m.haimati.cn/#/skuDetail/100000957/gold
+    title: "Himo H5: 经典肖像 (men's Master classic portrait), Chongqing: ¥599, samples, customer posts"
+    checked: 2026-11-30
+  - url: https://m.haimati.cn/#/skuDetail/100013660/blue
+    title: "Himo H5: 光影形象照-男士 (regular stores, men's business portrait), Chongqing: ¥339"
+    checked: 2026-11-30
+  - url: https://cdn.haimati.cn/himo/FtT0nxgbo0Xnuzd7dY8Ef8cpAz4E.jpg
+    title: "Himo store data: IFS Master store's WeCom QR image (decodes to the work.weixin.qq.com link)"
+    checked: 2026-11-30
+  - url: https://m.haimati.cn/#/skuDetail/100000958/gold
+    title: "Himo H5: 韩杂肖像 (Korean-magazine style, men), Chongqing: ¥599, 2 stores, outfit notes, cancellation"
+    checked: 2026-11-30
+  - url: https://www.haimati.cn/#/storeInfo
+    title: "Himo official site, store list (Chongqing): IFS Master store address, phone, 10:00–22:00"
+    checked: 2026-11-30
+  - url: https://www.woshipm.com/user-research/5949706.html
+    title: "Woshipm (Nov 2023): a man's first-hand Himo men's portrait session, posing, timing, delivery"
+    checked: 2026-11-30
+  - url: https://westchina.austcham.org/wp-content/uploads/sites/5/2017/11/CQIFS-Fact-Sheet-PDF.pdf
+    title: "Chongqing IFS fact sheet: address and metro exits (Jiangbeicheng, Exits 3/4)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Jiangbeicheng_station
+    title: "Wikipedia: Jiangbeicheng station (Lines 6 and 9)"
+    checked: 2026-11-30
+  - url: https://en.wikipedia.org/wiki/Chongqing#Climate
+    title: Wikipedia, Chongqing climate table
+    checked: 2026-11-30
+confidence: medium
+confidence_note: "Price, add-ons, outfit rules and store details from Himo's H5 pages and store list, 30 Nov 2026 (pick 重庆 first). '7天高效出片' is in the product data and shown as a graphic, not text. WeCom link decoded from the store's QR. Bundle prices need a +86 login. Foreign-WeChat booking, English, holiday hours unverified. Customer photos are from other cities."
+last_updated: 2026-11-30
+
+blocks:
+  - type: hero
+    image: denim-korean
+    caption: "Himo Master men's sample, Korean-magazine style: denim on a plain grey set"
+    focus: "50% 15%"
+    hook: You sit in the chair, they do your hair and face, pick the outfit and tell you where to look.
+  - type: quick_facts
+    time_needed: 2–3 h
+    best_time: Sat Dec 26, 13:00 (UTC+8) slot
+    extra:
+      - { label: Photos, value: 1 retouched + 1 print, detail: "In ¥599; +¥160 each; no raw files" }
+      - { label: Delivery, value: Within 7 days, detail: "Product page; later on holidays" }
+      - { label: Language, value: Chinese; use a translator, detail: No English service mentioned anywhere }
+  - type: highlights
+    items:
+      - title: The look you asked for
+        text: "The men's Master line comes in six styles: **韩杂肖像** (Korean magazine), **时尚肖像** (fashion), **光影肖像** (light and shadow), **经典肖像** (classic), **情绪肖像** (mood) and **油画肖像** (oil-painting). Every sample we looked at is modern clothing on a studio set; none is a costume shoot."
+      - title: Hair, makeup and outfit done for you
+        text: "Each set includes a styling consult, custom makeup, a hairstyle chosen from several, and one outfit from the store's racks. The store also suggests bringing your own well-fitting clothes."
+      - title: Posed, not left alone
+        text: "Himo lists a pre-shoot chat to agree the style and a shot plan made with you. A man who wrote up his Himo session says the photographer **directed every pose** and shot several frames of each."
+      - title: Real men, not only models
+        text: "The product page shows customer posts from men who are clearly not models: a guy in a NASA flight jacket for his 30th, a birthday shoot in a black tee, a denim Korean-magazine set. Four are in the gallery below."
+  - type: prose
+    title: What the samples look like, and what to buy
+    text: |-
+      The studio's own men's samples (the hero and the first four in the gallery) are **Korean-magazine portraits**: moody side light, soft grey, pink or warm-brown backdrops, black suits worn open, denim on denim, a white shirt. They read like a K-drama poster, and every one of them would work as an Instagram post or profile photo. The customer photos further down are less polished, because the men are ordinary, but they keep the same lighting and backdrops. That is the honest preview of what you will get.
+
+      **What ¥599 buys:** one look (hair, makeup, one outfit), about 100+ frames shot, one retouched JPG and one 6-inch print. You pick the frames in the store after the shoot. Changing outfit, hairstyle or backdrop counts as a **second set**. Raw files are never given.
+
+      **A real set costs more.** One photo is not a set. Extra retouched photos are **¥160 each** at list price, so 4 photos cost at most ¥1,079 and 6 at most ¥1,399. Himo sells 4, 6 and 9-photo bundles for less, but the bundle prices only show after a +86 login, so ask the staff for them. Plan on about **¥1,000–1,400 (R$830–1,160)** for 4–6 photos.
+
+      **A cheaper, plainer option at the same chain.** Ten of the regular Himo stores (blue sign) sell a lighter business portrait (光影形象照-男士) from ¥339. It is office-headshot style, not the magazine look.
+
+      **Why it is worth more than a day's budget:** you asked for photos you keep for good, with someone else doing hair, clothes and posing. This is the one studio in Chongqing where we could check men's samples, real male customers, the price and the rules on the seller's own pages.
+  - type: gallery
+    images:
+      - { file: white-shirt-mood, caption: "Studio sample, mood style: white shirt, soft blue-grey light", focus: top }
+      - { file: black-suit-pink, caption: "Studio sample: open black suit, pink backdrop", focus: top }
+      - { file: glass-warm-light, caption: "Studio sample: close-up in warm side light", focus: top }
+      - { file: black-jacket-grey, caption: "Studio sample: black jacket, textured grey backdrop", focus: top }
+      - { file: client-korean-beijing, caption: "A customer's Korean-magazine shot, posted from Beijing (Sep 2025)", focus: top }
+      - { file: client-classic-guiyang, caption: "A customer in a beige suit, classic style, posted from Guiyang (Oct 2025)", focus: top }
+      - { file: client-jacket-beijing, caption: "A customer's 30th-birthday shot in a flight jacket, posted from Beijing (Dec 2025)", focus: top }
+      - { file: client-blacktee-suzhou, caption: "A customer's birthday portrait, classic style, posted from Suzhou (Sep 2026)", focus: top }
+  - type: book_ahead
+    steps:
+      - days_before: 5
+        text: "In WeChat, open the store's WeCom link (button above) and send: **你好，我是外国游客，没有中国手机号。想预约大师肖像-男士（韩杂肖像），一人，12月26日下午1点。可以帮我预约吗？**"
+      - days_before: 5
+        text: "Ask in the same chat for the **4-photo or 6-photo bundle price** and whether they take WeChat Pay or Alipay in the store."
+      - days_before: 1
+        text: "Last day to cancel for free (24 h rule). Pack a fitted dark shirt or jacket of your own as a backup outfit."
+      - days_before: 0
+        text: "Arrive at IFS L1 on time. After the shoot you choose your frames in the store; retouched photos follow within 7 days."
+  - type: cost_breakdown
+    items:
+      - label: "Men's Master portrait: 1 look, 1 retouched photo, 1 print"
+        local: 599
+        brl: 494.95
+      - label: "3 more retouched photos at the ¥160 list price (makes 4)"
+        local: 480
+        brl: 396.62
+        optional: true
+    note: "4–9 photo bundles are cheaper than the list price but were not visible without a +86 login. A second outfit or look is charged as a second set."
+  - type: map
+    note: "Take Line 6 or 9 to Jiangbeicheng; the IFS fact sheet puts the mall at Exits 3 and 4. The Master store is shop L1-138b, on the mall's L1."
+  - type: tips
+    variant: insider
+    items:
+      - "**Shoot on Sat Dec 26.** Delivery is \"within 7 days\", so a Dec 26 shoot is the only date with a fair chance of finished photos before you leave China on Jan 2. Later shoots still work if the files reach you online."
+      - "On Dec 28–30 book a **slot by 15:00 (UTC+8)**: 2–3 h puts you out by 18:00, before your 20:00 shift."
+      - "Show the staff one of the studio samples on your phone (the denim or the black suit) and say **韩杂肖像**. It is faster than explaining the look."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "No raw files, ever: only the retouched JPGs you pay for."
+      - "Prints must be collected in the store, or mailed with postage paid by you, so pick them up before you leave."
+      - "You cannot bring your own camera gear into the studio."
+  - type: weather
+    temp_low_c: 6
+    temp_high_c: 12
+    conditions: Mild, damp and overcast
+    note: "Fully indoors in a mall, so the weather does not touch the shoot. Only the walk from the metro is outside."
+    wear: "A jacket over something you would not mind being photographed in"

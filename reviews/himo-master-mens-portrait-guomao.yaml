@@ -1,0 +1,19 @@
+# Independent review of himo-master-mens-portrait-guomao. Written by `./atr review`; do not edit by hand.
+id: himo-master-mens-portrait-guomao
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: 7b6e3432be2df6b7d802134caa474121ae4592f44d94da114881eadee5288750
+facts:
+  supported: 3
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[cost_breakdown].items[2]
+    problem: The new "4-photo one-price deal" price of ¥1,129, repeated in the insider tip as "in Himo's price data", is not in any listed source or any public Himo data I could reach. The storeDetail API does not contain it. The spu/sku detail APIs return 401 unauthorized. `./atr render` of the SKU page only reaches the city picker. The page's own earlier note also said one-price deals show only after login.
+    evidence: 'The unsourced ¥1,129 figure is gone from blocks[cost_breakdown].items[2] and the insider tip. The row now reads "Cheaper: 4 photos (¥699 + 3 × ¥180; app deal may be less)" at ¥1,239 / R$1,023.79, the upper-bound fallback the first review asked for. It rests on the ¥699 base and ¥180 per extra photo in https://m.haimati.cn/#/skuDetail/319646/gold, already accepted in the first review. BRL matches the other rows (1239 × 0.8263 = 1023.79). The tip says the 4-photo deal shows only after login and gives no price for it.'
+rereview_of: 80ce5131f10cb9a1456d0f16876044bdcccbe129b00d2b3e0810d5f7c2980bcf
+summary: "The earlier should is fixed: the unproven ¥1,129 deal price is gone, and the 4-photo option is now ¥699 + 3 × ¥180 = ¥1,239. Both of those prices come from listed sources, and the page says the app-only deal may cost less. The page passes ./atr validate with one warning about the portrait hero crop. No blocker or should is still open."
+model: claude-opus-5-5
+cost_usd: 0.334

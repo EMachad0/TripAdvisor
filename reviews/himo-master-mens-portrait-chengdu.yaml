@@ -1,0 +1,16 @@
+# Independent review of himo-master-mens-portrait-chengdu. Written by `./atr review`; do not edit by hand.
+id: himo-master-mens-portrait-chengdu
+type: place
+reviewed: 2026-11-30
+verdict: pass
+content_hash: d4c2e01397381ded58924325314438408917aa12c1342ed00c2d46b117986fd5
+facts:
+  supported: 8
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved: []
+rereview_of: c31159fb49ebde0046edd6cf2796fbb6e1115d7c29ba9b33840550dc8bf1b8e4
+summary: "The earlier review raised no blockers or shoulds, and the edits deal with both of its nits. The winter note no longer claims the stores open on Dec 24–25 and tells the traveler to check the slot when booking. The four new source images back the changed text: 165–185 cm and 55–80 kg for men (Fku0…jpg, \"身高范围 165-185 / 体重范围 55-80\"), 动作指导, the 【职场4连拍·送证件】 package with its four framings (全身, 半身, 面部/胸像特写, 桌前), the four men's hairstyles, and 近百款服饰. Dec 26, 2026 is a Saturday. Nothing is left to fix."
+model: claude-opus-5-5
+cost_usd: 0.799
