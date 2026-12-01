@@ -10,23 +10,23 @@ category: views
 fame: iconic
 tags: [skyline, riverfront, free, night-view, ferry, architecture]
 kind: See
-why: "Free: 1.6 km of 1920s banks facing Lujiazui's towers. Walk it at the 16:50 December sunset, cross on the ¥2 ferry, watch the lights come on at 18:00."
+why: "Free: 1920s banks facing China's tallest tower. Walk it at the 16:51 sunset on a weekday, cross on the ¥2 ferry and watch the lights come on."
 cost:
   local: 0
   currency: CNY
   brl: 0
-  note: "The promenade is free. Ferry ¥2 each way; Shanghai Tower deck ¥180 if you want height"
-fx: { rate: 0.8267, date: 2026-11-09, source: "frankfurter.dev (ECB reference rate)" }
+  note: "The promenade is free. Ferry ¥2 each way; the Shanghai Tower deck (¥180) is an optional extra"
+fx: { rate: 0.8357, date: 2026-11-30, source: "frankfurter.dev (ECB reference rate)" }
 
 time_needed: 2–3 h
-best_time: "16:30–19:00: sunset, then the lights"
+best_time: "Tue Dec 8, 16:30–19:00 (UTC+8)"
 
 book_ahead:
   required: false
 
 hours:
-  summary: "Promenade open all hours. Skyline lights from about 18:00 to 22:00; ferry 07:00 to about 18:30"
-  winter: "Sunset is 16:51 on Dec 6 and 16:57 on Dec 24, so the lights come on after dark. City notices for past holidays extended the core-area lights to 23:00 (and past midnight on NYE); none announced for Dec 2026 yet. No light show and no countdown on NYE (see the NYE card)."
+  summary: "Promenade open all hours. Lights on about 18:00–18:30, off about 22:00–22:30 (UTC+8). Last ¥2 ferry from the Bund 18:30 (UTC+8)"
+  winter: "Sunset is 16:51–16:52 (UTC+8) on Dec 6–13, dusk 17:18–17:19 (UTC+8), so the lights come on in full dark. Dec 6–13 are ordinary days in China, so the lights run on the normal schedule. No December 2026 lighting notice, closure or works on the promenade found as of Dec 1. You spend New Year's Eve in Chongqing."
 
 location:
   address: The Bund, Zhongshan East 1st Road, Huangpu, Shanghai
@@ -36,107 +36,127 @@ location:
   nearest_transit: "East Nanjing Road (Lines 2, 10)"
 
 sources:
-  - url: https://en.wikipedia.org/wiki/The_Bund
-    title: The Bund — Wikipedia (1.6 km, 52 buildings, raised embankment, coordinates)
-    checked: 2026-11-10
-  - url: https://en.wikipedia.org/wiki/Shanghai_Tower
-    title: Shanghai Tower — Wikipedia (632 m, tallest building in China)
-    checked: 2026-11-10
-  - url: https://en.wikipedia.org/wiki/Lujiazui
-    title: Lujiazui — Wikipedia (landmark towers, Line 2 and 14)
-    checked: 2026-11-10
-  - url: https://us.trip.com/guide/attraction/shanghai-tower-tickets.html
-    title: "Shanghai Tower tickets — Trip.com guide (118F, ¥180 adult, hours, time slots)"
-    checked: 2026-11-10
+  - url: https://m.thepaper.cn/newsDetail_forward_32286201
+    title: "The Paper, 2025-12-30: New Year 2026 lights at the Bund and Lujiazui 18:00–23:00 (UTC+8), off \"1 hour later than usual\""
+    checked: 2026-12-01
+  - url: https://lhsr.sh.gov.cn/cmsres/52/5231f60c29ae451f94936b9dda2450dd/2b74d5ecea6819ebe8aae3251373466b.pdf
+    title: "Shanghai Greenery and City Appearance Bureau notice 沪绿容〔2024〕42号 (Spring Festival 2024): Bund and Lujiazui 18:00–23:00, \"extended by 1 hour\""
+    checked: 2026-12-01
   - url: https://www.travelofchina.com/shanghai-ferry-fares/
-    title: "Shanghai Ferry Fares 2026 — Travel of China (updated 2026-11-04; ¥2, Dongjin line 07:00–18:30)"
-    checked: 2026-11-10
-  - url: https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250430/8da6e1aab0df4b16a59532affb2e0929.html
-    title: "Shanghai lights up for May Day holiday (Shanghai gov., 2025-04-30): Bund/Lujiazui 18:00–23:00, extended 1 h"
-    checked: 2026-11-10
-  - url: https://english.shanghai.gov.cn/en-Latest-WhatsNew/20241230/6b65ce656261432fba6a94064779e5a3.html
-    title: "Festive lights for New Year (Shanghai gov., 2024-12-30): no NYE river light shows"
-    checked: 2026-11-10
-  - url: "https://api.sunrise-sunset.org/json?lat=31.2325&lng=121.4692&date=2026-12-06&tzid=Asia/Shanghai"
-    title: Sunrise-sunset.org API — Shanghai, 6 Dec 2026 (sunset 16:51)
-    checked: 2026-11-10
-  - url: "https://api.sunrise-sunset.org/json?lat=31.2325&lng=121.4692&date=2026-12-24&tzid=Asia/Shanghai"
-    title: Sunrise-sunset.org API — Shanghai, 24 Dec 2026 (sunset 16:57)
-    checked: 2026-11-10
+    title: "Shanghai Ferry Fares 2026, Travel of China (2026-11-04): ¥2; Dongjin last boat 18:30 from Jinling E Rd; Dongfu to 21:00"
+    checked: 2026-12-01
+  - url: https://english.shanghai.gov.cn/en-Transportation/20250910/65267b72530645bdacc119d56380d363.html
+    title: "Exploring Shanghai by boat (Shanghai gov.): Dongjin line piers and hours, East Jinling Road pier 7:15 am – 6:30 pm, ¥2"
+    checked: 2026-12-01
+  - url: https://citiesinsider.com/country/china/shanghai/public-ferries/en
+    title: "Shanghai public ferries, Cities Insider (2026): Dongjin line closes 18:30, Dongfu line 21:00 in winter, no foreign-card tap"
+    checked: 2026-12-01
+  - url: https://en.shanghaitower.com/shagnhai.html
+    title: "Top of Shanghai Observatory, Shanghai Tower official site: 118th floor, 546 m; Ctrip is an official ticket channel; bring your passport"
+    checked: 2026-12-01
+  - url: https://us.trip.com/guide/attraction/shanghai-tower-tickets.html
+    title: "Shanghai Tower tickets, Trip.com guide: 118F adult ¥180; weekdays 8:30 AM–9:00 PM, last entry 8:30 PM"
+    checked: 2026-12-01
+  - url: https://www.trip.com/guide/attraction/the-bund-shanghai.html
+    title: "The Bund guide, Trip.com (2026-05-28): weekdays to avoid weekend crowds; metro exits; ¥2 ferry"
+    checked: 2026-12-01
   - url: https://chinafortravelers.com/guides/shanghai-subway-guide/
-    title: Shanghai Subway Guide — China for Travelers (updated 2026-08-15; Line 2/10 stations, fares)
-    checked: 2026-11-10
+    title: "Shanghai Subway Guide, China for Travelers (updated 2026-11-22): Lines 2/10 at East Nanjing Road, Line 2 at Lujiazui, ¥3 up to 6 km"
+    checked: 2026-12-01
+  - url: "https://api.sunrise-sunset.org/json?lat=31.2380&lng=121.4861&date=2026-12-08&tzid=Asia/Shanghai"
+    title: "Sunrise-sunset.org, the Bund, 8 Dec 2026 (sunset 16:51 UTC+8; ./atr sun gives 16:51–16:52 for Dec 6–13)"
+    checked: 2026-12-01
+  - url: https://en.wikipedia.org/wiki/The_Bund
+    title: The Bund, Wikipedia (1.6 km, 52 buildings, raised embankment)
+    checked: 2026-12-01
+  - url: https://en.wikipedia.org/wiki/Shanghai_Tower
+    title: Shanghai Tower, Wikipedia (632 m, tallest building in China)
+    checked: 2026-12-01
   - url: https://en.wikipedia.org/wiki/Shanghai
-    title: Shanghai — Wikipedia (December climate normals, Dec 2013 smog)
-    checked: 2026-11-10
+    title: Shanghai, Wikipedia (December mean 5.3–11.3 °C at Xujiahui)
+    checked: 2026-12-01
+  - url: https://en.wikipedia.org/wiki/2013_Eastern_China_smog
+    title: "2013 Eastern China smog, Wikipedia (Shanghai PM2.5 peaked at 507 on 6 Dec 2013)"
+    checked: 2026-12-01
 confidence: medium
-confidence_note: "The 22:00 lights-off is inferred from official notices calling 23:00 a one-hour extension; no regular schedule is published. Tower price/hours from a Trip.com guide (opened by web fetch; blocks the link checker), not the tower's site. Ferry times from one Nov 2026 guide. english.shanghai.gov.cn opened by web fetch but times out in the link checker."
-last_updated: 2026-11-10
+confidence_note: "Lights: city notices for Spring Festival 2024 and New Year 2026 call 18:00–23:00 a one-hour extension, so normal off is 22:00; Trip.com says 18:30–22:30. No source gives the everyday switch-on, so both are shown. No Dec 2026 notice. Tower ¥180 and hours from Trip.com's guide (atr render); Trip.com blocks the link checker. Ferry times: two 2026 guides, one undated city page."
+last_updated: 2026-12-01
 
 blocks:
   - type: hero
     image: pudong-dusk
+    focus: "80% 50%"
     hook: Banks and customs houses from the 1920s on one side of the river, the tallest tower in China on the other.
   - type: quick_facts
     time_needed: 2–3 h
-    best_time: "16:30–19:00"
+    best_time: "Tue Dec 8, from 16:30 (UTC+8)"
     extra:
-      - { label: Cheapest view, value: "¥2 ferry", detail: "Bund to Lujiazui; last boat from the Bund side ~18:30" }
-      - { label: Paid view, value: "¥180 deck", detail: "Shanghai Tower 118F; skip it on a hazy day" }
+      - { label: Sunset, value: "16:51 (UTC+8)", detail: "Same to the minute all week, Dec 6–13; lights on about 18:00–18:30 (UTC+8)" }
+      - { label: Cheapest view, value: "¥2 ferry", detail: "Last boat from the Bund side 18:30 (UTC+8)" }
+      - { label: Paid view, value: "¥180 deck", detail: "Shanghai Tower 118F; weekdays last entry 20:30 (UTC+8)" }
   - type: highlights
     items:
       - title: Free and always open
         text: "The promenade runs **1.6 km** along the Huangpu on an embankment raised above the street. Wikipedia counts **52 buildings** along it, in Gothic, Baroque, Beaux-Arts and Art Deco styles."
       - title: The view across
         text: "Lujiazui faces you: the Oriental Pearl, Jin Mao, the World Financial Center and the **632 m Shanghai Tower**, the tallest building in China."
-      - title: Lights at six
-        text: "The city switches on the Bund and Lujiazui lights at **18:00**. In December that's an hour after sunset, so you see the skyline go from blue to lit."
+      - title: Blue hour, then lights
+        text: "Sunset is **16:51 (UTC+8)** and the sky is dark by 17:19 (UTC+8). The Bund and Lujiazui lights come on at about **18:00–18:30 (UTC+8)** and go off at about **22:00–22:30 (UTC+8)**; sources differ by half an hour."
       - title: The ¥2 crossing
-        text: "The public ferry from **Jinling East Road** to Dongchang Road costs ¥2 and runs about every 15 minutes, 800 m across the river."
+        text: "The public ferry from **Jinling East Road** to Dongchang Road costs ¥2 and runs about every 15 minutes. You see the Bund from the water and land facing it."
   - type: prose
-    title: A plan for one evening
+    title: Which evening
     dropcap: true
     text: |-
-      Come out of **East Nanjing Road** station around 16:30 and walk the Bund south while the sun sets (16:51 on Dec 6). You pass the Peace Hotel, the 1923 HSBC building and the 1927 Customs House; the lights come on around 18:00.
+      **Tuesday Dec 8** is the one. It's a weekday, and Trip.com's Bund guide says weekends bring the big crowds. By then you're two nights past the 05:10 (UTC+8) landing, so you'll still be awake at 19:00 (UTC+8). Spend the afternoon at Yu Garden (last entry 16:00 (UTC+8)), then walk about 1 km north to the Bund for sunset. **Monday Dec 7** works the same way, but Yu Garden is closed on Mondays.
 
-      Then catch the public ferry at **127 Zhongshan East 1st Road** (Jinling East Road terminal) before its last boat, about 18:30 from that side. Don't confuse it with the sightseeing cruise wharf next door. In Lujiazui, walk the riverside with the Bund now lit across the water, and take **Line 2 from Lujiazui** back to People's Square or Jing'an.
+      Not **Sunday Dec 6**: you land at dawn, and it's a weekend evening. The **Dec 11–13** weekend already has your friend and INS Land, and the Beijing train leaves at 10:00 (UTC+8) on Sunday. If you missed the Bund earlier in the week, do it on **Friday Dec 11** before INS: the clubs there open late (see the INS Land card). If Huangshan gets cut, **Wed Dec 9 or Thu Dec 10** are weekdays too, and if the Christmas market at the Bund's north end keeps its 2025 days (Wed–Sun), it's open then.
+  - type: prose
+    title: The evening, step by step
+    text: |-
+      Get to the Bund by **16:30 (UTC+8)** from **East Nanjing Road** station (Lines 2, 10). Walk the promenade south while the sun sets at 16:51 (UTC+8), past the Peace Hotel, the HSBC building and the Customs House.
 
-      If the sky is clear, the **Shanghai Tower's 118th-floor deck** (¥180, time-slot tickets, weekdays until 21:00 with last entry 20:30) puts you above everything. If it's hazy, keep the ¥180.
+      The lights come on at about 18:00–18:30 (UTC+8). Take the public ferry from the **Jinling East Road** pier (金陵东路渡口) by its last boat at **18:30 (UTC+8)**, lights on or not. Look for the blue Shanghai Ferry (上海轮渡) gate, not a cruise ticket office. In Pudong, walk the riverside with the Bund lit up across the water.
+
+      Back: **Line 2 from Lujiazui** to People's Square (one fare, ¥3), or the Dongfu ferry from Dongchang Road to Fuxing East Road, which runs until 21:00 (UTC+8) in winter. Clear night and spare cash? The **Shanghai Tower deck** (¥180; weekday last entry 20:30 (UTC+8)) connects to Lujiazui station Exit 6 underground. Hazy? Keep the ¥180.
   - type: gallery
     images:
       - { file: bund-facades-night, caption: "The Peace Hotel's green roof and the Bank of China, lit at night" }
-      - { file: tower-deck-view, caption: "From the Shanghai Tower deck: the Pearl, the river and the Bund" }
+      - { file: bund-from-pudong, caption: "The Bund lit up, seen back across the river from Pudong" }
+      - { file: jinling-ferry-gate, caption: "The Shanghai Ferry gate at Jinling East Road: the ¥2 boat leaves from here" }
   - type: quote
     variant: vibe
     text: Gold banks behind you, blue towers in front, and a ¥2 boat in the middle of it.
   - type: cost_breakdown
     items:
       - { label: The Bund promenade, local: 0, brl: 0 }
-      - { label: "Public ferry to Pudong, one way", local: 2, brl: 1.65, optional: true }
-      - { label: "Shanghai Tower 118F deck, adult", local: 180, brl: 148.81, optional: true }
-      - { label: "Metro back from Lujiazui (central rides)", local: 4, brl: 3.31, estimate: true, optional: true }
+      - { label: "Public ferry to Pudong, one way", local: 2, brl: 1.67, optional: true }
+      - { label: "Metro back, Lujiazui to People's Square", local: 3, brl: 2.51, estimate: true, optional: true }
+      - { label: "Shanghai Tower 118F deck, adult", local: 180, brl: 150.43, optional: true }
   - type: map
-    note: "East Nanjing Road station (Lines 2, 10) is the walk-in. The ferry terminal is at 127 Zhongshan East 1st Road, south along the Bund."
+    note: "East Nanjing Road station (Lines 2, 10) is the walk-in. The Jinling East Road ferry pier (金陵东路渡口) is further south along the river, at 141 Zhongshan East 2nd Road (city's English site)."
   - type: tips
     variant: insider
     items:
-      - "Cross on the ferry **before ~18:30** (last sailing from the Bund side), then watch the Bund from Pudong after the lights come on."
-      - "Ferries and the metro take Alipay ride-codes or a Shanghai transport card. A foreign card alone won't open the ferry gate, says Travel of China."
-      - "Pair it with breakfast at Da Hu Chun, one block behind the Bund, on another day: the shop shuts at 19:30."
+      - "Cross on the ferry **before 18:30 (UTC+8)**, the last boat from the Bund side, then watch the Bund from Pudong once the lights are on."
+      - "Pay the ferry and the metro with an **Alipay ride-code** (a foreign Visa or Mastercard linked to Alipay works), a Shanghai transport card, or cash at the ferry. A foreign card won't open the ferry gate by itself."
+      - "Eat before: **Da Hu Chun**'s shengjian are one block behind the Bund and the shop shuts at 19:30 (UTC+8). Or after: Line 2 back to People's Square and **Lai Lai Xiao Long** for soup dumplings."
   - type: tips
     variant: pitfalls
     items:
-      - "The Jinling East Road **cruise wharf** (142 Zhongshan East 2nd Road) sells sightseeing cruises at much higher prices. The ¥2 public ferry is at number 127."
-      - "Don't come at 22:00 for photos: the regular lights seem to go off around then (holiday notices call 23:00 a one-hour extension)."
+      - "The ¥2 ferry is Shanghai Ferry's commuter line. Huangpu sightseeing cruises are a different product at about ¥100–150 a seat (Travel of China); don't buy one by mistake."
+      - "Don't come after 22:00 (UTC+8) for photos: on a normal night the lights go off between about 22:00 and 22:30 (UTC+8)."
+      - "The Shanghai Tower deck wants your **passport** at entry (the tower's own page says so)."
   - type: weather
     temp_low_c: 5
     temp_high_c: 11
     conditions: Cool and damp; wind off the river; haze on some days
-    note: "Everything here is outdoors, and the riverside is windy. Winter is Shanghai's smog season (the worst episode on record was in December 2013), so check the AQI before paying for the tower deck."
+    note: "Everything here is outdoors, and the wind off the river makes it feel colder after dark. Winter is Shanghai's haze season (in December 2013 smog pushed PM2.5 past 500), so check the AQI before paying for the tower deck."
     wear: Warm jacket, gloves, something against the wind
   - type: pairs_well
     items:
-      - { id: da-hu-chun-shengjian, note: "One block west of the Bund: shengjian before 19:30" }
-      - { id: shanghai-christmas-markets, note: "The Rockbund Christmas market is at the Bund's north end" }
-      - { id: yu-garden, note: "Yu Garden is south of the Bund; do it in the morning" }
-      - { id: shanghai-nye-bund-and-clubs, note: "The Bund on New Year's Eve has its own card" }
+      - { id: da-hu-chun-shengjian, note: "One block behind the Bund: shengjian before the walk; closes 19:30 (UTC+8)" }
+      - { id: yu-garden, note: "About 1 km south: the afternoon before, last entry 16:00 (UTC+8), closed Mondays" }
+      - { id: lai-lai-xiao-long-tianjin-road, note: "Soup dumplings after: near People's Square, one Line 2 ride back from Lujiazui" }
+      - { id: shanghai-christmas-markets, note: "Glühwein at the Bund's north end; Wed–Sun in 2025, 2026 days not confirmed" }
+      - { id: shanghai-nye-bund-and-clubs, note: "The Bund on New Year's Eve has its own card (you'll be in Chongqing)" }

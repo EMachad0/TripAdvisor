@@ -1,0 +1,22 @@
+# Independent review of bund-and-lujiazui-skyline. Written by `./atr review`; do not edit by hand.
+id: bund-and-lujiazui-skyline
+type: place
+reviewed: 2026-12-01
+verdict: pass
+content_hash: f6c38cdd921a6a313e6c5fe23c02c4ab38d6b47007d4a812b6d79e51698e434d
+facts:
+  supported: 6
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: hours.summary
+    problem: The page gives 18:00 as the normal-night switch-on time, and the step-by-step plan relies on it, but no listed source says so. The city notices give 18:00 only for holiday mode. The listed Trip.com Bund guide gives 18:30–22:30 instead, so 22:00 (inferred from the notices) and 22:30 (Trip.com) also disagree.
+    evidence: hours.summary, quick_facts, highlights, the step-by-step prose and the tip now say the lights come on about 18:00–18:30 and go off about 22:00–22:30 (UTC+8), and the plan says to take the 18:30 ferry 'lights on or not'. Trip.com's Bund guide (read with atr render) says 'buildings illuminated from 18:30 to 22:30'. The Paper and the 2024 city notice give 18:00–23:00 as a one-hour holiday extension. confidence_note explains why both ranges are shown.
+  - field: blocks[4].text
+    problem: "The page says the Bund Christmas market is open on Wed Dec 9 and Thu Dec 10, and pairs_well gives 'Wed–Sun only' as fact. No 2026 dates are announced: the shanghai-christmas-markets card says its days are the 2025 pattern and that 2026 listings disagree."
+    evidence: "blocks[4].text now says 'if the Christmas market at the Bund's north end keeps its 2025 days (Wed–Sun), it's open then'. The pairs_well note now says 'Wed–Sun in 2025, 2026 days not confirmed'. This matches the shanghai-christmas-markets card: '2026 dates aren't confirmed'."
+rereview_of: 9f7ed03e4d1106ed7fe56a72ad5694543c426ca512d1c0d5b69adc4ed847e9ef
+summary: "Both earlier findings are fixed: the page now gives the lights times as ranges backed by both sources and hedges the Christmas market days. The new Shanghai Tower weekday last entry (20:30, UTC+8) matches Trip.com's tower guide ('Weekdays: 8:30 AM–9:00 PM (last entry at 8:30 PM)'), the new gallery photo shows the Bund from Pudong, and the hero now shows the Lujiazui skyline."
+model: claude-opus-5-5
+cost_usd: 0.869
