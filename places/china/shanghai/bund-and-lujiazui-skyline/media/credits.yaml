@@ -15,22 +15,6 @@
     - 2048
   fetched: 2026-11-10
   origin: commons
-- file: tower-deck-view
-  title: File:View from Shanghai Tower Observation Deck.jpg
-  author: Cotopaxi5897
-  license: CC BY-SA 4.0
-  license_url: https://creativecommons.org/licenses/by-sa/4.0
-  source_url: https://commons.wikimedia.org/wiki/File:View_from_Shanghai_Tower_Observation_Deck.jpg
-  original_url: https://upload.wikimedia.org/wikipedia/commons/e/e4/View_from_Shanghai_Tower_Observation_Deck.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  description: View from Shanghai Tower Observation Deck showing The Bund, Huangpu River, and The Oriental Pearl Tower
-  width: 3264
-  height: 2448
-  widths:
-    - 640
-    - 1280
-    - 1920
-  fetched: 2026-11-10
-  origin: commons
 - file: bund-facades-night
   title: File:Shanghai Bund at night 20260417 (4).jpg
   author: DvTor8303
@@ -46,4 +30,35 @@
     - 1280
     - 2048
   fetched: 2026-11-10
+  origin: commons
+- file: jinling-ferry-gate
+  title: File:上海轮渡金陵东路渡口.jpg
+  author: WQL
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E8%BD%AE%E6%B8%A1%E9%87%91%E9%99%B5%E4%B8%9C%E8%B7%AF%E6%B8%A1%E5%8F%A3.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/b/ba/%E4%B8%8A%E6%B5%B7%E8%BD%AE%E6%B8%A1%E9%87%91%E9%99%B5%E4%B8%9C%E8%B7%AF%E6%B8%A1%E5%8F%A3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: ​上海轮渡金陵东路渡口
+  width: 4160
+  height: 3120
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-01
+  origin: commons
+- file: bund-from-pudong
+  title: File:The bund at night from Pudong.JPG
+  author: Ctny
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  source_url: https://commons.wikimedia.org/wiki/File:The_bund_at_night_from_Pudong.JPG
+  original_url: https://upload.wikimedia.org/wikipedia/commons/8/8b/The_bund_at_night_from_Pudong.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: The Bund at night viewed from Pudong, Shanghai, China
+  width: 1200
+  height: 800
+  widths:
+    - 640
+    - 1200
+  fetched: 2026-12-01
   origin: commons
