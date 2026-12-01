@@ -1,10 +1,12 @@
 ---
 question: "I have the yellow fever certificate. What is left for China?"
 asked: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-01
 about: china
-tldr: "Once the first Shanghai stay is booked, you are ready to enter China. Entry papers are all done (Nov 17): arrival card, signed yellow fever certificate, flights in and out with the e-ticket issued, 2 blank passport pages. On the Dec 31, 2026 end of visa-free entry, the decision is to do nothing in advance and react only if someone stops you."
+tldr: "Once the first Shanghai stay is booked, you are ready to enter China. Entry papers are all done (Nov 17): arrival card, signed yellow fever certificate, flights in and out with the e-ticket issued, 2 blank passport pages. Visa-free entry was extended to Dec 31, 2028 (announced Dec 1, 2026), so the whole stay to Jan 2 is covered."
 sources:
+  - title: "MFA notice: visa-free for 49 countries extended to 2028-12-31 (2026-12-01)"
+    url: https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html
   - title: "Chinese embassy in Brazil: visa-free extended to 2026-12-31 (2025-11-04)"
     url: https://br.china-embassy.gov.cn/lsfw/blzgqz/202511/t20251104_11746384.htm
   - title: "FAQ on unilateral visa-free entry, Chinese embassy copy (updated 2026-05-25)"
@@ -24,12 +26,7 @@ sources:
 - Passport valid to 2032, with 2 blank pages.
 - No power bank on the trip, so the 3C rule for flights inside China does not apply.
 
-**The Dec 31 end date: decided, no action in advance.** Visa-free entry for Brazil runs "until 24:00 on 31 December 2026", and Jan 1–2 come after it. No official text says whether a stay that started before that date can continue; as of Nov 17 no renewal for 2027 had been announced (Russia already has one, and Slovakia says it was offered one). The plan:
-
-- If it is renewed: nothing changes.
-- If not: the bet is that the entry date counts. The 30 days run from the day after entry, so a Dec 6 entry is legal to Tue Jan 5, and leaving Jan 2 is day 27.
-- If Turkish Airlines or Shanghai immigration refuse on Dec 6 because the stay runs past Dec 31: book a flight out of China on or before Dec 31 and leave early.
-- If stopped when leaving Chongqing on Jan 2: contact the Brazilian embassy or consulate in China.
+**The Dec 31 end date: resolved (Dec 1, 2026).** China's foreign ministry extended visa-free entry for 49 countries to 24:00 UTC+8 on Dec 31, 2028, with the same 30 days and purposes. Jan 1–2 are now inside the policy, so the fallback plan from Nov 17 (leave early if refused on Dec 6) is no longer needed. The 30 days run from the day after entry: a Dec 6 entry is legal to Tue Jan 5, and leaving Jan 2 is day 27.
 
 **Booking the first stay is the last step.** Once the Shanghai stay from Dec 6 is booked, nothing else is needed to enter.
 

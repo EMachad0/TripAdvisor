@@ -1,10 +1,12 @@
 ---
 question: "China entry: can I do the arrival card now, do tickets need to be printed, and can I bring my power bank?"
 asked: 2026-11-15
-updated: 2026-11-15
+updated: 2026-12-01
 about: china
 tldr: "Arrival card: it can be filled in weeks ahead; the official form took a Dec 6 arrival on Nov 15 and gave a receipt with a QR code. Tickets on the phone are fine; nothing official asks for paper. A power bank without the Chinese 3C mark is fine on the flights in and out and on trains, but is stopped on flights inside China (as of Nov 2026)."
 sources:
+  - title: "MFA notice: visa-free for 49 countries extended to 2028-12-31 (2026-12-01)"
+    url: https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html
   - title: "NIA Announcement No. 4 of 2025 on the online arrival card (2025-11-03)"
     url: https://en.nia.gov.cn/n147413/c187308/content.html
   - title: "Official arrival card form (National Immigration Administration)"
@@ -46,4 +48,4 @@ sources:
 - The 30 days count from the day after entry: for a Dec 6 entry the last legal day is Tue Jan 5, 2027.
 - The passport only has to be valid for the trip; no 6-month rule is stated.
 
-**Still open (as of 2026-11-15).** The visa-free policy is written to end on 2026-12-31 and no renewal has been announced. No official text says whether someone who entered before that date can stay past it. The last two renewals were announced on 2024-11-22 and 2025-11-03.
+**Visa-free end date: settled (2026-12-01).** On 2026-11-15 the policy was written to end on 2026-12-31. On 2026-12-01 China extended it to 2028-12-31, with the same 30 days per entry, so the stay to Jan 2 is covered.
