@@ -74,34 +74,40 @@ export function itineraryModel(
 	const items: TimelineItem[] = [];
 	let todayDrawn = false;
 	let prev: TripLeg | null = null;
+	/** The last flight, kept across a no-bed stay on its landing day (an airport layover has its own card). */
+	let prevFlight: TripLeg | null = null;
 	for (const l of legs) {
 		const d = dayKey(l.start);
 		if (!todayDrawn && d !== '' && d > today) {
 			if (span && span.first <= today) items.push({ kind: 'today' });
 			todayDrawn = true;
 		}
+		const from: TripLeg | null = prevFlight;
 		if (
-			prev?.type === 'flight' &&
+			from !== null &&
 			l.type === 'flight' &&
-			prev.to !== undefined &&
-			prev.to !== '' &&
-			prev.to === l.from &&
-			timeOf(prev.end) !== '' &&
+			from.to !== undefined &&
+			from.to !== '' &&
+			from.to === l.from &&
+			timeOf(from.end) !== '' &&
 			timeOf(l.start) !== ''
 		) {
 			// Both times are local to the same airport, so the wall-clock difference is the real one.
 			const gap = Math.round(
-				(Date.parse(`${l.start ?? ''}:00Z`) - Date.parse(`${prev.end ?? ''}:00Z`)) / 6e4,
+				(Date.parse(`${l.start ?? ''}:00Z`) - Date.parse(`${from.end ?? ''}:00Z`)) / 6e4,
 			);
 			if (gap > 0 && gap < 48 * 60) {
 				items.push({
 					kind: 'layover',
-					key: `${prev.id}>${l.id}`,
+					key: `${from.id}>${l.id}`,
 					minutes: gap,
-					where: prev.toName !== undefined && prev.toName !== '' ? prev.toName : prev.to,
+					where: from.toName !== undefined && from.toName !== '' ? from.toName : from.to,
 				});
 			}
 		}
+		const noBed = l.type === 'stay' && dayKey(l.start) === dayKey(l.end ?? l.start);
+		if (l.type === 'flight') prevFlight = l;
+		else if (!noBed) prevFlight = null;
 		const isNow =
 			l.type === 'stay' &&
 			d !== '' &&

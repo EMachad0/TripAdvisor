@@ -1,7 +1,9 @@
 <!--
 	One itinerary card (the old legCard), shared by the Itinerary, the calendar day sheet and Today: a boarding pass
-	for a flight, a transfer with its "Leave by" time and plan, a stay voucher with the address and the cards in that
-	city, or a note. Every clock time carries its UTC offset (legOffsets: airports, the stay's country, the flight
+	for a flight, a transfer with its "Leave by" time (or departure and arrival for a timed train) and plan, a stay
+	voucher with the address and the cards in that city, a ticket (a timed slot that is not a move), or a note. A
+	booked leg says what it cost, when and where it was booked; a leg about a card links to it when `onopenplace` is
+	given. The article's id is `leg-<id>`, so /trip/itinerary#leg-<id> lands on it. Every clock time carries its UTC offset (legOffsets: airports, the stay's country, the flight
 	or stay of that day). The edit button shows only when `onedit` is given (owner, not in the day sheet).
 
 	The card is a container: once it is wide (a laptop or the monitor) its body splits in two, the essentials on the
@@ -28,6 +30,7 @@
 		or,
 		legStatus,
 		parsePlan,
+		bookingLine,
 		plural,
 		safeUrl,
 		statusLabel,
@@ -53,6 +56,8 @@
 		onedit?: ((id: string) => void) | undefined;
 		/** Opens the transfer plan. */
 		ondetail?: ((id: string) => void) | undefined;
+		/** Opens the card this leg is about (`place`); without it there is no card link. */
+		onopenplace?: ((id: string) => void) | undefined;
 	}
 
 	let {
@@ -64,12 +69,25 @@
 		countdown,
 		onedit,
 		ondetail,
+		onopenplace,
 	}: Props = $props();
 
 	const off = $derived(legOffsets(l, legs));
 	const status = $derived(legStatus(l));
 	const start = $derived(dayKey(l.start));
 	const end = $derived(dayKey(l.end));
+	/** "¥740 · R$ 618 · booked 30 Nov · on Trip.com"; '' when not booked or nothing is recorded. */
+	const booking = $derived(bookingLine(l));
+	/** The card this leg is about, when it is known and the view can open it. */
+	const card = $derived(
+		onopenplace !== undefined && (l.place ?? '') !== ''
+			? (places.find((p) => p.id === l.place) ?? null)
+			: null,
+	);
+	/** A timed transfer (a train): departure and arrival, not "Leave by". */
+	const timed = $derived(timeOf(l.start) !== '' && timeOf(l.end) !== '');
+	/** "+1" on a train that arrives the next day. */
+	const arriveDays = $derived(timed && start !== '' && end !== '' ? diffDays(start, end) : 0);
 	const plusDays = $derived(start !== '' && end !== '' ? diffDays(start, end) : 0);
 	const steps = $derived(parsePlan(l.plan));
 	const nights = $derived(start !== '' && end !== '' ? diffDays(start, end) : 0);
@@ -93,17 +111,21 @@
 			return `${l.mode !== undefined && l.mode !== '' ? l.mode : 'Transfer'}${start !== '' ? ` · ${fmtDay(l.start)}` : ''}`;
 		if (l.type === 'stay')
 			return `${l.country ? `${flag !== '' ? `${flag} ` : ''}${countryName(l.country, countries)} · ` : ''}Stay${l.host ? ` · hosted by ${l.host}` : ''}`;
+		if (l.type === 'ticket') return `Ticket${start !== '' ? ` · ${fmtDay(l.start)}` : ''}`;
 		return `Note${start !== '' ? ` · ${fmtDay(l.start)}` : ''}`;
 	});
 	const tone = (s: string): 'ok' | 'amber' | 'quiet' =>
 		s === 'booked' ? 'ok' : s === 'planned' ? 'amber' : 'quiet';
 	const transferSide = $derived(
-		((steps.length > 0 || (l.note ?? '') !== '') && ondetail !== undefined) || (l.link ?? '') !== '',
+		((steps.length > 0 || (l.note ?? '') !== '') && ondetail !== undefined) ||
+			(l.link ?? '') !== '' ||
+			card !== null,
 	);
 	/** Right-hand column content on a wide card (notes, links, address). */
 	const hasSide = $derived(
 		(l.note ?? '') !== '' ||
 			(l.link ?? '') !== '' ||
+			card !== null ||
 			(l.type === 'stay' && ((l.address ?? '') !== '' || (here?.n ?? 0) > 0)),
 	);
 </script>
@@ -111,8 +133,9 @@
 {#snippet top()}
 	<div class="flex items-start gap-3">
 		<div class="min-w-0 flex-1 pt-1 text-sm text-muted-foreground">
-			{meta}{#if l.type === 'note' && timeOf(l.start) !== ''}
-				· <TimeTz time={l.start ?? ''} offset={off.start} />{/if}
+			{meta}{#if (l.type === 'note' || l.type === 'ticket') && timeOf(l.start) !== ''}
+				· <TimeTz time={l.start ?? ''} offset={off.start} />{#if l.type === 'ticket' && timeOf(l.end) !== ''}
+					– <TimeTz time={l.end ?? ''} offset={off.end} />{/if}{/if}
 		</div>
 		<div class="-my-0.5 flex shrink-0 flex-wrap items-center justify-end gap-1.5">
 			{#if countdown}<Chip tone="accent">{countdown}</Chip>{/if}
@@ -157,21 +180,49 @@
 {/snippet}
 
 {#snippet bookingLink()}
-	{#if l.link}
-		<div class="flex flex-wrap gap-1.5">
-			<Button
-				variant="outline"
-				size="sm"
-				href={safeUrl(l.link)}
-				target="_blank"
-				rel="noopener noreferrer"
-				>Open booking<ArrowUpRightIcon data-icon="inline-end" aria-hidden="true" /></Button
-			>
+	{#if (l.link ?? '') !== '' || card !== null}
+		<div class="flex flex-wrap items-center gap-1.5">
+			{#if l.link}
+				<Button
+					variant="outline"
+					size="sm"
+					href={safeUrl(l.link)}
+					target="_blank"
+					rel="noopener noreferrer"
+					>Open booking<ArrowUpRightIcon data-icon="inline-end" aria-hidden="true" /></Button
+				>
+			{/if}
+			{#if card && onopenplace}
+				<button
+					type="button"
+					data-testid="leg-card-link"
+					class="group inline-flex min-h-11 max-w-full min-w-0 items-center gap-1.5 rounded-xl bg-cat/8 px-3.5 text-sm text-foreground transition-colors duration-200 ease-soft hover:bg-cat/14 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none xl:min-h-8 xl:px-3"
+					onclick={() => {
+						onopenplace(card.id);
+					}}
+				>
+					<span class="truncate"
+						><span class="text-muted-foreground">Card:</span>
+						<b class="font-semibold">{card.name}</b></span
+					>
+					<ArrowRightIcon
+						class="size-4 shrink-0 text-cat transition-transform duration-200 ease-soft motion-safe:group-hover:translate-x-0.5"
+						aria-hidden="true"
+					/>
+				</button>
+			{/if}
 		</div>
 	{/if}
 {/snippet}
 
+{#snippet bookedLine()}
+	{#if booking !== ''}
+		<p class="px-1 text-sm text-muted-foreground nums" data-testid="booking-line">{booking}</p>
+	{/if}
+{/snippet}
+
 <article
+	id={`leg-${l.id}`}
 	data-leg={l.id}
 	data-type={l.type ?? 'note'}
 	class={cn(
@@ -241,6 +292,7 @@
 						{#if plusDays > 0}<span class="nums">Arrives {fmtDay(l.end)}</span>{/if}
 					</div>
 				{/if}
+				{@render bookedLine()}
 			</div>
 			{#if hasSide}
 				<div class="flex min-w-0 flex-col gap-3 @2xl:col-span-2 @2xl:pt-1">
@@ -255,8 +307,25 @@
 				<h3 class="font-serif text-xl leading-tight font-semibold md:text-2xl">
 					{or(l.title, 'Transfer')}
 				</h3>
-				<div class="flex items-center gap-3.5">
-					{#if timeOf(l.start) !== ''}
+				<div class="flex flex-wrap items-center gap-3.5">
+					{#if timed}
+						<div class="flex shrink-0 items-stretch gap-1.5">
+							<div class="rounded-xl bg-seal/10 px-3.5 py-2.5 text-center">
+								<Label tone="seal">Departs</Label>
+								<b class="font-serif text-2xl leading-none font-semibold text-seal nums"
+									><TimeTz time={l.start ?? ''} offset={off.start} /></b
+								>
+							</div>
+							<div class="rounded-xl bg-muted/60 px-3.5 py-2.5 text-center">
+								<Label>Arrives</Label>
+								<b class="font-serif text-2xl leading-none font-semibold nums"
+									><TimeTz time={l.end ?? ''} offset={off.end} />{#if arriveDays > 0}<sup
+											class="ml-0.5 text-xs text-cat">+{arriveDays}</sup
+										>{/if}</b
+								>
+							</div>
+						</div>
+					{:else if timeOf(l.start) !== ''}
 						<div class="shrink-0 rounded-xl bg-seal/10 px-3.5 py-2.5 text-center">
 							<Label tone="seal">Leave by</Label>
 							<b class="font-serif text-2xl leading-none font-semibold text-seal nums"
@@ -264,7 +333,7 @@
 							>
 						</div>
 					{/if}
-					<div class="min-w-0 flex-1 text-sm font-medium wrap-anywhere">
+					<div class="min-w-40 flex-1 text-sm font-medium wrap-anywhere">
 						{[l.fromName, l.toName].filter((x) => x !== undefined && x !== '').join(' → ')}
 						{#if or(l.mode, '') !== '' || or(l.duration, '') !== ''}
 							<small class="mt-0.5 block text-sm font-normal text-muted-foreground"
@@ -275,6 +344,7 @@
 						{/if}
 					</div>
 				</div>
+				{@render bookedLine()}
 			</div>
 			{#if transferSide}
 				<div class="flex min-w-0 flex-col justify-end gap-3">
@@ -339,6 +409,7 @@
 						{@render refStub()}
 					</div>
 				{/if}
+				{@render bookedLine()}
 			</div>
 			{#if hasSide}
 				<div class="flex min-w-0 flex-col gap-3 @2xl:pt-9">
@@ -367,6 +438,7 @@
 			<h3 class="font-serif text-xl leading-tight font-semibold md:text-2xl">
 				{or(l.title, 'Untitled')}
 			</h3>
+			{@render bookedLine()}
 			{#if l.address}<AddressBlock address={l.address} />{/if}
 			{@render note(off.start)}
 			{@render bookingLink()}

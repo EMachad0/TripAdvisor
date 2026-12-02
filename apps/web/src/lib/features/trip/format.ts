@@ -1,6 +1,6 @@
 // Formatting and small parsers shared by the Itinerary, the Calendar and the trip forms. Ports of the helpers at
 // the top of game/public/trip.js (fmtDay, fmtShort, plural, legStatus, parsePlan, linkify, the map and Uber links).
-import { dayKey, weekday } from '@atr/shared/trip';
+import { bookingCost, bookingFacts, dayKey, weekday, type Leg } from '@atr/shared/trip';
 
 export const MON = [
 	'Jan',
@@ -155,4 +155,45 @@ export function countryFlag(
 	countries: readonly { id: string; flag: string }[],
 ): string {
 	return countries.find((c) => c.id === id)?.flag ?? '';
+}
+
+/** The sign written before an amount in each currency the trip uses (else the code and a space). */
+const MONEY_SIGN: Readonly<Record<string, string>> = {
+	BRL: 'R$ ',
+	USD: 'US$ ',
+	CNY: '¥',
+	JPY: '¥',
+	KRW: '₩',
+	THB: '฿',
+	HKD: 'HK$ ',
+	SGD: 'S$ ',
+};
+
+/** "¥740", "R$ 618", "₩45.000" (pt-BR grouping as on Money, at most two decimals). */
+export function fmtMoney(n: number, currency: string): string {
+	const sign = MONEY_SIGN[currency] ?? `${currency} `;
+	return `${sign}${n.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}`;
+}
+
+/** What a booked leg cost: the local amount ('' when it was paid in R$) and the R$ ("about R$ …" when rough). */
+export function bookingPrice(l: Leg): { local: string; brl: string } | null {
+	const cost = bookingCost(l);
+	if (cost === null) return null;
+	const brl = `${cost.estimate ? 'about ' : ''}${fmtMoney(Math.round(cost.brl), 'BRL')}`;
+	return { local: cost.currency === 'BRL' ? '' : fmtMoney(cost.amount, cost.currency), brl };
+}
+
+/** A booked leg's quiet line: "¥740 · R$ 618 · booked 30 Nov · on Trip.com" ('' when nothing is recorded). */
+export function bookingLine(l: Leg): string {
+	if (l.status !== 'booked') return '';
+	const price = bookingPrice(l);
+	const { on, via } = bookingFacts(l);
+	return [
+		price?.local ?? '',
+		price?.brl ?? '',
+		on !== '' ? `booked ${fmtShort(on)}` : '',
+		via !== '' ? `on ${via}` : '',
+	]
+		.filter((x) => x !== '')
+		.join(' · ');
 }

@@ -42,6 +42,16 @@ Where each ticket was bought, so the booking can be found again. Booking referen
 
 Not booked on purpose: São Paulo → Joinville (decided in Hong Kong) and Chiang Mai → Bangkok (Tue Jan 5 or Wed Jan 6, decided on the spot).
 
+## Booked trains
+
+Booking references, passport numbers and card details are never written here or on the site: the guest login can read the trip data and git keeps history. They are in the confirmation email and in the seller's account.
+
+| Date | Train | Times (local) | Seat | Bought on | Price | Status |
+|---|---|---|---|---|---|---|
+| Sun Dec 13 | G12 (Fuxing), Shanghai Hongqiao → Beijing South, 4 h 24 min, stops at Nanjing South and Jinan West | 10:00 UTC+8 → 14:24 UTC+8 | 2nd class, car 10, seat 07F (window) | **Trip.com** (My Bookings), Nov 30 | ¥740, including a ¥48 booking fee (≈ R$ 618 at 1 CNY = R$ 0.8357, ECB rate of 2026-11-30) | Ticket issued. The passport is the ticket. Gate 1A/1B per Trip.com; it may change, check the boards. |
+
+On the site this is the leg `g12-shanghai-beijing`, between `cn-shanghai-2` and `cn-beijing`, tied to the card `fuxing-train-shanghai-beijing`.
+
 ## China order (agreed 2026-11-14)
 
 | Stop | Nights | Dates | Status |
@@ -49,7 +59,7 @@ Not booked on purpose: São Paulo → Joinville (decided in Hong Kong) and Chian
 | Shanghai | 3 | Dec 6–9 | Fixed start |
 | Huangshan (mountain only) | 2 | Dec 9–11 | **Flexible**: may be cut; Shanghai is then one stay to Dec 13 |
 | Shanghai again | 2 | Fri Dec 11 – Sun Dec 13 | Weekend (friend, INS Land) |
-| Beijing | 3 | Dec 13–16 | Arrives on the Fuxing train |
+| Beijing | 3 | Dec 13–16 | Arrives Sun Dec 13 on train G12 from Shanghai Hongqiao, 14:24 UTC+8 at Beijing South (booked, see "Booked trains") |
 | Xi'an | 2 (1 on the night train) | Dec 16–18 | **Flexible**: decided in Beijing by about Dec 14; if cut, fly Beijing → Zhangjiajie |
 | Fenghuang + Zhangjiajie | 5 | Dec 18–23 | One block, split on the ground by weather; may grow |
 | Chengdu | 3 | Dec 23–26 | **Flexible**: Christmas here; may be traded for the block or Chongqing |
@@ -74,15 +84,46 @@ The three flexible stops are not commitments. Fixed: Shanghai on Dec 6, in Chong
 The trip page is part of the site (https://trip.187.53.115.237.sslip.io: Today, Trip, Money, Prep). It replaced the Claude artifact on 2026-11-15; the artifact (https://claude.ai/artifact/4E3SGCCdrUzfD5JhsGFNtW) is no longer kept up to date.
 
 - Data: the site's Convex backend, one collection per kind, each a set of documents with an `id`: `tasks`, `legs`, `bag`, `budget`, `fixed`, `spend`, `settings`, `days`, `visited`. Change it on the site or with `./atr trip set|update|delete <collection> …`; read it with `./atr trip pull` (writes `.cache/trip-live/`). The `trip/*.json` files in git are a snapshot from the cutover (2026-11-16) and nothing reads them.
-- `legs` are flights, stays, transfers and notes. A stay carries `country` and `city` (the ids used by the place cards; `cities` when one stay covers two towns), which is how the site knows which cards are "here".
-- A stay can also carry `place` (the id of the stay card that was booked: its pin on the city map), `lat` / `lng` (the pin when the booked bed has no card), and `arrive` / `leave` (hub ids from `config/hubs.yaml`: where the traveler gets in and out of the city when no flight or transfer leg says so yet). The leg form's "Stay card" select sets `place`. A city's stays are the stay legs whose `city` or `cities` include it; "all nights booked" means it has at least one and every one is `booked`.
+- `legs` are flights, stays, trains and transfers (`transport`), tickets and reservations (`ticket`) and notes. A stay carries `country` and `city` (the ids used by the place cards; `cities` when one stay covers two towns), which is how the site knows which cards are "here".
+- Any leg can carry `place`: the id of the card it is about (a stay's booked stay card, which is also its pin on the city map; a train's or a ticket's place card). A stay can also carry `lat` / `lng` (the pin when the booked bed has no card), and `arrive` / `leave` (hub ids from `config/hubs.yaml`: where the traveler gets in and out of the city when no flight or transfer leg says so yet). The leg form's "Stay card" select sets `place`. A city's stays are the stay legs whose `city` or `cities` include it; "all nights booked" means it has at least one and every one is `booked`.
 - City map (Trip → Map → a city, `/trip/map/<country>/<city>`): the city's place cards as pins, the booked stay, and the airports and stations of `config/hubs.yaml`, with "Arrive" / "Leave" days derived from flight and transfer legs (`to` / `from` equal to the hub's code or id) and from the stays' `arrive` / `leave`. Each hub entry: `id` (lowercase slug; an airport's IATA code in lowercase), `kind` (`airport`, `station`, `bus`, `ferry`), optional `code`, `name`, optional `name_local`, `country`, `city` (ids as in `places/`), `lat`, `lng`, optional `note`. The file may be missing; bad entries are dropped. Tiles come from the site's own `GET /tiles/<z>/<x>/<y>.png` (the OSM tile cache).
 - `days` has one document per date (`id` = `YYYY-MM-DD`): `status` (work, vacation, off), `holiday` (Brazilian), `note`.
 - `visited` has one document per place the traveler ticked as been (`id` = place id).
 - Days per country in the Money page come from `config/trip.yaml`, not from the `budget` collection.
-- When a booking changes, update `legs` (and `tasks`, `fixed`) with `./atr trip update|set` together with this file.
+- **A booking is recorded once, on its leg.** See "Recording a booking" below. Never add a task or a fixed cost for a booking by hand, and never keep a second list of what is booked.
 - Tasks (the To do page). Fields: `title`, `note`, `status` (`todo`, `doing`, `done`), `opens` and `due` (`YYYY-MM-DD`: the first day it can be done and the last day to do it), `parent`, `suggested`, `order`. How to write one:
   - Give every task with a deadline a `due`, and an `opens` when it cannot be done earlier (a form that only opens days before a flight). The page sorts open tasks by these dates and shows "Due Sat 21 Nov · 4 days left" or "Opens Wed 30 Dec, until Sat 2 Jan".
   - A task with more than one thing to do gets steps: one task per step, with `parent` set to the task's id (`./atr trip set tasks tdac-fill --data '{"parent":"tdac","title":"Fill in the form"}'`). Steps are one level deep. The task takes its status from its steps, so never set the status of a task that has steps. Deleting a task deletes its steps.
   - Titles say what to do, short ("Send the Thailand arrival card (TDAC)"). The date goes in `opens` and `due`, not in the title.
   - Notes are short lines. Start a line with `- ` for a list. Put every code to copy in backticks (flight numbers, booking references, approval numbers, phone numbers); the page shows it as a chip that copies on a tap. `**words**` stand out. Write dates as the site does ("Sat 2 Jan", "17 Nov") and every clock time with its UTC offset ("17:15 UTC+7"); the page sets dates, times and amounts of money apart by itself.
+
+## Recording a booking
+
+The leg is the booking. One write to one leg records it, and every view reads the leg, so nothing else is edited:
+
+| View | What it shows, from the leg |
+|---|---|
+| Today › Book ahead | The row is gone: a booked leg needs nothing, and the card it names (`place`) is booked with it. |
+| Trip › Itinerary | The leg, with the Booked chip, the price, where and when it was booked, and a link to its card. |
+| The card (its sheet) | "Booked", with the day, the time and a link to the leg. |
+| Prep › To do | A done "Booked: …" task. Before that, every required Book ahead row is an open task with its book-by day. |
+| Money | A paid fixed cost for a flight, train or ticket that has a price; a bed in the spending log for a stay that has one. |
+
+The booking fields of a leg: `status: booked`, `place` (card id), `bookedOn` (`YYYY-MM-DD`), `via` (where it was bought), `price` and `currency` (what was paid, local money), `priceBRL` (what was charged in R$; left out, the site converts with its rough rates and says so). The seat, the gate and what to bring go in `note`. Never store the booking reference, a passport number or card details.
+
+**On the site (owner):** Today › Book ahead, the ✓ on the row. It opens the leg form with Status already Booked and the card filled in: the stay or flight of the row; for a stay card, the stay it fills; for any other card, a new ticket leg on the visit day. Fill in the price and where it was bought, then Save. A leg can also be set to Booked from its form on the Itinerary.
+
+**From the laptop:** `./atr trip book`.
+
+```bash
+# a leg that is already on the itinerary (a stay, a flight)
+./atr trip book cn-beijing --place <stay card id> --data '{"via":"Trip.com","price":420,"currency":"CNY"}'
+# something that is not on the itinerary yet (a train, a ticket): --new creates the leg
+./atr trip book g12-shanghai-beijing --new --place fuxing-train-shanghai-beijing --data '{"type":"transport","mode":"Train","title":"Train G12 · Shanghai Hongqiao → Beijing South","start":"2026-12-13T10:00","end":"2026-12-13T14:24","from":"shanghai-hongqiao","to":"beijing-south","fromName":"Shanghai Hongqiao","toName":"Beijing South","duration":"4h 24m","via":"Trip.com","bookedOn":"2026-11-30","price":740,"currency":"CNY","priceBRL":618.42,"order":9.5,"note":"…"}'
+```
+
+`book` sets the status to booked and `bookedOn` to today unless given; add `--dry-run` first to see the request. `from` / `to` take a hub id from `config/hubs.yaml` (or an airport code), which is what puts "Arrive" and "Leave" on the city map. Give a new leg an `order` between its neighbours' when it has to sit between two legs of the same day; without one it goes after them. It refuses a `ref`. To undo a booking, set the leg back (`./atr trip update legs <id> --data '{"status":"planned"}'`) or delete a leg that only existed for it; the views follow.
+
+**Skip.** A card called Skip is not in Book ahead, and comes back when the call changes; a card nobody has called yet also leaves when its city card is Skip. A stay card leaves once every stay in its city has a bed.
+
+After recording a booking, update the tables in this file (Booked flights, Booked trains, the route rows).

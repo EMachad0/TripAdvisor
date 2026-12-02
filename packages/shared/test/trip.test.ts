@@ -47,7 +47,7 @@ describe('trip maths', () => {
 		expect(
 			hereOn([{ id: 'x', type: 'stay', start: '2026-12-01', end: '2026-12-04' }], '2026-12-04')?.id,
 		).toBe('x');
-		expect(eventsOn(LEGS, '2026-12-12').map((l) => l.id)).toEqual(['s2', 's3', 'f2']);
+		expect(eventsOn(LEGS, '2026-12-12').map((l) => l.id)).toEqual(['s2', 'f2', 's3']);
 		expect(eventsOn(LEGS, '2026-12-05')).toEqual([]);
 		expect(eventsOn(LEGS, '2026-12-06').map((l) => l.id)).toEqual(['f1', 's1']);
 	});

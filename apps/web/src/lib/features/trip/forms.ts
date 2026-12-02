@@ -13,7 +13,7 @@ export interface FormField {
 	type: FieldType;
 	/** Spans the whole form width. */
 	full?: true;
-	/** Leg kinds that show the field: f flight, s stay, t transport (absent: always shown). */
+	/** Leg kinds that show the field: f flight, s stay, t transport, k ticket (absent: always shown). */
 	show?: string;
 	options?: readonly { value: string; label: string }[];
 	/** A text field's suggestions (a datalist): typing anything else is still fine. */
@@ -29,6 +29,11 @@ export type FormCollection = Exclude<TripCollection, 'visited'>;
 export interface FormTarget {
 	col: FormCollection;
 	id: string | null;
+	/**
+	 * Values laid over the document's when the form opens (recording a booking: Status set to Booked, the card
+	 * filled in). They count as changes, so saving sends them.
+	 */
+	preset?: Readonly<Record<string, string>>;
 }
 
 export interface FormSchema {
@@ -52,12 +57,17 @@ const f = (
 	extra: Pick<FormField, 'full' | 'show' | 'options' | 'suggest' | 'optional'> = {},
 ): FormField => ({ key, label, type, ...extra });
 
-/** A stay card a stay leg can point to (`place`): the booked bed's pin on the city map. */
+/**
+ * A card a leg can point to (`place`): a stay's booked bed (its pin on the city map), a train's or a ticket's
+ * place card. `stay` tells the stay cards from the rest: a stay offers the first, every other kind the others.
+ */
 export interface StayCardOption {
 	id: string;
 	name: string;
 	city: string;
 	cityName: string;
+	/** A stay card (absent on old callers: every option is one). */
+	stay?: boolean;
 }
 
 /** An airport or station (config/hubs.yaml) a leg can name: a stay's Arrive at / Leave from, a leg's From / To. */
@@ -101,7 +111,9 @@ export function tripSchema(
 			name: 'stop',
 			fields: [
 				f('type', 'Kind', 'select', {
-					options: opts('flight=Flight,stay=Stay,transport=Train / bus / transfer,note=Note'),
+					options: opts(
+						'flight=Flight,stay=Stay,transport=Train / bus / transfer,ticket=Ticket / reservation,note=Note',
+					),
 				}),
 				f('status', 'Status', 'select', {
 					options: opts(
@@ -115,8 +127,8 @@ export function tripSchema(
 				f('endTime', 'End time, local there (arrival airport for flights)', 'time'),
 				f('country', 'Country', 'select', { show: 's', options: country }),
 				f('city', 'City id, as on the cards (e.g. osaka)', 'text', { show: 's' }),
-				f('place', 'Stay card (the booked bed, pinned on the city map)', 'select', {
-					show: 's',
+				f('place', 'Card (the booked bed, train or ticket)', 'select', {
+					show: 'fstk',
 					options: [
 						{ value: '', label: 'No card' },
 						...stayCards.map((c) => ({ value: c.id, label: `${c.name} (${c.cityName})` })),
@@ -131,7 +143,7 @@ export function tripSchema(
 					options: hubPick('Not set'),
 				}),
 				f('host', 'Host', 'text', { show: 's' }),
-				f('address', 'Address', 'text', { full: true, show: 's' }),
+				f('address', 'Address', 'text', { full: true, show: 'sk' }),
 				f('lat', 'Latitude (the bed, when it has no card)', 'number', {
 					show: 's',
 					optional: true,
@@ -156,6 +168,17 @@ export function tripSchema(
 				f('flight', 'Flight number', 'text', { show: 'f' }),
 				f('cabin', 'Cabin', 'text', { show: 'f' }),
 				f('duration', 'Duration', 'text', { show: 'ft' }),
+				f('bookedOn', 'Booked on', 'date', { show: 'fstk' }),
+				f('via', 'Booked with (site or app)', 'text', { show: 'fstk' }),
+				f('price', 'Price paid', 'number', { show: 'fstk', optional: true }),
+				f('currency', 'Price currency', 'select', {
+					show: 'fstk',
+					options: [{ value: '', label: 'Not set' }, ...CURRENCIES],
+				}),
+				f('priceBRL', 'Charged in R$ (empty: a rough conversion)', 'number', {
+					show: 'fstk',
+					optional: true,
+				}),
 				f('ref', 'Booking reference', 'text', { full: true }),
 				f('link', 'Booking or ticket link', 'text', { full: true }),
 				f('note', 'Notes', 'textarea', { full: true }),
@@ -245,10 +268,32 @@ export function optionsForCities(
 	);
 }
 
+/**
+ * The cards the Card select of a leg offers: a stay picks among the stay cards of its cities; every other kind
+ * among the other cards (all of them: a train or a ticket can be about any card). The chosen one always stays.
+ */
+export function cardOptions(
+	options: readonly { value: string; label: string }[],
+	cards: readonly StayCardOption[],
+	legType: string,
+	cityField: string,
+	chosen: string,
+): { value: string; label: string }[] {
+	const wantStay = legType === 'stay';
+	const pool = cards.filter((c) => (c.stay ?? true) === wantStay);
+	if (wantStay) return optionsForCities(options, pool, cityField, chosen).filter(
+		(o) => o.value === '' || o.value === chosen || pool.some((c) => c.id === o.value),
+	);
+	const ids = new Set(pool.map((c) => c.id));
+	return options.filter((o) => o.value === '' || o.value === chosen || ids.has(o.value));
+}
+
 /** Whether a leg field shows for the chosen kind (the old data-show / applyShow). */
 export function fieldShown(field: FormField, legType: string): boolean {
 	if (field.show === undefined) return true;
-	const k = ({ flight: 'f', stay: 's', transport: 't' } as Record<string, string>)[legType] ?? '-';
+	const k =
+		({ flight: 'f', stay: 's', transport: 't', ticket: 'k' } as Record<string, string>)[legType] ??
+		'-';
 	return field.show.includes(k);
 }
 

@@ -1,5 +1,16 @@
 # Status
 
+## 2026-12-01: bookings have one source of truth
+The traveler booked the Shanghai → Beijing train and it still showed in Book ahead, with no leg, task or cost for it: a booking lived in up to four places edited by hand. Now the itinerary leg is the booking, and everything else reads it.
+
+- **Model:** a leg with `status: booked` is a booking. `place` names the card it is about (any leg kind now), and `bookedOn`, `via`, `price`, `currency`, `priceBRL` describe it. New leg kind `ticket` (a timed ticket or reservation). The maths is `packages/shared/src/trip/bookings.ts`.
+- **One action:** the ✓ on a Book ahead row opens the leg form set to Booked (a new ticket leg for a card with no leg); from the laptop, `./atr trip book <leg> [--new] [--place <card>] --data …` (`trip:adminBook`). See "Recording a booking" in [TRIP.md](TRIP.md).
+- **Derived, not stored:** Book ahead (booked legs and the cards they name leave; a stay card leaves once its city has a bed), To do (an open task per required Book ahead row, a done "Booked: …" task per booked leg), Money (a paid fixed cost per booked flight, train or ticket with a price; a bed in the spending log per booked stay with one), the card sheet ("Booked" with a link to the leg) and the leg card (price, where and when, a link to the card).
+- **Gone:** the `settings/booked` list of booked cards. The Today ✓ wrote `places` there, a field the schema never had, so the write was refused every time and no such document ever existed; `./atr trip set settings booked` was refused for the same reason.
+- **Links:** every Book ahead row opens what it is about (the card, or the leg on the Itinerary at `#leg-<id>`), with a second button when it has both.
+- **Skip:** Book ahead already read the live calls; on the live data of 2026-12-02 no card whose latest call is Skip was listed. What was listed and read as skipped or done: the booked hostel's own card, the other stay cards of a city, and cards of a city the traveler would skip but had not called. Those now leave by rule (above), and a test keeps the Skip path honest end to end.
+- **Order:** on one day, flights, trains and tickets now come before a stay that starts that day (arrive, then check in), so a flight no longer sits under the stay it flies to.
+
 ## 2026-11-15: answer cards replace the Ask boxes
 The traveler now asks Claude Code agents on the laptop; answers worth keeping become cards on the site.
 

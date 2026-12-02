@@ -6,12 +6,21 @@ import type { Leg } from './types.ts';
 /** The end of a leg, or its start when it has none. */
 export const endOrStart = (l: Leg): string | undefined => orStr(l.end, l.start);
 
-export const legsSorted = <L extends Leg>(legs: readonly L[] = []): L[] =>
-	[...legs].sort(
+/**
+ * Itinerary order: by day; on one day the flights, trains and tickets come before a stay that starts that day (you
+ * arrive, then check in), then by time and `order`. Undated legs last.
+ */
+export const legsSorted = <L extends Leg>(legs: readonly L[] = []): L[] => {
+	const day = (l: L): string => orStr(dayKey(l.start), '9999');
+	const stayLast = (l: L): number => (l.type === 'stay' ? 1 : 0);
+	return [...legs].sort(
 		(a, b) =>
+			day(a).localeCompare(day(b)) ||
+			stayLast(a) - stayLast(b) ||
 			orStr(a.start, '9999').localeCompare(orStr(b.start, '9999')) ||
 			(a.order ?? 0) - (b.order ?? 0),
 	);
+};
 
 /** First and last day of the trip, or null when nothing is dated. */
 export function tripSpan(

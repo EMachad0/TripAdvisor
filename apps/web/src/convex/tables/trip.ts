@@ -31,7 +31,7 @@ export const tripTasks = defineTable({
 
 export const tripLegs = defineTable({
 	id: v.string(),
-	type: opt(literals('flight', 'stay', 'transport', 'note')),
+	type: opt(literals('flight', 'stay', 'transport', 'ticket', 'note')),
 	status: opt(literals('booked', 'planned', 'later', 'onday', 'tbd')),
 	title: str(),
 	/** YYYY-MM-DD or YYYY-MM-DDTHH:MM, local time at the place. */
@@ -65,7 +65,10 @@ export const tripLegs = defineTable({
 	tz: opt(numberOrString),
 	tzStart: opt(numberOrString),
 	tzEnd: opt(numberOrString),
-	/** A stay: the id of the stay card that was booked (the city map pins it). */
+	/**
+	 * The card this leg is about: a stay's booked stay card (the city map pins it), a train's or a ticket's place
+	 * card. A booked leg with a `place` is what marks that card booked everywhere.
+	 */
 	place: str(),
 	/** A stay: the booked bed's coordinates when it has no card. */
 	lat: num(),
@@ -73,6 +76,13 @@ export const tripLegs = defineTable({
 	/** A stay: hub ids (config/hubs.yaml) where the traveler enters / leaves the city, when no flight says. */
 	arrive: str(),
 	leave: str(),
+	/** The booking: the day it was booked (YYYY-MM-DD) and where ("Trip.com"). Never a booking reference. */
+	bookedOn: str(),
+	via: str(),
+	/** What it cost in `currency`; `priceBRL` is what was charged in R$ (else computed from the shared RATES). */
+	price: num(),
+	currency: str(),
+	priceBRL: num(),
 }).index('by_doc_id', ['id']);
 
 export const tripBag = defineTable({

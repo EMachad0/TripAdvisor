@@ -1,5 +1,6 @@
 // Trip planner maths (port of game/lib/trip.js): pure, shared by the app, the Convex functions and the tests.
 // Dates are local wall-clock strings: "YYYY-MM-DD" or "YYYY-MM-DDTHH:MM", local to the airport or city they describe.
+export * from './trip/bookings.ts';
 export * from './trip/constants.ts';
 export * from './trip/dates.ts';
 export * from './trip/events.ts';

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { tripLegs } from '../money/model.ts';
 import type { TripData } from '../money/trip-docs.ts';
-import { bagModel, openTasks, todoModel, toggleTaskFields, whenOf } from './model.ts';
+import { bookingList, type BookItem } from '../today/booking.ts';
+import { bagModel, bookingTasks, openTasks, todoModel, toggleTaskFields, whenOf } from './model.ts';
 
 function trip(partial: Partial<TripData> = {}): TripData {
 	return {
@@ -113,6 +115,99 @@ describe('todoModel with dates and steps', () => {
 			'Open now, until Sat 2 Jan · 3 days left',
 		);
 		expect(whenOf({ opens: '', due: '2026-11-10' }, '2026-11-17', true)).toBeNull();
+	});
+});
+
+describe('booking tasks', () => {
+	const TODAY = '2026-12-01';
+	const STAY = {
+		id: 'cq',
+		type: 'stay',
+		status: 'planned',
+		title: 'Chongqing · hostel',
+		start: '2026-12-20',
+		end: '2026-12-23',
+		country: 'china',
+		city: 'chongqing',
+	};
+	const BOOKED = {
+		...STAY,
+		status: 'booked',
+		bookedOn: '2026-11-30',
+		via: 'Trip.com',
+		price: 740,
+		currency: 'CNY',
+		priceBRL: 618,
+	};
+	const withLegs = (legs: TripData['legs']): TripData =>
+		trip({ legs, tasks: [{ id: 'esim', title: 'eSIM', order: 1, due: '2026-12-25' }] });
+	const toBook = (t: TripData): BookItem[] =>
+		bookingList({ legs: tripLegs(t), places: [], today: TODAY });
+
+	it('makes a required Book ahead row an open task due on its book-by day', () => {
+		const t = withLegs([STAY]);
+		const m = todoModel(t, TODAY, toBook(t));
+		expect(m.open.map((x) => [x.id, x.derived])).toEqual([
+			['book:bed:cq', true],
+			['esim', false],
+		]);
+		expect(m.open[0]).toMatchObject({
+			title: 'Book a bed in Chongqing',
+			status: 'todo',
+			legId: 'cq',
+			link: { kind: 'leg', id: 'cq' },
+			hint: 'From Book ahead',
+			when: { label: 'By Sun 13 Dec · 12 days left' },
+		});
+		expect(m.groups.map((g) => [g.key, g.rows.map((x) => x.id)])).toEqual([
+			['next', ['book:bed:cq', 'esim']],
+		]);
+		expect(m.booked).toEqual([]);
+		// the progress counts the tasks written here
+		expect([m.total, m.done, m.eyebrow]).toEqual([1, 0, '1 open · 0 done']);
+	});
+
+	it('once the leg is booked, the open task is gone and a done one says so', () => {
+		const t = withLegs([BOOKED]);
+		const m = todoModel(t, TODAY, toBook(t));
+		expect(m.open.map((x) => x.id)).toEqual(['esim']);
+		expect(m.booked).toEqual([
+			expect.objectContaining({
+				id: 'leg:cq',
+				title: 'Booked: Chongqing · hostel',
+				note: 'Booked 30 Nov on Trip.com · ¥740 (R$ 618)',
+				status: 'done',
+				derived: true,
+				legId: 'cq',
+				link: { kind: 'leg', id: 'cq' },
+				hint: 'From the itinerary',
+			}),
+		]);
+		expect(m.closed).toEqual([]);
+	});
+
+	it('makes no task of a recommended row, and links a card row to its card', () => {
+		const card: BookItem = {
+			kind: 'place',
+			id: 'teamlab',
+			legId: null,
+			placeId: 'teamlab',
+			title: 'teamLab Planets',
+			detail: 'Tokyo · Wed 20 Jan',
+			on: '2027-01-20',
+			by: '2027-01-06',
+			label: '',
+			tone: 'later',
+			optional: true,
+		};
+		expect(bookingTasks([card], [], TODAY).open).toEqual([]);
+		expect(bookingTasks([{ ...card, optional: false }], [], TODAY).open[0]).toMatchObject({
+			id: 'book:place:teamlab',
+			title: 'Book: teamLab Planets',
+			note: 'Tokyo · Wed 20 Jan',
+			link: { kind: 'place', id: 'teamlab' },
+			placeId: 'teamlab',
+		});
 	});
 });
 

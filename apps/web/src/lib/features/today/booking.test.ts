@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { TripLeg } from '../trip/types.ts';
-import { bookedPlaces, bookingList, legItems, peakOf, placeItems } from './booking.ts';
+import {
+	bookingList,
+	bookingTarget,
+	legItems,
+	peakOf,
+	placeItems,
+	skippedCityIds,
+} from './booking.ts';
+import { todayPlaces } from './model.ts';
 import type { TodayPlace } from './model.ts';
 
 const stay = (
@@ -96,6 +104,42 @@ describe('legItems', () => {
 		};
 		expect(legItems([fl], '2026-11-25')[0]).toMatchObject({ kind: 'flight', by: '2027-01-19' });
 	});
+
+	it('lists a train or ticket leg still to book, and drops it once it is booked', () => {
+		const train: TripLeg = {
+			id: 'g12',
+			type: 'transport',
+			status: 'planned',
+			title: 'Train G12 Shanghai → Beijing',
+			start: '2026-12-13T10:00',
+			place: 'fuxing',
+		};
+		expect(legItems([train], '2026-11-25')[0]).toMatchObject({
+			kind: 'move',
+			by: '2026-12-06',
+			legId: 'g12',
+			placeId: 'fuxing',
+			title: 'Not booked: Train G12 Shanghai → Beijing',
+		});
+		expect(legItems([{ ...train, status: 'booked' }], '2026-11-25')).toEqual([]);
+		// a transfer with nothing to book (an Uber on the day), or with no status, is never listed
+		expect(legItems([{ ...train, status: 'onday' }], '2026-11-25')).toEqual([]);
+		expect(legItems([{ id: 'x', type: 'transport', start: '2026-12-13' }], '2026-11-25')).toEqual(
+			[],
+		);
+	});
+
+	it('every leg row links to its leg, and to the card the leg names', () => {
+		const [x] = legItems(
+			[stay('shanghai', '2026-12-06', '2026-12-09', 'planned', { place: 'dayin' })],
+			'2026-11-25',
+		);
+		expect(x).toMatchObject({ legId: 'shanghai', placeId: 'dayin' });
+		expect(legItems([stay('beijing', '2026-12-13', '2026-12-16')], '2026-11-25')[0]).toMatchObject({
+			legId: 'beijing',
+			placeId: null,
+		});
+	});
 });
 
 describe('placeItems', () => {
@@ -120,18 +164,88 @@ describe('placeItems', () => {
 		});
 	});
 
-	it('leaves out skipped, visited, booked, uncalled without a deadline, and cities off the route', () => {
+	it('leaves out skipped, visited, uncalled without a deadline, and cities off the route', () => {
 		const xs = [
 			place('skip', { verdict: 'skip' }),
 			place('seen'),
-			place('done'),
 			place('none', { verdict: null }),
 			place('far', { city: 'harbin' }),
 			place('free', { booking: { level: 'none', badge: null, links: [] } }),
 		];
+		expect(placeItems(xs, legs, '2026-11-25', { visited: new Set(['seen']) })).toEqual([]);
+	});
+
+	it('a card leaves when a booked leg names it, with no second edit, and returns if that is undone', () => {
+		const train: TripLeg = {
+			id: 'g12',
+			type: 'transport',
+			status: 'booked',
+			start: '2026-12-13T10:00',
+			place: 'fuxing',
+		};
+		const fuxing = place('fuxing');
+		expect(placeItems([fuxing], legs, '2026-11-25')).toHaveLength(1);
+		expect(placeItems([fuxing], [...legs, train], '2026-11-25')).toEqual([]);
+		// The leg is still to book: its own row stands for the card (legItems), the card row stays out.
+		expect(placeItems([fuxing], [...legs, { ...train, status: 'planned' }], '2026-11-25')).toEqual(
+			[],
+		);
 		expect(
-			placeItems(xs, legs, '2026-11-25', { visited: new Set(['seen']), booked: new Set(['done']) }),
-		).toEqual([]);
+			bookingList({
+				legs: [...legs, { ...train, status: 'planned' }],
+				places: [fuxing],
+				today: '2026-11-25',
+			}).filter((x) => x.placeId === 'fuxing'),
+		).toMatchObject([{ kind: 'move', legId: 'g12' }]);
+	});
+
+	it('a stay card leaves once every stay in its city has a bed, and points at the stay it would fill', () => {
+		const hostel = place('dayin', { category: 'stay' });
+		const other = place('other-hostel', { category: 'stay', verdict: 'maybe' });
+		expect(placeItems([hostel, other], legs, '2026-11-25')).toMatchObject([
+			{ id: 'dayin', legId: 'shanghai' },
+			{ id: 'other-hostel', legId: 'shanghai' },
+		]);
+		const booked = [stay('shanghai', '2026-12-06', '2026-12-09', 'booked', { place: 'dayin' })];
+		expect(placeItems([hostel, other], booked, '2026-11-25')).toEqual([]);
+		// a second, unbooked stay in the same city keeps the other candidates on the list
+		const again = [...booked, stay('shanghai', '2026-12-11', '2026-12-13')];
+		expect(placeItems([hostel, other], again, '2026-11-25').map((x) => x.id)).toEqual([
+			'other-hostel',
+		]);
+	});
+
+	// The owner: "Things that are skipped should not appear in Book ahead, and that should be automatic if I change
+	// the state on the cards." The list is computed from the calls the cards write (the latest swipe per card), with
+	// no copy of its own, so a call changed on a card changes the list.
+	it('follows the call on the card: Skip removes the row, Maybe or Must brings it back', () => {
+		const cards = [place('arcane'), place('yu')].map((p) => ({ ...p, verdict: undefined }));
+		const list = (verdicts: Record<string, 'must' | 'maybe' | 'skip'>): string[] =>
+			bookingList({
+				legs,
+				places: todayPlaces(cards as never, verdicts, {}, {}),
+				today: '2026-11-25',
+			}).flatMap((x) => (x.kind === 'place' ? [x.id] : []));
+		expect(list({ arcane: 'must', yu: 'maybe' })).toEqual(['arcane', 'yu']);
+		expect(list({ arcane: 'skip', yu: 'maybe' })).toEqual(['yu']);
+		expect(list({ arcane: 'maybe', yu: 'maybe' })).toEqual(['arcane', 'yu']);
+	});
+
+	it('a card not called yet leaves when its city card is skipped; a card you called stays', () => {
+		const lottery = place('lottery', {
+			verdict: null,
+			booking: { level: 'required', deadline: '2026-11-27', badge: null, links: [] },
+		});
+		const picked = place('picked');
+		const skippedCities = skippedCityIds({ shanghai: 'skip', beijing: 'must' });
+		expect([...skippedCities]).toEqual(['shanghai']);
+		expect(placeItems([lottery, picked], legs, '2026-11-25').map((x) => x.id)).toEqual([
+			'lottery',
+			'picked',
+		]);
+		expect(
+			placeItems([lottery, picked], legs, '2026-11-25', { skippedCities }).map((x) => x.id),
+		).toEqual(['picked']);
 	});
 
 	it('a dated card uses its first day inside the stay', () => {
@@ -155,11 +269,49 @@ describe('bookingList', () => {
 		expect(xs.map((x) => x.id)).toEqual(['shanghai', 'yu', 'beijing']);
 	});
 
-	it('reads the booked cards from settings', () => {
-		expect([...bookedPlaces([{ id: 'main' }, { id: 'booked', places: ['a', 'b'] }])]).toEqual([
-			'a',
-			'b',
-		]);
-		expect(bookedPlaces([])).toEqual(new Set());
+	it('a place row links to its card', () => {
+		const [x] = placeItems(
+			[place('yu')],
+			[stay('shanghai', '2026-12-06', '2026-12-09')],
+			'2026-11-25',
+		);
+		expect(x).toMatchObject({ placeId: 'yu', legId: null });
+	});
+});
+
+describe('bookingTarget', () => {
+	const legs = [stay('shanghai', '2026-12-06', '2026-12-09')];
+
+	it('a leg row records the booking on that leg', () => {
+		const [bed] = legItems(legs, '2026-11-25');
+		expect(bed && bookingTarget(bed, null, '2026-11-30')).toEqual({
+			id: 'shanghai',
+			preset: { status: 'booked', bookedOn: '2026-11-30' },
+		});
+	});
+
+	it('a stay card records the booking on the stay it fills, naming the card', () => {
+		const hostel = place('dayin', { category: 'stay' });
+		const [row] = placeItems([hostel], legs, '2026-11-25');
+		expect(row && bookingTarget(row, hostel, '2026-11-30')).toEqual({
+			id: 'shanghai',
+			preset: { status: 'booked', bookedOn: '2026-11-30', place: 'dayin' },
+		});
+	});
+
+	it('any other card becomes a new booked ticket leg on its visit day', () => {
+		const yu = place('yu', { name: 'Yu Garden' });
+		const [row] = placeItems([yu], legs, '2026-11-25');
+		expect(row && bookingTarget(row, yu, '2026-11-30')).toEqual({
+			id: null,
+			preset: {
+				status: 'booked',
+				bookedOn: '2026-11-30',
+				type: 'ticket',
+				title: 'Yu Garden',
+				startDate: '2026-12-06',
+				place: 'yu',
+			},
+		});
 	});
 });

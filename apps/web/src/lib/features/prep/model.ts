@@ -1,19 +1,36 @@
 // The To do and Bag screens' view models (port of game/public/trip.js viewTodo, viewBag, taskRow and openTasks).
 // A task can have steps (tasks whose `parent` is its id) and dates (`opens`, `due`); the page lists open tasks
 // by when they have to be done.
+//
+// Bookings are never written as tasks: each required Book ahead row is an open task here and each booked leg a
+// done one, both read from the itinerary (bookingTasks), so booking the leg is the only write.
 import {
+	bookedLegs,
+	bookingCost,
 	byUrgency,
 	diffDays,
+	legLabel,
 	statusFromSteps,
 	stepsOf,
 	taskBucket,
 	taskDates,
+	stayName,
 	topLevelTasks,
 	tripSpan,
 	type TaskBucket,
 	type TaskDates,
 } from '@atr/shared/trip';
-import { fmtDay, fmtShort, legsOf, plural } from '../money/model.ts';
+import {
+	bookedText,
+	costText,
+	fmtDay,
+	fmtShort,
+	legsOf,
+	plural,
+	tripLegs,
+} from '../money/model.ts';
+import type { BookItem } from '../today/booking.ts';
+import type { TripLeg } from '../trip/types.ts';
 import { taskStatus } from '../money/record/schema.ts';
 import { flag, num, sortedByOrder, str, type TripData, type TripDoc } from '../money/trip-docs.ts';
 
@@ -35,6 +52,12 @@ export interface StepRow {
 	when: When | null;
 }
 
+/** Where tapping a booking task goes: the card's sheet, or the leg on the Itinerary. */
+export interface TaskLink {
+	kind: 'place' | 'leg';
+	id: string;
+}
+
 export interface TaskRow {
 	id: string;
 	title: string;
@@ -44,6 +67,16 @@ export interface TaskRow {
 	when: When | null;
 	steps: StepRow[];
 	stepsDone: number;
+	/** True for a booking task read from the itinerary: it has no box and no pen, only a link. */
+	derived: boolean;
+	/** The leg a booking task is about (null for a stored task, or a card with no leg yet). */
+	legId: string | null;
+	/** The card a booking task is about, else null. */
+	placeId: string | null;
+	/** Where tapping a booking task goes; null for a stored task. */
+	link: TaskLink | null;
+	/** Where a booking task comes from ("From Book ahead", "From the itinerary"); '' for a stored task. */
+	hint: string;
 }
 
 export interface TaskGroup {
@@ -53,16 +86,102 @@ export interface TaskGroup {
 }
 
 export interface TodoModel {
+	/** Stored tasks only: the progress is of the tasks written here (bookings have Book ahead). */
 	total: number;
 	done: number;
-	/** Open tasks, the most pressing first. */
+	/** Open tasks and open booking tasks, the most pressing first. */
 	open: TaskRow[];
 	/** The open tasks by when: with a last day, any time, not open yet. Empty groups are left out. */
 	groups: TaskGroup[];
+	/** Done stored tasks. */
 	closed: TaskRow[];
-	/** "2 open · 1 done", or "To do" with no tasks. */
+	/** Done booking tasks: one per booked leg, in itinerary order. */
+	booked: TaskRow[];
+	/** "2 open · 1 done", or "To do" with no tasks (stored tasks only, like the progress). */
 	eyebrow: string;
 	lede: string;
+}
+
+const STORED = { derived: false, legId: null, placeId: null, link: null, hint: '' } as const;
+
+/** What an open booking task says: "Book a bed in Chongqing", "Buy the flight HKG → GRU", "Book: Ado live". */
+function bookTitle(item: BookItem, leg: TripLeg | undefined): string {
+	if (leg === undefined || item.kind === 'place') return `Book: ${item.title}`;
+	if (item.kind === 'bed') return `Book a bed in ${stayName(leg)}`;
+	if (item.kind === 'flight') {
+		const route = leg.from && leg.to ? `${leg.from} → ${leg.to}` : stayName(leg);
+		return `Buy the flight ${route}`;
+	}
+	return `Book: ${legLabel(leg)}`;
+}
+
+/** "Booked 30 Nov on Trip.com · ¥740 (R$ 618)"; the price is left out when none was recorded. */
+export function bookedNote(l: TripLeg): string {
+	const facts = bookedText(l);
+	const cost = bookingCost(l);
+	return `${facts.charAt(0).toUpperCase()}${facts.slice(1)}${cost === null ? '' : ` · ${costText(cost)}`}`;
+}
+
+export interface BookingTasks {
+	/** One per required Book ahead row, due on its book-by day, with its dates for sorting. */
+	open: (TaskRow & { dates: TaskDates })[];
+	/** One per booked leg, in itinerary order. */
+	done: TaskRow[];
+}
+
+/**
+ * The booking tasks, read from Book ahead (`items`: bookingList's rows) and the booked legs; nothing is stored.
+ * A recommended (optional) row makes no task. Ids are `book:<kind>:<id>` and `leg:<leg id>`, apart from stored ids.
+ */
+export function bookingTasks(
+	items: readonly BookItem[],
+	legs: readonly TripLeg[],
+	today: string,
+): BookingTasks {
+	const byId = new Map(legs.map((l) => [l.id, l]));
+	const open = items
+		.filter((x) => !x.optional)
+		.map((x): TaskRow & { dates: TaskDates } => {
+			const dates = { opens: '', due: x.by };
+			const link: TaskLink | null =
+				x.kind === 'place'
+					? { kind: 'place', id: x.id }
+					: x.legId === null
+						? null
+						: { kind: 'leg', id: x.legId };
+			return {
+				id: `book:${x.kind}:${x.id}`,
+				title: bookTitle(x, x.legId === null ? undefined : byId.get(x.legId)),
+				note: x.detail,
+				status: 'todo',
+				suggested: false,
+				when: whenOf(dates, today),
+				steps: [],
+				stepsDone: 0,
+				derived: true,
+				legId: x.legId,
+				placeId: x.placeId,
+				link,
+				hint: 'From Book ahead',
+				dates,
+			};
+		});
+	const done = bookedLegs(legs).map((l): TaskRow => ({
+		id: `leg:${l.id}`,
+		title: `Booked: ${legLabel(l)}`,
+		note: bookedNote(l),
+		status: 'done',
+		suggested: false,
+		when: null,
+		steps: [],
+		stepsDone: 0,
+		derived: true,
+		legId: l.id,
+		placeId: l.place !== undefined && l.place !== '' ? l.place : null,
+		link: { kind: 'leg', id: l.id },
+		hint: 'From the itinerary',
+	}));
+	return { open, done };
 }
 
 const HELP = 'Tap a title for its notes and steps; tap the box to tick it off.';
@@ -105,7 +224,15 @@ const taskFields = (x: TripDoc) => ({
 	due: str(x, 'due'),
 });
 
-export function todoModel(trip: TripData, today: string): TodoModel {
+/**
+ * The page. `toBook` is Book ahead's list for the real today (bookingList, the same rules as Today); its required
+ * rows and the booked legs come in as booking tasks, sorted with the stored ones by the same urgency.
+ */
+export function todoModel(
+	trip: TripData,
+	today: string,
+	toBook: readonly BookItem[] = [],
+): TodoModel {
 	const docs = new Map(trip.tasks.map((x) => [x.id, x]));
 	const tasks = trip.tasks.map(taskFields);
 	const dated = topLevelTasks(tasks).map((t) => {
@@ -122,7 +249,7 @@ export function todoModel(trip: TripData, today: string): TodoModel {
 			(a, b) =>
 				byUrgency<(typeof dated)[number]>(today, (t) => t.dates)(a, b) || a.id.localeCompare(b.id),
 		)
-		.map((t): TaskRow & { bucket: TaskBucket } => {
+		.map((t): TaskRow & { bucket: TaskBucket; dates: TaskDates } => {
 			const doc = docs.get(t.id);
 			const done = t.status === 'done';
 			const steps = t.steps.map((s): StepRow => {
@@ -144,10 +271,25 @@ export function todoModel(trip: TripData, today: string): TodoModel {
 				when: whenOf(t.dates, today, done),
 				steps,
 				stepsDone: steps.filter((s) => s.status === 'done').length,
+				...STORED,
 				bucket: taskBucket(t.dates, today),
+				dates: t.dates,
 			};
 		});
-	const open = rows.filter((x) => x.status !== 'done');
+	const books = bookingTasks(toBook, tripLegs(trip), today);
+	// a booking task sorts like a stored one with the same dates, after it on a tie
+	const urgency = byUrgency<{ status: TaskStatus; dates: TaskDates; order: number }>(
+		today,
+		(t) => t.dates,
+	);
+	const open = [
+		...rows.filter((x) => x.status !== 'done').map((x, i) => ({ ...x, order: i })),
+		...books.open.map((x, i) => ({
+			...x,
+			bucket: taskBucket(x.dates, today),
+			order: rows.length + i,
+		})),
+	].sort(urgency);
 	// done tasks keep the list's own order: their dates no longer matter
 	const closed = rows
 		.filter((x) => x.status === 'done')
@@ -167,8 +309,11 @@ export function todoModel(trip: TripData, today: string): TodoModel {
 		open,
 		groups,
 		closed,
+		booked: books.done,
 		eyebrow:
-			rows.length > 0 ? `${String(open.length)} open · ${String(closed.length)} done` : 'To do',
+			rows.length > 0
+				? `${String(rows.length - closed.length)} open · ${String(closed.length)} done`
+				: 'To do',
 		lede: before
 			? `What to sort out before the ${fmtShort(span.first)} departure, the most pressing first. ${HELP}`
 			: `What is left to sort out, the most pressing first. ${HELP}`,

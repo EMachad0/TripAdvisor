@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PLATFORM } from '../lib/paths.js';
-import { buildRequest, loadTripFields, parseRunOutput, tripWrite, COLLECTIONS, FUNCTION, FROZEN_FUNCTION, ID_RE, LIMITS, TripCliError } from '../lib/trip-cli.js';
+import { buildBookRequest, BOOK_FUNCTION, buildRequest, loadTripFields, parseRunOutput, tripWrite, COLLECTIONS, FUNCTION, FROZEN_FUNCTION, ID_RE, LIMITS, TripCliError } from '../lib/trip-cli.js';
 import { SITE, answerLink, answerPageLink } from '../lib/site.js';
 import { healthz, publishAnswers, sh } from '../lib/publish.js';
 import { tmpDir } from './helpers.js';
@@ -154,7 +154,49 @@ test('cli: ./atr trip set --dry-run, bad requests and unknown verbs', () => {
   assert.match(bad.stderr, /spend has no field "what"/);
   const verb = atr(['trip', 'push']);
   assert.equal(verb.status, 1);
-  assert.match(verb.stderr, /say what to do: \.\/atr trip pull \| set \| update \| delete \(not "push"\)/);
+  assert.match(verb.stderr, /say what to do: \.\/atr trip pull \| set \| update \| delete \| book \(not "push"\)/);
+});
+
+// ---------------- ./atr trip book ----------------
+test('book: one request records a booking on a leg', async () => {
+  const fields = await loadTripFields(REPO);
+  const opt = { today: '2026-12-01', fields };
+  // an existing leg: merged, set to booked, booked today unless said
+  assert.deepEqual(buildBookRequest(['cn-beijing'], undefined, opt), { id: 'cn-beijing', data: { bookedOn: '2026-12-01', status: 'booked' } });
+  assert.deepEqual(
+    buildBookRequest(['cn-beijing'], '{"via":"Trip.com","price":420,"currency":"CNY","bookedOn":"2026-11-30"}', { ...opt, place: 'peking-hostel' }),
+    { id: 'cn-beijing', data: { via: 'Trip.com', price: 420, currency: 'CNY', bookedOn: '2026-11-30', place: 'peking-hostel', status: 'booked' } },
+  );
+  // a new leg (a train that is not on the itinerary yet)
+  const train = buildBookRequest(['g12'], '{"type":"transport","title":"Train G12","start":"2026-12-13T10:00"}', { ...opt, isNew: true, place: 'fuxing-train-shanghai-beijing' });
+  assert.deepEqual(train, { id: 'g12', create: true, data: { type: 'transport', title: 'Train G12', start: '2026-12-13T10:00', place: 'fuxing-train-shanghai-beijing', bookedOn: '2026-12-01', status: 'booked' } });
+  const no = (args, re) => assert.throws(() => buildBookRequest(...args), (e) => e instanceof TripCliError && re.test(e.message), JSON.stringify(args));
+  no([[], undefined, opt], /say which leg/);
+  no([['g12'], '{"ref":"ABC123"}', opt], /never stores "ref"/);
+  no([['g12'], '{"status":"planned"}', opt], /book sets status to "booked"/);
+  no([['g12'], '{"seat":"07F"}', opt], /legs has no field "seat"/);
+  no([['g12'], '{"bookedOn":"30 Nov"}', opt], /bookedOn must be a day/);
+  no([['g12'], '{}', { ...opt, place: 'bad id' }], /bad --place/);
+  no([['g12'], '{"title":"x"}', { ...opt, isNew: true }], /a new leg needs "type", "start"/);
+  no([['g12'], '{"type":"transport","start":"2026-12-13"}', { ...opt, isNew: true }], /a new leg needs "title"/);
+});
+
+test('book: the dry run names trip:adminBook, and the site has no settings field for booked cards', () => {
+  const atr = (args) => spawnSync(path.join(REPO, 'atr'), args, { cwd: REPO, encoding: 'utf8', env: { ...process.env, NO_COLOR: '1' } });
+  const dry = atr(['trip', 'book', 'g12', '--new', '--place', 'fuxing-train-shanghai-beijing', '--data', '{"type":"transport","title":"Train G12","start":"2026-12-13T10:00","price":740,"currency":"CNY","priceBRL":618}', '--dry-run', '--json']);
+  assert.equal(dry.status, 0, dry.stderr);
+  const r = JSON.parse(dry.stdout);
+  assert.equal(r.command.at(-2), BOOK_FUNCTION);
+  assert.equal(r.request.create, true);
+  assert.equal(r.request.data.status, 'booked');
+  assert.equal(r.request.data.priceBRL, 618);
+  // The old second list (settings/booked `places`) is gone from the site, so the CLI and the site agree again.
+  const old = atr(['trip', 'set', 'settings', 'booked', '--data', '{"places":["a"]}', '--dry-run']);
+  assert.equal(old.status, 1);
+  assert.match(old.stderr, /settings has no field "places"/);
+  for (const f of ['apps/web/src/lib/features/today/TodayView.svelte', 'apps/web/src/lib/features/today/booking.ts']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(REPO, f), 'utf8'), /col: 'settings'|BOOKED_DOC/, `${f} no longer writes settings/booked`);
+  }
 });
 
 // ---------------- the site ----------------

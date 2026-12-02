@@ -3,6 +3,7 @@
 import { v } from 'convex/values';
 import { internalMutation } from './_generated/server';
 import { assertWritable, memberQuery, nowTs, ownerMutation } from './lib/access';
+import { invalid } from './lib/errors';
 import type { TripDoc } from './lib/logic/trip';
 import { readCollection, writeTripDoc } from './lib/tripStore';
 import { TRIP_COLLECTIONS, tripCollection, tripOp, type TripCollection } from './tables/validators';
@@ -65,6 +66,38 @@ export const adminWrite = internalMutation({
 	handler: async (ctx, { force, ...req }): Promise<{ ok: true; doc: TripDoc | null }> => {
 		await assertWritable(ctx.db, { force: force === true });
 		const { doc } = await writeTripDoc(ctx.db, req, { userId: 'admin', ts: nowTs() });
+		return { ok: true, doc };
+	},
+});
+
+/**
+ * Record a booking from the laptop (`./atr trip book`): one write to one leg, which is the whole booking (see
+ * @atr/shared trip/bookings.ts). The leg gets `status: 'booked'` and the fields given. Without `create` the leg
+ * must exist and the fields are merged; with it the leg must not exist yet, so a typo can never replace a leg.
+ */
+export const adminBook = internalMutation({
+	args: {
+		id: v.string(),
+		create: v.optional(v.boolean()),
+		data: v.record(v.string(), tripValue),
+		force: v.optional(v.boolean()),
+	},
+	handler: async (ctx, { id, create, data, force }): Promise<{ ok: true; doc: TripDoc | null }> => {
+		await assertWritable(ctx.db, { force: force === true });
+		const exists = (await readCollection(ctx.db, 'legs')).some((l) => l.id === id);
+		if (create === true && exists) throw invalid(`legs already has "${id}": book it without --new`);
+		if (create !== true && !exists)
+			throw invalid(`no legs document "${id}": add --new to create it`);
+		const { doc } = await writeTripDoc(
+			ctx.db,
+			{
+				col: 'legs',
+				op: create === true ? 'set' : 'update',
+				id,
+				data: { ...data, status: 'booked' },
+			},
+			{ userId: 'admin', ts: nowTs() },
+		);
 		return { ok: true, doc };
 	},
 });

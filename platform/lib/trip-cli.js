@@ -21,6 +21,10 @@ export const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$/;
 /** apps/web/src/convex/lib/logic/trip.ts TRIP_WRITE_LIMITS. */
 export const LIMITS = { maxBytes: 65_536, maxString: 10_000, maxFields: 64, maxList: 100 };
 export const FUNCTION = 'trip:adminWrite';
+const WRITE_FUNCTION = FUNCTION;
+export const BOOK_FUNCTION = 'trip:adminBook';
+/** Fields a booking never carries: the guest login can read the trip data and git keeps what docs quote. */
+export const SECRET_FIELDS = ['ref'];
 export const FROZEN_FUNCTION = 'ops:getWritesFrozen';
 export const TARGETS = {
   prod: { script: 'scripts/convex-prod.sh', args: ['run'] },
@@ -81,6 +85,38 @@ export function buildRequest(op, pos = [], dataText, fields = null) {
   return req;
 }
 
+/** Today as YYYY-MM-DD on this machine. */
+export const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+/**
+ * The adminBook request of `./atr trip book <leg id> [--new] [--place <card id>] [--data <json>]`: the one write
+ * that records a booking. The leg becomes `status: booked`; `bookedOn` defaults to today; `--place` names the card
+ * the booking is about. `--new` creates the leg (it then needs a type, a start and a title or a from/to).
+ */
+export function buildBookRequest(pos = [], dataText, { place, isNew = false, today = localDay(), fields = null } = {}) {
+  const [id, ...extra] = pos;
+  if (!id) throw bad("say which leg: ./atr trip book <leg id> [--new] [--place <card id>] [--data '<json>']");
+  if (extra.length) throw bad(`unexpected argument "${extra[0]}": give the fields with --data '<json>'`);
+  const base = buildRequest(isNew ? 'set' : 'update', ['legs', id], dataText ?? '{}', fields);
+  const data = { ...base.data };
+  const secret = SECRET_FIELDS.filter((k) => k in data);
+  if (secret.length) throw bad(`a booking never stores ${secret.map((k) => `"${k}"`).join(', ')}: the guest login can read the trip data. Keep the booking reference in the confirmation email.`);
+  if ('status' in data && data.status !== 'booked') throw bad('book sets status to "booked"; to change it to something else use ./atr trip update legs');
+  if (place !== undefined) {
+    if (!ID_RE.test(place)) throw bad(`bad --place "${place}" (a card id, as in places/)`);
+    data.place = place;
+  }
+  if (data.bookedOn === undefined) data.bookedOn = today;
+  if (typeof data.bookedOn !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(data.bookedOn)) throw bad('bookedOn must be a day, YYYY-MM-DD');
+  if (isNew) {
+    const missing = ['type', 'start'].filter((k) => typeof data[k] !== 'string' || data[k] === '');
+    if (!data.title && !(data.from && data.to)) missing.push('title');
+    if (missing.length) throw bad(`a new leg needs ${missing.map((k) => `"${k}"`).join(', ')} in --data (type: flight, stay, transport or ticket; start: YYYY-MM-DD or YYYY-MM-DDTHH:MM, local there)`);
+  }
+  data.status = 'booked';
+  return { id, ...(isNew ? { create: true } : {}), data };
+}
+
 /**
  * The field names per collection from @atr/shared (packages/shared/src/v1/trip-types.ts TRIP_FIELDS), or null when
  * this checkout has no packages/ (the platform copied on its own): then the backend's schema check is the only one.
@@ -117,7 +153,12 @@ const firstError = (r) => String(r.stderr || r.stdout || `exit ${r.code}`).split
  */
 export async function tripWrite(opts) {
   const { op, pos, data, target = 'prod', yes = false, dryRun = false, root, run = sh, log = () => {} } = opts;
-  const request = buildRequest(op, pos, data, opts.fields === undefined ? await loadTripFields(root) : opts.fields);
+  const fields = opts.fields === undefined ? await loadTripFields(root) : opts.fields;
+  const booking = op === 'book';
+  const FUNCTION = booking ? BOOK_FUNCTION : WRITE_FUNCTION;
+  const request = booking
+    ? buildBookRequest(pos, data, { place: opts.place, isNew: opts.isNew === true, fields, ...(opts.today ? { today: opts.today } : {}) })
+    : buildRequest(op, pos, data, fields);
   const t = TARGETS[target];
   if (!t) throw bad(`unknown target ${target}`);
   const script = path.join(root, t.script);
@@ -133,7 +174,9 @@ export async function tripWrite(opts) {
   if (frozen?.writesFrozen !== false) throw bad(`the ${target} backend gave an unexpected answer to ${FROZEN_FUNCTION}; nothing was written`);
 
   if (target === 'prod' && !yes) {
-    const summary = `${request.op} ${request.col}${request.id ? `/${request.id}` : ' (new id)'}${request.data ? ` ${JSON.stringify(request.data)}` : ''}`;
+    const summary = booking
+      ? `book legs/${request.id}${request.create ? ' (new leg)' : ''} ${JSON.stringify(request.data)}`
+      : `${request.op} ${request.col}${request.id ? `/${request.id}` : ' (new id)'}${request.data ? ` ${JSON.stringify(request.data)}` : ''}`;
     if (!(opts.isTTY ?? process.stdin.isTTY)) throw bad(`this writes to the live trip data (${summary}); run it in a terminal to confirm, or add --yes after checking it. Nothing was written.`);
     const ask = opts.ask || (async (q) => { const rl = readline.createInterface({ input: process.stdin, output: process.stderr }); try { return await rl.question(q); } finally { rl.close(); } });
     const answer = String(await ask(`write to the live trip data: ${summary}? [y/N] `)).trim().toLowerCase();
@@ -142,10 +185,11 @@ export async function tripWrite(opts) {
 
   const r = call(FUNCTION, request);
   if (r.code !== 0) {
+    if (booking) throw bad(`the ${target} backend refused the booking (${firstError(r)}). Nothing was written. Usual causes: ${request.create ? 'the leg already exists (drop --new)' : 'no leg with that id (add --new to create it)'}, or a value the legs schema does not accept (see docs/TRIP.md).`);
     throw bad(`the ${target} backend refused the write (${firstError(r)}). Nothing was written. Usual causes: an update of an id that does not exist, or a value the ${request.col} schema does not accept (see docs/TRIP.md).`);
   }
   const res = parseRunOutput(r.stdout);
   if (!res || res.ok !== true) throw bad(`the ${target} backend answered something unexpected; check with ./atr trip pull --from-convex before retrying`);
-  log(`${request.op} ${request.col}/${res.doc?.id ?? request.id}`);
+  log(`${booking ? 'book' : request.op} ${booking ? 'legs' : request.col}/${res.doc?.id ?? request.id}`);
   return { ok: true, target, request, doc: res.doc ?? null };
 }

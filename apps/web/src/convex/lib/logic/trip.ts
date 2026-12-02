@@ -211,6 +211,17 @@ function shapeLeg(
 			shaped['title'] = `${str(merged('from')).toUpperCase()} → ${str(merged('to')).toUpperCase()}`;
 		}
 	}
+	// A booking's price in R$: what was charged when the write says so, else a rough conversion (RATES), redone
+	// whenever the price or its currency changes.
+	const givenBRL = shaped['priceBRL'];
+	if (
+		('price' in shaped || 'currency' in shaped) &&
+		(givenBRL === undefined || givenBRL === null)
+	) {
+		const price = 'price' in shaped ? shaped['price'] : merged('price');
+		shaped['priceBRL'] =
+			typeof price === 'number' ? amountBRL(price, str(merged('currency')) || 'BRL') : null;
+	}
 	return shaped;
 }
 

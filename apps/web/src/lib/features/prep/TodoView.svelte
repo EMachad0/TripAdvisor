@@ -4,6 +4,10 @@
 	Then the done ones, with progress. A tap on a title opens the task's notes and steps; only the box ticks it
 	(an in-progress one too) or back; the pen edits it. Writes are pessimistic (old save()).
 
+	Bookings come in by themselves (model.ts bookingTasks): every required Book ahead row is an open task among the
+	others, and every booked leg sits under Booked. They have no box and no pen; they open the card or the leg.
+	The progress counts the tasks written here only.
+
 	Layout: one column on a phone and the Fold; on a laptop the open tasks fill the left and the progress and the
 	done list sit in a column on the right.
 -->
@@ -14,6 +18,8 @@
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import { onMount } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
+	import PlaceSheet from '#lib/components/shared/PlaceSheet.svelte';
+	import type { SheetTarget } from '#lib/components/shared/PlaceSheet.types.js';
 	import type { ContentCountry } from '#lib/content/types.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Empty from '#lib/components/ui/empty/index.js';
@@ -21,7 +27,11 @@
 	import PageHeader from '#lib/components/shell/PageHeader.svelte';
 	import RecordDialog from '../money/record/RecordDialog.svelte';
 	import type { RecordTarget } from '../money/record/schema.ts';
+	import { tripLegs } from '../money/model.ts';
 	import type { TripData } from '../money/trip-docs.ts';
+	import { bookingList } from '../today/booking.ts';
+	import type { TodayPlace } from '../today/model.ts';
+	import BookingTaskCard from './BookingTaskCard.svelte';
 	import PrepProgress from './PrepProgress.svelte';
 	import TaskCard from './TaskCard.svelte';
 	import { todoModel, toggleTaskFields, type StepRow, type TaskRow } from './model.ts';
@@ -30,12 +40,27 @@
 		trip: TripData;
 		countries: readonly ContentCountry[];
 		canEdit: boolean;
+		/** The cards with their calls, for Book ahead (today/model.ts todayPlaces). */
+		places: readonly TodayPlace[];
+		/** City ids whose city card is called Skip. */
+		skippedCities: ReadonlySet<string>;
 	}
 
-	let { trip, countries, canEdit }: Props = $props();
+	let { trip, countries, canEdit, places, skippedCities }: Props = $props();
 
 	const today = localKey();
-	const m = $derived(todoModel(trip, today));
+	// Book ahead's list, by the same rules as on Today; its required rows become tasks.
+	const toBook = $derived(
+		bookingList({
+			legs: tripLegs(trip),
+			places,
+			today,
+			visited: new Set(trip.visited.map((v) => v.id)),
+			skippedCities,
+		}),
+	);
+	const m = $derived(todoModel(trip, today, toBook));
+	let sheet: SheetTarget | null = $state(null);
 	const busy = new SvelteSet<string>();
 	let editing: RecordTarget | null = $state(null);
 
@@ -81,6 +106,12 @@
 </svelte:head>
 
 {#snippet row(x: TaskRow)}
+	{#if x.derived}
+		<BookingTaskCard task={x} onplace={(id: string) => (sheet = { kind: 'place', id })} />
+	{:else}{@render stored(x)}{/if}
+{/snippet}
+
+{#snippet stored(x: TaskRow)}
 	<TaskCard
 		task={x}
 		open={opened.has(x.id)}
@@ -110,7 +141,7 @@
 		{/snippet}
 	</PageHeader>
 
-	{#if m.total === 0}
+	{#if m.total === 0 && m.open.length === 0 && m.booked.length === 0}
 		<div class="panel">
 			<Empty.Root>
 				<Empty.Header>
@@ -149,6 +180,20 @@
 						</ul>
 					</section>
 				{/if}
+				{#if m.booked.length > 0}
+					<section class="order-4 flex flex-col gap-2 xl:order-none" aria-labelledby="todo-booked">
+						<div class="flex justify-between gap-2 px-1">
+							<h2 id="todo-booked" class="eyebrow">Booked</h2>
+							<span class="eyebrow nums">{m.booked.length}</span>
+						</div>
+						<ul
+							class="flex flex-col divide-y divide-border/70 overflow-hidden panel"
+							aria-label="Booked"
+						>
+							{#each m.booked as x (x.id)}{@render row(x)}{/each}
+						</ul>
+					</section>
+				{/if}
 			</div>
 
 			<div
@@ -178,6 +223,13 @@
 		</div>
 	{/if}
 </div>
+
+<PlaceSheet
+	target={sheet}
+	onclose={() => {
+		sheet = null;
+	}}
+/>
 
 {#if canEdit}
 	<RecordDialog
