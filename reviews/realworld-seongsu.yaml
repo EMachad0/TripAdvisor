@@ -1,0 +1,16 @@
+# Independent review of realworld-seongsu. Written by `./atr review`; do not edit by hand.
+id: realworld-seongsu
+type: place
+reviewed: 2026-12-01
+verdict: pass
+content_hash: fcf86ba86e6368daecd935165a45d15bb27e2381d9299e8612c810b851202385
+facts:
+  supported: 3
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved: []
+rereview_of: bbc2579ad5f836800de7979583bc9ee0bba07ef6745f2349cd262d9e63850b33
+summary: The one edit checks out. The official English page lists three games under 'available with English support today' (Unlucky, VersuS, Red Taste) and says 'Some games are Korean-only'. It also calls VersuS 'A Dreamcatcher K-pop collaboration game'. I found no blocker in the text that did not change, and the earlier review had no findings to close.
+model: claude-opus-5-5
+cost_usd: 0.341

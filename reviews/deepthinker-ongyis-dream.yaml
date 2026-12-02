@@ -1,0 +1,19 @@
+# Independent review of deepthinker-ongyis-dream. Written by `./atr review`; do not edit by hand.
+id: deepthinker-ongyis-dream
+type: place
+reviewed: 2026-12-01
+verdict: pass
+content_hash: 6fe0d4e98896dd5959e718fe5c97a5d116b64c16d0eb9d9de583cb9bc81f872d
+facts:
+  supported: 5
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: book_ahead.lead_time
+    problem: The page says Jan 12 slots open on Dec 29. The reservation calendar's own script lists today through today+13 (Seoul time), with the end excluded, so Jan 12 first appears on Dec 30. A traveler who checks on Dec 29 will find no Jan 12 slots.
+    evidence: 'https://deepthinker.co.kr/en/reservation/ — theme 1727 still has "no_of_days":14; computeWindow pushes dates while "cursor < windowEnd" with windowEnd = addDays(start, days), and computeThemeState sets "rollingEnd = addDaysIso(effectiveStart, noOfDays - 1)". So the calendar runs from today to today+13, and Jan 12, 2027 first appears on Dec 30, 2026 (UTC+9). The page now says "Calendar shows today + 13 days; Jan 12 opens Dec 30 (UTC+9)", with lead_days: 13, and the book_ahead step matches.'
+rereview_of: 998620a3b172ca36a47428c647c22eebe3c82f79a7fef5b6ee103535960868ee
+summary: The earlier blocker is fixed. The reservation script's own window math puts the last day at today+13, so Jan 12 opens on Dec 30 (UTC+9), as the page now says. The new 'card, cash or bank transfer' payment line matches the FAQ ('You can pay directly at our shop by cash, credit card or bank transfer'), the page passes ./atr validate, and nothing in the diff adds an unsupported fact.
+model: claude-opus-5-5
+cost_usd: 0.436

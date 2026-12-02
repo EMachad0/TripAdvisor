@@ -1,0 +1,145 @@
+id: tokyo-mystery-circus-spooky-school
+name: "The Spooky School Urban Legend Investigation"
+short_name: Spooky School investigation
+name_local: 東京ミステリーサーカス
+name_romanized: Tokyo Misuterī Sākasu
+country: japan
+city: tokyo
+area: Shinjuku · Kabukicho
+category: odd-local
+fame: hidden
+tags: [escape-room, mystery, nazotoki, investigation, date, indoor, rainy-day]
+kind: Do
+why: Solve two murders inside a full-size abandoned Japanese high school, at your own pace, in the English edition of a SCRAP game in Kabukicho.
+cost:
+  local: 4000
+  currency: JPY
+  brl: 139.04
+  note: "Weekday advance ticket, per person. Weekends ¥4,300; on the day ¥4,300 weekdays, ¥4,600 weekends"
+fx: { rate: 0.03476, date: 2026-12-01, source: "frankfurter.dev (ECB reference rate)" }
+time_needed: 60–90 min
+best_time: A weekday afternoon or evening slot
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: Advance tickets close at 23:59 (UTC+9) the night before
+  method: website
+  links:
+    - label: TMC tickets (English edition)
+      url: "https://ticket.mysterycircus.jp/index.php?dispatch=products.view&product_id=1011&sl=en"
+      note: "This product is the English edition. No membership needed for English tickets"
+    - label: Game page (English)
+      url: https://realdgame.jp/s/77fushigi/en/
+      note: Story, rules and prices
+  notes: "Buy one ticket per person for the same date and time; there are no group tickets. Pay by Visa, JCB, Amex or Diners: Mastercard is not on the accepted list."
+hours:
+  summary: "Building open Mon–Fri 11:30–22:00, Sat–Sun and holidays 09:20–22:00 (UTC+9). Wed 27 Jan: start slots roughly every 20 min, 12:00–20:00"
+  closed: Closing days vary by month
+  winter: "English tickets are on sale up to 28 Feb 2027; no end date is announced beyond that. Every day of the traveler's Tokyo stay (21–29 Jan) is on sale."
+location:
+  address: APM Building B1–4F, 1-27-5 Kabukicho, Shinjuku-ku, Tokyo 160-0021 (game on 3F)
+  address_local: 東京都新宿区歌舞伎町1-27-5 APMビル 東京ミステリーサーカス
+  lat: 35.69545
+  lng: 139.70062
+  nearest_transit: Seibu-Shinjuku (2 min); JR Shinjuku East Exit (7 min)
+sources:
+  - url: https://realdgame.jp/s/77fushigi/en/
+    title: The Spooky School Urban Legend Investigation — SCRAP official English page
+    checked: 2026-12-01
+  - url: "https://ticket.mysterycircus.jp/index.php?dispatch=products.view&product_id=1011&sl=en"
+    title: Tokyo Mystery Circus ticket page — English edition, Wed 27 Jan 2027 15:00 at ¥4,000
+    checked: 2026-12-01
+  - url: https://mysterycircus.jp/tokyo/en/access
+    title: Tokyo Mystery Circus — access, address and opening hours
+    checked: 2026-12-01
+  - url: https://mysterycircus.jp/tokyo/en/faq
+    title: Tokyo Mystery Circus FAQ — English tickets, accepted cards
+    checked: 2026-12-01
+  - url: https://mysterycircus.jp/tokyo/en
+    title: Tokyo Mystery Circus English home — current English games
+    checked: 2026-12-01
+  - url: https://mysterycircus.jp/s/9train/en/
+    title: Escape from The Runaway Train — official English page (private, 1–4 players)
+    checked: 2026-12-01
+  - url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662&year=&month=&day=&view="
+    title: JMA climate normals, Tokyo (January mean max 9.8 °C, min 1.2 °C)
+    checked: 2026-12-01
+  - url: https://nazohiroba.com/en/tokyo-escape-rooms
+    title: "Nazohiroba: Escape Rooms in Tokyo, the English-friendly guide (Dec 2026)"
+    checked: 2026-12-01
+confidence: medium
+confidence_note: "Price and slots show on the ticket page only after picking a date (the format list then has an English option); read for Wed 27 Jan 15:00 (¥4,000). Up to ~80 players share the set; no 2026 English review of this game found. Date tag kept on purpose: this round's brief (from the traveler, via the orchestrator) asked for date options; it is not in ./atr taste."
+last_updated: 2026-12-01
+blocks:
+  - type: hero
+    image: classroom
+    focus: "50% 45%"
+    hook: Chalkboard, anatomy model, a football on the floor and two unsolved murders. Find the anomalies before you leave.
+  - type: quick_facts
+    time_needed: 60–90 min
+    best_time: Weekday afternoon
+    extra:
+      - { label: Players, value: From 1, detail: A drop-in game you play alone or with your own group }
+      - { label: Language, value: English edition, detail: Separate English story and puzzles }
+      - { label: Solo or as a pair, value: "¥4,000 each", detail: "Two: ¥8,000 weekdays, ¥8,600 weekends" }
+  - type: highlights
+    items:
+      - title: A Japanese school you can walk through
+        text: "The set recreates an old Japanese high school, with **classrooms, a cafeteria and a nurse's office**. Photos are allowed everywhere inside the game area."
+      - title: A murder case, not a lock box
+        text: "You come to check an online urban legend and end up solving **two bizarre murders**. You spot strange *anomalies* around the school, and each one is a clue."
+      - title: Your phone is the detective kit
+        text: "Videos, hints and answers run on your own smartphone, with **no time limit**. You set the pace, alone or with company."
+      - title: A souvenir with your name
+        text: "Everyone gets a **student ID with their name in katakana**. A Japan-only keepsake."
+  - type: gallery
+    images:
+      - file: building
+        caption: Tokyo Mystery Circus, a whole Kabukicho building of puzzle games
+      - file: blackboard
+        caption: The classroom set
+      - file: crime-scene
+        caption: A crime-scene outline in the school
+      - file: student-id
+        caption: Personal student IDs with your name in katakana
+  - type: prose
+    title: Why this one
+    text: |-
+      Tokyo Mystery Circus is a building in Kabukicho full of SCRAP puzzle games, but most run only in Japanese. This is one of the few with a real **English edition**, and it is the one about investigating a crime.
+
+      It plays as a walk-through: you check in, start in the order you arrive, and explore with your own group. Up to about 80 people can be in the school at once, so it is not a private room. The game page sells it as a drop-in you play alone or with your own group, and there is no clock, so it works solo, and one ¥4,000 ticket is about 82% of a day's budget. It also makes a relaxed date for two. A pair buys both tickets for the same slot.
+  - type: book_ahead
+    steps:
+      - days_before: 1
+        text: "On the English ticket page pick the date and a time; if a ticket-format list appears, choose the one marked **English**. One ticket per person, same slot. Buy before 23:59 (UTC+9)."
+      - days_before: 0
+        text: "Check in on **3F within 20 minutes** of your slot, with a charged phone and earphones. Expect up to 20 min wait to start."
+  - type: cost_breakdown
+    items:
+      - { label: "Ticket, weekday, booked ahead", local: 4000, brl: 139.04 }
+      - { label: "Weekend/holiday, or same-day weekday, surcharge", local: 300, brl: 10.43, optional: true }
+      - { label: Bag storage at the 1F ticket counter, local: 500, brl: 17.38, optional: true }
+      - { label: Commemorative sticker set, local: 500, brl: 17.38, optional: true }
+    note: "One person: ¥4,000 (R$139.04). Two on a weekday: ¥8,000 (R$278.08)."
+  - type: map
+    note: In Kabukicho, 2 minutes from Seibu-Shinjuku station and 7 from JR Shinjuku's East Exit.
+  - type: tips
+    variant: insider
+    items:
+      - "Same building, another English game: **Escape from The Runaway Train**, a private nine-room game for 1–4 players with a 50-minute limit. Good if you want a timed, private room afterwards."
+      - "No storage inside the game, so you carry your bag. The **1F ticket counter** keeps bags for ¥500 (limited space)."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Mastercard is not on the accepted list** in TMC's FAQ (Visa, JCB, Amex, Diners and a few Japanese brands are). Pay with a Visa, or in cash at the counter if seats are left."
+      - "Tickets are non-refundable and valid only for the slot on them. If advance tickets sell out, there are none on the day."
+  - type: weather
+    temp_low_c: 1
+    temp_high_c: 10
+    conditions: Cold, dry and mostly sunny
+    note: "Tokyo's late January is about 1 °C at night and 10 °C by day. Fully indoors, a good plan for a cold evening in Shinjuku."
+    wear: Light layers; bags can go to the 1F counter for ¥500
+  - type: pairs_well
+    items:
+      - { id: fuunji-tsukemen-shinjuku, note: Tsukemen in Shinjuku before or after }
+      - { id: tocho-observatory-shinjuku, note: Free night view across Shinjuku }

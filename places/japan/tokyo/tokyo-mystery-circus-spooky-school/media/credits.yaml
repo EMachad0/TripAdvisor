@@ -1,0 +1,63 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: classroom
+  title: classroom.jpg
+  author: SCRAP
+  license: All rights reserved (personal use)
+  source_url: https://realdgame.jp/s/77fushigi/en/
+  width: 1900
+  height: 1380
+  widths:
+    - 640
+    - 1280
+    - 1900
+  fetched: 2026-12-01
+  origin: web
+- file: blackboard
+  title: point02.png
+  author: SCRAP
+  license: All rights reserved (personal use)
+  source_url: https://realdgame.jp/s/77fushigi/en/
+  original_url: https://realdgame.jp/s/77fushigi/en/img/point02.png
+  width: 526
+  height: 356
+  widths:
+    - 526
+  fetched: 2026-12-01
+  origin: web
+- file: crime-scene
+  title: point0322.png
+  author: SCRAP
+  license: All rights reserved (personal use)
+  source_url: https://realdgame.jp/s/77fushigi/en/
+  original_url: https://realdgame.jp/s/77fushigi/en/img/point0322.png
+  width: 526
+  height: 356
+  widths:
+    - 526
+  fetched: 2026-12-01
+  origin: web
+- file: student-id
+  title: point03.png
+  author: SCRAP
+  license: All rights reserved (personal use)
+  source_url: https://realdgame.jp/s/77fushigi/en/
+  original_url: https://realdgame.jp/s/77fushigi/en/img/point03.png
+  width: 526
+  height: 356
+  widths:
+    - 526
+  fetched: 2026-12-01
+  origin: web
+- file: building
+  title: access_hero.jpg
+  author: Tokyo Mystery Circus
+  license: All rights reserved (personal use)
+  source_url: https://mysterycircus.jp/tokyo/en/access
+  original_url: https://mysterycircus.jp/tokyo/assets/images/access_hero.jpg
+  width: 960
+  height: 808
+  widths:
+    - 640
+    - 960
+  fetched: 2026-12-01
+  origin: web

@@ -1,0 +1,22 @@
+# Independent review of tokyo-mystery-circus-spooky-school. Written by `./atr review`; do not edit by hand.
+id: tokyo-mystery-circus-spooky-school
+type: place
+reviewed: 2026-12-01
+verdict: pass
+content_hash: ffd59f5284a0f86a8286a21ff3b1dc03017930b3d18dfde33f7b9735e599f2dd
+facts:
+  supported: 2
+  unsupported: 1
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[6]
+    problem: "The page is still written for a couple: the prose title, quick_facts 'For two', 'suits a date', 'keepsake for two', the 'date' tag and the cost note. The trip config says the traveler is solo, and no brief in ./atr taste asks for a date angle."
+    evidence: "blocks[4] (prose) now puts the solo case first: 'works solo, and one ¥4,000 ticket is about 82% of a day's budget'. The math checks out against the page's own figures: ¥4,000 = R$139.04, and R$139.04 / R$170 (config/trip.yaml, japan budget_brl_per_day: 170) = 81.8%. The pair totals that remain are a secondary line backing the date option that confidence_note explains (see n=2)."
+  - field: tags
+    problem: "The page still has a date angle that no brief asked for. The 'date' tag remains, blocks[5] (prose) says 'works solo or as a relaxed date for two', and confidence_note claims 'Date angle on purpose (brief asked)', but ./atr taste has no item asking for one. The solo budget framing is also still missing: ¥4,000 is about 82% of the R$170 daily budget."
+    evidence: "The solo budget line was added (blocks[4]). confidence_note no longer says the brief is in taste. It now says the date options came from the traveler through the orchestrator and are not in ./atr taste. Other pages from the same round back this up: areas/china/hangzhou.yaml is pitched as 'an optional date from Shanghai… dinner for two', and both reviews/scrap-ninja-trick-house-asakusa.yaml and reviews/studio-escape-shadow-zen.yaml flag the same date angle, which points to a shared brief rather than a one-off. I accept the explanation. The date wording is now secondary to the solo framing."
+rereview_of: 4799aa6bb55d6983daf97271e5b3a87965c895916a32256bc6b27f6534086e66
+summary: Both earlier findings are resolved. The prose now leads with the solo case, and the added ¥4,000 ≈ 82% of R$170 line is correct. The confidence_note now honestly says where the date angle came from (an off-record brief, not ./atr taste), and other pages from the same round back that up. I raised no new blockers on the unchanged content. ./atr validate passes, with 3 photo-size warnings.
+model: claude-opus-5-5
+cost_usd: 0.529

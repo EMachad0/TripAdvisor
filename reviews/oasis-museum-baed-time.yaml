@@ -1,0 +1,25 @@
+# Independent review of oasis-museum-baed-time. Written by `./atr review`; do not edit by hand.
+id: oasis-museum-baed-time
+type: place
+reviewed: 2026-12-01
+verdict: pass
+content_hash: 86bd69e78ba5815bb8f763df5a23724e708f857ddf15ccb6fbbce6da4ddb54b6
+facts:
+  supported: 7
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: book_ahead.links[0].note
+    problem: The page says you can pay online by card or Korean bank transfer. The booking page only describes a bank transfer, made in the booker's name within 10 minutes or the booking is cancelled, and mentions cards only in a refund line. A traveler without a Korean bank account may not be able to pay at all.
+    evidence: book_ahead.links[0].note, book_ahead.notes and blocks[5].steps[1] now say that payment is a Korean bank transfer that must arrive within 10 minutes, and they tell the traveler to ask staff about card or on-site payment. This matches the earlier quote from https://oasismuseum.com/ticket?id=6. The renderer could not reach the payment step this time; the slot click timed out.
+  - field: hours.summary
+    problem: '"Daily 10:00–23:30" rests only on the Naver Place page, which would not load (the fetch was refused). None of the three official pages gives opening hours or says the shop opens daily.'
+    evidence: '"Daily 10:00–23:30" is gone from hours.summary. The eight slot times (10:00, 11:40, 13:20, 15:00, 16:40, 18:20, 20:00, 21:40) match the rendered https://oasismuseum.com/ticket?id=6, and the page now tells the traveler to check the booking calendar.'
+  - field: best_time
+    problem: The page recommends the free weekend of Jan 16–17, and the quick facts box shows only that. config/trip.yaml already gives those days to Hwacheon. The weekday 10:00 and 11:40 slots fit between the night shifts and cost ₩2,000 less per person.
+    evidence: best_time and quick_facts.best_time now give the weekday 10:00 or 11:40 slot, Jan 12–15 (Tue–Fri 2027). Those days are clear of the Hwacheon days Jan 16–17 in config/trip.yaml. https://oasismuseum.com/theme?id=6 says "평일 조조 할인 / 첫번째, 두번째 타임 / 인당 2,000원 할인" (weekday early discount, first and second slots, ₩2,000 off per person).
+rereview_of: b6489409f39dc816e67b8ab9b3a4745b56048357acd6a2866ce4246176beaf1f
+summary: "All three earlier findings are fixed. The changed facts check out against the shop's own pages: ₩32,000 a head with a 3-player minimum, so a pair pays ₩96,000; the weekday discount on the first and second slots; the eight slot times; and Jan 13 opening on Jan 7 under the 6-day rule. The new hero caption matches the cloud-ceiling photo. The desktop dark-theme check did not run because the --no-build shot found no built page."
+model: claude-opus-5-5
+cost_usd: 0.532

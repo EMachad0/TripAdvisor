@@ -1,0 +1,53 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: lobby
+  title: lobby.jpg
+  author: DeepThinker (Naver Place)
+  license: All rights reserved (personal use)
+  source_url: https://m.place.naver.com/place/1342889151/photo
+  width: 4000
+  height: 3000
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-01
+  origin: web
+- file: front-desk
+  title: desk.jpg
+  author: DeepThinker (Naver Place)
+  license: All rights reserved (personal use)
+  source_url: https://m.place.naver.com/place/1342889151/photo
+  width: 3024
+  height: 4032
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-01
+  origin: web
+- file: window-seat
+  title: image-1784515610859-1784515610859-2685ccff.jpg
+  author: Yunne (TRVLOGUE)
+  license: All rights reserved (personal use)
+  source_url: https://www.trvlogue.com/en/deep-thinker-hongdae-escape
+  original_url: https://rmrjnibxulbdixuqguwc.supabase.co/storage/v1/object/public/post-content/imported-naver/image-1784515610859-1784515610859-2685ccff.jpg
+  width: 1080
+  height: 1440
+  widths:
+    - 640
+    - 1080
+  fetched: 2026-12-01
+  origin: web
+- file: ongyi-mural
+  title: image-1784515610584-1784515610584-fd3b15e6.jpg
+  author: Yunne (TRVLOGUE)
+  license: All rights reserved (personal use)
+  source_url: https://www.trvlogue.com/en/deep-thinker-hongdae-escape
+  original_url: https://rmrjnibxulbdixuqguwc.supabase.co/storage/v1/object/public/post-content/imported-naver/image-1784515610584-1784515610584-fd3b15e6.jpg
+  width: 1080
+  height: 1440
+  widths:
+    - 640
+    - 1080
+  fetched: 2026-12-01
+  origin: web

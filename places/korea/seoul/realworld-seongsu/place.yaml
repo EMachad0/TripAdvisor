@@ -1,0 +1,143 @@
+id: realworld-seongsu
+name: Realworld Seongsu
+name_local: 리얼월드 성수
+country: korea
+city: seoul
+area: Seongsu-dong
+category: odd-local
+fame: hidden
+tags: [escape-room, mystery, app-game, walk-in, english-friendly]
+kind: Do
+why: "A walk-in 'mystery hotel' in Seongsu: buy a drink and a game, then solve an app-led story through themed rooms with no clock. Three games run in English."
+cost:
+  local: 18000
+  currency: KRW
+  brl: 74.81
+  note: "Solo: VersuS ₩18,000. As a pair: Unlucky ₩25,000 each, ₩50,000 for two."
+fx: { rate: 0.004156, date: 2026-11-11, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 1.5–2 h
+best_time: "Work-day afternoon, in by 18:00 (UTC+9)"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Mon–Fri 09:00–20:00, Sat–Sun and holidays 11:00–20:00 (UTC+9); arrive at least 2 h before closing"
+  closed: Lunar New Year's Day and Chuseok Day only
+  winter: "Open through January. Your Seoul dates (Jan 11–20, 2027) have no public holiday; the Lunar New Year closure falls in February, after you leave Korea."
+
+location:
+  address: "1F–2F, 8 Yeonmujang 13-gil, Seongdong-gu, Seoul"
+  address_local: 서울 성동구 연무장13길 8 메리히어 1~2층
+  lat: 37.54268
+  lng: 127.05853
+  nearest_transit: "Seongsu (Line 2), Exit 3, about 5 min walk"
+  approximate: true
+
+sources:
+  - url: https://seongsu.realworld.to/en
+    title: "Realworld Seongsu (official, English): games with English support, prices, hours, no reservation"
+    checked: 2026-12-01
+  - url: https://seongsu.realworld.to/en/games/unlucky
+    title: "Realworld Seongsu: Unlucky (2–6 players, ~60 min, ₩25,000, 829 reviews)"
+    checked: 2026-12-01
+  - url: https://seongsu.realworld.to/en/games/matmatmat
+    title: "Realworld Seongsu: Red Taste, White Taste, Strange Taste (1–2 players, ₩15,000)"
+    checked: 2026-12-01
+  - url: https://seongsu.realworld.to/en/games/versus
+    title: "Realworld Seongsu: VersuS (1–4 players, ₩18,000, English support)"
+    checked: 2026-12-01
+  - url: https://feverup.com/m/317050/en
+    title: "Fever: Realworld Seongsu 'Unlucky' admission ticket + 1 drink (list ₩25,000, ₩21,000 on Fever)"
+    checked: 2026-12-01
+  - url: https://www.koreajoongangdaily.com/lifestyle/escape-rooms-and-palaces-are-a-breakout-hit-among-tourists/12364557
+    title: "Korea JoongAng Daily: Escape rooms and palaces are a breakout hit among tourists (Oct 2025)"
+    checked: 2026-12-01
+  - url: https://en.wikipedia.org/wiki/Seoul
+    title: "Seoul: climate table, 1991–2020 normals (Wikipedia)"
+    checked: 2026-12-01
+  - url: https://www.officeholidays.com/countries/south-korea/2027
+    title: "South Korea public holidays 2027 (Office Holidays)"
+    checked: 2026-12-01
+confidence: medium
+confidence_note: "Games, prices, players, hours and walk-in entry are from the official English site. Unknown: whether the counter price includes a drink (Fever bundles one) and whether the app sign-up needs a Korean number. Fever calls Unlucky a CCTV detective story and says 22:00 close; the official site says casino roleplay and 20:00, used here."
+last_updated: 2026-12-01
+
+blocks:
+  - type: hero
+    image: laundry-corridor
+    caption: One of the themed rooms in Realworld Seongsu's mystery hotel
+    hook: A whole floor of hotel rooms, one mystery, and no timer counting down.
+  - type: quick_facts
+    time_needed: 1.5–2 h
+    best_time: "Weekday, in by 18:00 (UTC+9)"
+    extra:
+      - { label: Players, value: "1–6, by game", detail: "Unlucky 2–6, VersuS 1–4, Red Taste 1–2" }
+      - { label: Language, value: 3 games in English, detail: The rest of the lineup is Korean-only }
+      - { label: Clock, value: No time limit, detail: "Stay as long as you like on one ticket" }
+  - type: highlights
+    items:
+      - title: An escape room you walk around in
+        text: "Instead of one locked room, you get a **two-floor 'mystery hotel'**: a laundry, a pool, a casino, bedrooms. The Realworld app gives the story and checks your answers as you move between them."
+      - title: No booking at all
+        text: "The one place in this list with **no reservation**: walk in, buy a game ticket at the café counter, enter the code in the app. Perfect for a work day with a free afternoon."
+      - title: English games to pick from
+        text: "**Unlucky** (2–6, ~60 min, ₩25,000): win back your stolen luck in a secret casino. **VersuS** (1–4, ~60 min, ₩18,000): a hard Dreamcatcher K-pop story. **Red Taste, White Taste, Strange Taste** (1–2, ~30 min, ₩15,000)."
+      - title: "Date bonus: easy and photogenic"
+        text: "Unlucky takes 2 players, the rooms are built as photo sets, and there is no timer, so it works as a relaxed date. Two people pay **₩50,000** (₩42,000 with drinks on Fever)."
+  - type: prose
+    title: Why this one passes the cut
+    text: |-
+      This is not a lock-and-key room you could find in São Paulo. Realworld is a Korean app platform for story games played in real places, and Seongsu is its flagship space: a café downstairs, a themed hotel upstairs, and a lineup of games, three of them in English and one made with the K-pop group Dreamcatcher. The JoongAng Daily featured it in 2025 as a tourist hit, with games translated into English, Chinese or Japanese.
+
+      The production is lighter than DeepThinker or Oasis Museum: the app does the work, the sets are there for the story and the photos. It is the easy, drop-in way to try the format, and the only one here that a solo player can do too (VersuS and Red Taste start at 1 player).
+  - type: gallery
+    images:
+      - file: casino-room
+        caption: "The casino room (Unlucky is a casino story)"
+      - file: pool-room
+        caption: The indoor-pool room
+      - file: app-clue
+        caption: Playing with the Realworld app against the room's clues
+      - file: hotel-bedroom
+        caption: A split-colour hotel bedroom set
+  - type: cost_breakdown
+    items:
+      - label: "VersuS, solo (1–4 players)"
+        local: 18000
+        brl: 74.81
+      - label: "As a pair instead: Unlucky, you"
+        local: 25000
+        brl: 103.90
+        optional: true
+      - label: "Unlucky, your date"
+        local: 25000
+        brl: 103.90
+        optional: true
+    note: "Fever sells Unlucky with one drink for ₩21,000 a head, non-refundable. The official page lists ₩25,000 and doesn't say whether a drink is included at the counter."
+  - type: map
+    note: "Seongsu Exit 3, then 5 minutes on foot. Buy at the ground-floor café; games use both floors."
+  - type: tips
+    variant: insider
+    items:
+      - "Download the **Realworld app** and sign up before you go; staff then only have to enter your game code."
+      - "Ask at the counter which games are in English that day: the site says some games are Korean-only."
+      - "Arrive at least 2 hours before closing (by 18:00 UTC+9), or you may not finish."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Don't expect a big-production room: the story lives in your phone. For sets and scares, book DeepThinker or Oasis Museum."
+      - "Closes at 20:00 (UTC+9), not late at night like the Hongdae rooms."
+  - type: weather
+    temp_low_c: -6
+    temp_high_c: 2
+    conditions: Dry and freezing, some snow
+    note: "All indoors and heated; only the 5-minute walk from Seongsu station is cold."
+    wear: Padded jacket you can leave downstairs
+  - type: pairs_well
+    items:
+      - id: deepthinker-ongyis-dream
+        note: "The high-production English room, in Hongdae"
+      - id: oasis-museum-baed-time
+        note: "The horror pick, also in Hongdae"
