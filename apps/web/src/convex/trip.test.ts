@@ -377,3 +377,126 @@ describe('trip.write request limits (the old 64 KB body cap)', () => {
 		).toBe('Invalid');
 	});
 });
+
+describe('bookings: the leg is the record', () => {
+	const train = {
+		type: 'transport',
+		title: 'Train G12 Shanghai → Beijing',
+		start: '2026-12-13T10:00',
+		end: '2026-12-13T14:24',
+		place: 'fuxing-train-shanghai-beijing',
+	};
+
+	test('a leg stores the booking: card, day, where and price; R$ is computed when not given', async () => {
+		const res = await write('legs', 'set', 'g12', {
+			...train,
+			status: 'booked',
+			bookedOn: '2026-11-30',
+			via: 'Trip.com',
+			price: 100,
+			currency: 'CNY',
+		});
+		expect(res).toMatchObject({ ok: true });
+		expect(await docOf('legs', 'g12')).toMatchObject({
+			status: 'booked',
+			place: 'fuxing-train-shanghai-beijing',
+			bookedOn: '2026-11-30',
+			via: 'Trip.com',
+			price: 100,
+			currency: 'CNY',
+			priceBRL: 72,
+		});
+	});
+
+	test('the charged R$ amount wins, and a changed price recomputes it', async () => {
+		await write('legs', 'set', 'g12', { ...train, price: 740, currency: 'CNY', priceBRL: 618 });
+		expect(await docOf('legs', 'g12')).toMatchObject({ price: 740, priceBRL: 618 });
+		// an edit that does not touch the price leaves the charged amount alone
+		await write('legs', 'update', 'g12', { note: 'Car 10, seat 07F' });
+		expect(await docOf('legs', 'g12')).toMatchObject({ priceBRL: 618 });
+		await write('legs', 'update', 'g12', { price: 100 });
+		expect(await docOf('legs', 'g12')).toMatchObject({ price: 100, priceBRL: 72 });
+		// the form sends an emptied price as null: both go
+		await write('legs', 'update', 'g12', { price: null, priceBRL: null });
+		const doc = await docOf('legs', 'g12');
+		expect(doc).not.toHaveProperty('price');
+		expect(doc).not.toHaveProperty('priceBRL');
+	});
+
+	test('a ticket leg is a kind of its own', async () => {
+		const res = await write('legs', 'set', 'museum', {
+			type: 'ticket',
+			status: 'booked',
+			title: 'Nintendo Museum',
+			start: '2027-02-03T11:00',
+			place: 'nintendo-museum-uji',
+		});
+		expect(res).toMatchObject({ ok: true });
+		expect(await docOf('legs', 'museum')).toMatchObject({
+			type: 'ticket',
+			place: 'nintendo-museum-uji',
+		});
+	});
+
+	test('the site no longer keeps a second list of booked cards in settings', async () => {
+		expect(await messageOf(write('settings', 'set', 'booked', { places: ['a'] }))).toMatch(
+			/invalid settings document/,
+		);
+	});
+
+	test('adminBook creates a new booked leg, and refuses to replace one', async () => {
+		const res = await w.t.mutation(internal.trip.adminBook, {
+			id: 'g12',
+			create: true,
+			data: {
+				...train,
+				bookedOn: '2026-11-30',
+				via: 'Trip.com',
+				price: 740,
+				currency: 'CNY',
+				priceBRL: 618,
+			},
+		});
+		expect(res.doc).toMatchObject({ id: 'g12', status: 'booked', priceBRL: 618 });
+		expect(
+			await messageOf(
+				w.t.mutation(internal.trip.adminBook, { id: 'g12', create: true, data: train }),
+			),
+		).toBe('legs already has "g12": book it without --new');
+		expect(await docOf('legs', 'g12')).toMatchObject({ via: 'Trip.com' });
+	});
+
+	test('adminBook books an existing leg by merging, and refuses an unknown one', async () => {
+		await write('legs', 'set', 'cn-beijing', {
+			type: 'stay',
+			status: 'planned',
+			title: 'Beijing',
+			city: 'beijing',
+			start: '2026-12-13',
+			end: '2026-12-16',
+		});
+		const res = await w.t.mutation(internal.trip.adminBook, {
+			id: 'cn-beijing',
+			data: { place: 'peking-hostel', bookedOn: '2026-12-01' },
+		});
+		expect(res.doc).toMatchObject({
+			status: 'booked',
+			title: 'Beijing',
+			city: 'beijing',
+			place: 'peking-hostel',
+			bookedOn: '2026-12-01',
+		});
+		expect(
+			await messageOf(
+				w.t.mutation(internal.trip.adminBook, { id: 'nope', data: { bookedOn: '2026-12-01' } }),
+			),
+		).toBe('no legs document "nope": add --new to create it');
+	});
+
+	test('adminBook refuses while writes are frozen', async () => {
+		await freeze(w.t);
+		expect(
+			await codeOf(w.t.mutation(internal.trip.adminBook, { id: 'g12', create: true, data: train })),
+		).toBe('Frozen');
+	});
+});

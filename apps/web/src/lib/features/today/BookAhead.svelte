@@ -1,14 +1,21 @@
 <!--
-	Book ahead (Today): every stay with no bed, flight not bought and picked card that needs a ticket, with the day to
-	book it by. Due rows (book-by within a week, or past) show; the rest fold under "Later". A bed row opens the stay's
-	form (set Status to Booked); a card row opens the card, and "Booked" hides it from this list.
+	Book ahead (Today): every stay with no bed, flight not bought, train or ticket still to book and picked card that
+	needs a ticket, with the day to book it by. Due rows (book-by within a week, or past) show; the rest fold under
+	"Later".
+
+	Every row is about something and opens it: a card row opens the card, a leg row opens that leg on the Itinerary.
+	When a row has both (a bed with its stay card, a stay card with the stay it would fill) a second button opens the
+	other. The ✓ records the booking (owner only): one form, one write to the leg, and the row leaves this list
+	because the leg is booked, not because anything is ticked here.
 -->
 <script lang="ts">
 	import BedDoubleIcon from '@lucide/svelte/icons/bed-double';
 	import CheckIcon from '@lucide/svelte/icons/check';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import PlaneIcon from '@lucide/svelte/icons/plane';
+	import RouteIcon from '@lucide/svelte/icons/route';
 	import TicketIcon from '@lucide/svelte/icons/ticket';
+	import TrainFrontIcon from '@lucide/svelte/icons/train-front';
 	import { cn } from '#lib/utils.js';
 	import { fmtDay, plural } from '../trip/format.ts';
 	import type { BookItem } from './booking.ts';
@@ -16,14 +23,14 @@
 	interface Props {
 		items: readonly BookItem[];
 		canEdit: boolean;
-		/** Open the stay or flight (its form for the owner). */
+		/** Open the stay, flight or train on the Itinerary. */
 		onopenleg: (id: string) => void;
 		onopenplace: (id: string) => void;
-		/** Mark a card booked (owner only). */
-		onbooked?: ((id: string) => void) | undefined;
+		/** Record the booking of a row (owner only): opens the leg form with Status set to Booked. */
+		onbook?: ((item: BookItem) => void) | undefined;
 	}
 
-	let { items, canEdit, onopenleg, onopenplace, onbooked }: Props = $props();
+	let { items, canEdit, onopenleg, onopenplace, onbook }: Props = $props();
 
 	const due = $derived(items.filter((x) => x.tone !== 'later'));
 	const later = $derived(items.filter((x) => x.tone === 'later'));
@@ -32,8 +39,22 @@
 </script>
 
 {#snippet row(x: BookItem)}
-	{@const Icon = x.kind === 'bed' ? BedDoubleIcon : x.kind === 'flight' ? PlaneIcon : TicketIcon}
-	<li class="flex items-center gap-1" data-testid="book-row" data-kind={x.kind}>
+	{@const Icon =
+		x.kind === 'bed'
+			? BedDoubleIcon
+			: x.kind === 'flight'
+				? PlaneIcon
+				: x.kind === 'move'
+					? TrainFrontIcon
+					: TicketIcon}
+	<li
+		class="flex items-center gap-1"
+		data-testid="book-row"
+		data-kind={x.kind}
+		data-id={x.id}
+		data-leg-id={x.legId ?? undefined}
+		data-place-id={x.placeId ?? undefined}
+	>
 		<button
 			type="button"
 			class="flex min-h-11 min-w-0 flex-1 items-start gap-3 rounded-xl px-2.5 py-2.5 text-left transition-colors duration-150 ease-soft hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
@@ -67,14 +88,41 @@
 				<span class="text-xs leading-relaxed text-ink-3">{x.detail}</span>
 			</span>
 		</button>
-		{#if canEdit && x.kind === 'place' && onbooked}
+		{#if x.kind !== 'place' && x.placeId !== null}
+			{@const placeId = x.placeId}
 			<button
 				type="button"
 				class="grid size-11 shrink-0 place-items-center rounded-xl text-ink-3 transition-colors duration-150 ease-soft hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-				aria-label={`Mark booked: ${x.title}`}
+				aria-label={`Open the card: ${x.title}`}
+				title="Card"
+				onclick={() => {
+					onopenplace(placeId);
+				}}
+			>
+				<TicketIcon class="size-4" />
+			</button>
+		{:else if x.kind === 'place' && x.legId !== null}
+			{@const legId = x.legId}
+			<button
+				type="button"
+				class="grid size-11 shrink-0 place-items-center rounded-xl text-ink-3 transition-colors duration-150 ease-soft hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+				aria-label={`Open in the itinerary: ${x.title}`}
+				title="Itinerary"
+				onclick={() => {
+					onopenleg(legId);
+				}}
+			>
+				<RouteIcon class="size-4" />
+			</button>
+		{/if}
+		{#if canEdit && onbook}
+			<button
+				type="button"
+				class="grid size-11 shrink-0 place-items-center rounded-xl text-ink-3 transition-colors duration-150 ease-soft hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+				aria-label={`Record booking: ${x.title}`}
 				title="Booked"
 				onclick={() => {
-					onbooked(x.id);
+					onbook(x);
 				}}
 			>
 				<CheckIcon class="size-4" />
@@ -134,6 +182,7 @@
 	{/if}
 	<p class="mt-1 border-t border-border/70 px-3 pt-2.5 pb-2 text-xs leading-relaxed text-ink-3">
 		Book-by days: a bed a week before check-in (a month when a night falls on New Year’s Eve or
-		Lunar New Year), a flight three weeks before, a card by its own lead time or deadline.
+		Lunar New Year), a flight three weeks before, a train a week before, a card by its own lead time
+		or deadline. A row leaves when its booking is recorded (✓), or when its card is called Skip.
 	</p>
 </div>

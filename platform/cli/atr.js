@@ -626,21 +626,24 @@ cmd('run', {
 // ───────────────────────── trip ─────────────────────────
 cmd('trip', {
   summary: 'trip planner data: pull the live collections (legs, tasks, bag, …), or edit one document',
-  usage: "./atr trip pull --from-convex [--url <site>]\n       ./atr trip set <collection> [id] --data '<json>'      (create, or replace the whole document)\n       ./atr trip update <collection> <id> --data '<json>'  (merge fields; null clears one)\n       ./atr trip delete <collection> <id>\n       add --local to write to the local backend (ATR_SLOT), --dry-run to only print the request",
+  usage: "./atr trip pull --from-convex [--url <site>]\n       ./atr trip set <collection> [id] --data '<json>'      (create, or replace the whole document)\n       ./atr trip update <collection> <id> --data '<json>'  (merge fields; null clears one)\n       ./atr trip delete <collection> <id>\n       ./atr trip book <leg id> [--new] [--place <card id>] [--data '<json>']   (record a booking: the one write)\n       add --local to write to the local backend (ATR_SLOT), --dry-run to only print the request",
   details: `pull writes trip/*.json from the site export into .cache/trip-live/ (gitignored). Same rules as ./atr feedback pull: the token comes from ATR_EXPORT_TOKEN or the macOS keychain (service atr-export-token), checksums are verified, and a target with files newer than the last pull is never replaced.
 
+book records a booking, and is the only thing to do when something is booked: it sets the leg to status "booked" (bookedOn defaults to today), --place names the card it is about, and --data carries the rest (via, price, currency, priceBRL, times, seat in note). Book ahead, the itinerary, To do, Money and the card all read the leg, so nothing else needs editing. --new creates the leg (a train or a ticket that is not on the itinerary yet); without it the leg must exist. It never stores a booking reference.
+
 set, update and delete edit the new site's data through the Convex function trip:adminWrite (the same rules as the trip pages), run by scripts/convex-prod.sh (or scripts/convex-local.sh with --local), which holds the admin key; this command never sees it. Collections: tasks, legs, bag, budget, fixed, spend, settings, days, visited; fields as in docs/TRIP.md. It refuses while writes are frozen (cutover or rollback), and asks before writing to the live data (--yes skips the question after you checked the request). Until the cutover the live site is the old one: change bookings in its trip pages.`,
-  options: { ...PULL_OPTION, data: { type: 'string', desc: "set/update: the fields as a JSON object, e.g. '{\"status\":\"booked\"}'" }, local: { type: 'boolean', desc: 'set/update/delete: write to the local backend of ATR_SLOT instead of prod' }, yes: { type: 'boolean', desc: 'set/update/delete: do not ask before writing to prod (check the request first)' }, 'dry-run': { type: 'boolean', desc: 'set/update/delete: check the request and print it; nothing is sent' } },
-  examples: ['./atr trip pull --from-convex', "./atr trip update tasks visa-china --data '{\"status\":\"done\"}'", "./atr trip set spend --data '{\"date\":\"2026-12-03\",\"amount\":120,\"currency\":\"CNY\",\"what\":\"dumplings\"}' --dry-run", './atr trip delete bag old-adapter --local'],
+  options: { ...PULL_OPTION, data: { type: 'string', desc: "set/update: the fields as a JSON object, e.g. '{\"status\":\"booked\"}'" }, new: { type: 'boolean', desc: 'book: create the leg (it must not exist yet)' }, place: { type: 'string', desc: 'book: the card the booking is about (a place id)' }, local: { type: 'boolean', desc: 'set/update/delete/book: write to the local backend of ATR_SLOT instead of prod' }, yes: { type: 'boolean', desc: 'set/update/delete: do not ask before writing to prod (check the request first)' }, 'dry-run': { type: 'boolean', desc: 'set/update/delete: check the request and print it; nothing is sent' } },
+  examples: ['./atr trip pull --from-convex', "./atr trip update tasks visa-china --data '{\"status\":\"done\"}'", "./atr trip set spend --data '{\"date\":\"2026-12-03\",\"amount\":120,\"currency\":\"CNY\",\"what\":\"dumplings\"}' --dry-run", './atr trip delete bag old-adapter --local', "./atr trip book cn-beijing --place peking-station-hostel --data '{\"via\":\"Trip.com\",\"price\":420,\"currency\":\"CNY\"}' --dry-run"],
   async run(o, pos = []) {
     const [what, ...rest] = pos;
     if (what === 'pull') return pullCmd('trip', o);
-    if (!['set', 'update', 'delete'].includes(what)) return fail(`say what to do: ./atr trip pull | set | update | delete${what ? ` (not "${what}")` : ''}`);
+    if (!['set', 'update', 'delete', 'book'].includes(what)) return fail(`say what to do: ./atr trip pull | set | update | delete | book${what ? ` (not "${what}")` : ''}`);
     const { tripWrite, TripCliError } = await import('../lib/trip-cli.js');
     try {
-      const r = await tripWrite({ op: what, pos: rest, data: o.data, target: o.local ? 'local' : 'prod', yes: !!o.yes, dryRun: !!o['dry-run'], root: path.dirname(PLATFORM) });
+      const r = await tripWrite({ op: what, pos: rest, data: o.data, place: o.place, isNew: !!o.new, target: o.local ? 'local' : 'prod', yes: !!o.yes, dryRun: !!o['dry-run'], root: path.dirname(PLATFORM) });
       if (r.dryRun) return out(o, r, `dry run: nothing sent. Would run on ${r.target}:\n  ${r.command.slice(0, -1).join(' ')} '${r.command.at(-1).replaceAll("'", "'\\''")}'`);
-      out(o, r, `${c.green('✔')} ${r.request.op} ${r.request.col}/${r.doc?.id ?? r.request.id} on ${r.target}${r.doc ? `\n${JSON.stringify(r.doc, null, 2)}` : ''}`);
+      const did = what === 'book' ? 'booked legs' : `${r.request.op} ${r.request.col}`;
+      out(o, r, `${c.green('✔')} ${did}/${r.doc?.id ?? r.request.id} on ${r.target}${r.doc ? `\n${JSON.stringify(r.doc, null, 2)}` : ''}`);
     } catch (e) {
       if (e instanceof TripCliError) return fail(e.message);
       throw e;

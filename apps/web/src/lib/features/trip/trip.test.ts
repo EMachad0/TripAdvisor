@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import type { TripPlace } from '@atr/shared/trip';
 import { calendarModel, dayArg, daySheetModel } from './calendar.ts';
 import {
+	bookingLine,
+	bookingPrice,
 	countryName,
 	fmtDay,
 	fmtShort,
@@ -115,6 +117,31 @@ describe('format', () => {
 		expect(uberTo('A B')).toContain('pickup=my_location&dropoff%5Bformatted_address%5D=A%20B');
 		expect(countryName('brazil', COUNTRIES)).toBe('Brazil');
 		expect(countryName('japan', COUNTRIES)).toBe('Japan');
+	});
+
+	it('writes a booked leg as one line: local price, R$, the day booked and where', () => {
+		const train: TripLeg = {
+			id: 't',
+			type: 'transport',
+			status: 'booked',
+			price: 740,
+			currency: 'CNY',
+			priceBRL: 618,
+			bookedOn: '2026-11-30',
+			via: 'Trip.com',
+		};
+		expect(bookingLine(train)).toBe('¥740 · R$ 618 · booked 30 Nov · on Trip.com');
+		expect(bookingPrice(train)).toEqual({ local: '¥740', brl: 'R$ 618' });
+		// No charge recorded: a rough conversion, said as such.
+		expect(bookingLine({ id: 'm', type: 'ticket', status: 'booked', price: 3000, currency: 'JPY' })).toBe(
+			'¥3.000 · about R$ 102',
+		);
+		// Paid in R$: one amount.
+		expect(bookingLine({ id: 'b', type: 'stay', status: 'booked', priceBRL: 450, via: 'Booking.com' })).toBe(
+			'R$ 450 · on Booking.com',
+		);
+		expect(bookingLine({ ...train, status: 'planned' })).toBe('');
+		expect(bookingLine({ id: 'x', type: 'stay', status: 'booked' })).toBe('');
 	});
 });
 

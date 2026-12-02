@@ -74,8 +74,8 @@ export function compareEventRows(a: JsonObject, b: JsonObject): number {
 
 // ---- trip documents ---------------------------------------------------------------------------------------------
 
-/** Leg time zones come last (they are added after the form fields). */
-const TZ = ['tz', 'tzStart', 'tzEnd'] as const;
+/** Leg time zones come last (they are added after the form fields), then the booking fields. */
+const TZ = ['tz', 'tzStart', 'tzEnd', 'bookedOn', 'via', 'price', 'currency', 'priceBRL'] as const;
 
 const STAY_ORDER = [
 	'id',
@@ -138,10 +138,12 @@ const LEG_ORDER: Readonly<Record<string, readonly string[]>> = {
 		'duration',
 		'plan',
 		'ref',
+		'place',
 		'note',
 		'order',
 		...TZ,
 	],
+	ticket: STAY_ORDER,
 };
 
 /** Key order of each collection's documents: the dominant order in the real files. */

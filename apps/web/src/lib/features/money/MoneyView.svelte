@@ -2,6 +2,8 @@
 	The Money screen (old game/public/trip.js viewMoney): totals against the cap, the booking check, the daily budget
 	of each country, the money tips, flights and fixed costs, and the spending log with R$ conversions (RATES from
 	@atr/shared; the mutation computes amountBRL). The guest sees everything; every add and edit control is hidden.
+	A booked leg with a price shows up by itself (a flight, train or ticket as a paid fixed cost, a bed in the log):
+	its row says it comes from the itinerary and links to the leg there instead of offering an edit.
 
 	Layout: one column on a phone with the summary first; the summary and the booking check side by side on the Fold's
 	inner screen; on a laptop or monitor they stay in a sticky column on the right while the lists scroll.
@@ -20,6 +22,7 @@
 	import BudgetCard from './BudgetCard.svelte';
 	import Chip from './Chip.svelte';
 	import EditButton from './EditButton.svelte';
+	import LegLink from './LegLink.svelte';
 	import MoneySummary from './MoneySummary.svelte';
 	import PriceCheck from './PriceCheck.svelte';
 	import RecordDialog from './record/RecordDialog.svelte';
@@ -213,7 +216,12 @@
 							{#if fixed.length > 0}
 								<ul class="flex flex-col divide-y divide-border/70 overflow-hidden panel">
 									{#each fixed as x (x.id)}
-										<li class="flex items-start gap-3 px-4 py-3.5 md:px-5" data-testid="fixed-row">
+										<li
+											class="flex items-start gap-3 px-4 py-3.5 md:px-5"
+											data-testid="fixed-row"
+											data-derived={x.derived}
+											data-leg={x.legId ?? undefined}
+										>
 											<span
 												class="mt-0.5 hidden size-8 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground md:grid"
 												aria-hidden="true"
@@ -227,6 +235,9 @@
 													<Chip tone={FIXED_STATUS[x.status].tone}
 														>{FIXED_STATUS[x.status].label}</Chip
 													>
+													{#if x.derived}<span class="text-xs text-muted-foreground"
+															>From the itinerary</span
+														>{/if}
 												</div>
 												{#if x.note}<RichText
 														text={x.note}
@@ -236,7 +247,10 @@
 											<span class="pt-0.5 font-semibold whitespace-nowrap nums"
 												>{fmtR(x.amount)}</span
 											>
-											{#if canEdit}<EditButton
+											{#if x.legId !== null}<LegLink
+													legId={x.legId}
+													label={x.title}
+												/>{:else if canEdit}<EditButton
 													label={x.title}
 													onclick={() => {
 														edit('fixed', x.id);
@@ -297,7 +311,12 @@
 									</div>
 									<ul class="flex flex-col divide-y divide-border/70 overflow-hidden panel">
 										{#each g.items as x (x.id)}
-											<li class="flex items-center gap-3 px-4 py-3 md:px-5" data-testid="spend-row">
+											<li
+												class="flex items-center gap-3 px-4 py-3 md:px-5"
+												data-testid="spend-row"
+												data-derived={x.derived}
+												data-leg={x.legId ?? undefined}
+											>
 												<div class="flex min-w-0 flex-1 flex-col gap-1">
 													<span class="truncate font-medium">{x.label}</span>
 													<span
@@ -305,6 +324,8 @@
 													>
 														<Chip tone={x.category}>{CAT_LABEL[x.category]}</Chip>
 														{#if x.country}{countryName(countries, x.country)}{/if}
+														{#if x.derived}<span class="text-xs">Booked · from the itinerary</span
+															>{/if}
 													</span>
 												</div>
 												<span class="flex flex-col items-end font-semibold whitespace-nowrap nums">
@@ -315,7 +336,9 @@
 														>
 													{/if}
 												</span>
-												{#if canEdit}
+												{#if x.legId !== null}
+													<LegLink legId={x.legId} label={x.label} />
+												{:else if canEdit}
 													<EditButton
 														label={x.label}
 														onclick={() => {

@@ -8,6 +8,7 @@ import {
 	countryName,
 	currentBudget,
 	fixedRows,
+	fmtMoney,
 	fmtDay,
 	fmtR,
 	settingsOf,
@@ -182,6 +183,89 @@ describe('rows', () => {
 			['Sun 6 Dec', 122.4, 2],
 			['No date', 10, 1],
 		]);
+	});
+});
+
+describe('bookings from the itinerary', () => {
+	const TRAIN = {
+		id: 'g102',
+		type: 'transport',
+		status: 'booked',
+		title: 'G102 Shanghai → Beijing',
+		start: '2026-12-10T09:00',
+		country: 'china',
+		bookedOn: '2026-11-30',
+		via: 'Trip.com',
+		price: 740,
+		currency: 'CNY',
+		priceBRL: 618,
+	};
+	const BED = {
+		id: 'bed1',
+		type: 'stay',
+		status: 'booked',
+		title: 'Hostel Chongqing',
+		start: '2026-12-12',
+		end: '2026-12-14',
+		country: 'china',
+		bookedOn: '2026-12-01',
+		price: 300,
+		currency: 'CNY',
+	};
+	const PLANNED = { ...TRAIN, id: 'g7', status: 'planned' };
+	const WITH = trip({ ...BASE, legs: [...BASE.legs, TRAIN, BED, PLANNED] });
+
+	it('shows a booked train as a paid fixed cost in R$, after the stored rows', () => {
+		const rows = fixedRows(WITH);
+		expect(rows.slice(0, 3)).toEqual(fixedRows(BASE));
+		expect(rows.slice(3)).toEqual([
+			{
+				id: 'leg:g102',
+				title: 'G102 Shanghai → Beijing',
+				note: '¥740 (R$ 618) · booked 30 Nov on Trip.com',
+				amount: 618,
+				status: 'paid',
+				derived: true,
+				legId: 'g102',
+			},
+		]);
+		const rows0 = budgetRows(BASE, COUNTRIES);
+		const before = summary(BASE, rows0, fixedRows(BASE), spendRows(BASE));
+		const after = summary(WITH, rows0, rows, spendRows(WITH));
+		expect(after.fixedT - before.fixedT).toBe(618);
+	});
+	it('adds nothing for a leg with a price that is not booked', () => {
+		const t = trip({ ...BASE, legs: [...BASE.legs, PLANNED] });
+		expect(fixedRows(t)).toEqual(fixedRows(BASE));
+		expect(spendRows(t)).toEqual(spendRows(BASE));
+	});
+	it('logs a booked stay as a bed and counts it as spent', () => {
+		const rows = spendRows(WITH);
+		const bed = rows.find((r) => r.id === 'leg:bed1');
+		expect(bed).toMatchObject({
+			date: '2026-12-01',
+			category: 'bed',
+			country: 'china',
+			currency: 'CNY',
+			amount: 300,
+			amountBRL: 216,
+			label: 'Hostel Chongqing',
+			derived: true,
+			legId: 'bed1',
+		});
+		expect(bed?.note).toBe('¥300 (≈ R$ 216, a rough conversion) · booked 1 Dec');
+		expect(rows.filter((r) => !r.derived)).toEqual(spendRows(BASE));
+		expect(rows.map((r) => r.id)).toEqual(['b', 'c', 'a', 'leg:bed1', 'd']);
+		const budget = budgetRows(WITH, COUNTRIES);
+		expect(summary(WITH, budget, fixedRows(WITH), rows).spentT).toBeCloseTo(232.4 + 216);
+		const [cn] = countryCards(budget, rows);
+		expect(cn?.spent).toBeCloseTo(222.4 + 216);
+	});
+	it('writes local amounts with their symbol', () => {
+		expect(fmtMoney(740, 'CNY')).toBe('¥740');
+		expect(fmtMoney(1200, 'HKD')).toBe('HK$ 1.200');
+		expect(fmtMoney(618, 'BRL')).toBe('R$ 618');
+		expect(fmtMoney(30, 'SGD')).toBe('S$ 30');
 	});
 });
 

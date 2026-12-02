@@ -18,6 +18,19 @@ export interface Leg {
 	readonly tzStart?: number | string | undefined;
 	readonly tzEnd?: number | string | undefined;
 	readonly order?: number | undefined;
+	readonly flight?: string | undefined;
+	readonly fromName?: string | undefined;
+	readonly toName?: string | undefined;
+	/** The card this leg is about (a booked bed's stay card, a train's or a ticket's place card). */
+	readonly place?: string | undefined;
+	/** YYYY-MM-DD: the day it was booked. */
+	readonly bookedOn?: string | undefined;
+	/** Where it was booked ("Trip.com", "the airline's site"). */
+	readonly via?: string | undefined;
+	/** What it cost in `currency`, and in R$ when the charged amount is known. */
+	readonly price?: number | undefined;
+	readonly currency?: string | undefined;
+	readonly priceBRL?: number | undefined;
 }
 
 export interface TripPlace {

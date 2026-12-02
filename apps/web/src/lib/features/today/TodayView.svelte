@@ -18,7 +18,6 @@
 	import RouteIcon from '@lucide/svelte/icons/route';
 	import StarIcon from '@lucide/svelte/icons/star';
 	import { addDays, offsetOn, stayName, stepsOf, taskDates } from '@atr/shared/trip';
-	import { toast } from 'svelte-sonner';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import PlaceRow from '#lib/components/shared/PlaceRow.svelte';
@@ -40,13 +39,14 @@
 	import TripForm from '#lib/features/trip/components/TripForm.svelte';
 	import TripSheet from '#lib/features/trip/components/TripSheet.svelte';
 	import type { FormTarget } from '#lib/features/trip/forms.js';
+	import { legHref } from '#lib/features/trip/links.js';
 	import { countryName, fmtDay, or, plural } from '#lib/features/trip/format.js';
 	import { TripData } from '#lib/features/trip/trip-data.svelte.js';
 	import { write } from '#lib/sync/write.js';
 	import { cn } from '#lib/utils.js';
 	import AnswerRow from './AnswerRow.svelte';
 	import BookAhead from './BookAhead.svelte';
-	import { BOOKED_DOC, bookedPlaces, bookingList } from './booking.ts';
+	import { bookingList, bookingTarget, skippedCityIds, type BookItem } from './booking.ts';
 	import Block from './Block.svelte';
 	import CardLink from './CardLink.svelte';
 	import TodayHero from './TodayHero.svelte';
@@ -108,11 +108,12 @@
 		modelFor({ legs, places, tasks, days: trip.days, visited: trip.col('visited') }, clock),
 	);
 	const h = $derived(head(m, !pinned, countries));
-	const booked = $derived(bookedPlaces(trip.col('settings')));
-	// What is left to book, from the real today (a picked day does not move the deadlines).
+	// What is left to book, from the real today (a picked day does not move the deadlines). Booked comes from the
+	// legs and Skip from the live calls, so recording a booking or changing a call updates the list by itself.
+	const skippedCities = $derived(skippedCityIds(verdictsOf(app.feedback).area));
 	const toBook = $derived(
 		m.phase === 'before' || m.phase === 'during'
-			? bookingList({ legs, places, today: real.today, visited, booked })
+			? bookingList({ legs, places, today: real.today, visited, skippedCities })
 			: [],
 	);
 	const dueBooks = $derived(toBook.filter((x) => x.tone !== 'later').length);
@@ -172,29 +173,11 @@
 		busyTask = null;
 	}
 
-	async function markBooked(id: string): Promise<void> {
-		const next = [...booked, id];
-		const outcome = await write('trip.write', {
-			col: 'settings',
-			op: trip.col('settings').some((d) => d.id === BOOKED_DOC) ? 'update' : 'set',
-			id: BOOKED_DOC,
-			data: { places: next },
-		});
-		if (outcome.ok) {
-			toast('Marked booked', {
-				action: {
-					label: 'Undo',
-					onClick: () => {
-						void write('trip.write', {
-							col: 'settings',
-							op: 'update',
-							id: BOOKED_DOC,
-							data: { places: next.filter((x) => x !== id) },
-						});
-					},
-				},
-			});
-		}
+	/** Record a booking: the leg form of the row's leg (or a new leg for a card), with Status set to Booked. */
+	function recordBooking(item: BookItem): void {
+		const place = places.find((p) => p.id === item.placeId) ?? null;
+		const target = bookingTarget(item, place, real.today);
+		form = { col: 'legs', id: target.id, preset: target.preset };
 	}
 
 	function pickDay(value: string): void {
@@ -423,11 +406,11 @@
 									items={toBook}
 									{canEdit}
 									onopenleg={(id: string) => {
-										if (canEdit) form = { col: 'legs', id };
-										else void goto(resolve('/(app)/trip/itinerary'));
+										// eslint-disable-next-line svelte/no-navigation-without-resolve -- legHref resolves the route
+										void goto(legHref(id));
 									}}
 									onopenplace={openPlace}
-									onbooked={canEdit ? (id: string) => void markBooked(id) : undefined}
+									onbook={canEdit ? recordBooking : undefined}
 								/>
 							</Block>
 						</div>

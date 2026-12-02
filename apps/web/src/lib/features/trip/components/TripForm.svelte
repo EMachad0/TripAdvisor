@@ -20,6 +20,7 @@
 	import { write } from '#lib/sync/write.js';
 	import { cn } from '#lib/utils.js';
 	import {
+		cardOptions,
 		fieldShown,
 		formTitle,
 		initialValues,
@@ -46,11 +47,15 @@
 	let { target, docs, countries, currentBudget = null, onclose }: Props = $props();
 
 	const app = getAppData();
-	/** Stay cards a stay leg can point to (the "Stay card" select). */
+	/** Cards a leg can point to (the "Card" select): a stay its booked bed, a train or ticket its place card. */
 	const stayCards = untrack(() =>
-		app.content.places
-			.filter((p) => p.category === 'stay')
-			.map((p) => ({ id: p.id, name: p.name, city: p.city, cityName: p.cityName })),
+		app.content.places.map((p) => ({
+			id: p.id,
+			name: p.name,
+			city: p.city,
+			cityName: p.cityName,
+			stay: p.category === 'stay',
+		})),
 	);
 
 	/** Airports and stations (config/hubs.yaml): a stay's Arrive at / Leave from, a leg's From / To. */
@@ -84,7 +89,8 @@
 	});
 	const { col, id, schema, exists, title, initial, categories } = opened;
 
-	let values: FormValues = $state({ ...initial });
+	// A preset (recording a booking) is laid over the document's values: it differs from `initial`, so it is sent.
+	let values: FormValues = $state({ ...initial, ...untrack(() => target.preset ?? {}) });
 	let delArmed = $state(false);
 	let busy = $state(false);
 	const legType = $derived(values['type'] ?? '');
@@ -94,7 +100,7 @@
 		const chosen = values[field.key] ?? '';
 		const city = values['city'] ?? '';
 		if (col !== 'legs') return all;
-		if (field.key === 'place') return optionsForCities(all, stayCards, city, chosen);
+		if (field.key === 'place') return cardOptions(all, stayCards, legType, city, chosen);
 		if (field.key === 'arrive' || field.key === 'leave')
 			return optionsForCities(all, hubs, city, chosen);
 		return all;

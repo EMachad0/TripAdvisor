@@ -12,6 +12,9 @@
 	  and can be undone in the Areas round, as before.
 	- The guest sees the call and the note, read only.
 	- A place with a cover photo has a "whole photo" button in the bar: the picture uncropped, nothing over it.
+	- A place an itinerary leg names shows that under the bar (PlaceBooking): "Booked · …" or "not booked yet", with
+	  a link to the leg on the Itinerary that closes the sheet first. The legs come from trip.all (TripData; the
+	  query is shared with the screen's own).
 	Background refreshes are held while it is open.
 -->
 <script lang="ts" module>
@@ -34,10 +37,12 @@
 	import TzText from '#lib/components/shell/TzText.svelte';
 	import { getAppData } from '#lib/content/app-data.svelte.js';
 	import { setCall, verdictsOf } from '#lib/features/cards/calls.svelte.js';
+	import { TripData } from '#lib/features/trip/trip-data.svelte.js';
 	import NoteEditor from '#lib/features/cards/NoteEditor.svelte';
 	import VerdictSeg from '#lib/features/cards/VerdictSeg.svelte';
 	import type { Verdict } from '#lib/features/cards/model.js';
 	import PhotoViewer from './PhotoViewer.svelte';
+	import PlaceBooking from './PlaceBooking.svelte';
 
 	interface Props {
 		/** null: closed. */
@@ -47,6 +52,8 @@
 
 	let { target, onclose }: Props = $props();
 	const app = getAppData();
+	/** The itinerary legs, for the card's booking. */
+	const trip = new TripData(app);
 
 	/** A place opened from inside the page ({atr:'open'}) replaces the parent's target until that changes. */
 	let inner = $state<{ over: SheetTarget | null; target: SheetTarget } | null>(null);
@@ -179,6 +186,29 @@
 		};
 	});
 
+	/** "See it in the itinerary": take the sheet's history entry back out, then go to the leg. */
+	async function openLeg(e: MouseEvent, href: string): Promise<void> {
+		// A new tab or window: leave the click to the browser and the sheet as it is.
+		if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+		e.preventDefault();
+		if (pushed) {
+			const popped = new Promise<void>((done) => {
+				window.addEventListener(
+					'popstate',
+					() => {
+						done();
+					},
+					{ once: true },
+				);
+			});
+			history.back(); // popstate then calls onclose
+			await popped;
+			await tick();
+		} else onclose();
+		// eslint-disable-next-line svelte/no-navigation-without-resolve -- legHref resolves the route
+		await goto(href);
+	}
+
 	async function pick(next: Verdict): Promise<void> {
 		if (shown === null || item === null) return;
 		const { kind, id } = shown;
@@ -255,6 +285,13 @@
 			<Sheet.Description class="sr-only">
 				{view?.kind === 'area' ? 'Area' : 'Place'} page, with your call and your note.
 			</Sheet.Description>
+			{#if view?.kind === 'place' && item !== null}
+				<PlaceBooking
+					id={view.id}
+					legs={trip.legs}
+					onleg={(e: MouseEvent, href: string) => void openLeg(e, href)}
+				/>
+			{/if}
 			{#if view !== null && item !== null}
 				{#if !app.isGuest}
 					<div class="border-b border-border/70 bg-card px-3 py-3 md:px-4">

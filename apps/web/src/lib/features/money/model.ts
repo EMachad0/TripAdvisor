@@ -1,6 +1,8 @@
 // The Money screen's view model (port of game/public/trip.js viewMoney, verdictHtml and currentBudget). Pure: the
 // maths is @atr/shared's (moneyTotals, dailyOf, priceCheck, RATES), the wording is the old page's.
 import {
+	bookingFacts,
+	bookingMoney,
 	dailyOf,
 	dayKey,
 	hereOn,
@@ -10,8 +12,10 @@ import {
 	RATES,
 	weekday,
 } from '@atr/shared/trip';
-import type { Leg, MoneyTotals } from '@atr/shared/trip';
+import type { BookingCost, BookingMoney, Leg, MoneyTotals } from '@atr/shared/trip';
 import type { ContentCountry } from '#lib/content/types.js';
+import { fmtMoney as fmtAmount } from '../trip/format.ts';
+import { asLeg, type TripLeg } from '../trip/types.ts';
 import { num, sortedByOrder, str, type TripData, type TripDoc } from './trip-docs.ts';
 
 export const CURRENCIES: readonly string[] = Object.keys(RATES);
@@ -111,6 +115,35 @@ export function legsOf(trip: TripData): Leg[] {
 	}));
 }
 
+/** Every field of the legs (the booking ones too), for the views that read bookings from the itinerary. */
+export const tripLegs = (trip: TripData): TripLeg[] => trip.legs.map(asLeg);
+
+/** A local amount with its currency ("¥740", "HK$ 1.200"); R$ is rounded like the rest of this page. */
+export const fmtMoney = (amount: number, currency: string): string =>
+	currency === 'BRL' ? fmtR(amount) : fmtAmount(amount, currency);
+
+/**
+ * What a booking cost, local currency first: "¥740 (R$ 618)", "R$ 618", or "¥300 (≈ R$ 216, a rough conversion)"
+ * when the amount charged in R$ is not known.
+ */
+export function costText(cost: BookingCost): string {
+	if (cost.currency === 'BRL') return fmtR(cost.amount);
+	const brl = cost.estimate ? `≈ ${fmtR(cost.brl)}, a rough conversion` : fmtR(cost.brl);
+	return `${fmtMoney(cost.amount, cost.currency)} (${brl})`;
+}
+
+/** "booked 30 Nov on Trip.com", "booked 30 Nov", "booked on Trip.com", or "booked" (lower case, to follow a dot). */
+export function bookedText(l: Leg): string {
+	const { on, via } = bookingFacts(l);
+	return ['booked', on === '' ? '' : fmtShort(on), via === '' ? '' : `on ${via}`]
+		.filter((x) => x !== '')
+		.join(' ');
+}
+
+/** What a booked leg's money row says under its title: "¥740 (R$ 618) · booked 30 Nov on Trip.com". */
+export const bookingNote = (b: BookingMoney<Leg>): string =>
+	`${costText(b.cost)} · ${bookedText(b.leg)}`;
+
 /**
  * The budget of where you are today, else of the next stay abroad (before departure), else null (old
  * currentBudget). `today` is the local YYYY-MM-DD.
@@ -144,10 +177,18 @@ export interface FixedRow {
 	note: string;
 	amount: number;
 	status: FixedStatus;
+	/** True for a booked leg's cost (id `leg:<leg id>`): it is edited on the Itinerary, not here. */
+	derived: boolean;
+	/** The leg a derived row comes from; null for a stored row. */
+	legId: string | null;
 }
 
+/**
+ * The fixed costs: the stored rows in their order, then each booked flight, train or ticket that has a price (in
+ * itinerary order), so a booking counts here without being typed in twice.
+ */
 export function fixedRows(trip: TripData): FixedRow[] {
-	return sortedByOrder(trip.fixed).map((x) => {
+	const stored = sortedByOrder(trip.fixed).map((x): FixedRow => {
 		const s = str(x, 'status');
 		return {
 			id: x.id,
@@ -155,8 +196,22 @@ export function fixedRows(trip: TripData): FixedRow[] {
 			note: str(x, 'note'),
 			amount: num(x, 'amount'),
 			status: s === 'paid' || s === 'topay' ? s : 'estimate',
+			derived: false,
+			legId: null,
 		};
 	});
+	const booked = bookingMoney(tripLegs(trip))
+		.filter((b) => b.kind === 'fixed')
+		.map((b): FixedRow => ({
+			id: b.id,
+			title: b.title,
+			note: bookingNote(b),
+			amount: b.cost.brl,
+			status: 'paid',
+			derived: true,
+			legId: b.leg.id,
+		}));
+	return [...stored, ...booked];
 }
 
 export interface SpendRow {
@@ -170,12 +225,39 @@ export interface SpendRow {
 	amountBRL: number;
 	/** What the row says: the note, else the category, else "Expense". */
 	label: string;
+	/** True for a booked stay's cost (id `leg:<leg id>`): it is edited on the Itinerary, not here. */
+	derived: boolean;
+	/** The leg a derived row comes from; null for a stored row. */
+	legId: string | null;
 }
 
 const isCategory = (s: string): s is SpendCategory => s === 'bed' || s === 'food' || s === 'other';
 
-/** The log, newest date first, then the latest written first (old sort). */
+/**
+ * The log, newest date first, then the latest written first (old sort). Each booked stay with a price is in it
+ * too, as a bed on the day it was booked (else check-in), after the stored rows of that day.
+ */
 export function spendRows(trip: TripData): SpendRow[] {
+	const booked = bookingMoney(tripLegs(trip))
+		.filter((b) => b.kind === 'bed')
+		.map((b): SpendRow => ({
+			id: b.id,
+			date: b.date,
+			note: bookingNote(b),
+			category: 'bed',
+			country: b.leg.country ?? '',
+			currency: b.cost.currency,
+			amount: b.cost.amount,
+			amountBRL: b.cost.brl,
+			label: b.title,
+			derived: true,
+			legId: b.leg.id,
+		}));
+	// a stable sort: the stored rows keep their order within a day, the booked ones follow
+	return [...storedSpend(trip), ...booked].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+function storedSpend(trip: TripData): SpendRow[] {
 	return [...trip.spend]
 		.sort(
 			(a, b) => str(b, 'date').localeCompare(str(a, 'date')) || num(b, 'order') - num(a, 'order'),
@@ -193,6 +275,8 @@ export function spendRows(trip: TripData): SpendRow[] {
 				amount: num(x, 'amount'),
 				amountBRL: num(x, 'amountBRL'),
 				label: str(x, 'note') || (isCategory(raw) ? CAT_LABEL[raw] : 'Expense'),
+				derived: false,
+				legId: null,
 			};
 		});
 }

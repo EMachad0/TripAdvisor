@@ -41,7 +41,7 @@ export interface TripLeg {
 	tz?: number | string;
 	tzStart?: number | string;
 	tzEnd?: number | string;
-	/** A stay: the id of the stay card that was booked (its pin on the city map). */
+	/** The card this leg is about: a stay's booked stay card (its pin on the city map), a train's or ticket's card. */
 	place?: string;
 	/** A stay: the booked bed's pin when it has no card. */
 	lat?: number;
@@ -49,6 +49,12 @@ export interface TripLeg {
 	/** A stay: the hub id (config/hubs.yaml) the traveler arrives at / leaves from when no flight or transfer says. */
 	arrive?: string;
 	leave?: string;
+	/** The booking: the day it was booked (YYYY-MM-DD), where, and what it cost (R$ when the charge is known). */
+	bookedOn?: string;
+	via?: string;
+	price?: number;
+	currency?: string;
+	priceBRL?: number;
 }
 
 export interface TripDay {
@@ -89,6 +95,9 @@ const LEG_STRINGS = [
 	'place',
 	'arrive',
 	'leave',
+	'bookedOn',
+	'via',
+	'currency',
 ] as const satisfies readonly (keyof TripLeg)[];
 
 type LegStringKey = (typeof LEG_STRINGS)[number];
@@ -111,7 +120,7 @@ export function asLeg(doc: TripDoc): TripLeg {
 		const v = doc[k];
 		if (isNumOrStr(v)) out[k] = v;
 	}
-	for (const k of ['lat', 'lng'] as const) {
+	for (const k of ['lat', 'lng', 'price', 'priceBRL'] as const) {
 		const v = doc[k];
 		if (typeof v === 'number' && Number.isFinite(v)) out[k] = v;
 	}

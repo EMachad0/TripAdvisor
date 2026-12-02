@@ -6,11 +6,17 @@
 	Layout: one column on a phone (the date sits above its card, the countries scroll sideways); the date in a
 	column beside the cards from the Fold's inner screen; from a laptop up the countries become a sticky route
 	beside the timeline, coloured like the calendar.
+
+	Opened at #leg-<id> (a card's "See it in the itinerary"), it scrolls to that leg instead of today and rings it
+	briefly; a leg about a card opens that card in the place sheet.
 -->
 <script lang="ts">
 	import PlusIcon from '@lucide/svelte/icons/plus';
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
+	import { page } from '$app/state';
 	import { dayKey, diffDays, localKey } from '@atr/shared/trip';
+	import PlaceSheet from '#lib/components/shared/PlaceSheet.svelte';
+	import type { SheetTarget } from '#lib/components/shared/PlaceSheet.types.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Empty from '#lib/components/ui/empty/index.js';
 	import { Skeleton } from '#lib/components/ui/skeleton/index.js';
@@ -19,6 +25,7 @@
 	import { calendarBase, type ColorSlot } from './calendar.ts';
 	import { countryFlag, countryName, fmtDay, fmtShort, or, plural } from './format.ts';
 	import { itineraryModel, layoverLabel } from './itinerary.ts';
+	import { legFromHash } from './links.ts';
 	import { TripData } from './trip-data.svelte.ts';
 	import LegCard from './components/LegCard.svelte';
 	import TransferPlan from './components/TransferPlan.svelte';
@@ -73,11 +80,49 @@
 	const ondetail = (id: string): void => {
 		detailId = id;
 	};
+	let sheet: SheetTarget | null = $state(null);
+	const onopenplace = (id: string): void => {
+		sheet = { kind: 'place', id };
+	};
 
-	// During the trip, open at today (the stay you are in, else the Today line), once the legs have loaded.
+	/** The leg the URL names (#leg-<id>), until it has been scrolled to. */
+	let hashLeg: string | null = $state(null);
+	/** The leg ringed for a moment after the scroll. */
+	let flash: string | null = $state(null);
+	/** The page has scrolled to a leg or to today: do it only once per hash. */
 	let scrolled = false;
+	// page.url follows link clicks, goto and a hash typed in the address bar alike.
 	$effect(() => {
-		if (scrolled || trip.loading || !m.scrollToToday) return;
+		const id = legFromHash(page.url.hash);
+		untrack(() => {
+			hashLeg = id;
+		});
+	});
+	let flashTimer: ReturnType<typeof setTimeout> | undefined;
+	$effect(() => {
+		const id = hashLeg;
+		if (id === null || trip.loading) return;
+		hashLeg = null;
+		// A leg that is not there (deleted, a typo): fall back to today.
+		if (!m.legs.some((l) => l.id === id)) return;
+		scrolled = true;
+		void tick().then(() => {
+			document.getElementById(`leg-${id}`)?.scrollIntoView({ block: 'start' });
+			flash = id;
+			clearTimeout(flashTimer);
+			flashTimer = setTimeout(() => {
+				flash = null;
+			}, 1600);
+		});
+	});
+	$effect(() => () => {
+		clearTimeout(flashTimer);
+	});
+
+	// During the trip, open at today (the stay you are in, else the Today line), once the legs have loaded, unless
+	// the URL names a leg.
+	$effect(() => {
+		if (scrolled || trip.loading || !m.scrollToToday || hashLeg !== null) return;
 		scrolled = true;
 		void tick().then(() => {
 			const el =
@@ -246,7 +291,12 @@
 									</div>
 								{/if}
 							</div>
-							<div class="min-w-0 flex-1">
+							<div
+								class={cn(
+									'min-w-0 flex-1 rounded-2xl ring-0 ring-cat/45 motion-safe:transition-shadow motion-safe:duration-250 motion-safe:ease-soft',
+									flash === item.leg.id && 'ring-4',
+								)}
+							>
 								<LegCard
 									leg={item.leg}
 									legs={m.legs}
@@ -255,6 +305,7 @@
 									now={item.isNow}
 									{onedit}
 									{ondetail}
+									{onopenplace}
 								/>
 							</div>
 						</li>
@@ -292,6 +343,13 @@
 		{/snippet}
 	</TripSheet>
 {/if}
+
+<PlaceSheet
+	target={sheet}
+	onclose={() => {
+		sheet = null;
+	}}
+/>
 
 {#if form}
 	<TripForm
