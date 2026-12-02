@@ -1,9 +1,9 @@
 ---
 question: "China entry: can I do the arrival card now, do tickets need to be printed, and can I bring my power bank?"
 asked: 2026-11-15
-updated: 2026-12-01
+updated: 2026-12-02
 about: china
-tldr: "Arrival card: it can be filled in weeks ahead; the official form took a Dec 6 arrival on Nov 15 and gave a receipt with a QR code. Tickets on the phone are fine; nothing official asks for paper. A power bank without the Chinese 3C mark is fine on the flights in and out and on trains, but is stopped on flights inside China (as of Nov 2026)."
+tldr: "Arrival card: it can be filled in weeks ahead; the official form took a Dec 6 arrival on Nov 15 and gave a receipt with a QR code; filed again on Dec 2 with the hostel address. Tickets on the phone are fine; nothing official asks for paper. A power bank without the Chinese 3C mark is fine on the flights in and out and on trains, but is stopped on flights inside China (as of Nov 2026)."
 sources:
   - title: "MFA notice: visa-free for 49 countries extended to 2028-12-31 (2026-12-01)"
     url: https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html
@@ -25,6 +25,15 @@ sources:
     url: https://english.beijing.gov.cn/latest/news/202311/t20231101_3292824.html
 ---
 **Arrival card.** The official notice only says it can be filled in "before coming to China" and gives no window. Travel guides that say "only within 3 days" are wrong: on 2026-11-15 the official form accepted an entry date of Dec 6 and issued an "Entry Declaration Receipt" (a PDF with a QR code and no expiry date printed). Keep that PDF offline and show the QR code at immigration. The card is free, and it can also be done at the airport by QR code, on a kiosk or on paper. Use only the official form (the NIA warns about fake paid sites). Whether a receipt issued weeks ahead is still read at the border is not stated anywhere official; if it is not, the fix is to fill it in again on arrival.
+
+It was filed again on 2026-12-02 (China date) in the WeChat mini-program, once the first hostel was booked; the form accepted a second filing for the same entry and gave a new receipt. Show the newer one. What the form asks:
+
+- Arrival flight: the one that lands in China (`TK280`), not the first leg.
+- Purpose of entry: Sightseeing/Leisure. Date of entry and destination city.
+- Cities of transit: optional; leave it empty unless China is only a stop on the way to a third country.
+- Address in China: the city, the district and the street address of the first booked stay. One address is enough.
+- Inviting entities or inviters: No, for a tourist trip.
+- Confirmed departure itinerary: Yes, then the date, flight and airport of the flight out (`PN6595` from Chongqing on Jan 2).
 
 **Tickets.** No official rule asks for paper. The visa-free FAQ only recommends carrying flight and hotel bookings that match the trip. What matters is proof of the flight out of China within 30 days.
 
