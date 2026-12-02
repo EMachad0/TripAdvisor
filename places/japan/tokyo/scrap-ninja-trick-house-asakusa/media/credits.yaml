@@ -1,0 +1,42 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: golden-cat-room
+  title: slide02.webp
+  author: SCRAP
+  license: All rights reserved (personal use)
+  source_url: https://realdgame.jp/s/ninjayashiki/
+  original_url: https://realdgame.jp/s/ninjayashiki/assets/img/slide02.webp
+  width: 6048
+  height: 4024
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-01
+  origin: web
+- file: shuriken
+  title: slide01.webp
+  author: SCRAP
+  license: All rights reserved (personal use)
+  source_url: https://realdgame.jp/s/ninjayashiki/
+  original_url: https://realdgame.jp/s/ninjayashiki/assets/img/slide01.webp
+  width: 5849
+  height: 3892
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-01
+  origin: web
+- file: hidden-scroll
+  title: wall2.jpg
+  author: SCRAP
+  license: All rights reserved (personal use)
+  source_url: https://realescapegame.jp/events/a-ninja-misson-escape-from-the-house-of-tricks.html
+  width: 1800
+  height: 1155
+  widths:
+    - 640
+    - 1280
+    - 1800
+  fetched: 2026-12-01
+  origin: web

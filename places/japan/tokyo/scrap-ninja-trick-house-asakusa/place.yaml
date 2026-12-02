@@ -1,0 +1,145 @@
+id: scrap-ninja-trick-house-asakusa
+name: "A Ninja Mission: Escape from the House of Tricks"
+short_name: Ninja Trick House escape game
+name_local: 忍者屋敷からの脱出
+name_romanized: Ninja yashiki kara no dasshutsu
+country: japan
+city: tokyo
+area: Asakusa · Azumabashi
+category: odd-local
+fame: hidden
+tags: [escape-room, mystery, nazotoki, ninja, date, indoor, rainy-day]
+kind: Do
+why: SCRAP's new ninja escape game in Asakusa, run in English and Japanese at once. Throw shuriken, dodge traps and steal the golden lucky cat.
+cost:
+  local: 4200
+  currency: JPY
+  brl: 145.99
+  note: "Weekday advance seat. +¥300 on the day, +¥300 on weekends. A private room for 2 is ¥31,200"
+fx: { rate: 0.03476, date: 2026-12-01, source: "frankfurter.dev (ECB reference rate)" }
+time_needed: 80 min (50 min game)
+best_time: A weekday session, booked a week ahead
+book_ahead:
+  required: recommended
+  lead_days: 7
+  lead_time: Book about a week ahead; weekend sessions in January already sell out
+  method: website
+  links:
+    - label: SCRAP Tickets (English, Asakusa)
+      url: "https://scrapticket.jp/events/index?content_code=ninja26&shop_id=89&event_show_lang=en"
+      note: Free SCRAP BOOKINGS account; Visa, Mastercard, JCB, Amex or Diners
+    - label: Game page (English)
+      url: "https://realescapegame.jp/events/a-ninja-misson-escape-from-the-house-of-tricks.html"
+      note: Rules, CROSSING format and Group Ticket explained
+  notes: "Seats are sold one by one. With ordinary tickets you share the room with whoever booked that session (up to 8, Japanese players included). A Group Ticket (¥31,200) makes the session yours, for 2 to 8 players."
+hours:
+  summary: "Venue open Mon–Fri 10:00–20:00, Sat–Sun and holidays 08:30–21:00 (UTC+9). Wed 27 Jan sessions: 10:30, 12:10, 13:50, 15:30, 17:10, 19:00"
+  winter: "Runs through the trip: the January 2027 calendar is on sale, with every weekday open on 1 Dec 2026. Sat 23 Jan was almost full and Sun 24 Jan sold out. 31 Dec has special hours."
+location:
+  address: 1-17-2 Azumabashi, Sumida-ku, Tokyo 130-0001
+  address_local: 東京都墨田区吾妻橋1-17-2 リアル脱出ゲーム CROSSING 浅草店
+  lat: 35.70884
+  lng: 139.80034
+  nearest_transit: Asakusa (Ginza Line), Exit 4, then 5 min across Azumabashi bridge
+sources:
+  - url: https://realescapegame.jp/events/a-ninja-misson-escape-from-the-house-of-tricks.html
+    title: "A Ninja Mission: Escape from the House of Tricks — SCRAP official English page"
+    checked: 2026-12-01
+  - url: https://realdgame.jp/s/ninjayashiki/
+    title: からくりの罠潜む忍者屋敷からの脱出 — SCRAP official Japanese site (prices, languages, run dates)
+    checked: 2026-12-01
+  - url: "https://scrapticket.jp/events/index?content_code=ninja26&shop_id=89&event_show_lang=en"
+    title: SCRAP Tickets (English) — Asakusa calendar, solo-seat rule, English level, card brands
+    checked: 2026-12-01
+  - url: "https://scrapticket.jp/events/show/P342513004?event_show_lang=en"
+    title: SCRAP Tickets — Wed 27 Jan 2027 session list (10:30–19:00) and seat / Group Ticket prices
+    checked: 2026-12-01
+  - url: http://realdgame.jp/ajito/asakusa/access.html
+    title: Real Escape Game CROSSING Asakusa — access and opening hours
+    checked: 2026-12-01
+  - url: https://realescapegame.jp/contact/
+    title: Real Escape Game English FAQ — buying tickets from overseas by card
+    checked: 2026-12-01
+  - url: https://realdgame.jp/s/asakusanazo/en/
+    title: Asakusa Puzzle Adventure — SCRAP official English page
+    checked: 2026-12-01
+  - url: https://feverup.com/m/188791/en
+    title: Asakusa Puzzle Adventure on Fever — kit price after the 11 Nov 2026 change
+    checked: 2026-12-01
+  - url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662&year=&month=&day=&view="
+    title: JMA climate normals, Tokyo (January mean max 9.8 °C, min 1.2 °C)
+    checked: 2026-12-01
+  - url: https://nazohiroba.com/en/tokyo-escape-rooms
+    title: "Nazohiroba: Escape Rooms in Tokyo, the English-friendly guide (Dec 2026)"
+    checked: 2026-12-01
+confidence: medium
+confidence_note: "Prices and session times from the SCRAP ticket page for Wed 27 Jan 2027 (¥4,200 a seat, ¥31,200 Group Ticket). The game opened on 11 Sep 2026, so no independent English reviews yet. The two-player and date angle is on purpose: the brief asked for date options; the solo case (one seat) is covered too."
+last_updated: 2026-12-01
+blocks:
+  - type: hero
+    image: golden-cat-room
+    focus: "50% 55%"
+    hook: Walls move, shuriken fly, and somewhere in this tatami room sits a golden maneki-neko you are paid to steal.
+  - type: quick_facts
+    time_needed: 80 min (50 min game)
+    best_time: A weekday session
+    extra:
+      - { label: Players, value: 2–8 per room, detail: "Minimum 2: a solo seat runs if anyone else books that session" }
+      - { label: Language, value: English + Japanese, detail: SCRAP recommends high-school-level English }
+      - { label: Solo or as a pair, value: "¥4,200 a seat", detail: "Two: ¥8,400 shared, ¥31,200 private" }
+  - type: highlights
+    items:
+      - title: A ninja house, not a locked office
+        text: "A *karakuri yashiki* (trick mansion) built as a tatami room with sliding lattices, hidden drawers and a mechanical guard. You use **ninja tools and techniques**, shuriken included, to get past the traps."
+      - title: Built for mixed languages
+        text: "It is a **CROSSING** game: SCRAP designs these so Japanese and foreign players can solve together. The briefing and staff work in English and Japanese. SCRAP recommends **high-school-level English** (or Japanese) to enjoy it fully."
+      - title: Steal the golden lucky cat
+        text: "The goal is a heist: get the legendary **golden maneki-neko** out of the house within **50 minutes**. You get the full story and the solutions explained afterwards, win or lose."
+      - title: New this season
+        text: "SCRAP, the company behind Japan's *Real Escape Game* brand, opened this one in Asakusa on **11 Sep 2026** (Nagoya got a copy in October). No end date is announced."
+  - type: gallery
+    images:
+      - file: hidden-scroll
+        caption: Players searching the tatami trick room
+      - file: shuriken
+        caption: Shuriken are part of the ninja toolkit
+  - type: prose
+    title: Solo, a pair, or the whole room
+    text: |-
+      Seats are sold one at a time. Alone, buy one seat (¥4,200 on a weekday) and you join whoever else booked that session; that is how CROSSING is meant to be played, with Japanese players at the table. Two ordinary tickets (¥8,400 on a weekday) put you in a session that can fill up to **8 players**, Japanese locals included. That is the point of CROSSING, and it can be fun, but it is not a private date.
+
+      For a game with only the two of you, buy the **Group Ticket**: ¥31,200 for the whole session, whether you are 2 or 8. It is the same price for any group size, so for two it costs almost four times as much. It also disappears once anyone else has booked a seat in that session, so book the slot early.
+  - type: book_ahead
+    steps:
+      - days_before: 14
+        text: "For a private game, buy the **Group Ticket** while the session is still empty. Open the English calendar, pick a date and time, set Group Ticket to 1."
+      - days_before: 7
+        text: "For shared seats, buy one **general ticket per person** (¥4,200 weekday advance). Create a free SCRAP BOOKINGS account, pay by card, and keep the QR code."
+      - days_before: 0
+        text: "Check in **10 minutes before** the session; late arrivals may be turned away. Lockers are small, so travel light."
+  - type: cost_breakdown
+    items:
+      - { label: "General ticket, weekday, booked ahead", local: 4200, brl: 145.99 }
+      - { label: Weekend or same-day surcharge (each), local: 300, brl: 10.43, optional: true }
+      - { label: "Group Ticket: private room, 2–8 players", local: 31200, brl: 1084.51, optional: true }
+      - { label: Asakusa Puzzle Adventure kit (same building), local: 2800, brl: 97.33, optional: true }
+    note: "One seat: ¥4,200 (R$145.99). Two people: ¥8,400 (R$291.98) sharing the room, or ¥31,200 (R$1,084.51) private."
+  - type: map
+    note: From Asakusa station Exit 4, cross the Sumida River on Azumabashi bridge; about 5 minutes on foot.
+  - type: tips
+    variant: insider
+    items:
+      - "Same building, cheaper and outdoors: **Asakusa Puzzle Adventure**, an English puzzle walk around Asakusa's sights (¥2,800 a kit, about 3–4 h, no time limit). A good date plan: the walk in daylight, the ninja house after dark."
+      - "Going **solo**? One seat (¥4,200) works, but only if someone else books the same session. Pick a date marked △ (few seats left) on the calendar, or a weekend, so it most likely runs."
+      - "SCRAP's English FAQ says overseas credit cards work; the ticket page takes Visa, Mastercard, JCB, Amex and Diners. You need a free SCRAP BOOKINGS account."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "The minimum is **2 players**: if nobody else books your session, a solo ticket holder is asked to pick another date, and the only one to turn up may be moved."
+      - "Group Tickets vanish once any single seat in that session is sold, and tickets can't be refunded or moved."
+  - type: weather
+    temp_low_c: 1
+    temp_high_c: 10
+    conditions: Cold, dry and mostly sunny
+    note: "Tokyo in late January is around 1 °C at night and 10 °C by day. The game is indoors; only the puzzle walk is outside."
+    wear: Layers you can carry; storage at the venue is limited

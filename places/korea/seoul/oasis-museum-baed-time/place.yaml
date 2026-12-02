@@ -1,0 +1,149 @@
+id: oasis-museum-baed-time
+name: "Oasis Museum: Bæd Time"
+short_name: Bæd Time
+name_local: 오아시스 뮤지엄 · 배드 타임
+country: korea
+city: seoul
+area: Hongdae · Sangsu
+category: odd-local
+fame: hidden
+tags: [escape-room, mystery, horror, live-actor, english-friendly]
+kind: Do
+why: "A Korean horror escape room with a live actor: you wake as a child in the dark and play through a nightmare, all riddles in English on request."
+cost:
+  local: 96000
+  currency: KRW
+  brl: 398.98
+  note: "Total for a pair: 2 players pay the 3-player minimum, ₩96,000 (₩48,000 each). ₩32,000 a head with 3."
+fx: { rate: 0.004156, date: 2026-11-11, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 1.5 h (75 min game + briefing)
+best_time: "Weekday 10:00 or 11:40 (UTC+9) slot, Jan 12–15"
+
+book_ahead:
+  required: true
+  lead_days: 6
+  lead_time: "Slots open at midnight (UTC+9), 6 days ahead; Jan 13 opens Jan 7"
+  method: website
+  links:
+    - label: Book Bæd Time (Korean form)
+      url: "https://oasismuseum.com/ticket?id=6"
+      note: "Korean form; payment is a Korean bank transfer. Email first"
+  notes: "Email immersivelab@immersivelab.co.kr first: ask for the English version and whether staff can take your booking with card or on-site payment, since the site describes only a Korean bank transfer. Bookings are prepaid and refunded only if cancelled 24 h before the start; no refund on the day."
+
+hours:
+  summary: "Bæd Time starts at 10:00, 11:40, 13:20, 15:00, 16:40, 18:20, 20:00 and 21:40 (UTC+9); check your date on the booking calendar"
+  winter: "No seasonal changes listed on the official site. Your Seoul dates (Jan 11–20, 2027) have no public holiday; Seollal (Lunar New Year) is in February, after you leave Korea."
+
+location:
+  address: "B1, 18 Dongmak-ro 9-gil, Mapo-gu, Seoul"
+  address_local: 서울 마포구 독막로9길 18 지하1층
+  lat: 37.5493
+  lng: 126.92005
+  nearest_transit: "Sangsu (Line 6), Exit 1, about 4 min walk"
+  approximate: true
+
+sources:
+  - url: "https://oasismuseum.com/theme?id=6"
+    title: "Oasis Museum: Bæd Time (₩32,000 per person, minimum 3, 2-player rule, English by email)"
+    checked: 2026-12-01
+  - url: "https://oasismuseum.com/ticket?id=6"
+    title: "Oasis Museum booking page (slot times, 6-day window, prepayment, refund rules)"
+    checked: 2026-12-01
+  - url: https://oasismuseum.com/location
+    title: "Oasis Museum Hongdae: directions and contact email"
+    checked: 2026-12-01
+  - url: https://m.place.naver.com/place/1066513034/home
+    title: "Naver Place: 오아시스 방탈출 (address B1, open until 23:30)"
+    checked: 2026-12-01
+  - url: https://morty.app/attraction/54015/baedeu-taim-bad-time
+    title: "Morty reviews of Bæd Time (live actor, English play, 2025–Oct 2026)"
+    checked: 2026-12-01
+  - url: https://roomescapeartist.com/2025/03/22/playing-escape-rooms-in-english-when-visiting-seoul/
+    title: "Room Escape Artist: Playing escape rooms in English when visiting Seoul (2025)"
+    checked: 2026-12-01
+  - url: https://en.wikipedia.org/wiki/Seoul
+    title: "Seoul: climate table, 1991–2020 normals (Wikipedia)"
+    checked: 2026-12-01
+  - url: https://www.officeholidays.com/countries/south-korea/2027
+    title: "South Korea public holidays 2027 (Office Holidays)"
+    checked: 2026-12-01
+confidence: medium
+confidence_note: "Price, 3-player minimum, English-by-email rule, slots and booking rules are on the shop's own pages. Not verified: whether the online card payment takes a foreign card (the form is Korean-only), so email first. The live actor is from five Morty reviews (Jan 2025 – Oct 2026), not the shop's page. Pin on the street; the shop is in the basement."
+last_updated: 2026-12-01
+
+blocks:
+  - type: hero
+    image: cloud-corridor
+    caption: The cloud-ceiling corridor at Oasis Museum, Hongdae
+    hook: Lights out, footsteps in the hall, and something under the bed that moves.
+  - type: quick_facts
+    time_needed: 1.5 h
+    best_time: "Weekday 10:00 or 11:40 (UTC+9)"
+    extra:
+      - { label: Players, value: "3–6 (2 pay for 3)", detail: "Private room; staff step in to help a pair" }
+      - { label: Language, value: English on request, detail: "Email first; all riddles have an English version" }
+      - { label: Scare level, value: High, detail: "Live actor, jump scares, dark crawl spaces" }
+  - type: highlights
+    items:
+      - title: The Korean horror room, done as theatre
+        text: "The shop sells it as an *immersive* theme with staged effects and narration. Reviewers describe a **live actor** in a choreographed performance, strong lighting and sets that feel bigger than the space."
+      - title: Playable in English
+        text: "The shop's own page says **all riddles are available in English** if you email ahead. Reviewers who did it say the staff hand out written English instructions."
+      - title: Mood over puzzles
+        text: "Rated easy (2 of 5 stars). You spend the 75 minutes scared rather than stuck, and the staff give narration and hints after set times so groups reach the ending."
+      - title: "Date bonus, with a catch"
+        text: "Two can play, but you pay the **3-player minimum (₩96,000)** and staff help more to keep the pace. Fine if your date likes horror; for a gentle date, pick DeepThinker."
+  - type: prose
+    title: Why this one passes the cut
+    text: |-
+      Korea's top rooms are mostly Korean-only, and the horror ones even more so. Bæd Time is a rare horror room with an English version promised on the shop's own page, in Hongdae, a few minutes from Sangsu station.
+
+      The story: a child wakes in the middle of the night, every small noise sounds wrong, and someone may be hiding behind the door. The game is built to scare first and puzzle second.
+  - type: gallery
+    images:
+      - file: lobby
+        caption: The waiting area under the cotton clouds
+      - file: sign
+        caption: "\"Trust your senses in Oasis\": the shop's motto"
+  - type: book_ahead
+    steps:
+      - days_before: 7
+        text: "Email **immersivelab@immersivelab.co.kr**: theme Bæd Time, date, time, 2 players, English version. Ask if a foreign card works online."
+      - days_before: 6
+        text: "Slots open at **midnight (UTC+9), 6 days ahead**. If staff can't book it for you, book on the site; the bank transfer must arrive in your name within 10 minutes or the slot is cancelled."
+      - days_before: 0
+        text: "Go down to the basement at 18 Dongmak-ro 9-gil. Wear clothes you can crawl in."
+  - type: cost_breakdown
+    items:
+      - label: Your share (2 players)
+        local: 48000
+        brl: 199.49
+      - label: Your date's share
+        local: 48000
+        brl: 199.49
+    note: "₩96,000 is the 3-player price, charged to any pair. With a third player it drops to ₩32,000 each. The weekday 10:00 and 11:40 slots are ₩2,000 a head cheaper."
+  - type: map
+    note: "Sangsu Exit 1 is the closest; the entrance sign is down the stairs, easy to miss."
+  - type: tips
+    variant: insider
+    items:
+      - "Bring a third person from the hostel: the price per head drops from ₩48,000 to ₩32,000."
+      - "Reviewers say the actor can be dialled back, but the room stays scary either way."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "No refund within 24 h of the start, and no refund on the day."
+      - "Tall players hit their heads: reviewers mention low passages, climbing and crawling in the dark."
+  - type: weather
+    temp_low_c: -6
+    temp_high_c: 2
+    conditions: Dry and freezing, some snow
+    note: "Indoors and underground, so the cold only matters on the walk from Sangsu."
+    wear: Padded jacket over clothes you can crawl in
+  - type: pairs_well
+    items:
+      - id: deepthinker-ongyis-dream
+        note: "The gentle English room, also in Hongdae"
+      - id: hongdae-club-night
+        note: Club street is a few minutes away

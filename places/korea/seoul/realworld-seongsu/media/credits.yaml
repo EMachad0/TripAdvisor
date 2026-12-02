@@ -1,0 +1,71 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: laundry-corridor
+  title: space-02.webp
+  author: Realworld Seongsu
+  license: All rights reserved (personal use)
+  source_url: https://seongsu.realworld.to/en
+  original_url: https://seongsu.realworld.to/space/space-02.webp
+  width: 2000
+  height: 1330
+  widths:
+    - 640
+    - 1280
+    - 2000
+  fetched: 2026-12-01
+  origin: web
+- file: casino-room
+  title: space-12.webp
+  author: Realworld Seongsu
+  license: All rights reserved (personal use)
+  source_url: https://seongsu.realworld.to/en
+  original_url: https://seongsu.realworld.to/space/space-12.webp
+  width: 2000
+  height: 1333
+  widths:
+    - 640
+    - 1280
+    - 2000
+  fetched: 2026-12-01
+  origin: web
+- file: pool-room
+  title: space-06.webp
+  author: Realworld Seongsu
+  license: All rights reserved (personal use)
+  source_url: https://seongsu.realworld.to/en
+  original_url: https://seongsu.realworld.to/space/space-06.webp
+  width: 2000
+  height: 1331
+  widths:
+    - 640
+    - 1280
+    - 2000
+  fetched: 2026-12-01
+  origin: web
+- file: app-clue
+  title: space-13.webp
+  author: Realworld Seongsu
+  license: All rights reserved (personal use)
+  source_url: https://seongsu.realworld.to/en
+  original_url: https://seongsu.realworld.to/space/space-13.webp
+  width: 2000
+  height: 1334
+  widths:
+    - 640
+    - 1280
+    - 2000
+  fetched: 2026-12-01
+  origin: web
+- file: hotel-bedroom
+  title: space-11.webp
+  author: Realworld Seongsu
+  license: All rights reserved (personal use)
+  source_url: https://seongsu.realworld.to/en
+  original_url: https://seongsu.realworld.to/space/space-11.webp
+  width: 2000
+  height: 1331
+  widths:
+    - 640
+    - 1280
+    - 2000
+  fetched: 2026-12-01
+  origin: web

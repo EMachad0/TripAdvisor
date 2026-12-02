@@ -1,0 +1,165 @@
+id: deepthinker-ongyis-dream
+name: "DeepThinker: Ongyi's Dream"
+short_name: Ongyi's Dream
+name_local: 딥띵커 · 옹이의 꿈
+name_romanized: Ditbtingkeo · Ongi-ui Kkum
+country: korea
+city: seoul
+area: Hongdae · Seogyo-dong
+category: odd-local
+fame: hidden
+tags: [escape-room, mystery, date-idea, english-friendly]
+kind: Do
+why: A 2025 TERPECA-nominated Seoul escape room, a cat's dream told through hand-built sets, with a full English version and a private room for two.
+cost:
+  local: 52000
+  currency: KRW
+  brl: 216.11
+  note: "Minimum 2 players at ₩26,000 each, paid at the shop (card or cash). Your own share is ₩26,000."
+fx: { rate: 0.004156, date: 2026-11-11, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 1.5 h (65 min game + briefing)
+best_time: "Weekday 10:00–18:00 (UTC+9) slot, Jan 12–15 or 18–19"
+
+book_ahead:
+  required: true
+  lead_days: 13
+  lead_time: "Calendar shows today + 13 days; Jan 12 opens Dec 30 (UTC+9)"
+  method: website
+  links:
+    - label: Book Ongyi's Dream (English)
+      url: "https://deepthinker.co.kr/en/reservation/#t=1727&l=24"
+      note: English form; give a phone number that gets SMS in Korea
+  notes: "The shop checks every booking the day before by phone/text. If they cannot reach you by closing time (23:30 UTC+9), the booking is cancelled automatically. Changes or cancellations within 2 hours of the start cost ₩26,000."
+
+hours:
+  summary: "Daily 10:00–23:30 (UTC+9); Ongyi's Dream starts on the hour, 10:00–22:00"
+  winter: "No seasonal changes listed on the official site. Your Seoul dates (Jan 11–20, 2027) have no public holiday; Seollal (Lunar New Year, Feb 6) comes after you leave Korea."
+
+location:
+  address: "4F, 23 Jandari-ro, Mapo-gu, Seoul"
+  address_local: 서울 마포구 잔다리로 23, 4층
+  lat: 37.55077
+  lng: 126.92023
+  nearest_transit: "Hapjeong (Line 2/6), Exit 3, about 5 min walk"
+
+sources:
+  - url: https://deepthinker.co.kr/en/faqs/
+    title: DeepThinker FAQ (English play, ₩26,000 per person, payment, cancellation)
+    checked: 2026-12-01
+  - url: https://deepthinker.co.kr/en/themes/
+    title: DeepThinker themes (Ongyi's Dream, 2–5 players, 65 min, KR/EN, no scare)
+    checked: 2026-12-01
+  - url: "https://deepthinker.co.kr/en/reservation/#t=1727&l=24"
+    title: "DeepThinker reservation page (hourly slots 10:00–22:00, calendar shows today + 13 days)"
+    checked: 2026-12-01
+  - url: "https://deepthinker.co.kr/en/notices/%e3%80%8c%ec%98%b9%ec%9d%b4%ec%9d%98-%ea%bf%88%e3%80%8d2025-terpeca-%ec%b5%9c%ea%b3%a0%ec%9d%98-%ed%85%8c%eb%a7%88-%eb%85%b8%eb%af%b8%eb%84%a4%ec%9d%b4%ed%8a%b8/"
+    title: "\"Ongyi's Dream\" 2025 TERPECA nominee (DeepThinker notice)"
+    checked: 2026-12-01
+  - url: https://morty.app/attraction/51501/ongyis-dream
+    title: Morty reviews of Ongyi's Dream (English play, crawling, group size; Dec 2025 – Oct 2026)
+    checked: 2026-12-01
+  - url: https://www.trvlogue.com/en/deep-thinker-hongdae-escape
+    title: "TRVLOGUE: Deep Thinker Hongdae review (couple's date, Hapjeong Exit 3, 2-week booking window)"
+    checked: 2026-12-01
+  - url: https://www.koreatimes.co.kr/southkorea/society/20260216/playing-sherlock-holmes-rise-of-escape-rooms-in-south-korea
+    title: "Korea Times: Playing Sherlock Holmes, rise of escape rooms in South Korea (Feb 2026)"
+    checked: 2026-12-01
+  - url: https://tripkopia.com/things-to-do/korea-escape-room-guide
+    title: "TripKopia: Escape rooms in Korea, a foreigner's guide (typical ₩20,000–30,000 per person; verified Aug 2026)"
+    checked: 2026-12-01
+  - url: https://en.wikipedia.org/wiki/Seoul
+    title: "Seoul: climate table, 1991–2020 normals (Wikipedia)"
+    checked: 2026-12-01
+  - url: https://www.officeholidays.com/countries/south-korea/2027
+    title: "South Korea public holidays 2027 (Office Holidays): no holiday Jan 11–20; Seollal in February"
+    checked: 2026-12-01
+  - url: https://roomescapeartist.com/2025/03/22/playing-escape-rooms-in-english-when-visiting-seoul/
+    title: "Room Escape Artist: Playing escape rooms in English when visiting Seoul (2025)"
+    checked: 2026-12-01
+confidence: high
+confidence_note: "Price, player count, English support and hours are on the shop's own English pages. The booking window (today + 13 days) is the reservation calendar's own limit and matches TRVLOGUE's '2 weeks'. Not a crime story: the brief asked for crime and escape rooms, and this one is in for its production level. The shop's second branch, DeepThinker Dark (The Letter), is Korean-only for now."
+last_updated: 2026-12-01
+
+blocks:
+  - type: hero
+    image: lobby
+    caption: DeepThinker's waiting room on the 4th floor, before the game
+    hook: Follow Ongyi the cat into a dream, with 65 minutes on the clock.
+  - type: quick_facts
+    time_needed: 1.5 h
+    best_time: "Weekday slot ending by 19:00 (UTC+9)"
+    extra:
+      - { label: Players, value: "2–5 (fine as a pair)", detail: "Private room, only your group plays" }
+      - { label: Language, value: Full English version, detail: Pick English when you book }
+      - { label: Scare level, value: None, detail: "Gentle story; some crawling and low ceilings" }
+  - type: highlights
+    items:
+      - title: Nominated by the world's enthusiasts
+        text: "Ongyi's Dream was a **2025 TERPECA nominee**, the enthusiasts' awards where voters have each played 300+ rooms. This is the level Korea's best rooms are known for."
+      - title: A story, not a generic vault
+        text: "You follow **Ongyi, a cat, into its dream**, through hand-built sets that 2026 reviewers keep calling amazing. The shop calls its interiors among the best in Korean escape rooms."
+      - title: Built to work in English
+        text: "The FAQ promises the full game without Korean, and 2026 reviews agree: puzzles and the hint system are in English. Some background audio stays in Korean; the hint phone translates what matters."
+      - title: "Date bonus: made for two"
+        text: "Minimum **2 players**, private room, no scares, about 30 short puzzles against the clock. Several reviewers say 2–3 is the ideal team. Two people pay **₩52,000** in total."
+  - type: prose
+    title: Why this one passes the cut
+    text: |-
+      Korea has about 450 escape-room venues (Korea Times, 2026), and most rooms are Korean-only. The ones worth crossing the world for are the high-production rooms, and very few of those work in English. Ongyi's Dream is the exception: a story-first room with sets reviewers rate among the best in Seoul, plus a full English version and an English booking form.
+
+      It is not a crime game. It is in for what makes Korean rooms unique: the sets, the pacing (a "push forward" theme: you have to clear each stage in time or the game moves you on) and a story that ends in feelings rather than a code.
+  - type: gallery
+    images:
+      - file: front-desk
+        focus: center
+        caption: The front desk; the lamp and sign are the first thing you see
+      - file: ongyi-mural
+        caption: Ongyi, the cat whose dream you enter
+      - file: window-seat
+        caption: An Ongyi plush keeps watch at the window
+  - type: book_ahead
+    steps:
+      - days_before: 13
+        text: "The calendar shows **today plus the next 13 days** (UTC+9). Pick **Ongyi's Dream** and a slot ending before your shift (10:00–18:00 UTC+9 on work days). Give your email and a **phone number that gets SMS in Korea** (Korean eSIM or roaming)."
+      - days_before: 1
+        text: "The shop contacts you the day before; if you miss the call they leave a **text message**. Reply before the shop closes (23:30 UTC+9), or the slot is released."
+      - days_before: 0
+        text: "Pay ₩26,000 each at the shop (card, cash or bank transfer)."
+  - type: cost_breakdown
+    items:
+      - label: Ongyi's Dream, your share
+        local: 26000
+        brl: 108.06
+      - label: "Second player (minimum is 2)"
+        local: 26000
+        brl: 108.05
+    note: "Seoul escape rooms usually run ₩20,000–30,000 a head, so ₩26,000 is the going rate, not a premium for a top room."
+  - type: map
+    note: "Use Hapjeong Exit 3, not Hongik Univ. Station. There is a lift to the 4th floor."
+  - type: tips
+    variant: insider
+    items:
+      - "Wear trousers: there is a short crawl and a high step. The shop lends trousers if you need them."
+      - "Puzzles are easy but many; the clock is the enemy. Split up early and take hints fast; they are unlimited."
+      - "The 10:00 or 11:00 slot on a work day leaves the whole afternoon free before your 21:00 (UTC+9) shift."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Don't skip the day-before text: unanswered bookings are cancelled automatically."
+      - "Don't book DeepThinker Dark's *The Letter* by mistake: same shop, but no English version yet."
+      - "No entry if you look drunk: keep the soju for afterwards."
+  - type: weather
+    temp_low_c: -6
+    temp_high_c: 2
+    conditions: Dry and freezing, some snow
+    note: "Indoors and heated, so the cold only matters for the 5-minute walk from Hapjeong. Leave your coat at the lockers before the crawl."
+    wear: Padded jacket over comfortable trousers
+  - type: pairs_well
+    items:
+      - id: t1-base-camp
+        note: T1's PC bang is in Hongdae too
+      - id: hongdae-club-night
+        note: Same neighbourhood on a free night
+      - id: mangwon-market
+        note: One stop away for lunch before a morning slot

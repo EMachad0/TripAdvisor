@@ -1,0 +1,22 @@
+# Independent review of studio-escape-shadow-zen. Written by `./atr review`; do not edit by hand.
+id: studio-escape-shadow-zen
+type: place
+reviewed: 2026-12-01
+verdict: pass
+content_hash: 3300c55de03a1eb52e9b14c15fb9828f3dec930237449b25e1ef987565de6ccd
+facts:
+  supported: 8
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: cost.local
+    problem: The headline cost is ¥5,450 (R$189, "111% of daily budget"), which is half the price of a 2-player booking. The traveler is a solo backpacker and will pay ¥10,900 (R$379), about 223% of the R$170/day budget, and the page states that only as an optional line. The cost card and budget bar shown to them are half of what they will actually spend.
+    evidence: cost.local is now 10900 (R$378.88). On the rendered page the cost card reads 'R$ 379 · ¥10,900 · 223% of daily budget', and the cost_breakdown total is ¥10,900. https://www.studioescape.jp/ says "1名様 ¥10,900" and "2名様 ¥10,900（＠5,450）".
+  - field: why
+    problem: 'The `why` ("for two"), highlight 3 ("Private, and made for two"), the prose ("an easy date"), the `date` tag and the cost breakdown all assume a couple. This traveler travels alone and meets people at hostels. The page never gives the budget route that fits them: bring 1–2 hostel friends to bring the cost down to ¥5,450 or ¥5,300 each.'
+    evidence: "The why no longer says 'for two'. The highlight, prose and pitfall now say solo costs ¥10,900 and that one or two hostel friends bring it to ¥5,450 or ¥5,300 each, which matches https://www.studioescape.jp/: \"3名様 ¥15,900（＠5,300）\". The date angle is now only a secondary line, and the curator's note says it is intentional."
+rereview_of: c3fb8e6a31494b591cb688c79cd7131770f471ac9309c660d20d538a2d70b3e5
+summary: "Both earlier findings are fixed. The headline cost is now the solo price the traveler will pay (¥10,900, 223% of budget), and the page gives the hostel-friend route to ¥5,300–5,450 each. The changed facts all match their sources: the 3-player price, the FAQ's English-level line, the Golden Lock award quote and the JMA Jan–Feb normals."
+model: claude-opus-5-5
+cost_usd: 0.503

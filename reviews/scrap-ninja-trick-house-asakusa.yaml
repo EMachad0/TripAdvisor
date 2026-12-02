@@ -1,0 +1,27 @@
+# Independent review of scrap-ninja-trick-house-asakusa. Written by `./atr review`; do not edit by hand.
+id: scrap-ninja-trick-house-asakusa
+type: place
+reviewed: 2026-12-01
+verdict: pass
+content_hash: cd382f35e3be776f07dea40b0a7a2c8dec6b8c686844fa55b380ab50f5f4b5a2
+facts:
+  supported: 7
+  unsupported: 0
+  contradicted: 1
+issues:
+  - severity: nit
+    field: blocks[9].items[1]
+    problem: The solo tip says to pick a date marked △ (hollow triangle). The calendar legend uses a filled yellow ▲ for 'Only a few left'.
+    evidence: "https://scrapticket.jp/events/index?content_code=ninja26&shop_id=89&event_show_lang=en — calendar legend (rendered screenshot): '○ Available ▲ Only a few left × Sold Out'"
+    fix: Change △ to ▲, or write 'marked Only a few left'.
+resolved:
+  - field: blocks[5] (prose), quick_facts.extra[2], cost_breakdown.note, tips[0], tags
+    problem: "The page is written for a couple: 'For two ¥8,400', 'not a private date', 'a good date plan', the `date` tag and a ¥31,200 private Group Ticket. The traveler is a solo backpacker (docs/TRIP.md: 'Solo'). For them the real question is whether one ¥4,200 seat will run, and the page never answers it. The pitfall 'A solo booking won't run' is also wrong. The ticket page says a solo seat runs whenever anyone else books the same session."
+    evidence: "The page now covers a solo traveler: the prose 'Alone, buy one seat (¥4,200 on a weekday) and you join whoever else booked that session', the quick-facts tile, the cost note and the solo tip. The pitfall now matches https://scrapticket.jp/events/index?content_code=ninja26&shop_id=89&event_show_lang=en — 'If you book a solo ticket and no one else books the same session, you will be asked to choose another date'. The date and Group Ticket text is still there, but it no longer replaces the solo answer. confidence_note says the curator kept it on purpose."
+  - field: blocks[1].extra[0].detail; blocks[1].extra[2]; blocks[5].note
+    problem: "Players still says 'a solo booking is asked to move to another slot'. That contradicts the ticket page and the page's own new solo tip: a solo seat runs if anyone else books that session. The quick-facts tile and the cost note also give only two-person totals, but the traveler is solo."
+    evidence: "Players now reads 'Minimum 2: a solo seat runs if anyone else books that session'. The tile and cost_breakdown.note open with 'One seat: ¥4,200 (R$145.99)'. https://scrapticket.jp/events/show/P342513004?event_show_lang=en — '4,200 yen per ticket', 'Group Ticket [EN] 31,200 yen per ticket'. 4,200 × 0.03476 = R$145.99."
+rereview_of: 4492884f367a8d2fa1ef7e50a92798a37f9e9b41d0e2944b9c8ce21e5ac5fef2
+summary: "Both earlier findings are fixed. The solo seat price, the rule that a solo seat runs only if someone else books the session, and the Players detail all match the SCRAP ticket pages. The only thing left is a nit: the calendar symbol in the solo tip should be ▲, not △."
+model: claude-opus-5-5
+cost_usd: 0.591

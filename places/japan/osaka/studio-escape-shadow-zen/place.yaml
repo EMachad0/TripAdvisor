@@ -1,0 +1,142 @@
+id: studio-escape-shadow-zen
+name: "Studio Escape: Shadow Zen"
+short_name: Shadow Zen escape room
+country: japan
+city: osaka
+area: Naniwa · Daikokucho
+category: odd-local
+fame: hidden
+tags: [escape-room, mystery, date, indoor, rainy-day]
+kind: Do
+why: "A private escape room built as a 1920s Osaka temple and shopping street: find the monk who vanished from a locked room. Played in English."
+cost:
+  local: 10900
+  currency: JPY
+  brl: 378.88
+  note: "One room booking, solo or for two (¥5,450 each). Three players: ¥15,900 (¥5,300 each)"
+fx: { rate: 0.03476, date: 2026-12-01, source: "frankfurter.dev (ECB reference rate)" }
+time_needed: About 90 min (60 min game)
+best_time: Any day; book the slot a month ahead
+book_ahead:
+  required: true
+  lead_days: 30
+  lead_time: The calendar opens one month ahead; 30 Jan slots open around 30 Dec
+  method: website
+  links:
+    - label: Studio Escape booking (Shadow Zen)
+      url: https://www.studioescape.jp/pages/bookzen
+      note: Choose English in the dropdown first; you then book and play in English
+    - label: Shadow Zen game page
+      url: https://www.studioescape.jp/products/shadow-zen
+      note: Story, sets and the trailer
+  notes: "Every game is private: only your group and the staff. Prices from 15 Dec 2026: ¥10,900 for 1 or 2 players, ¥15,900 for 3, ¥20,900 for 4."
+hours:
+  summary: "Sessions by reservation; slot times show on the booking calendar. Office and phone 09:00–17:00 (UTC+9)"
+  closed: "1 Jan 2027 only, over New Year"
+  winter: "Studio Escape closes only on 1 Jan over the New Year period. Bookings run one month ahead, so the traveler's Osaka days (29 Jan – 2 Feb) open around 29 Dec – 2 Jan; the exact session times for those days were not visible yet on 1 Dec."
+location:
+  address: 1-6-17 Shikitsu-Nishi, Naniwa-ku, Osaka 556-0015 (1F)
+  address_local: 大阪府大阪市浪速区敷津西1-6-17 1階 スタジオエスケープ
+  lat: 34.65922
+  lng: 135.49577
+  nearest_transit: Daikokucho (Midosuji Line)
+sources:
+  - url: https://www.studioescape.jp/
+    title: Studio Escape — home page notice on the 15 Dec 2026 prices and New Year hours
+    checked: 2026-12-01
+  - url: https://www.studioescape.jp/products/shadow-zen
+    title: "Shadow Zen — official game page"
+    checked: 2026-12-01
+  - url: https://www.studioescape.jp/pages/locations
+    title: Studio Escape — locations, phone and office hours
+    checked: 2026-12-01
+  - url: https://www.studioescape.jp/pages/bookzen
+    title: Studio Escape — Shadow Zen reservations (English or Japanese)
+    checked: 2026-12-01
+  - url: https://www.studioescape.jp/pages/faq
+    title: Studio Escape FAQ — one-hour time limit
+    checked: 2026-12-01
+  - url: https://roomescapeartist.com/2026/02/21/studio-escape-shadow-zen-reaction/
+    title: "Room Escape Artist: Shadow Zen review (Feb 2026)"
+    checked: 2026-12-01
+  - url: "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=62&block_no=47772&year=&month=&day=&view="
+    title: JMA climate normals, Osaka (Jan–Feb mean max ~10 °C, min ~3 °C)
+    checked: 2026-12-01
+  - url: https://roomescapeartist.com/2026/04/19/english-friendly-escape-rooms-in-japan/
+    title: "Room Escape Artist: English-friendly escape rooms in Japan (Apr 2026)"
+    checked: 2026-12-01
+confidence: medium
+confidence_note: "Prices from Studio Escape's own notice (¥10,900 for 2 from 15 Dec 2026); the booking calendar for late January was not open yet on 1 Dec, so session times on 29 Jan – 2 Feb are unconfirmed. The site footer shows Visa, Mastercard, Amex, JCB, Apple Pay and Google Pay. The date angle is on purpose (the brief asked for date options)."
+last_updated: 2026-12-01
+blocks:
+  - type: hero
+    image: temple-hall
+    focus: "50% 50%"
+    hook: Sandals on, shoes off. A 1920s Osaka temple, a vanished monk, and an hour that runs at its own pace.
+  - type: quick_facts
+    time_needed: About 90 min (60 min game)
+    best_time: Book a month ahead
+    extra:
+      - { label: Players, value: 1–4, detail: Private room; 2–3 plays best }
+      - { label: Language, value: English or Japanese, detail: Chosen when you book }
+      - { label: For two, value: "¥10,900 total", detail: "Same as solo; ¥5,450 each" }
+  - type: highlights
+    items:
+      - title: Japan in the 1920s, built by hand
+        text: "Studio Escape spent over a year rebuilding **old Osaka shopping streets** (a barbershop, a newsstand, a 100-year-old vending machine) and a Buddhist temple, inside and out."
+      - title: A locked-room mystery
+        text: "The monk **Nakamura Bonta** vanished from a locked room at Daikoku Temple. You follow him through riddles and artefacts based on a Japanese folk tale."
+      - title: Private, 1 to 4 players
+        text: "Every game is **private**: only your group and the staff. Solo works, but the price is per room, so it pays to bring one or two people. Room Escape Artist recommends **2–3 players**."
+      - title: Ranked among the world's best
+        text: "Room Escape Artist's Golden Lock award text calls it \"a love letter to Japanese history and culture\". In 2024 it became the first Japanese room in the **TERPECA Top 100**."
+  - type: gallery
+    images:
+      - file: old-osaka-alley
+        caption: The 1920s Osaka back street, with lanterns and a bicycle
+      - file: tatami-room
+        caption: A tatami room in the temple
+      - file: shopfronts
+        caption: Shopfronts and a vending machine from a century ago
+  - type: prose
+    title: Why it beats an ordinary escape room
+    text: |-
+      Most escape rooms could be anywhere. This one only makes sense in Japan: the sets copy **Osaka a hundred years ago**, you change into sandals at the door, and the puzzles are built on Japanese history and ritual. The reviewer called it "the most Japanese thing I encountered in Japan".
+
+      The catch is the price: **¥10,900 for the room**, the same for one player or two. Alone that is more than two days of the attraction budget. With a date or a hostel friend it drops to **¥5,450 each**, a little over one day, and with three to ¥5,300 each. It also makes an easy date: the room is yours and you play in English.
+  - type: book_ahead
+    steps:
+      - days_before: 30
+        text: "Open the Shadow Zen booking page, **select English in the dropdown**, then pick a date and time. The calendar runs one month ahead."
+      - days_before: 30
+        text: "Book for **2 players**: ¥10,900 total, paid online by card."
+      - days_before: 0
+        text: "Go to the **Daikokucho** studio (1-6-17 Shikitsu-Nishi), not the Nippombashi building where the other games are. Arrive a few minutes early for the briefing."
+  - type: cost_breakdown
+    items:
+      - { label: "Room booking, 1 or 2 players", local: 10900, brl: 378.88 }
+      - { label: "Third player (room for 3 is ¥15,900)", local: 5000, brl: 173.8, optional: true }
+    note: "Split two ways: ¥5,450 (R$189.44) each. Three players: ¥5,300 each."
+  - type: map
+    note: "Closest station: Daikokucho on the Midosuji Line. Shadow Zen is on 1F at Shikitsu-Nishi; the other Studio Escape games are at 4-2-15 Nipponbashi."
+  - type: tips
+    variant: insider
+    items:
+      - "Book the **English** version: language is chosen in the dropdown before you pick a slot, and you play in what you booked."
+      - "Changes and coupons go by **email** to info@studioescape.jp; the phone line (070 8585 8839) answers 09:00–17:00 (UTC+9)."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Two addresses: Shadow Zen is in **Daikokucho**, the other three games are in Nipponbashi. Check your confirmation."
+      - "Solo costs the same as two (¥10,900). Bring a date or a hostel friend and it halves."
+      - "Studio Escape's FAQ asks for enough English to **watch a film in English**: fine for the traveler, worth telling a companion."
+  - type: weather
+    temp_low_c: 3
+    temp_high_c: 10
+    conditions: Cool and mostly dry
+    note: "Osaka at the start of February is about 3 °C at night and 10 °C by day. Fully indoors."
+    wear: Shoes that slip off easily; you change into sandals at the door
+  - type: pairs_well
+    items:
+      - { id: spa-world-osaka, note: Hot baths in Shinsekai after the game }
+      - { id: den-den-town-retro-games, note: Retro game shops in Nipponbashi }

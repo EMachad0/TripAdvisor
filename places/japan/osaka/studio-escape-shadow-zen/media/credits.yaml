@@ -1,0 +1,54 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: temple-hall
+  title: hero.jpg
+  author: Studio Escape
+  license: All rights reserved (personal use)
+  source_url: https://www.studioescape.jp/products/shadow-zen
+  width: 1318
+  height: 860
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-01
+  origin: web
+- file: old-osaka-alley
+  title: ScreenShot2023-08-10at8.17.07.png
+  author: Studio Escape
+  license: All rights reserved (personal use)
+  source_url: https://www.studioescape.jp/products/shadow-zen
+  original_url: https://www.studioescape.jp/cdn/shop/files/ScreenShot2023-08-10at8.17.07.png
+  width: 1386
+  height: 1366
+  widths:
+    - 640
+    - 1280
+    - 1386
+  fetched: 2026-12-01
+  origin: web
+- file: tatami-room
+  title: ScreenShot2023-08-10at8.19.11.png
+  author: Studio Escape
+  license: All rights reserved (personal use)
+  source_url: https://www.studioescape.jp/products/shadow-zen
+  original_url: https://www.studioescape.jp/cdn/shop/files/ScreenShot2023-08-10at8.19.11.png
+  width: 1350
+  height: 1352
+  widths:
+    - 640
+    - 1280
+    - 1350
+  fetched: 2026-12-01
+  origin: web
+- file: shopfronts
+  title: ScreenShot2023-08-10at8.19.52.png
+  author: Studio Escape
+  license: All rights reserved (personal use)
+  source_url: https://www.studioescape.jp/products/shadow-zen
+  original_url: https://www.studioescape.jp/cdn/shop/files/ScreenShot2023-08-10at8.19.52.png
+  width: 1340
+  height: 1340
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-01
+  origin: web
