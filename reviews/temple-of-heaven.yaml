@@ -1,0 +1,44 @@
+# Independent review of temple-of-heaven. Written by `./atr review`; do not edit by hand.
+id: temple-of-heaven
+type: place
+reviewed: 2026-12-03
+verdict: fix
+content_hash: 082f0f433de1c0a1ce9af058e02801040fe5f11e8006423a039834425d4a52dc
+facts:
+  supported: 19
+  unsupported: 4
+  contradicted: 1
+issues:
+  - severity: should
+    field: hours.summary
+    problem: The listed sources disagree on hours. The page uses the 2023 gov overview (park 06:30–22:00; halls 08:00–17:00, last entry 16:30). The 2024 official ticketing page gives park 06:00–22:00 and halls 08:00–18:00 (last entry 17:30) with no winter split, and Visit Beijing (2022) gives the off-season park as 06:30–21:00. The page does not mention the conflict.
+    evidence: 'https://english.beijing.gov.cn/specials/ticketing/parks/202407/t20240719_3753312.html — "The Park: 6:00-22:00 (last entry at 21:00)", "8:00-18:00 from Tuesdays to Sundays (last entry at 17:30)"; https://www.visitbeijing.com.cn/article/47QrLHhZIb5 — "淡季（每年11月1日至次年3月31日）：6:30-21:00"'
+    fix: Keep 16:30 as the safe last entry for the halls, but say in hours.winter or confidence_note that official pages disagree on the park's closing time (21:00 vs 22:00) and the halls' winter hours, and give the park hotline +86-10-67028866 (English 08:00–17:00) to confirm.
+  - severity: should
+    field: location.address
+    problem: No listed source gives "1 Tiantan Road". The official visitor guide gives a different address.
+    evidence: https://english.beijing.gov.cn/specials/parktours/guidevisitors/templeofheaven/ — "No.7, Tiantan'neidongli, Dongcheng District, Beijing"
+    fix: Use the address from the official guide, or cite a source for 1 Tiantan Road.
+  - severity: nit
+    field: hours.winter
+    problem: The page lists the December events as 12, 19 and 22 Dec. The source also lists 5 Dec and 26 Dec, and the 22 Dec afternoon item is a Weibo livestream, not a talk. None falls on 13–16 Dec, so the conclusion still holds.
+    evidence: https://www.visitbeijing.com.cn/article/4UEjYKz3gl3 — Temple of Heaven events on Dec 5, 12, 19, 22 (two) and 26
+    fix: List all the dates (5, 12, 19, 22, 26 Dec) or just say none falls on 13–16 Dec.
+  - severity: nit
+    field: cost.note
+    problem: The 2024 official ticketing page lists "Admission Ticket (Passport/Foreign Permanent Resident ID Card) CNY 20". A passport holder could read that as a separate foreigner price, and the page never explains it.
+    evidence: https://english.beijing.gov.cn/specials/ticketing/parks/202407/t20240719_3753312.html — "Admission Ticket (Passport/Foreign Permanent Resident ID Card) CNY 20"
+    fix: Add a line saying the ¥20 item is the halls-only pass (as Visit Beijing 2022 and TripChina describe it), so the ¥28 combo stays the right buy.
+  - severity: nit
+    field: book_ahead.links[0].url
+    problem: The Trip.com link could not be opened (bot wall). Its path is a travel-guide page, not a ticket product page.
+    evidence: ./atr links temple-of-heaven — "trip.com blocks automated checks"
+    fix: Link to the Trip.com ticket product page if there is one, or label this link as a guide page.
+  - severity: nit
+    field: hours.winter
+    problem: '"Sunset is about 16:50" is not in any listed source.'
+    evidence: No listed source gives a sunset time.
+    fix: Cite a sun-times source for Beijing in mid-December, or drop the time.
+summary: "Solid: ¥28 winter combo vs ¥10 park only, the three halls it covers, the Monday hall closure, WeChat real-name booking and walk-up windows with a passport, Line 5 Exit A, December weather, and the history facts all match the sources (UNESCO 1998, 1889 fire, 38 m hall, Circular Mound 1530, 273 ha). To fix: the official pages disagree on hours and the page doesn't say so, and the street address has no source. Visual check not done: `./atr shot` hung twice while building the page (no output, 300 s timeout then stuck idle), so neither the phone nor the desktop screenshot was produced."
+model: claude-opus-5-5
+cost_usd: 1.213

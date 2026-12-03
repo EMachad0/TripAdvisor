@@ -1,0 +1,175 @@
+id: temple-of-heaven
+name: "Temple of Heaven"
+name_local: 天坛
+name_romanized: Tiāntán
+country: china
+city: beijing
+area: "Dongcheng · Tiantan"
+category: culture
+fame: iconic
+tags: [temple, ming-dynasty, unesco, architecture, park, locals]
+kind: See
+why: "Optional, worth half a day: ¥28 in winter for the round blue-roofed Hall of Prayer, the Echo Wall and the Circular Mound. Not Monday: the halls shut."
+
+cost:
+  local: 28
+  currency: CNY
+  brl: 23.64
+  note: "Winter combo ticket (Nov–Mar): park + the three halls. Park only is ¥10"
+fx: { rate: 0.8444, date: 2026-12-03, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "2–3 h"
+best_time: "Tue–Sun morning; in by 08:00 when the halls open"
+
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: "Timed slots sell 1–7 days ahead; same-day at the gate if not full"
+  method: passport-registered
+  links:
+    - label: Trip.com guide (links to tickets)
+      url: "https://www.trip.com/travel-guide/attraction/beijing/temple-of-heaven-75599/"
+      note: "Reseller; check the price and what is bundled before you pay"
+    - label: Official ticket rules (Beijing gov)
+      url: "https://english.beijing.gov.cn/specials/ticketing/parks/202407/t20240719_3753312.html"
+      note: "How the 'Temple of Heaven' WeChat account sells timed, real-name tickets"
+  passport: true
+  notes: "Foreigners book on the official 'Temple of Heaven' (天坛) WeChat account and show the QR code plus passport. No WeChat? The park's service windows sell on your passport and take RMB cash or Visa/Mastercard (TripChina, Nov 2026)."
+
+hours:
+  summary: "Park daily 06:30–22:00 (last entry 21:00). Halls 08:00–17:00, last entry 16:30 (Nov–Mar)"
+  closed: "Mondays for the three halls (except public holidays); the park stays open"
+  winter: "Off-season hours (1 Nov – 31 Mar) apply on all your Beijing days, 13–16 Dec; no December closures listed. Official pages disagree: a 2024 one says halls until 18:00 (last entry 17:30) and park 06:00, Visit Beijing says the park shuts 21:00. Plan on 16:30 for the halls; to confirm, call +86-10-67028866 (English 08:00–17:00). Sunset about 16:50. None of the park's December talks is on your dates."
+
+location:
+  address: "7 Tiantan Neidongli, Dongcheng District, Beijing (East Gate on Tiantan East Road)"
+  address_local: 北京市东城区天坛内东里7号 天坛公园东门
+  lat: 39.88225
+  lng: 116.40662
+  nearest_transit: "Tiantan Dongmen (Line 5), Exit A, at the East Gate"
+
+sources:
+  - url: https://english.beijing.gov.cn/specials/parktours/guidevisitors/templeofheaven/overview/202301/t20230112_2897366.html
+    title: "Temple of Heaven opening hours — Beijing Municipal Government (off-season 06:30–22:00; halls 08:00–17:00, last entry 16:30, shut Mondays)"
+    checked: 2026-12-03
+  - url: https://english.beijing.gov.cn/specials/ticketing/parks/202407/t20240719_3753312.html
+    title: "Temple of Heaven ticketing — Beijing gov (WeChat real-name booking 1–7 days ahead, same-day QR, combo = 3 halls; 2024-07-19)"
+    checked: 2026-12-03
+  - url: https://english.beijing.gov.cn/specials/parktours/guidevisitors/templeofheaven/
+    title: "Temple of Heaven visitor guide — Beijing Municipal Government (layout, 273 ha, suggested winter route from the East Gate)"
+    checked: 2026-12-03
+  - url: https://english.beijing.gov.cn/12345hotline/faqs/all/202603/t20260324_4564821.html
+    title: "What does the Temple of Heaven combo ticket include? — Beijing 12345 hotline FAQ (2026-03-24)"
+    checked: 2026-12-03
+  - url: https://www.visitbeijing.com.cn/article/47QrLHhZIb5
+    title: "天坛公园 — Visit Beijing, Beijing tourism bureau (off-season ¥10 gate, ¥28 combo; Line 5 Tiantan Dongmen Exit A; 2022)"
+    checked: 2026-12-03
+  - url: https://www.visitbeijing.com.cn/article/4N0bP1sjf3e?device=amp
+    title: "北京天坛公园一日游 — Visit Beijing (off-season gate ¥10; combo covers Qiniandian, Circular Mound, Echo Wall; Line 5 Exit A; 2025-06-08)"
+    checked: 2026-12-03
+  - url: https://tripchina.me/beijing-temple-of-heaven-ticket-booking/
+    title: "Temple of Heaven tickets — TripChina (2026-11-30: ¥28 winter combo, walk-up window with passport, cards, halls shut Mon)"
+    checked: 2026-12-03
+  - url: https://www.visitbeijing.com.cn/article/4UEjYKz3gl3
+    title: "12月市属公园邀您赴冬日之约 — Visit Beijing (2026-11-30: Temple of Heaven's December talks and dates)"
+    checked: 2026-12-03
+  - url: https://www.visitbeijing.com.cn/article/4G0TPEBNuhf
+    title: "北京天坛：皇家禁地的“平民”转身 — Guangming Daily via Visit Beijing (2024-01-02: card players in the Long Corridor, music, sword practice)"
+    checked: 2026-12-03
+  - url: https://news.qq.com/rain/a/20260529A0767500
+    title: "闲了，就去天坛喂松鼠 — Liu Han, Shangguan News (2026-05-29: locals in down jackets sunning against the Echo Wall at noon)"
+    checked: 2026-12-03
+  - url: https://www.weroad.com/blog/beijing-temple-heaven
+    title: "The Temple of Heaven — WeRoad (updated 2026-05-18: tai chi at dawn, arrive before 09:00, 2–3 h for the main buildings)"
+    checked: 2026-12-03
+  - url: https://sunrise-sunset.org/search?location=Beijing
+    title: "Sunrise and sunset times in Beijing — sunrise-sunset.org (mid-December sunset about 16:50; matches ./atr sun)"
+    checked: 2026-12-03
+  - url: https://en.wikipedia.org/wiki/Temple_of_Heaven
+    title: "Temple of Heaven — Wikipedia (hall 38 m tall, 1889 fire, Circular Mound 1530/1740, rings of nine, UNESCO 1998)"
+    checked: 2026-12-03
+  - url: https://en.wikipedia.org/wiki/Beijing
+    title: "Beijing — Wikipedia (climate normals 1991–2020: December 3.7 °C high, −5.0 °C low, 61% sunshine)"
+    checked: 2026-12-03
+confidence: medium
+confidence_note: "Hours, Monday closure: Beijing gov page (2023; opened by web fetch, times out in atr links) and TripChina Nov 2026. ¥28 combo: Visit Beijing (2022), TripChina (Nov 2026); tiantanpark.com gave 504. Blogs claim booking ended 22 Aug 2026; no official notice, so kept as recommended. Trip.com id 75599 from its own pages; bot-walled. No December numbers for the morning scene."
+last_updated: 2026-12-03
+
+blocks:
+  - type: hero
+    image: hall-of-prayer
+    hook: "Three rings of blue tiles on a marble terrace, built so an emperor could ask Heaven for a good harvest."
+  - type: quick_facts
+    time_needed: "2–3 h"
+    best_time: "Tue–Sun, from 08:00"
+    extra:
+      - { label: On Mondays, value: "Park only, ¥10", detail: "The three halls shut; corridor and grounds open" }
+      - { label: Cold, value: "−5 to 4 °C", detail: "December average; you walk outdoors between halls" }
+      - { label: Your easy slot, value: "Tue or Wed morning", detail: "Monday is better spent on the Great Wall" }
+  - type: highlights
+    items:
+      - title: The Hall of Prayer for Good Harvests
+        text: "The round, triple-roofed hall on the postcards: **38 m tall, 36 m across**. Lightning burned the original in 1889; what stands is the rebuild."
+      - title: The Echo Wall
+        text: "A circular wall around the Imperial Vault that **carries sound** along its curve. The trick needs a quiet courtyard, so go early."
+      - title: The Circular Mound Altar
+        text: "Three open marble tiers built in **1530**, everything counted in nines, with the round **Heart of Heaven** stone in the middle."
+      - title: The locals' park
+        text: "Around the halls is a **273-hectare** park of old cypresses where Beijingers play cards and chess in the Long Corridor."
+  - type: prose
+    title: Is it worth the time?
+    dropcap: true
+    text: |-
+      Honestly: not a full day. With three days in Beijing, the Forbidden City and the Great Wall come first. The Temple of Heaven is the best **half day** after those: two to three hours for ¥28, with one building that really is unlike anything else on the trip.
+
+      The layout is the point. The north end is round and the south end square, because Heaven was round and Earth square. Ming and Qing emperors came here from 1420 to offer sacrifices to Heaven and pray for good harvests.
+
+      The official winter route runs **East Gate → Long Corridor → Hall of Prayer → Hall of Abstinence → Divine Music office → Imperial Vault and Echo Wall → South Gate**, with the Circular Mound beside the Vault. Do that, and you cross the park once without doubling back.
+  - type: gallery
+    images:
+      - { file: vault-in-snow, caption: "The Imperial Vault of Heaven after snow, inside the Echo Wall" }
+      - { file: circular-mound, caption: "The Circular Mound Altar: three open marble tiers" }
+      - { file: long-corridor, caption: "The Long Corridor, where locals sit, chat and play cards" }
+      - { file: echo-wall, caption: "The Echo Wall curving around the Imperial Vault" }
+      - { file: hall-behind-wall-snow, caption: "The Hall of Prayer above the park walls on a snowy day" }
+  - type: quote
+    variant: vibe
+    text: "Grandparents in down jackets, a card game in the corridor, and an emperor's altar across the cypresses."
+  - type: book_ahead
+    steps:
+      - days_before: 1
+        text: "Buy the **combo ticket** (¥28) for a morning slot on Trip.com or the 'Temple of Heaven' WeChat account, with your **passport number**."
+      - days_before: 0
+        text: "No booking? If the day isn't full, scan the QR at the gate or buy at a service window with your passport. Monday buys you the park only."
+    passport_note: "Bring the **passport** you booked with; it is checked at the gate and at each hall."
+  - type: cost_breakdown
+    items:
+      - { label: "Combo ticket, winter (park + 3 halls)", local: 28, brl: 23.64 }
+      - { label: "Instead: park only, winter", local: 10, brl: 8.44, optional: true, note: "Corridor and grounds, no halls" }
+  - type: map
+    note: "Line 5 to **Tiantan Dongmen**, Exit A, puts you at the East Gate: start of the winter route. Leave by the South Gate after the Circular Mound. The pin is the Hall of Prayer."
+  - type: tips
+    variant: insider
+    items:
+      - "Arrive on **Sun 13 Dec**? Beijing South, where the G12 gets in at 14:24, is under 4 km from the hall in a straight line, and the halls admit until 16:30. Only if you can drop your bag first."
+      - "The park opens at **06:30**, the halls at **08:00**. Come early for the locals and walk the grounds before the halls open."
+      - "In a late-winter visit, a Shanghai reporter found Beijingers in **down jackets** lined up against the Echo Wall at noon, soaking up the sun."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Monday**: the Hall of Prayer, Echo Wall and Circular Mound are all shut. The ¥10 park ticket is all you get."
+      - "Last entry to the halls is **16:30**. An afternoon start leaves little time on short December days."
+      - "The **¥10 ticket** does not cover the halls. Buy the combo unless you only want the park."
+      - "A ¥20 line on the official price list is the halls-only ticket (Hall of Prayer, Echo Wall and Circular Mound), not a foreigners' price. The ¥28 combo includes it."
+  - type: weather
+    temp_low_c: -5
+    temp_high_c: 4
+    conditions: "Dry, sunny and freezing; about 61% of possible sunshine in December"
+    note: "Mostly outdoors: long walks between halls on open stone terraces, and the Circular Mound has no shelter at all. On a freezing morning, expect the locals' scene to be thinner than in guidebook photos (no source gives December numbers). Clear winter skies make the blue roofs look their best."
+    wear: "Down jacket, hat, gloves, warm shoes for the stone paving"
+  - type: pairs_well
+    items:
+      - { id: tiananmen-square-mao-mausoleum, note: "About 2.5 km north; the mausoleum opens Tue–Sun mornings only" }
+      - { id: forbidden-city-jingshan, note: "About 4 km north; both shut their halls on Monday" }
+      - { id: niujie-muslim-food-street, note: "About 4 km west for a cheap halal lunch" }
+      - { id: beijing-xingshe-youth-hostel, note: "About 7 km north-west in Xicheng" }
