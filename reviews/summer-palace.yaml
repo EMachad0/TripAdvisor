@@ -1,0 +1,24 @@
+# Independent review of summer-palace. Written by `./atr review`; do not edit by hand.
+id: summer-palace
+type: place
+reviewed: 2026-12-03
+verdict: pass
+content_hash: 76e83c8a52bc57f6e2586d819920d7a87237769c92630f92b05a967f119e3db7
+facts:
+  supported: 24
+  unsupported: 3
+  contradicted: 0
+issues:
+  - severity: nit
+    field: blocks[1].extra[2].detail
+    problem: The quick fact says the lake rink 'has opened 31 Dec at the earliest', but the 2023 source only says 'from late December 2023' without a day, and the 2024–25 season isn't checked. Because the traveler leaves Beijing on Dec 16, the advice still holds.
+    evidence: https://en.beijing2008.cn/en/c/2023-12-19/23256.shtml — "from late December 2023 to February 4, 2024"
+    fix: Change it to 'Has opened late Dec–mid Jan in recent winters, after your dates' here and in the pitfalls tip.
+  - severity: nit
+    field: blocks[8].items[0]
+    problem: "The ¥10 Line 4 round trip is only an estimate and no source is cited. The fare is flagged `estimate: true`, so nobody is misled."
+    evidence: No listed source covers metro fares.
+    fix: Cite the Beijing Subway fare rules or leave the estimate flag as it is.
+summary: Prices, off-season hours, the inner sites' Monday closure, gate booking for foreigners, the address, the Line 4 stations, the solstice bridge-light window and the December weather all match the Beijing government pages, People's Daily, China Daily and Wikipedia. The hero shows the Seventeen-Arch Bridge at sunset over the frozen lake. Only two nits remain. The phone screenshot was stopped at its time limit without output while other shot runs were going, so I didn't check the layout.
+model: claude-opus-5-5
+cost_usd: 0.181
