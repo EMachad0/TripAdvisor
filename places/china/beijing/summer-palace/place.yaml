@@ -1,0 +1,157 @@
+id: summer-palace
+name: "Summer Palace"
+name_local: 颐和园
+name_romanized: Yíhéyuán
+country: china
+city: beijing
+area: "Haidian · north-west Beijing"
+category: culture
+fame: iconic
+tags: [imperial-garden, qing-dynasty, unesco, lake, sunset, winter-solstice]
+kind: See
+why: "Cixi's lakeside palace for ¥20 in winter (¥50 with the inner sites), and in mid-December the low sun lines up with the Seventeen-Arch Bridge."
+
+cost:
+  local: 50
+  currency: CNY
+  brl: 41.92
+  note: "Winter through ticket (Nov–Mar). Park-only ticket ¥20; the inner sites it covers shut on Mondays"
+fx: { rate: 0.8384, date: 2026-12-03, source: "open.er-api.com" }
+
+time_needed: "3–4 h, half a day"
+best_time: "Tue or Wed, late morning to sunset"
+
+book_ahead:
+  required: false
+  passport: true
+  notes: "No booking needed. Online tickets (Visiting Beijing Parks, 1–7 days ahead) need a Chinese mainland phone number. Without one, the service window at the gate books you in with your passport; it takes cash and bank cards, foreign cards included. The parks say no third-party seller is authorised."
+
+hours:
+  summary: "Nov–Mar: park 06:30–19:00 (last entry 18:00); Tower, Suzhou Street, opera house, museum 08:30–17:00 (last entry 16:30)"
+  closed: "Inner sites close Mondays (not on public holidays); the park opens daily"
+  winter: "Off-season hours and prices run Nov 1 – Mar 31, so your Dec 13–16 dates are covered. The golden light through the bridge arches is best within about 20 days either side of the solstice, 15:30–16:30. Kunming Lake's ice rink opened on 31 Dec 2022, in late Dec 2023 and on 17 Jan 2026: never by mid-December, so expect no skating. No Christmas closure listed."
+
+location:
+  address: "19 Xinjiangongmen Road, Haidian District, Beijing"
+  address_local: 北京市海淀区新建宫门路19号 颐和园
+  lat: 39.9975
+  lng: 116.2689
+  nearest_transit: "Beigongmen (Line 4), North Palace Gate; Xiyuan (Line 4), East Palace Gate"
+
+sources:
+  - url: https://english.beijing.gov.cn/specials/parktours/guidevisitors/summerpalace/
+    title: "Summer Palace guide, Beijing government (off-season hours, Monday closures, gates and Line 4 stations, prices, address)"
+    checked: 2026-12-03
+  - url: https://english.beijing.gov.cn/specials/parktours/guidevisitors/summerpalace/overview/202301/t20230111_2896518.html
+    title: "Summer Palace ticket information, Beijing government (2023): ¥20 / ¥50 off season, inner sites ¥5–20"
+    checked: 2026-12-03
+  - url: https://www.chinabound.cn/s/202607/21/WS6a5ed90c498e23165e07123f/summer-palace-beijings-imperial-escape-of-lakes-gardens-and-timeless-beauty.html
+    title: "China Bound (2026-07-21): ¥20 / ¥50 off season, what the through ticket covers, Line 4 Beigongmen or Xiyuan"
+    checked: 2026-12-03
+  - url: https://english.beijing.gov.cn/12345hotline/faqs/all/202506/t20250620_4117980.html
+    title: "Beijing 12345 FAQ (2025-06-20): Summer Palace online booking needs a Chinese mainland number; staff-assisted booking at the gate"
+    checked: 2026-12-03
+  - url: https://english.beijing.gov.cn/12345hotline/faqs/all/202507/t20250722_4155052.html
+    title: "Beijing 12345 FAQ (2025-07-22): e-tickets 1–7 days ahead, gate window takes cash and foreign cards, no third-party seller authorised"
+    checked: 2026-12-03
+  - url: https://english.beijing.gov.cn/quickguideservices/purchaseparktickets/index.html
+    title: "How foreigners buy Beijing park tickets online, Beijing government (Visiting Beijing Parks, passport, nine parks)"
+    checked: 2026-12-03
+  - url: https://en.people.cn/n3/2025/1222/c90000-20405258.html
+    title: "People's Daily (2025-12-22): golden sunlight through the Seventeen-Arch Bridge, ~20 days around the solstice, 15:30–16:30"
+    checked: 2026-12-03
+  - url: https://cn.chinadaily.com.cn/a/202601/17/WS696b4be0a310942cc499badd.html
+    title: "China Daily (2026-01-17): Kunming Lake ice rink opens to the public, four pier entrances, ice thickness checked twice daily"
+    checked: 2026-12-03
+  - url: https://global.chinadaily.com.cn/a/202212/31/WS63afe57aa31057c47eba71f9.html
+    title: "China Daily (2022-12-31): Summer Palace natural ice rink opens Saturday, until Feb 4"
+    checked: 2026-12-03
+  - url: https://en.beijing2008.cn/en/c/2023-12-19/23256.shtml
+    title: "Beijing 2008 site (2023-12-19): Kunming Lake rink from late December 2023 to Feb 4, 2024, 08:30–17:00"
+    checked: 2026-12-03
+  - url: https://thebeijinger.com/blog/2026/01/16/embrace-winter-these-outdoor-skating-rinks
+    title: "The Beijinger (2026-01-16): Kunming Lake rink 08:30–17:00, RMB 50"
+    checked: 2026-12-03
+  - url: https://www.travelchinaguide.com/attraction/beijing/summer-palace/
+    title: "Summer Palace, TravelChinaGuide (updated 2026-06-18): gates, suggested 2–3 h routes, museum about 1 h"
+    checked: 2026-12-03
+  - url: https://en.wikipedia.org/wiki/Summer_Palace
+    title: "Summer Palace, Wikipedia (2.9 km², Kunming Lake, Long Corridor 728 m, bridge 150 m, tower 41 m, history)"
+    checked: 2026-12-03
+  - url: https://en.wikipedia.org/wiki/Beijing
+    title: "Beijing, Wikipedia (December climate normals 1991–2020)"
+    checked: 2026-12-03
+confidence: medium
+confidence_note: "Prices and hours: Beijing government pages (2023) and a July 2026 guide agree. The official site (summerpalace-china.com) and Chinese news sites did not load from here. Gate booking for foreigners: two 2025 government FAQs (the June one timed out in atr links but opened in a web fetch). Rink dates are past seasons; 2026–27 is not announced. Sunset 16:50 on Dec 15 from atr sun."
+last_updated: 2026-12-03
+
+blocks:
+  - type: hero
+    image: bridge-frozen-sunset
+    focus: "40% 55%"
+    hook: "Low winter sun over a frozen Kunming Lake, and seventeen stone arches lit gold for a few weeks a year."
+  - type: quick_facts
+    time_needed: "3–4 h"
+    best_time: "Tue/Wed, late morning to sunset"
+    extra:
+      - { label: Bridge light, value: "15:30–16:30", detail: "Best ~20 days around the Dec 22 solstice; sunset 16:50" }
+      - { label: Mondays, value: "Inner sites shut", detail: "Park open; Tower, Suzhou St, opera house closed" }
+      - { label: Skating, value: "Not yet", detail: "The lake rink has opened late Dec–mid Jan, after your dates" }
+  - type: highlights
+    items:
+      - title: The Seventeen-Arch Bridge at sunset
+        text: "A **150 m** white stone bridge to Nanhu Island. Around the winter solstice the setting sun shines straight through the arches; People's Daily puts the best window at **15:30–16:30**, within about 20 days of the solstice. Your Beijing days, Dec 13–16, fall inside it."
+      - title: Up the hill to the Tower of Buddhist Incense
+        text: "The **41 m** tower sits on a 20 m stone base on Longevity Hill, about 60 m above the lake. It's ¥10 on its own and included in the ¥50 through ticket."
+      - title: The Long Corridor
+        text: "A covered, painted walkway along the north shore, **728 m** long, with scenes from famous places, myths and folk tales on its beams. It's in the park ticket and keeps the wind off."
+      - title: Suzhou Street and the opera hall
+        text: "A copy of Suzhou's Shantang Street that Qianlong ordered in 1762, burned in 1860 and rebuilt in 1988 (¥10). The **Garden of Virtue and Harmony** (¥5) holds a three-storey opera hall. Both are in the through ticket."
+  - type: prose
+    title: A lake dug for an emperor's mother
+    dropcap: true
+    text: |-
+      The Qianlong Emperor started building around **1749** for his mother's 60th birthday. Kunming Lake is entirely man-made; the earth dug out of it became Longevity Hill. Water is about three-quarters of the 2.9 km² park.
+
+      British and French troops sacked it in **December 1860**. Empress Dowager **Cixi** had it rebuilt and renamed Yíhéyuán in 1888; how much navy money went into it is still argued over. Foreign troops damaged it again in 1900, and UNESCO listed it in 1998.
+
+      In winter the willows are bare and the lake freezes over. It's colder and emptier than in the summer photos, and the sunset over the bridge only happens at this time of year.
+  - type: gallery
+    images:
+      - { file: longevity-hill, caption: "Longevity Hill and the Tower of Buddhist Incense from the lake (summer photo)" }
+      - { file: long-corridor, caption: "Inside the Long Corridor, every beam painted", focus: center }
+      - { file: solstice-crowd, caption: "Sunset watchers on the Seventeen-Arch Bridge, 22 Dec 2020" }
+      - { file: west-causeway-snow, caption: "Snow on a lakeside path near Zaojian Hall island" }
+  - type: quote
+    variant: vibe
+    text: "Bare willows, a white lake and seventeen arches catching the last sun."
+  - type: cost_breakdown
+    items:
+      - { label: "Through ticket, off season (park + 4 inner sites)", local: 50, brl: 41.92 }
+      - { label: "Metro on Line 4, there and back", local: 10, brl: 8.38, estimate: true, optional: true }
+      - { label: "Instead: park-only ticket, off season", local: 20, brl: 16.77, optional: true, note: "Enough for the bridge, the Long Corridor and the lakeshore" }
+  - type: map
+    note: "Come in at the **North Palace Gate** (Beigongmen, Line 4) for Suzhou Street and the back of Longevity Hill, cross the hill, and walk the lake east to the bridge. Leave by the **East Palace Gate** for Xiyuan station."
+  - type: tips
+    variant: insider
+    items:
+      - "Time it backwards from the bridge: inner sites take last entry at **16:30**, and the bridge light is 15:30–16:30. Do the Tower and Suzhou Street before 15:00, then head for the bridge."
+      - "On a tight budget, the **¥20** park ticket covers the bridge, the Long Corridor and the lakeshore. The ¥50 through ticket adds the Tower, Suzhou Street, the opera house and the museum."
+      - "The museum (¥20 alone) is in the through ticket; it's no Louvre, so skip it if the light is going."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Monday Dec 14**: the park is open, but the Tower, Suzhou Street, the opera house and the museum are closed. Go Tuesday or Wednesday."
+      - "Online booking needs a **Chinese mainland phone number**. Without one, skip the apps and the resellers and use the service window at the gate with your passport."
+      - "Don't plan on skating. The lake rink opened between late December and mid-January in recent winters, after you leave Beijing; stay off ice outside an open rink."
+  - type: weather
+    temp_low_c: -5
+    temp_high_c: 4
+    conditions: "Dry, sunny and freezing; about 61% of possible sunshine in December"
+    note: "Beijing's December normals: highs about 4 °C, lows about −5 °C. You're outdoors for hours, and the wind crosses the open lake. Waiting for the bridge light means standing still in the coldest part of the afternoon."
+    wear: "Down jacket, hat, gloves, warm shoes; a hot drink for the sunset wait"
+  - type: pairs_well
+    items:
+      - { id: forbidden-city-jingshan, note: "The other imperial half; the palace closes Mondays, the Summer Palace park doesn't" }
+      - { id: beihai-nine-dragon-wall, note: "Another imperial lake garden, in the centre, also ¥5–15 in winter" }
+      - { id: beijing-xingshe-youth-hostel, note: "Xicheng base; Line 4 runs north-west to Beigongmen" }

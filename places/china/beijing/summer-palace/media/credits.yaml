@@ -1,0 +1,81 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: bridge-frozen-sunset
+  title: File:Summer Palace, Beijing IMG 2632 (8352195435).jpg
+  author: fklv (Obsolete hipster)
+  license: CC BY-SA 2.0
+  license_url: https://creativecommons.org/licenses/by-sa/2.0
+  source_url: https://commons.wikimedia.org/wiki/File:Summer_Palace,_Beijing_IMG_2632_(8352195435).jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/c/c2/Summer_Palace%2C_Beijing_IMG_2632_%288352195435%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: IMG_2632
+  width: 2592
+  height: 1936
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-03
+  origin: commons
+- file: longevity-hill
+  title: File:Longevity Hill of the Summer Palace.jpg
+  author: xiquinhosilva
+  license: CC BY 2.0
+  license_url: https://creativecommons.org/licenses/by/2.0
+  source_url: https://commons.wikimedia.org/wiki/File:Longevity_Hill_of_the_Summer_Palace.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/d/db/Longevity_Hill_of_the_Summer_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Longevity Hill of the Summer Palace in Beijing, China
+  width: 2560
+  height: 1702
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-03
+  origin: commons
+- file: long-corridor
+  title: File:Long Corridor, Summer Palace (3640907447).jpg
+  author: Robin Zebrowski
+  license: CC BY 2.0
+  license_url: https://creativecommons.org/licenses/by/2.0
+  source_url: https://commons.wikimedia.org/wiki/File:Long_Corridor,_Summer_Palace_(3640907447).jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/7/74/Long_Corridor%2C_Summer_Palace_%283640907447%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Long Corridor, Summer Palace
+  width: 1664
+  height: 2496
+  widths:
+    - 640
+    - 1280
+    - 1664
+  fetched: 2026-12-03
+  origin: commons
+- file: solstice-crowd
+  title: File:Visitors observing sunset on Seventeen Arch Bridge (20201222164056).jpg
+  author: N509FZ
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Visitors_observing_sunset_on_Seventeen_Arch_Bridge_(20201222164056).jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/c/c1/Visitors_observing_sunset_on_Seventeen_Arch_Bridge_%2820201222164056%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Well there's still a JK...
+  width: 3827
+  height: 2551
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-03
+  origin: commons
+- file: west-causeway-snow
+  title: File:Zaojian Hall Island in Summer Palace.jpg
+  author: Holiday Point
+  license: CC BY 2.0
+  license_url: https://creativecommons.org/licenses/by/2.0
+  source_url: https://commons.wikimedia.org/wiki/File:Zaojian_Hall_Island_in_Summer_Palace.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/c/c2/Zaojian_Hall_Island_in_Summer_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Zaojian Hall Island in Summer Palace
+  width: 3456
+  height: 2592
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-03
+  origin: commons
