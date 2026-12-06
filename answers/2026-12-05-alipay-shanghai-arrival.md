@@ -1,6 +1,7 @@
 ---
 question: "Just landed at Pudong: can Alipay help me in any way?"
 asked: 2026-12-05
+updated: 2026-12-05
 about: shanghai
 tldr: "Yes: pay for the Maglev ticket by QR, ride the metro with Alipay's Transport ride code instead of a ticket, book DiDi taxis inside Alipay, pay almost everywhere, and use its camera translator (as of Dec 2026)."
 sources:
@@ -11,7 +12,7 @@ sources:
   - title: "Shanghai Maglev Train Guide 2026, Wander in China"
     url: https://www.wanderinchina.com/destinations/shanghai/transport/maglev/
 ---
-1. **Maglev ticket:** the ticket office takes QR payment, so Alipay works there. Tapping through the Maglev gates with Alipay itself is not confirmed, so plan on the office.
+1. **Maglev ticket:** the ticket office takes QR payment, so Alipay works there. Tapping through the Maglev gates with Alipay itself is not confirmed, so plan on the office. The ¥55 Maglev + 24 h metro combo is a paper ticket sold at the station (it was not found for sale inside Alipay). Skip the machine: at the staffed counter (人工售票) show **磁浮单程 + 地铁一日票，55元** and pay with Alipay.
 2. **Metro without a ticket:** in Alipay search **Transport** (乘车码), choose **Shanghai** and turn on the Metro ride code, then scan it at the gate. It charges your linked card. With it, buy the plain ¥50 (≈ R$ 43) Maglev one-way (¥40 (≈ R$ 34) with a same-day flight ticket) and pay Line 2 by QR (about ¥4–5). The ¥55 (≈ R$ 47) Maglev + 24 h pass combo only pays off with 3 or more more metro rides that day.
 3. **Taxis:** search **DiDi** inside Alipay for the English mini-program. Useful after the last metro (around 22:30 UTC+8) or with heavy bags.
 4. **Paying:** food, shops and hostels take Alipay almost everywhere, while foreign cards are rarely accepted directly.
