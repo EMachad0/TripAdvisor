@@ -2,7 +2,9 @@
 
 A Node trip-planner site and curator platform for a solo backpacking trip through China, Korea, Japan, Hong Kong and Thailand (Dec 2026 to Feb 2027). Start with `README.md` and the `docs/` folder.
 
-When the user asks a question about the trip, answer it here, then publish the answer as a card on the site with the `trip-answers` skill (`.claude/skills/trip-answers/SKILL.md`). The answer comes first and must not wait on the card: reply with the correct, sourced answer straight away, then run the publish as a background command and report the card link when it finishes. The site can lag; the answer cannot.
+When the user asks a question about the trip, answer it here, then publish the answer as a card on the site with the `trip-answers` skill (`.claude/skills/trip-answers/SKILL.md`). The answer comes first and must not wait on the card: reply with the correct, sourced answer straight away, then hand the card to a background subagent and report the card link when it finishes. The site can lag; the answer cannot.
+
+Run `./atr` in a background subagent, never in the main conversation, so it never blocks the chat: a Claude Code `Agent` with `run_in_background: true` (in T3 Code, `delegate_task`). Give the subagent the exact commands and files, and relay what it reports. This covers every `./atr` command (`answers --check`, `answers publish`, `fx`, `validate`, `site get`, `trip pull` and the rest), including card shipping below.
 
 When the user asks for a new card (a place, stay or area page under `places/` or `areas/`), ship it without asking: once the curator's page passes `./atr validate`, put it on a branch from `origin/main` (a worktree, only that card's files plus its `reviews/<id>.yaml`), open a pull request, merge it, and check `/healthz` reports the merge commit. The user never reviews cards locally, so a card is not done until it is live. Never push to `main` directly.
 
