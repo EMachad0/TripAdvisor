@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# SessionStart hook (.claude/settings.json). Runs only in Claude Code cloud sessions (claude.ai/code, the mobile app),
+# where CLAUDE_CODE_REMOTE=true; on a laptop it exits at once. It installs the dependencies and says which of the
+# environment's secrets are set, by NAME only: nothing here prints a value. See docs/CLOUD.md.
+set -uo pipefail
+set +x
+[[ "${CLAUDE_CODE_REMOTE:-}" == true ]] || exit 0
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT" || exit 0
+
+if ! corepack pnpm install --frozen-lockfile --silent >/tmp/atr-install.log 2>&1; then
+	echo "cloud session: corepack pnpm install failed (log in /tmp/atr-install.log); ./atr may not run."
+fi
+
+have() { [[ -n "${!1:-}" ]]; }
+missing=()
+for v in ATR_EXPORT_TOKEN ATR_GUEST_USERNAME ATR_GUEST_PASSWORD; do have "$v" || missing+=("$v"); done
+gh_ok=no
+gh auth status >/dev/null 2>&1 && gh_ok=yes
+
+cat <<MSG
+cloud session (no laptop, no VPS access):
+- read the live trip data: ./atr trip pull$(have ATR_EXPORT_TOKEN || echo '  [NOT AVAILABLE: ATR_EXPORT_TOKEN is not set]')
+- check a published card as the guest: ./atr site get$( { have ATR_GUEST_USERNAME && have ATR_GUEST_PASSWORD; } || echo '  [NOT AVAILABLE: guest login not set]')
+- publish answer cards with ./atr answers publish: gh is $( [[ $gh_ok == yes ]] && echo 'signed in' || echo 'NOT signed in, so publish cannot open or merge the PR; say so instead of retrying')
+- NOT available here, by design: ./atr trip set|update|delete|book, scripts/convex-prod.sh, anything on the VPS.
+  Tell the user it needs the laptop instead of trying.
+MSG
+[[ ${#missing[@]} -eq 0 ]] || echo "missing environment variables: ${missing[*]} (set them in the cloud environment's settings, docs/CLOUD.md)"
+exit 0

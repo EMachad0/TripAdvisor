@@ -266,17 +266,18 @@ function fakeRepo() {
     if (cmd === 'ssh') assert.fail('nothing goes over ssh');
     if (cmd === 'gh') {
       if (args[0] === 'auth') return { code: 0, stdout: '', stderr: '' };
-      if (args[1] === 'create') return { code: 0, stdout: 'https://github.com/x/y/pull/9', stderr: '' };
-      if (args[1] === 'merge') {
-        const create = calls.find((c) => c[0] === 'gh' && c[2] === 'create');
+      // REST through gh api (lib/publish.js): create the pull request, then merge it
+      if (args[0] === 'api' && args[3].endsWith('/pulls')) return { code: 0, stdout: JSON.stringify({ html_url: 'https://github.com/x/y/pull/9', number: 9 }), stderr: '' };
+      if (args[0] === 'api' && args[3].endsWith('/pulls/9/merge')) {
+        const create = calls.find((c) => c[0] === 'gh' && String(c[4]).endsWith('/pulls'));
         const m = path.join(dir, 'merge');
         fs.rmSync(m, { recursive: true, force: true });
         git(dir, 'clone', '-q', origin, m);
-        git(m, '-c', 'user.name=gh', '-c', 'user.email=gh@gh', 'merge', '-q', '--no-ff', '-m', 'Merge', `origin/${create[create.indexOf('--head') + 1]}`);
+        git(m, '-c', 'user.name=gh', '-c', 'user.email=gh@gh', 'merge', '-q', '--no-ff', '-m', 'Merge', `origin/${create.find((x) => x.startsWith('head=')).slice(5)}`);
         git(m, 'push', '-q', 'origin', 'main');
-        return { code: 0, stdout: '', stderr: '' };
+        return { code: 0, stdout: JSON.stringify({ merged: true, sha: git(origin, 'rev-parse', 'main') }), stderr: '' };
       }
-      if (args[1] === 'view') return { code: 0, stdout: JSON.stringify({ state: 'MERGED', mergeCommit: { oid: git(origin, 'rev-parse', 'main') } }), stderr: '' };
+      assert.fail(`unexpected gh call: ${args.join(' ')}`);
     }
     return sh(cmd, args, o);
   };

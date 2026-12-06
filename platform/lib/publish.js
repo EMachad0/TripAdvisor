@@ -62,6 +62,17 @@ function precheck(files, dataOpts) {
   return { errs, parsed };
 }
 
+/** owner/repo from a remote URL (git@github.com:o/r.git, https://github.com/o/r, a proxy URL ending in /o/r). */
+export function repoSlug(url) {
+  const m = String(url).trim().match(/[:/]([^/:]+)\/([^/]+?)(?:\.git)?\/?$/);
+  if (!m) throw new PublishError(`cannot tell the GitHub repository from the remote URL ${url}`);
+  return `${m[1]}/${m[2]}`;
+}
+
+function ghJson(r) {
+  try { return JSON.parse(r.stdout); } catch { throw new PublishError(`gh api did not answer with JSON: ${String(r.stdout).slice(0, 200)}`); }
+}
+
 /**
  * Publish answer files. opts: { files, remove, merge = true, dryRun, root = ROOT, run = sh, log, fetchImpl, sleep,
  * remote = 'origin', base = SITE.branch, deployTimeoutMs, dataOpts, site = SITE, guestLogin } → result object.
@@ -97,8 +108,10 @@ export async function publishAnswers(opts = {}) {
   const branch = `answers/${slug}${abs.length + removeNames.length > 1 ? `-and-${abs.length + removeNames.length - 1}-more` : ''}-${Date.now().toString(36).slice(-5)}`;
 
   // gh must be there and logged in (checked in a dry run too, as a warning)
-  const gh = run('gh', ['auth', 'status']);
-  const ghProblem = gh.code === 127 ? 'the GitHub CLI (gh) is not installed' : gh.code !== 0 ? 'gh is not logged in (run `gh auth login`)' : null;
+  // In a Claude Code cloud session gh has no login of its own: a proxy signs its REST calls, so only check it is there.
+  const cloud = (opts.env || process.env).CLAUDE_CODE_REMOTE === 'true';
+  const gh = run('gh', cloud ? ['--version'] : ['auth', 'status']);
+  const ghProblem = gh.code === 127 ? 'the GitHub CLI (gh) is not installed' : gh.code !== 0 ? (cloud ? 'gh does not run' : 'gh is not logged in (run `gh auth login`)') : null;
 
   if (dryRun) {
     const onMain = (n) => git(['cat-file', '-e', `${remote}/${base}:answers/${n}`]).code === 0;
@@ -148,8 +161,11 @@ export async function publishAnswers(opts = {}) {
     must(run('git', ['-C', tmp, 'commit', '-q', '-F', '-'], { input: d.commit }), 'git commit');
     log(`committed: ${d.title}`);
     must(git(['push', '-q', '-u', remote, branch], tmp), `git push ${branch}`);
-    const pr = must(run('gh', ['pr', 'create', '--base', base, '--head', branch, '--title', d.title, '--body', d.prBody], { cwd: tmp }), 'gh pr create');
-    result.pr = pr.stdout.split('\n').filter((l) => /^https?:\/\//.test(l)).pop() || pr.stdout;
+    // gh's REST API, not `gh pr` (GraphQL): Claude Code cloud sessions only let REST through, and it works the same on a laptop.
+    const repo = opts.repo || repoSlug(must(git(['remote', 'get-url', remote], tmp), `git remote get-url ${remote}`).stdout);
+    const created = ghJson(must(run('gh', ['api', '-X', 'POST', `repos/${repo}/pulls`, '-f', `base=${base}`, '-f', `head=${branch}`, '-f', `title=${d.title}`, '-f', `body=${d.prBody}`], { cwd: tmp }), 'creating the pull request (gh api)'));
+    result.pr = created.html_url;
+    result.prNumber = created.number;
     log(`pull request: ${result.pr}`);
     for (const a of pre.parsed) result.links.push(answerLink(a.id, site), ...(answerPageLink(a.target, a.id, site) ? [answerPageLink(a.target, a.id, site)] : []));
     if (!merge) {
@@ -158,13 +174,10 @@ export async function publishAnswers(opts = {}) {
       return Object.assign(result, { ok: true });
     }
     // 5. merge (a merge commit), then drop the remote branch
-    must(run('gh', ['pr', 'merge', result.pr, '--merge'], { cwd: tmp }), `gh pr merge (the pull request stays open: ${result.pr})`);
-    const view = run('gh', ['pr', 'view', result.pr, '--json', 'state,mergeCommit'], { cwd: tmp });
-    let info = {};
-    try { info = JSON.parse(view.stdout); } catch {}
-    if (info.state !== 'MERGED') throw new PublishError(`the pull request is not merged (state ${info.state || 'unknown'}): ${result.pr}`);
+    const merged = ghJson(must(run('gh', ['api', '-X', 'PUT', `repos/${repo}/pulls/${result.prNumber}/merge`, '-f', 'merge_method=merge'], { cwd: tmp }), `merging (gh api; the pull request stays open: ${result.pr})`));
+    if (merged.merged !== true) throw new PublishError(`the pull request is not merged (${merged.message || 'no reason given'}): ${result.pr}`);
     result.merged = true;
-    result.sha = info.mergeCommit?.oid || null;
+    result.sha = merged.sha || null;
     log(`merged into ${base}${result.sha ? ` as ${result.sha.slice(0, 7)}` : ''}`);
     git(['push', '-q', remote, '--delete', branch], tmp);
   } finally {
