@@ -9,3 +9,5 @@ When the user asks for a new card (a place, stay or area page under `places/` or
 Before changing anything a person sees in `apps/web`, read `docs/DESIGN.md`: the four target screens (Galaxy Z Fold 8 Ultra inner and cover, MacBook Pro 14, 27 inch 1440p monitor), the breakpoints and the visual language. Never add tests that pin design or one device's layout.
 
 Never wait for the user's approval on a pull request, and deploy without asking. Once a PR's checks are green and you have verified the change yourself, merge it, let the deploy run, and check `/healthz` reports the merge commit. The user does not review PRs. This standing go-ahead covers merging and the deploy that follows; destructive actions (deleting data, dropping tables, revoking access) still need a yes each time. Never push to `main` directly.
+
+In a Claude Code cloud session (the phone, no laptop), read `docs/CLOUD.md` first: what works there, and why `gh pr` must be replaced by `gh api`.

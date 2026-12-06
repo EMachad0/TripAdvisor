@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseAnswer, validateAnswers, checkAnswers, siteAnswers, resolveAbout, loadAnswers } from '../lib/answers.js';
 import { renderAnswerCard, renderAnswersSection } from '../lib/render/answers.js';
-import { publishAnswers, describeChanges, PublishError, COMMIT_TRAILER, PR_FOOTER, sh } from '../lib/publish.js';
+import { publishAnswers, describeChanges, PublishError, COMMIT_TRAILER, PR_FOOTER, sh, repoSlug } from '../lib/publish.js';
 import { ROOT } from '../lib/paths.js';
 import { SITE } from '../lib/site.js';
 
@@ -129,26 +129,29 @@ function fakeRepo() {
     calls.push([cmd, ...args]);
     if (cmd === 'gh') {
       if (args[0] === 'auth') return { code: 0, stdout: '', stderr: '' };
-      if (args[0] === 'pr' && args[1] === 'create') return { code: 0, stdout: 'https://github.com/x/y/pull/7', stderr: '' };
-      if (args[0] === 'pr' && args[1] === 'merge') {
+      if (args[0] === '--version') return { code: 0, stdout: 'gh version 2', stderr: '' };
+      const field = (k) => args.find((a) => a.startsWith(`${k}=`))?.slice(k.length + 1);
+      if (args[0] === 'api' && args[3] === 'repos/x/y/pulls') return { code: 0, stdout: JSON.stringify({ html_url: 'https://github.com/x/y/pull/7', number: 7 }), stderr: '' };
+      if (args[0] === 'api' && args[3] === 'repos/x/y/pulls/7/merge') {
         // merge the branch into the bare origin's main the way GitHub would (a merge commit)
-        const head = args[2] && calls.find((c) => c[0] === 'gh' && c[2] === 'create');
-        const branch = head[head.indexOf('--head') + 1];
+        const create = calls.find((c) => c[0] === 'gh' && c[4] === 'repos/x/y/pulls');
+        const branch = create.find((a) => a.startsWith('head=')).slice(5);
         const m = path.join(dir, 'merge');
         fs.rmSync(m, { recursive: true, force: true });
         git(dir, 'clone', '-q', origin, m);
         git(m, '-c', 'user.name=gh', '-c', 'user.email=gh@gh', 'merge', '-q', '--no-ff', '-m', 'Merge', `origin/${branch}`);
         git(m, 'push', '-q', 'origin', 'main');
-        return { code: 0, stdout: '', stderr: '' };
+        assert.equal(field('merge_method'), 'merge');
+        return { code: 0, stdout: JSON.stringify({ merged: true, sha: git(origin, 'rev-parse', 'main') }), stderr: '' };
       }
-      if (args[0] === 'pr' && args[1] === 'view') return { code: 0, stdout: JSON.stringify({ state: 'MERGED', mergeCommit: { oid: git(origin, 'rev-parse', 'main') } }), stderr: '' };
+      assert.fail(`unexpected gh call: ${args.join(' ')}`);
     }
     if (cmd === 'ssh') assert.fail('nothing goes over ssh');
     return sh(cmd, args, o);
   };
   // the site serves whatever origin/main is (so the merge commit right after the merge)
   const fetchImpl = async () => ({ ok: true, status: 200, json: async () => ({ ok: true, sha: git(origin, 'rev-parse', 'main') }) });
-  const opts = { site: SITE, root: work, run, fetchImpl, sleep: async () => {}, log: () => {}, dataOpts: { includeFixtures: true } };
+  const opts = { site: SITE, root: work, repo: 'x/y', env: {}, run, fetchImpl, sleep: async () => {}, log: () => {}, dataOpts: { includeFixtures: true } };
   return { dir, origin, work, git, calls, opts };
 }
 
@@ -176,7 +179,7 @@ test('publish: dry run validates and prints the plan, nothing fetched or pushed'
   assert.deepEqual(res.changes.map((c) => c.status), ['added', 'removed']);
   assert.match(lines.join('\n'), /dry run: nothing fetched, written or pushed/);
   assert.ok(!r.calls.some((c) => c[0] === 'git' && ['fetch', 'push', 'worktree'].includes(c[3])), 'no fetch, push or worktree');
-  assert.ok(!r.calls.some((c) => c[0] === 'gh' && c[1] === 'pr'));
+  assert.ok(!r.calls.some((c) => c[0] === 'gh' && c[1] === 'api'));
 });
 
 test('publish: worktree from origin/main, only the answer files, PR, merge, cleanup, live once /healthz serves the merge', async () => {
@@ -199,8 +202,8 @@ test('publish: worktree from origin/main, only the answer files, PR, merge, clea
   assert.equal(files, 'D\tanswers/2026-11-23-esim.md\nA\tanswers/2026-11-25-kyoto-temples.md');
   assert.equal(r.git(r.origin, 'rev-list', '--count', '--merges', 'main~1..main'), '1');
   assert.match(r.git(r.origin, 'log', '-1', '--format=%B', 'main^2'), /Co-Authored-By: Claude <noreply@anthropic\.com>\s*$/);
-  const create = r.calls.find((c) => c[0] === 'gh' && c[2] === 'create');
-  assert.ok(create[create.indexOf('--body') + 1].trimEnd().endsWith(PR_FOOTER));
+  const create = r.calls.find((c) => c[0] === 'gh' && c[4] === 'repos/x/y/pulls');
+  assert.ok(create.find((a) => a.startsWith('body=')).slice(5).trimEnd().endsWith(PR_FOOTER));
   // cleanup: no worktree, no local branch, the remote branch deleted; the working tree untouched
   assert.equal(r.git(r.work, 'worktree', 'list').split('\n').length, 1);
   assert.equal(r.git(r.work, 'branch', '--list', 'answers/*'), '');
@@ -258,7 +261,7 @@ test('publish: --no-merge stops after the PR', async () => {
   const res = await publishAnswers({ ...r.opts, files: [good], merge: false });
   assert.equal(res.merged, false);
   assert.equal(res.pr, 'https://github.com/x/y/pull/7');
-  assert.ok(!r.calls.some((c) => c[0] === 'gh' && c[2] === 'merge'));
+  assert.ok(!r.calls.some((c) => c[0] === 'gh' && String(c[4]).endsWith('/merge')));
   assert.ok(r.git(r.origin, 'branch', '--list', 'answers/*'), 'the PR branch stays on the remote');
   assert.equal(r.git(r.work, 'branch', '--list', 'answers/*'), '', 'but not locally');
 });
@@ -281,4 +284,21 @@ test('cli: ./atr answers --check passes on the fixtures and fails with a message
   const dry = atr(['answers', 'publish', '--dry-run', '--fixtures', path.join(root, 'answers', '2026-11-20-x.md')]);
   assert.equal(dry.status, 1);
   assert.match(dry.stderr, /invalid answer file/);
+});
+
+test('publish: repoSlug reads owner/repo from ssh, https and proxy remotes', () => {
+  assert.equal(repoSlug('git@github.com:o/r.git'), 'o/r');
+  assert.equal(repoSlug('https://github.com/o/r\n'), 'o/r');
+  assert.equal(repoSlug('http://local_proxy@127.0.0.1:41000/git/o/r'), 'o/r');
+  assert.throws(() => repoSlug('nope'), /cannot tell the GitHub repository/);
+});
+
+test('publish: in a cloud session gh is only checked to run (a proxy signs its calls)', async () => {
+  const r = fakeRepo();
+  const good = path.join(r.dir, '2026-11-25-good.md');
+  fs.writeFileSync(good, md('question: Good?\nasked: 2026-11-25\nabout: kyoto\ntldr: Yes.'));
+  const res = await publishAnswers({ ...r.opts, env: { CLAUDE_CODE_REMOTE: 'true' }, files: [good], dryRun: true });
+  assert.equal(res.ghProblem, null);
+  assert.ok(r.calls.some((c) => c[0] === 'gh' && c[1] === '--version'));
+  assert.ok(!r.calls.some((c) => c[0] === 'gh' && c[1] === 'auth'));
 });

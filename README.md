@@ -21,6 +21,7 @@ The game produces a **ranking**, not a schedule. The ranking is the input for de
 | [docs/DESIGN.md](docs/DESIGN.md) | The four target screens (Fold inner and cover, MacBook, monitor), breakpoints and the visual language |
 | [docs/REVIEWER-GUIDE.md](docs/REVIEWER-GUIDE.md) | Brief for the independent reviewer that fact-checks curator pages (`./atr review`) |
 | [docs/DEPLOY.md](docs/DEPLOY.md) | The hosted site: where it runs, what lives where, how a change ships |
+| [docs/CLOUD.md](docs/CLOUD.md) | Cloud sessions from the phone: what works without the laptop, and the environment setup |
 | [docs/migration/DEV.md](docs/migration/DEV.md) | Working on the app: install, local Convex, dev server, tests, e2e |
 
 Quick start: `corepack pnpm install && ./atr --help`. The site runs at https://trip.187.53.115.237.sslip.io; to run it locally see [docs/migration/DEV.md](docs/migration/DEV.md). The trip's live data is in Convex (`./atr trip pull` copies it to `.cache/trip-live/`; `trip/*.json` is a snapshot from the cutover); see [docs/TRIP.md](docs/TRIP.md).
