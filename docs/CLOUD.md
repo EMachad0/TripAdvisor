@@ -3,7 +3,7 @@
 Claude Code on the web (claude.ai/code, or the Code tab of the Claude mobile app) runs in a cloud sandbox that
 clones this repo from GitHub. It is meant for **asking trip questions and publishing answer cards** when the laptop
 is off. `scripts/cloud-session.sh` runs at session start (a `SessionStart` hook in `.claude/settings.json`, only when
-`CLAUDE_CODE_REMOTE=true`): it installs the dependencies and prints what the session can and cannot do.
+`CLAUDE_CODE_REMOTE=true`): it switches the session to Node 24 (the cloud image defaults to Node 22, which pnpm refuses: it links `/opt/node24/bin` into `~/.local/bin`, which comes first on PATH), installs the dependencies and prints what the session can and cannot do. `gh auth status` reports "not signed in" there even though `gh api` works, so the hook tests a real `gh api` call instead.
 
 ## What works there
 
