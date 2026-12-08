@@ -30,6 +30,8 @@ sources:
   - title: "eSIM vs Airport SIM in China, LocalKey Travel"
     url: https://www.localkeytravel.com/china-guide/esim-sim-china-for-foreigners
 ---
+**Check first:** receiving a remittance needs the Alipay **Travel Wallet** activated, and activation failed in Shanghai with 汇款地区不支持 ("remittance region not supported") on 8 Dec 2026. Have Alipay support confirm you are eligible before buying a SIM for it. [Why the Travel Wallet says region not supported](https://trip.187.53.115.237.sslip.io/places/answers/2026-12-08-alipay-travel-wallet-region-not-supported)
+
 **Where to get it.** Go to a branded **China Unicom** (中国联通) or **China Mobile** (中国移动) store (营业厅) with your passport. Unicom is usually described as the easiest for foreigners. Staff must scan the passport, because real-name registration is the law.
 
 **Physical SIM or eSIM.** A physical SIM is the reliable choice. All three carriers launched phone eSIMs after MIIT approval on 13 Oct 2025, but it is not confirmed whether stores give them to passport holders: ask, and take the physical SIM if not. The phone can hold the Chinese physical SIM and your current data eSIM at the same time.
