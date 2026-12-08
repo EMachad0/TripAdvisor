@@ -20,6 +20,8 @@ sources:
 ---
 **Funding the balance.** Alipay balance can be topped up by a cross-border remittance into your own Alipay, for example **Panda Remit** (熊猫速汇). It looks up the receiving Alipay by its linked phone number, which in practice means a +86 number. Turn on **闪速收款** (instant receipt) in Alipay first, as Panda Remit's page says. Not verified: whether a funded balance clears the bus code's "balance disabled" error, so start with a small transfer. That this bus mini-program insists on balance is our reading of the error message; no official note about it was found.
 
+**Check first:** receiving a remittance needs the Alipay **Travel Wallet** activated, and activation failed in Shanghai with 汇款地区不支持 ("remittance region not supported") on 8 Dec 2026. Have Alipay support confirm you are eligible before buying a SIM for it. [Why the Travel Wallet says region not supported](https://trip.187.53.115.237.sslip.io/places/answers/2026-12-08-alipay-travel-wallet-region-not-supported)
+
 **Alternatives with your foreign card, in order:**
 
 1. **Use Alipay's own Transport code.** Go back to the Alipay home screen, tap **Transport** (乘车码), pick **Shanghai** and activate. It charges the linked card, and the same code works on the metro and on buses (per the city's Alipay guide).
