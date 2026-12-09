@@ -238,7 +238,7 @@ test('publish: opens the card pages as the guest; a page without the card fails 
   const ok = await publish(id, () => `<article id="answer-${id}">…</article>`);
   assert.equal(ok.res.ok, true);
   assert.deepEqual(ok.pages.opened, [`/places/answers/${id}`, '/area/kyoto']);
-  assert.ok(ok.res.pages.every((p) => p.ok && p.status === 200));
+  assert.ok(ok.res.pages.every((p) => p.ok && p.status === 200 && p.attempts === 1), 'a page that shows the card is opened once: no added wait');
   assert.equal(ok.pages.signedOut, true, 'the guest session is signed out afterwards');
   assert.ok(!ok.lines.join('\n').includes('pw'));
   // the area page does not show the card
@@ -246,7 +246,15 @@ test('publish: opens the card pages as the guest; a page without the card fails 
   assert.equal(bad.res.ok, false);
   assert.equal(bad.res.live, true);
   assert.deepEqual(bad.res.pages.map((p) => p.ok), [true, false]);
-  assert.match(bad.lines.join('\n'), /PROBLEM on .*\/area\/kyoto: the page opens but the card is not on it/);
+  assert.match(bad.lines.join('\n'), /PROBLEM on .*\/area\/kyoto: the page opens but the card is not on it \(looked 9 times\)/);
+  assert.equal(bad.pages.opened.filter((p) => p === '/area/kyoto').length, 9, 'opened once, then retried 8 times');
+  // mid-rollout: the first look at the area page reaches the old container, the next one the new
+  let looks = 0;
+  const late = await publish(id, (p) => (p.startsWith('/area/') && looks++ === 0 ? '<p>old version</p>' : `<article id="answer-${id}">`));
+  assert.equal(late.res.ok, true);
+  assert.deepEqual(late.res.pages.map((p) => [p.ok, p.attempts]), [[true, 1], [true, 2]]);
+  assert.doesNotMatch(late.lines.join('\n'), /PROBLEM/);
+  assert.match(late.lines.join('\n'), /showed on look 2/);
   // a wrong password: the check is skipped and said so, the publish itself stands
   const wrong = await publish(id, () => '', { username: 'guest', password: 'nope' });
   assert.equal(wrong.res.ok, true);

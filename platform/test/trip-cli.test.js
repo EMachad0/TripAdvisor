@@ -266,6 +266,7 @@ function fakeRepo() {
     if (cmd === 'ssh') assert.fail('nothing goes over ssh');
     if (cmd === 'gh') {
       if (args[0] === 'auth') return { code: 0, stdout: '', stderr: '' };
+      if (args[0] === '--version') return { code: 0, stdout: 'gh version 2', stderr: '' }; // the cloud-session check (lib/publish.js)
       // REST through gh api (lib/publish.js): create the pull request, then merge it
       if (args[0] === 'api' && args[3].endsWith('/pulls')) return { code: 0, stdout: JSON.stringify({ html_url: 'https://github.com/x/y/pull/9', number: 9 }), stderr: '' };
       if (args[0] === 'api' && args[3].endsWith('/pulls/9/merge')) {

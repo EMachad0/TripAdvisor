@@ -3,6 +3,9 @@
 // PR with gh → merge (merge commit) → clean up → wait until /healthz reports the merge commit. That, not Coolify's
 // deploy status, is what proves the deploy landed (site.js has the site). Then the card's own pages are opened as
 // the read-only guest (site-session.js) to see the card on them; without a guest login that step is skipped, and said so.
+// During a rollout the old and new containers answer side by side for a while, so the first /healthz reply with the
+// merge commit does not mean every page comes from it: a page without the card is looked at again a few times
+// (PAGE_RETRIES, PAGE_RETRY_MS) before it is a PROBLEM. That costs nothing when the card is there on the first look.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -14,6 +17,9 @@ import { SITE, answerLink, answerPageLink } from './site.js';
 import { openSiteSession, answerPageProblem, SiteSessionError, GUEST_SETUP } from './site-session.js';
 
 const MIN = 60e3;
+/** Extra looks at a page that does not show the card yet, PAGE_RETRY_MS apart, before it is reported as a PROBLEM. */
+export const PAGE_RETRIES = 8;
+export const PAGE_RETRY_MS = 5e3;
 
 export const COMMIT_TRAILER = 'Co-Authored-By: Claude <noreply@anthropic.com>';
 export const PR_FOOTER = '🤖 Generated with [Claude Code](https://claude.com/claude-code)';
@@ -201,12 +207,15 @@ export async function publishAnswers(opts = {}) {
   // 7. open each published card's pages as the guest: the deploy landing does not prove the page shows the card
   let pagesOk = true;
   if (live && pre.parsed.length) {
-    const checked = await checkPages({ answers: pre.parsed, site, fetchImpl, login: opts.guestLogin });
+    const checked = await checkPages({ answers: pre.parsed, site, fetchImpl, login: opts.guestLogin, sleep, retries: opts.pageRetries ?? PAGE_RETRIES, every: PAGE_RETRY_MS });
     result.pages = checked.pages;
     result.pagesSkipped = checked.skipped || null;
     if (opts.guestLogin === undefined) result.pagesSkipped = null;
     else if (checked.skipped) log(`pages not opened: ${checked.skipped}`);
-    for (const p of checked.pages) log(p.ok ? `opened as guest, the card is on it: ${p.url}` : `PROBLEM on ${p.url}: ${p.problem}`);
+    for (const p of checked.pages) {
+      log(p.ok ? `opened as guest, the card is on it: ${p.url}` : `PROBLEM on ${p.url}: ${p.problem}${p.attempts > 1 ? ` (looked ${p.attempts} times)` : ''}`);
+      if (p.ok && p.attempts > 1) log(`  (not on the first look: the old version of the site was probably still answering; it showed on look ${p.attempts})`);
+    }
     pagesOk = checked.pages.every((p) => p.ok);
     if (!pagesOk) log('the card is merged and deployed but a page does not show it: look into it before telling anyone it is live.');
   }
@@ -225,10 +234,12 @@ export async function publishAnswers(opts = {}) {
 }
 
 /**
- * Open the Answers page of each answer, and its place or area page, as the guest.
- * → { pages: [{ id, url, ok, status, problem }], skipped: reason or undefined }
+ * Open the Answers page of each answer, and its place or area page, as the guest. A page with a problem is opened
+ * again up to `retries` more times, `every` ms apart (a rollout can still route some requests to the old container);
+ * being sent back to the sign-in page is not retried.
+ * → { pages: [{ id, url, ok, status, problem, attempts }], skipped: reason or undefined }
  */
-export async function checkPages({ answers, site = SITE, fetchImpl = fetch, login }) {
+export async function checkPages({ answers, site = SITE, fetchImpl = fetch, login, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), retries = 0, every = PAGE_RETRY_MS }) {
   if (!login) return { pages: [], skipped: `no guest login (${GUEST_SETUP})` };
   let session;
   try { session = await openSiteSession({ login, site, fetchImpl }); } catch (e) {
@@ -240,12 +251,18 @@ export async function checkPages({ answers, site = SITE, fetchImpl = fetch, logi
     for (const a of answers) {
       const paths = [site.answerPath(a.id), ...(a.target && (a.target.kind === 'place' || a.target.kind === 'area') ? [`/${a.target.kind}/${encodeURIComponent(a.target.id)}`] : [])];
       for (const p of paths) {
-        let page, problem;
-        try { page = await session.get(p); problem = answerPageProblem(page, a.id); } catch (e) {
-          if (!(e instanceof SiteSessionError)) throw e;
-          problem = e.message;
+        let page, problem, attempts = 0;
+        for (;;) {
+          attempts++;
+          page = undefined;
+          try { page = await session.get(p); problem = answerPageProblem(page, a.id); } catch (e) {
+            if (!(e instanceof SiteSessionError)) throw e;
+            problem = e.message;
+          }
+          if (!problem || page?.signedOut || attempts > retries) break;
+          await sleep(every);
         }
-        pages.push({ id: a.id, url: `${site.url}${p}`, ok: !problem, status: page?.status ?? null, problem: problem || null });
+        pages.push({ id: a.id, url: `${site.url}${p}`, ok: !problem, status: page?.status ?? null, problem: problem || null, attempts });
       }
     }
   } finally { await session.close(); }
