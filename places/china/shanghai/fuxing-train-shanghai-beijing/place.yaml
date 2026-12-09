@@ -47,6 +47,7 @@ location:
   address_local: 上海虹桥站（上海市闵行区申虹路）
   lat: 31.19612
   lng: 121.31611
+  amap_poiid: B00155MPRL
   nearest_transit: "Hongqiao Railway Station (Metro Lines 2, 10, 17)"
 
 sources:

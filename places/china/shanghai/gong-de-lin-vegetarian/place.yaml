@@ -34,6 +34,7 @@ location:
   address_local: 上海市黄浦区南京西路445号
   lat: 31.23272
   lng: 121.46408
+  amap_poiid: B00156GXC9
   nearest_transit: "People's Square (Lines 1, 2, 8), about 700 m"
 
 sources:

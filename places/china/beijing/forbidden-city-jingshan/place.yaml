@@ -47,6 +47,7 @@ location:
   address_local: 北京市东城区景山前街4号 故宫博物院
   lat: 39.91743
   lng: 116.39078
+  amap_poiid: B000A8UIN8
   nearest_transit: "Tiananmen East (Line 1), Exit A, for the Meridian Gate"
 
 sources:

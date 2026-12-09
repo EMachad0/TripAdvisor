@@ -48,6 +48,7 @@ location:
   address_local: 上海市黄浦区中山东一路 外滩（南京东路口，和平饭店对面）
   lat: 31.2407
   lng: 121.4860
+  amap_poiid: B00155FXB3
   nearest_transit: "Yuyuan Garden (Line 10, stays open) or People's Square (L1/2/8), then walk"
 
 sources:

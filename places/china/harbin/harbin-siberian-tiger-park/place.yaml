@@ -32,6 +32,7 @@ location:
   address_local: 哈尔滨市松北区松北街88号 东北虎林园
   lat: 45.81496
   lng: 126.59678
+  amap_poiid: B01C30J5FG
   approximate: true
   nearest_transit: "Shimao Avenue (Line 2), Exit 3, then bus 35 or 122 to Hulin Park stop"
 

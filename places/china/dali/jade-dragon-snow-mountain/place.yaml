@@ -48,6 +48,7 @@ location:
   address_local: 云南省丽江市玉龙纳西族自治县 玉龙雪山景区 冰川公园大索道
   lat: 27.10889
   lng: 100.21214
+  amap_poiid: B0378008FA
   nearest_transit: "Bus 101 from Zhongyi Market, Lijiang (¥15, about 1 h)"
   approximate: true
 

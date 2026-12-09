@@ -36,6 +36,7 @@ location:
   address_local: 北京市海淀区新建宫门路19号 颐和园
   lat: 39.9975
   lng: 116.2689
+  amap_poiid: B000A7O1CU
   nearest_transit: "Beigongmen (Line 4), North Palace Gate; Xiyuan (Line 4), East Palace Gate"
 
 sources:

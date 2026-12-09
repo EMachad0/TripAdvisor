@@ -33,6 +33,7 @@ location:
   address_local: 上海市静安区延平路128号
   lat: 31.23093
   lng: 121.43661
+  amap_poiid: B0HK1Z6YA4
   nearest_transit: "Changping Road (Line 7), about 550 m"
 
 sources:

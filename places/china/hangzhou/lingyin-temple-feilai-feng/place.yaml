@@ -46,6 +46,7 @@ location:
   address_local: 杭州市西湖区灵隐法云弄1号 灵隐寺
   lat: 30.2428
   lng: 120.0968
+  amap_poiid: B023B02842
   nearest_transit: "Lingyin bus stop (7, 27, Y1 from Longxiangqiao, Line 1)"
 
 sources:

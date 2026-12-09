@@ -33,6 +33,7 @@ location:
   address_local: "杭州市拱墅区 拱宸桥（桥西历史街区）"
   lat: 30.32047
   lng: 120.13472
+  amap_poiid: B0FFFFZRBD
   nearest_transit: "East Gongchen Bridge (Line 5); water bus pier at the bridge"
 
 sources:

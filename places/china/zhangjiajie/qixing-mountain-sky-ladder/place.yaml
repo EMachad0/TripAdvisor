@@ -45,6 +45,7 @@ location:
   address_local: 张家界七星山索道游客中心
   lat: 29.02545
   lng: 110.45198
+  amap_poiid: B0FFM1KZMB
   nearest_transit: "Taxi or DiDi 15–20 min from downtown (¥30–45); bus 9 from Zhangjiajie West (¥9)"
   approximate: true
 

@@ -34,6 +34,7 @@ location:
   address_local: 上海市黄浦区进贤路130号
   lat: 31.22358
   lng: 121.45543
+  amap_poiid: B00154YTJR
   nearest_transit: "Huaihai Middle Road (Line 13), Exit 1, about 8 min walk"
 
 sources:

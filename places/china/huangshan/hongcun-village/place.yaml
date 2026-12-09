@@ -33,6 +33,7 @@ location:
   address_local: 安徽省黄山市黟县宏村镇
   lat: 30.00478
   lng: 117.98473
+  amap_poiid: B022F00F44
   nearest_transit: "Hongcun bus station: buses from Tangkou (1 h) and Huangshan North (1.5 h)"
 
 sources:

@@ -35,6 +35,7 @@ location:
   address_local: 重庆市渝中区新华路151号 长江索道北站
   lat: 29.55804
   lng: 106.58444
+  amap_poiid: B001706L1A
   nearest_transit: "Xiaoshizi (Line 1 / 6), Exit 5; south end: Shangxinjie (Line 6), Exit 2"
   approximate: true
 

@@ -1,6 +1,7 @@
 // Round 6: dated events (`when`), link checker, duplicates, independent review, runner gates.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -343,6 +344,7 @@ function reviewRoot(answers) {
   const fake = path.join(root, 'fake-claude.mjs');
   fs.writeFileSync(path.join(root, 'answers.json'), JSON.stringify(answers));
   fs.writeFileSync(fake, `#!/usr/bin/env node
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 const root = ${JSON.stringify(root)};
 const log = root + '/calls.log';
@@ -423,6 +425,37 @@ test('review: a passing, current review shows "Fact-checked <date>" in the foote
   const yu = api.loadPlaces({ fixtures: true }).find((x) => x.id === 'yu-garden');
   assert.equal(reviewStatus(yu, loadReviews({ fixtures: true })).state, 'pass', 'platform/test/fixtures/reviews/yu-garden.yaml content_hash is out of date');
   assert.equal(reviewStatus({ id: 'never' }, new Map()).state, 'none');
+});
+
+test('review: contentHash leaves out amap_poiid lines (navigation metadata), and only those', () => {
+  const dir = tmpDir();
+  const hashOf = (text) => { const f = path.join(dir, `p${++seq}.yaml`); fs.writeFileSync(f, text); return contentHash(f); };
+  const base = 'id: x\nlocation:\n  address: 1 Road\n  lat: 31.2\n  lng: 121.4\nsources: []\n';
+  const plain = hashOf(base);
+  // a file without such a line hashes exactly as the raw bytes did (existing reviews stay valid)
+  assert.equal(plain, crypto.createHash('sha256').update(base).digest('hex'));
+  // adding or removing the line keeps the hash, in any position, quoted or not, with CRLF, more than once
+  for (const line of ['  amap_poiid: B001557EGG\n', '  amap_poiid: "B0FFG8V7SH"\n', "  amap_poiid: 'B0FFG8V7SH'  \n", '\tamap_poiid:B001557EGG\r\n']) {
+    assert.equal(hashOf(base.replace('  lng: 121.4\n', `  lng: 121.4\n${line}`)), plain, JSON.stringify(line));
+    assert.equal(hashOf(base.replace('sources: []\n', `${line}sources: []\n`)), plain, JSON.stringify(line));
+  }
+  assert.equal(hashOf(base.replace('  lat:', '  amap_poiid: B001557EGG\n  amap_poiid: B000A8UIN8\n  lat:')), plain);
+  // changing any other line changes it
+  for (const [from, to] of [['1 Road', '2 Road'], ['31.2', '31.3'], ['id: x', 'id: y'], ['sources: []', 'sources: [a]']]) assert.notEqual(hashOf(base.replace(from, to)), plain, `${from} → ${to}`);
+  // facts cannot hide on an amap_poiid line: anything but an exact id there still counts
+  for (const line of ['  amap_poiid: B001557EGG # open till 22:00\n', '  amap_poiid: B001557EG\n', '  amap_poiid: b001557egg\n', '  amap_poiid: B001557EGG, 22:00\n', '  note: amap_poiid: B001557EGG\n']) {
+    assert.notEqual(hashOf(base.replace('sources: []\n', `${line}sources: []\n`)), plain, JSON.stringify(line));
+  }
+  // and reviewStatus follows: a passing review stays current when only an id is added
+  const f = path.join(dir, 'place.yaml');
+  fs.writeFileSync(f, base);
+  const reviews = new Map([['x', { id: 'x', type: 'place', reviewed: '2026-11-10', content_hash: contentHash(f), issues: [] }]]);
+  const place = { id: 'x', category: 'food', _meta: { file: f } };
+  fs.writeFileSync(f, base.replace('  lng: 121.4\n', '  lng: 121.4\n  amap_poiid: B001557EGG\n'));
+  assert.equal(reviewStatus(place, reviews).state, 'pass');
+  fs.writeFileSync(f, base.replace('1 Road', '2 Road'));
+  assert.equal(reviewStatus(place, reviews).state, 'stale');
+  fs.rmSync(dir, { recursive: true, force: true });
 });
 
 test('cli: review --dry-run prints the reviewer command; --changed picks unreviewed places', () => {

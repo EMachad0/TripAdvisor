@@ -34,6 +34,7 @@ location:
   address_local: 北京市东城区南池子大街11号
   lat: 39.91326
   lng: 116.39659
+  amap_poiid: B0FFG9V1R9
   nearest_transit: "Tiananmen East (Line 1), then a short walk east to Nanchizi Street"
 
 sources:

@@ -33,6 +33,7 @@ location:
   address_local: 上海市黄浦区中山东一路 外滩
   lat: 31.2380
   lng: 121.4861
+  amap_poiid: B00155FXB3
   nearest_transit: "East Nanjing Road (Lines 2, 10)"
 
 sources:

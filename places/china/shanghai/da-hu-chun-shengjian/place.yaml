@@ -33,6 +33,7 @@ location:
   address_local: 上海市黄浦区四川中路136号
   lat: 31.2367
   lng: 121.48477
+  amap_poiid: B0FFGJN697
   nearest_transit: "East Nanjing Road (Lines 2, 10), then walk south-east"
 
 sources:

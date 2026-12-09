@@ -46,6 +46,7 @@ location:
   address_local: 成都市成华区外北熊猫大道1375号
   lat: 30.74323
   lng: 104.13293
+  amap_poiid: B001C7WE5S
   nearest_transit: "Junqu General Hospital (Line 3) Exit B + bus 409 to the West Gate"
 
 sources:
