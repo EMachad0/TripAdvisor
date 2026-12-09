@@ -57,7 +57,7 @@ On the site this is the leg `g12-shanghai-beijing`, between `cn-shanghai-2` and 
 | Stop | Nights | Dates | Status |
 |---|---|---|---|
 | Shanghai | 3 (now 7) | Dec 6–9, extended to Sun Dec 13 | Fixed start. Dayin Hostel East Nanjing Road (`dayin-hostel-east-nanjing-road`), booked Dec 6–9; on Dec 9 the traveler said the stay is extended to Sun Dec 13 (the G12 day). **Not yet in the live trip data**: update the `cn-shanghai` leg from the laptop (`./atr trip update`). |
-| Huangshan (mountain only) | 2 | Dec 9–11 | **Flexible**: may be cut; Shanghai is then one stay to Dec 13 |
+| Huangshan (mountain only) | 0 (was 2) | Day trip from Shanghai on Fri Dec 11 or Sat Dec 12, not decided | **Flexible**: no nights there any more (Dec 9: the Shanghai stay runs to Dec 13). Maybe a day trip from Shanghai on Dec 11 or 12; nothing booked. **Not yet in the live trip data**: the `cn-huangshan` stay leg (Dec 9–11) still needs changing from the laptop. |
 | Shanghai again | 2 | Fri Dec 11 – Sun Dec 13 | Weekend (friend, INS Land) |
 | Beijing | 3 | Dec 13–16 | Arrives Sun Dec 13 on train G12 from Shanghai Hongqiao, 14:24 UTC+8 at Beijing South (booked, see "Booked trains") |
 | Xi'an | 2 (1 on the night train) | Dec 16–18 | **Flexible**: decided in Beijing by about Dec 14; if cut, fly Beijing → Zhangjiajie |
