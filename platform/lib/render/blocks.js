@@ -6,6 +6,7 @@ import { fmtBRL, fmtLocal, img, creditLine, catLabel, titleCase, countryName, bo
 import { gallerySlots, factSpans } from './layout.js';
 import { CATEGORIES, TIP_VARIANTS, FAME_CHIP, MUST_DO_CHIP, STAY_STYLES } from '../schema/enums.js';
 import { isStay, countsAgainstBudget, focusPos } from '../kinds.js';
+import { wgs84ToGcj02 } from '../gcj02.js';
 export { countsAgainstBudget, focusPos };
 import { whenLabel, whenTitle, whenKind, eventDates, rangeLabel, routeNote, tripMonths } from '../when.js';
 
@@ -195,13 +196,30 @@ ${!counts && !stay ? `<div class="budget-bar">Food: paid from your meal money, n
 </div>`);
 }
 
+/**
+ * Amap deep link. With `location.amap_poiid` it opens the real listing (rating, photos, hours); without one it
+ * searches the name around the place (Amap takes GCJ-02, our coordinates are WGS-84), so the real POI is the
+ * top hit instead of a bare dropped pin.
+ */
+export function amapHref(place) {
+  const loc = place.location || {};
+  if (loc.amap_poiid) return `https://uri.amap.com/poidetail?poiid=${encodeURIComponent(loc.amap_poiid)}&src=atr&callnative=1`;
+  const keyword = encodeURIComponent(place.name_local || place.name);
+  let center = '';
+  if (typeof loc.lat === 'number' && typeof loc.lng === 'number') {
+    const g = wgs84ToGcj02(loc.lat, loc.lng);
+    center = `&center=${g.lng.toFixed(6)},${g.lat.toFixed(6)}`;
+  }
+  return `https://uri.amap.com/search?keyword=${keyword}${center}&view=map&src=atr&callnative=1`;
+}
+
 export function mapLinks(place) {
   const { lat, lng } = place.location || {};
   const name = place.name_local || place.name;
   const q = encodeURIComponent(name);
   const links = [];
   if (place.country === 'china') {
-    links.push({ label: 'Amap 高德', href: `https://uri.amap.com/marker?position=${lng},${lat}&name=${q}&coordinate=wgs84&callnative=1`, primary: true });
+    links.push({ label: 'Amap 高德', href: amapHref(place), primary: true });
     links.push({ label: 'Baidu 百度', href: `https://api.map.baidu.com/marker?location=${lat},${lng}&title=${q}&content=${encodeURIComponent(place.location?.address_local || place.location?.address || '')}&output=html&coord_type=wgs84&src=atr` });
     links.push({ label: 'Apple Maps', href: `https://maps.apple.com/?ll=${lat},${lng}&q=${encodeURIComponent(place.name)}` });
   } else if (place.country === 'korea') {

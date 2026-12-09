@@ -34,6 +34,7 @@ location:
   lat: 31.23811
   lng: 121.47264
   nearest_transit: "People's Square (Lines 1, 2, 8), about 500 m"
+  amap_poiid: B001557EGG
 
 sources:
   - url: https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/qiao-ai-lai-lai-xiao-long-huangpu

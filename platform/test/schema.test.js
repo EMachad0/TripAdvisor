@@ -16,6 +16,14 @@ test('fixture place is valid', () => {
   assert.deepEqual(errors(validatePlace(fixturePlace(), ctx())), []);
 });
 
+test('location.amap_poiid: an Amap POI id (B + 9 capitals/digits)', () => {
+  const p = fixturePlace();
+  p.location.amap_poiid = 'B001557EGG';
+  assert.deepEqual(errors(validatePlace(p, ctx())), []);
+  p.location.amap_poiid = 'https://surl.amap.com/jJbL4O0109yQ';
+  assert.ok(errors(validatePlace(p, ctx())).find((x) => x.path === 'location.amap_poiid'));
+});
+
 test('unknown block type suggests the nearest name and lists valid ones', () => {
   const p = fixturePlace();
   p.blocks[1].type = 'quickfacts';
