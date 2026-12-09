@@ -246,7 +246,15 @@ test('publish: opens the card pages as the guest; a page without the card fails 
   assert.equal(bad.res.ok, false);
   assert.equal(bad.res.live, true);
   assert.deepEqual(bad.res.pages.map((p) => p.ok), [true, false]);
-  assert.match(bad.lines.join('\n'), /PROBLEM on .*\/area\/kyoto: the page opens but the card is not on it/);
+  assert.match(bad.lines.join('\n'), /PROBLEM on .*\/area\/kyoto: the page opens but the card is not on it \(looked 4 times\)/);
+  assert.equal(bad.pages.opened.filter((p) => p === '/area/kyoto').length, 4, 'opened once, then retried 3 times');
+  // mid-rollout: the first look at the area page reaches the old container, the next one the new
+  let looks = 0;
+  const late = await publish(id, (p) => (p.startsWith('/area/') && looks++ === 0 ? '<p>old version</p>' : `<article id="answer-${id}">`));
+  assert.equal(late.res.ok, true);
+  assert.deepEqual(late.res.pages.map((p) => [p.ok, p.attempts]), [[true, 1], [true, 2]]);
+  assert.doesNotMatch(late.lines.join('\n'), /PROBLEM/);
+  assert.match(late.lines.join('\n'), /showed on look 2/);
   // a wrong password: the check is skipped and said so, the publish itself stands
   const wrong = await publish(id, () => '', { username: 'guest', password: 'nope' });
   assert.equal(wrong.res.ok, true);

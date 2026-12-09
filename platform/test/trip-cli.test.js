@@ -244,6 +244,23 @@ test('healthz: a site that never reports the sha (or reports none) is not up', a
   assert.deepEqual(down, { ok: false, error: 'boom' });
 });
 
+test('healthz confirm: an old container answering mid-rollout starts the count again', async () => {
+  const NEW = { status: 200, body: { ok: true, sha: SHA } }, OLDR = { status: 200, body: { ok: true, sha: OLD } };
+  const h = healthSeq([NEW, OLDR, NEW, new Error('reset'), NEW, NEW, NEW]);
+  const r = await healthz({ fetchImpl: h.fetchImpl, sleep: noSleep, tries: 20, expectSha: SHA, confirm: 3, site: SITE });
+  assert.equal(r.ok, true);
+  assert.equal(r.confirmations, 3);
+  assert.equal(h.calls(), 7);
+  // tries running out while the new sha is being served still counts as up
+  const short = await healthz({ ...healthSeq([OLDR, NEW]), sleep: noSleep, tries: 2, expectSha: SHA, confirm: 3, site: SITE });
+  assert.equal(short.ok, true);
+  assert.equal(short.confirmations, 1);
+  // ending on an old reply does not
+  const flap = await healthz({ ...healthSeq([NEW, OLDR]), sleep: noSleep, tries: 2, expectSha: SHA, confirm: 3, site: SITE });
+  assert.equal(flap.ok, false);
+  assert.equal(flap.sha, OLD);
+});
+
 test('healthz without an expected sha: 200 is enough', async () => {
   const plain = await healthz({ fetchImpl: async () => ({ ok: true, status: 200 }), sleep: noSleep, tries: 1 });
   assert.equal(plain.ok, true);
@@ -266,6 +283,7 @@ function fakeRepo() {
     if (cmd === 'ssh') assert.fail('nothing goes over ssh');
     if (cmd === 'gh') {
       if (args[0] === 'auth') return { code: 0, stdout: '', stderr: '' };
+      if (args[0] === '--version') return { code: 0, stdout: 'gh version 2', stderr: '' }; // the cloud-session check (lib/publish.js)
       // REST through gh api (lib/publish.js): create the pull request, then merge it
       if (args[0] === 'api' && args[3].endsWith('/pulls')) return { code: 0, stdout: JSON.stringify({ html_url: 'https://github.com/x/y/pull/9', number: 9 }), stderr: '' };
       if (args[0] === 'api' && args[3].endsWith('/pulls/9/merge')) {
@@ -302,7 +320,8 @@ test('publish: waits for /healthz to report the merge commit, prints the new car
   assert.equal(res.ok, true);
   assert.equal(res.live, true);
   assert.equal(res.health.sha, res.sha);
-  assert.equal(seen.length, 3);
+  assert.equal(seen.length, 5, 'two old replies, then the merge commit three times in a row');
+  assert.equal(res.health.confirmations, 3);
   assert.equal(res.deploy, undefined, 'no Coolify deploy is followed');
   const out = lines.join('\n');
   assert.match(out, new RegExp(`waiting until ${SITE.url.replaceAll('.', '\\.')}/healthz reports ${res.sha.slice(0, 7)}`));

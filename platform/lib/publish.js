@@ -1,8 +1,11 @@
 // `./atr answers publish`: ship answer files to the hosted site without touching the working tree.
 // validate → temp worktree from fresh origin/main → copy (or remove) only those files → commit → push a branch →
-// PR with gh → merge (merge commit) → clean up → wait until /healthz reports the merge commit. That, not Coolify's
-// deploy status, is what proves the deploy landed (site.js has the site). Then the card's own pages are opened as
-// the read-only guest (site-session.js) to see the card on them; without a guest login that step is skipped, and said so.
+// PR with gh → merge (merge commit) → clean up → wait until /healthz reports the merge commit several times in a row.
+// That, not Coolify's deploy status, is what proves the deploy landed (site.js has the site). Then the card's own pages
+// are opened as the read-only guest (site-session.js) to see the card on them; without a guest login that step is
+// skipped, and said so. During a rollout the old and new containers answer side by side for a while, so one /healthz
+// reply with the new commit does not mean every page comes from it: both steps allow for that (DEPLOY_CONFIRMATIONS,
+// PAGE_RETRIES).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -14,6 +17,11 @@ import { SITE, answerLink, answerPageLink } from './site.js';
 import { openSiteSession, answerPageProblem, SiteSessionError, GUEST_SETUP } from './site-session.js';
 
 const MIN = 60e3;
+/** /healthz replies in a row that must report the merge commit before the deploy counts as landed. */
+export const DEPLOY_CONFIRMATIONS = 3;
+/** Extra looks at a page that does not show the card yet, PAGE_RETRY_MS apart, before it is reported as a PROBLEM. */
+export const PAGE_RETRIES = 3;
+export const PAGE_RETRY_MS = 15e3;
 
 export const COMMIT_TRAILER = 'Co-Authored-By: Claude <noreply@anthropic.com>';
 export const PR_FOOTER = '🤖 Generated with [Claude Code](https://claude.com/claude-code)';
@@ -192,7 +200,7 @@ export async function publishAnswers(opts = {}) {
   const every = 10e3;
   const tries = result.sha ? Math.max(3, Math.ceil(deployTimeoutMs / every)) : 3;
   if (result.sha) log(`waiting until ${site.url}/healthz reports ${result.sha.slice(0, 7)}…`);
-  const health = await healthz({ fetchImpl, sleep, tries, every, expectSha: result.sha, site });
+  const health = await healthz({ fetchImpl, sleep, tries, every, expectSha: result.sha, confirm: result.sha ? DEPLOY_CONFIRMATIONS : 1, site });
   result.health = health;
   const live = health.ok && health.shaMatched;
   if (live) log(`the site serves ${result.sha.slice(0, 7)} (/healthz ${health.status}): the card is live.`);
@@ -201,12 +209,15 @@ export async function publishAnswers(opts = {}) {
   // 7. open each published card's pages as the guest: the deploy landing does not prove the page shows the card
   let pagesOk = true;
   if (live && pre.parsed.length) {
-    const checked = await checkPages({ answers: pre.parsed, site, fetchImpl, login: opts.guestLogin });
+    const checked = await checkPages({ answers: pre.parsed, site, fetchImpl, login: opts.guestLogin, sleep, retries: opts.pageRetries ?? PAGE_RETRIES, every: PAGE_RETRY_MS });
     result.pages = checked.pages;
     result.pagesSkipped = checked.skipped || null;
     if (opts.guestLogin === undefined) result.pagesSkipped = null;
     else if (checked.skipped) log(`pages not opened: ${checked.skipped}`);
-    for (const p of checked.pages) log(p.ok ? `opened as guest, the card is on it: ${p.url}` : `PROBLEM on ${p.url}: ${p.problem}`);
+    for (const p of checked.pages) {
+      log(p.ok ? `opened as guest, the card is on it: ${p.url}` : `PROBLEM on ${p.url}: ${p.problem}${p.attempts > 1 ? ` (looked ${p.attempts} times)` : ''}`);
+      if (p.ok && p.attempts > 1) log(`  (not on the first look: the old version of the site was probably still answering; it showed on look ${p.attempts})`);
+    }
     pagesOk = checked.pages.every((p) => p.ok);
     if (!pagesOk) log('the card is merged and deployed but a page does not show it: look into it before telling anyone it is live.');
   }
@@ -225,10 +236,12 @@ export async function publishAnswers(opts = {}) {
 }
 
 /**
- * Open the Answers page of each answer, and its place or area page, as the guest.
- * → { pages: [{ id, url, ok, status, problem }], skipped: reason or undefined }
+ * Open the Answers page of each answer, and its place or area page, as the guest. A page with a problem is opened
+ * again up to `retries` more times, `every` ms apart (a rollout can still route some requests to the old container);
+ * being sent back to the sign-in page is not retried.
+ * → { pages: [{ id, url, ok, status, problem, attempts }], skipped: reason or undefined }
  */
-export async function checkPages({ answers, site = SITE, fetchImpl = fetch, login }) {
+export async function checkPages({ answers, site = SITE, fetchImpl = fetch, login, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), retries = 0, every = PAGE_RETRY_MS }) {
   if (!login) return { pages: [], skipped: `no guest login (${GUEST_SETUP})` };
   let session;
   try { session = await openSiteSession({ login, site, fetchImpl }); } catch (e) {
@@ -240,12 +253,18 @@ export async function checkPages({ answers, site = SITE, fetchImpl = fetch, logi
     for (const a of answers) {
       const paths = [site.answerPath(a.id), ...(a.target && (a.target.kind === 'place' || a.target.kind === 'area') ? [`/${a.target.kind}/${encodeURIComponent(a.target.id)}`] : [])];
       for (const p of paths) {
-        let page, problem;
-        try { page = await session.get(p); problem = answerPageProblem(page, a.id); } catch (e) {
-          if (!(e instanceof SiteSessionError)) throw e;
-          problem = e.message;
+        let page, problem, attempts = 0;
+        for (;;) {
+          attempts++;
+          page = undefined;
+          try { page = await session.get(p); problem = answerPageProblem(page, a.id); } catch (e) {
+            if (!(e instanceof SiteSessionError)) throw e;
+            problem = e.message;
+          }
+          if (!problem || page?.signedOut || attempts > retries) break;
+          await sleep(every);
         }
-        pages.push({ id: a.id, url: `${site.url}${p}`, ok: !problem, status: page?.status ?? null, problem: problem || null });
+        pages.push({ id: a.id, url: `${site.url}${p}`, ok: !problem, status: page?.status ?? null, problem: problem || null, attempts });
       }
     }
   } finally { await session.close(); }
@@ -263,10 +282,14 @@ function healthSummary(h, sha) {
 
 /**
  * GET <site>/healthz until it is up: HTTP 200 and, when `expectSha` is given, that sha in the body ({ok, sha}).
- * → { ok, status, sha, shaMatched, shaMissing } or { ok: false, error }
+ * `confirm`: how many up replies in a row it takes (a reply that is not up starts the count again), so an old
+ * container still answering mid-rollout is noticed. If the tries run out while the count is going, the sha was being
+ * served and that counts as up.
+ * → { ok, status, sha, shaMatched, shaMissing, confirmations } or { ok: false, error }
  */
-export async function healthz({ fetchImpl = fetch, sleep, tries = 3, every = 10e3, expectSha = null, site = SITE } = {}) {
+export async function healthz({ fetchImpl = fetch, sleep, tries = 3, every = 10e3, expectSha = null, confirm = 1, site = SITE } = {}) {
   let last = {};
+  let streak = 0;
   for (let i = 0; i < tries; i++) {
     try {
       const r = await fetchImpl(`${site.url}/healthz`, { signal: AbortSignal.timeout(10e3), headers: { accept: 'application/json' } });
@@ -278,9 +301,10 @@ export async function healthz({ fetchImpl = fetch, sleep, tries = 3, every = 10e
       const shaMissing = !sha;
       last = { ok: false, status: r.status, sha, shaMatched, shaMissing };
       const up = r.ok && (!expectSha || shaMatched);
-      if (up) return { ...last, ok: true };
-    } catch (e) { last = { ok: false, error: e.cause?.code || e.message }; }
+      streak = up ? streak + 1 : 0;
+      if (streak >= confirm) return { ...last, ok: true, confirmations: streak };
+    } catch (e) { last = { ok: false, error: e.cause?.code || e.message }; streak = 0; }
     if (i < tries - 1) await sleep(every);
   }
-  return last;
+  return streak ? { ...last, ok: true, confirmations: streak } : last;
 }
