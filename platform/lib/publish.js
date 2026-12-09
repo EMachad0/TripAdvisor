@@ -1,11 +1,11 @@
 // `./atr answers publish`: ship answer files to the hosted site without touching the working tree.
 // validate → temp worktree from fresh origin/main → copy (or remove) only those files → commit → push a branch →
-// PR with gh → merge (merge commit) → clean up → wait until /healthz reports the merge commit several times in a row.
-// That, not Coolify's deploy status, is what proves the deploy landed (site.js has the site). Then the card's own pages
-// are opened as the read-only guest (site-session.js) to see the card on them; without a guest login that step is
-// skipped, and said so. During a rollout the old and new containers answer side by side for a while, so one /healthz
-// reply with the new commit does not mean every page comes from it: both steps allow for that (DEPLOY_CONFIRMATIONS,
-// PAGE_RETRIES).
+// PR with gh → merge (merge commit) → clean up → wait until /healthz reports the merge commit. That, not Coolify's
+// deploy status, is what proves the deploy landed (site.js has the site). Then the card's own pages are opened as
+// the read-only guest (site-session.js) to see the card on them; without a guest login that step is skipped, and said so.
+// During a rollout the old and new containers answer side by side for a while, so the first /healthz reply with the
+// merge commit does not mean every page comes from it: a page without the card is looked at again a few times
+// (PAGE_RETRIES, PAGE_RETRY_MS) before it is a PROBLEM. That costs nothing when the card is there on the first look.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -17,11 +17,9 @@ import { SITE, answerLink, answerPageLink } from './site.js';
 import { openSiteSession, answerPageProblem, SiteSessionError, GUEST_SETUP } from './site-session.js';
 
 const MIN = 60e3;
-/** /healthz replies in a row that must report the merge commit before the deploy counts as landed. */
-export const DEPLOY_CONFIRMATIONS = 3;
 /** Extra looks at a page that does not show the card yet, PAGE_RETRY_MS apart, before it is reported as a PROBLEM. */
-export const PAGE_RETRIES = 3;
-export const PAGE_RETRY_MS = 15e3;
+export const PAGE_RETRIES = 8;
+export const PAGE_RETRY_MS = 5e3;
 
 export const COMMIT_TRAILER = 'Co-Authored-By: Claude <noreply@anthropic.com>';
 export const PR_FOOTER = '🤖 Generated with [Claude Code](https://claude.com/claude-code)';
@@ -200,7 +198,7 @@ export async function publishAnswers(opts = {}) {
   const every = 10e3;
   const tries = result.sha ? Math.max(3, Math.ceil(deployTimeoutMs / every)) : 3;
   if (result.sha) log(`waiting until ${site.url}/healthz reports ${result.sha.slice(0, 7)}…`);
-  const health = await healthz({ fetchImpl, sleep, tries, every, expectSha: result.sha, confirm: result.sha ? DEPLOY_CONFIRMATIONS : 1, site });
+  const health = await healthz({ fetchImpl, sleep, tries, every, expectSha: result.sha, site });
   result.health = health;
   const live = health.ok && health.shaMatched;
   if (live) log(`the site serves ${result.sha.slice(0, 7)} (/healthz ${health.status}): the card is live.`);
@@ -282,14 +280,10 @@ function healthSummary(h, sha) {
 
 /**
  * GET <site>/healthz until it is up: HTTP 200 and, when `expectSha` is given, that sha in the body ({ok, sha}).
- * `confirm`: how many up replies in a row it takes (a reply that is not up starts the count again), so an old
- * container still answering mid-rollout is noticed. If the tries run out while the count is going, the sha was being
- * served and that counts as up.
- * → { ok, status, sha, shaMatched, shaMissing, confirmations } or { ok: false, error }
+ * → { ok, status, sha, shaMatched, shaMissing } or { ok: false, error }
  */
-export async function healthz({ fetchImpl = fetch, sleep, tries = 3, every = 10e3, expectSha = null, confirm = 1, site = SITE } = {}) {
+export async function healthz({ fetchImpl = fetch, sleep, tries = 3, every = 10e3, expectSha = null, site = SITE } = {}) {
   let last = {};
-  let streak = 0;
   for (let i = 0; i < tries; i++) {
     try {
       const r = await fetchImpl(`${site.url}/healthz`, { signal: AbortSignal.timeout(10e3), headers: { accept: 'application/json' } });
@@ -301,10 +295,9 @@ export async function healthz({ fetchImpl = fetch, sleep, tries = 3, every = 10e
       const shaMissing = !sha;
       last = { ok: false, status: r.status, sha, shaMatched, shaMissing };
       const up = r.ok && (!expectSha || shaMatched);
-      streak = up ? streak + 1 : 0;
-      if (streak >= confirm) return { ...last, ok: true, confirmations: streak };
-    } catch (e) { last = { ok: false, error: e.cause?.code || e.message }; streak = 0; }
+      if (up) return { ...last, ok: true };
+    } catch (e) { last = { ok: false, error: e.cause?.code || e.message }; }
     if (i < tries - 1) await sleep(every);
   }
-  return streak ? { ...last, ok: true, confirmations: streak } : last;
+  return last;
 }
