@@ -33,7 +33,7 @@ export interface OfflineMeta {
 	content: string;
 	/** ISO time the download finished (or stopped). */
 	savedAt: string;
-	/** False when the download was stopped or some files failed. */
+	/** False when the download was stopped, some files failed or photos wait for Wi-Fi. */
 	complete: boolean;
 	/** The saved pages, in the manifest's order (the app screens first). */
 	pages: string[];
@@ -41,6 +41,8 @@ export interface OfflineMeta {
 	saved: number;
 	/** Files that could not be saved. */
 	failed: number;
+	/** Photos left for Wi-Fi (an automatic update on mobile data). */
+	waiting: number;
 }
 
 export type Strategy =

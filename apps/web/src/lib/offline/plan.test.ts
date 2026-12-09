@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { formatBytes, planDownload } from './plan';
+import { formatBytes, isPhoto, planDownload } from './plan';
 
 describe('planDownload', () => {
 	const manifest = {
@@ -34,7 +34,21 @@ describe('planDownload', () => {
 			{ url: '/route-map/overview.webp', key: '/route-map/overview.webp', page: false },
 		]);
 		expect(plan.kept).toBe(2);
+		expect(plan.waiting).toBe(0);
 		expect(plan.stale.sort()).toEqual(['/media/old-place/gone.webp', '/place/old-place']);
+	});
+
+	test('unchanged build and content: only missing pages; skipped photos wait and are not stale', () => {
+		const have = new Set(['/', '/place/yu-garden', '/media/yu-garden/pond.webp']);
+		const plan = planDownload(manifest, have, { refreshPages: false, skip: isPhoto });
+		expect(plan.fetch.map((i) => i.url)).toEqual([
+			'/place/yu-garden?embed=1',
+			'/map/yu-garden.webp',
+			'/route-map/overview.webp',
+		]);
+		expect(plan.kept).toBe(3);
+		expect(plan.waiting).toBe(1);
+		expect(plan.stale).toEqual([]);
 	});
 
 	test('a photo listed twice is fetched once', () => {

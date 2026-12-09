@@ -71,8 +71,10 @@ which the theme toggle keeps in step. The icons in `static/icons/` are drawn fro
 `node apps/web/scripts/pwa-icons.ts`. The manifest and icons are static files, served without a sign-in (the browser
 fetches a manifest without cookies).
 
-Prep → Offline saves the whole site on the device in one download (every screen, place and area page, photo and
-map), so the installed app opens all of it with no network; see DECISIONS.md, "Offline copy".
+The app keeps the whole site on the device (every screen, place and area page, photo and map) and updates the copy
+by itself in the background whenever it opens online, so the installed app opens all of it with no network. A small
+cloud beside the theme toggle shows whether the copy is up to date and links to Prep → Offline; see DECISIONS.md,
+"Offline copy".
 
 ## Visual language
 

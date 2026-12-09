@@ -1,7 +1,7 @@
 <!--
-	Prep → Offline: save the whole site on this device (#lib/offline/download.svelte.ts) before a flight, a border or
-	a day without signal, and see what is saved. The download runs in the page with a progress bar and can be
-	stopped; Save again carries on where it stopped and, later, fetches only what changed.
+	Prep → Offline: what the offline copy (#lib/offline/download.svelte.ts) holds on this device. The app keeps it up
+	to date by itself whenever it opens online (photos wait for Wi-Fi on mobile data); "Sync now" fetches everything
+	at once with a progress bar and Stop, and carries on from where a stopped download left off.
 
 	Layout: the status panel and the "what it keeps" panel side by side from the Fold's inner screen up, stacked on
 	the cover screen with the button full width at the thumb.
@@ -67,13 +67,15 @@
 				}),
 	);
 	const size = $derived(copy.manifest === null ? null : formatBytes(copy.manifest.bytes));
-	const status = $derived.by((): { label: string; tone: 'ok' | 'maybe' | 'muted' } | null => {
+	const copyState = $derived(copy.status(contentVersion));
+	const status = $derived.by((): { label: string; tone: 'ok' | 'maybe' } | null => {
 		if (meta === null || copy.running) return null;
-		if (!meta.complete) return { label: 'Partly saved', tone: 'maybe' };
+		if (copyState === 'synced') return { label: 'Up to date', tone: 'ok' };
+		if (copyState === 'waiting') return { label: 'Photos wait for Wi-Fi', tone: 'maybe' };
 		if (!current) return { label: 'New content since', tone: 'maybe' };
-		return { label: 'Up to date', tone: 'ok' };
+		return { label: 'Partly saved', tone: 'maybe' };
 	});
-	const action = $derived(meta === null ? 'Save for offline' : 'Update offline copy');
+	const action = 'Sync now';
 </script>
 
 <svelte:head>
@@ -85,7 +87,7 @@
 		eyebrow="Prep"
 		title="Offline"
 		section="Prep"
-		lede="Save the whole trip on this device before a flight, a border or a day without signal. Every screen, place, photo and map then opens with no network."
+		lede="The whole trip stays on this device for flights, borders and days without signal: every screen, place, photo and map opens with no network. It updates by itself whenever the app opens online."
 	>
 		{#snippet actions()}
 			{#if copy.running}
@@ -163,13 +165,13 @@
 								· {copy.failed} failed{/if}
 						</p>
 						<p class="text-sm text-muted-foreground">
-							Keep this screen open. You can move around the app meanwhile.
+							It runs in the background: use the app as usual meanwhile.
 						</p>
 					</div>
 				{:else if meta !== null}
 					<dl class="grid grid-cols-2 gap-3 text-sm">
 						<div class="rounded-xl bg-muted/60 p-3">
-							<dt class="text-muted-foreground">Saved</dt>
+							<dt class="text-muted-foreground">Last synced</dt>
 							<dd class="mt-0.5 font-medium">{when}</dd>
 						</div>
 						<div class="rounded-xl bg-muted/60 p-3">
@@ -181,24 +183,29 @@
 							</dd>
 						</div>
 					</dl>
-					{#if !meta.complete}
+					{#if copyState === 'waiting'}
+						<p class="text-sm text-muted-foreground">
+							{meta.waiting.toLocaleString('en')} photos were left for Wi-Fi to spare mobile data. They
+							come by themselves on Wi-Fi, or press {action} to fetch them now.
+						</p>
+					{:else if copyState === 'stale' && !meta.complete}
 						<p class="text-sm text-muted-foreground">
 							{meta.failed > 0
 								? `${String(meta.failed)} files could not be saved.`
-								: 'The download was stopped.'}
-							Press {action} to finish: it only fetches what is missing.
+								: 'The last update stopped before the end.'}
+							The rest comes the next time the app opens online, or press {action}.
 						</p>
-					{:else if !current}
+					{:else if copyState === 'stale'}
 						<p class="text-sm text-muted-foreground">
-							Places or answers changed after this copy. Update it while you have Wi-Fi.
+							Places or answers changed after this copy. It updates by itself when the app is
+							online.
 						</p>
 					{/if}
 				{:else}
 					<p class="text-sm text-muted-foreground">
-						Screens you have opened are kept, but nothing else is. Save the copy over Wi-Fi{size ===
-						null
+						It starts by itself a few seconds after the app opens online{size === null
 							? ''
-							: `: about ${size}`}.
+							: `: about ${size}, photos over Wi-Fi only`}.
 					</p>
 				{/if}
 
@@ -275,12 +282,15 @@
 			<ul class="mt-3 flex flex-col gap-2.5 text-sm leading-relaxed text-muted-foreground">
 				{#if !installed}
 					<li>
-						Install the app first (Chrome menu, then Install app) and save from there: it opens
-						offline straight from the home screen.
+						Install the app (Chrome menu, then Install app): it then opens offline straight from the
+						home screen.
 					</li>
 				{/if}
-				<li>Save again after new cards or answers come in: it only fetches what changed.</li>
-				<li>If it stops halfway, press the button again to carry on.</li>
+				<li>
+					The cloud at the top shows the state: a cloud with a tick is up to date, a dot means it is
+					updating or something waits.
+				</li>
+				<li>Before a flight or a border, open the app on Wi-Fi once and check the tick.</li>
 			</ul>
 		</section>
 	</div>

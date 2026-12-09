@@ -1,6 +1,8 @@
-// The offline copy (Prep → Offline): one download saves every screen and every place and area page, so they open
-// with no network even if they were never visited; a page that is not saved goes to its saved parent; one saved
-// photo answers every width; removing the copy forgets it. Runs as the guest (the download writes nothing).
+// The offline copy: the app saves every screen and every place and area page by itself once it opens online, so
+// they open with no network even if they were never visited; the header's cloud says when it is up to date; a page
+// that is not saved goes to its saved parent; one saved photo answers every width; Sync now and Remove work by hand.
+// Runs as the guest (the download writes nothing). Automatic updates are off under Playwright unless
+// localStorage `atr-offline-auto` is `on`.
 // @offline
 import { expect, test, type Page } from '@playwright/test';
 import { STORAGE } from './support';
@@ -13,28 +15,27 @@ async function controlled(page: Page): Promise<void> {
 	});
 }
 
+const cloud = (page: Page) => page.getByTestId('offline-indicator');
+
 test.describe('offline copy @offline', () => {
 	test.use({ storageState: STORAGE.guest });
 
-	test('save, then every screen and place page opens offline; remove forgets it', async ({
+	test('opening the app online saves everything by itself; then it all opens offline', async ({
 		page,
 		context,
 	}) => {
 		test.setTimeout(120_000);
-		await page.goto('/prep/offline');
+		await context.addInitScript(() => {
+			if (localStorage.getItem('atr-offline-auto') === null)
+				localStorage.setItem('atr-offline-auto', 'on');
+		});
+		await page.goto('/');
 		await controlled(page);
-		await expect(page.getByRole('heading', { level: 1, name: 'Offline' })).toBeVisible();
-		await expect(page.getByRole('link', { name: 'Offline' })).toHaveAttribute(
-			'aria-current',
-			'page',
-		);
-		await expect(page.getByTestId('offline-state')).toHaveText('Not saved yet');
-		await page.waitForLoadState('networkidle');
-
-		await page.getByRole('button', { name: 'Save for offline' }).click();
-		await expect(page.getByTestId('offline-state')).toHaveText('Saved', { timeout: 90_000 });
-		await expect(page.getByText('Up to date')).toBeVisible();
-		await expect(page.getByRole('button', { name: 'Update offline copy' })).toBeEnabled();
+		// The screen is there at once; the copy follows in the background.
+		await expect(page.getByRole('navigation', { name: 'Sections' })).toBeVisible();
+		await expect(cloud(page)).toHaveAttribute('data-status', 'synced', { timeout: 90_000 });
+		await expect(cloud(page)).toHaveAccessibleName('Offline copy up to date');
+		await expect(cloud(page)).toHaveAttribute('href', '/prep/offline');
 
 		await context.setOffline(true);
 		await page.close();
@@ -43,6 +44,7 @@ test.describe('offline copy @offline', () => {
 		// Never opened online, saved by the download.
 		await cold.goto('/money');
 		await expect(cold.getByRole('heading', { level: 1, name: 'Money' })).toBeVisible();
+		await expect(cloud(cold)).toHaveAttribute('data-status', 'synced');
 		await cold.goto(PLACE);
 		await expect(cold.locator('h1')).toContainText('Harbin Ice');
 		await cold.goto(`${PLACE}?embed=1`);
@@ -75,12 +77,30 @@ test.describe('offline copy @offline', () => {
 			return out;
 		});
 		expect(widths).toEqual(['200 saved-1280', '200 saved-1280']);
-
 		await context.setOffline(false);
-		await cold.goto('/prep/offline');
-		await expect(cold.getByTestId('offline-state')).toHaveText('Saved');
-		await cold.getByRole('button', { name: 'Remove from this device' }).click();
-		await cold.getByRole('alertdialog').getByRole('button', { name: 'Remove' }).click();
-		await expect(cold.getByTestId('offline-state')).toHaveText('Not saved yet');
+	});
+
+	test('Sync now saves the copy by hand, and Remove forgets it', async ({ page }) => {
+		test.setTimeout(120_000);
+		await page.goto('/prep/offline');
+		await controlled(page);
+		await expect(page.getByRole('heading', { level: 1, name: 'Offline' })).toBeVisible();
+		await expect(page.getByRole('link', { name: 'Offline', exact: true })).toHaveAttribute(
+			'aria-current',
+			'page',
+		);
+		await expect(page.getByTestId('offline-state')).toHaveText('Not saved yet');
+		await expect(cloud(page)).toHaveAttribute('data-status', 'none');
+		await page.waitForLoadState('networkidle');
+
+		await page.getByRole('button', { name: 'Sync now' }).click();
+		await expect(page.getByTestId('offline-state')).toHaveText('Saved', { timeout: 90_000 });
+		await expect(page.getByText('Up to date')).toBeVisible();
+		await expect(cloud(page)).toHaveAttribute('data-status', 'synced');
+
+		await page.getByRole('button', { name: 'Remove from this device' }).click();
+		await page.getByRole('alertdialog').getByRole('button', { name: 'Remove' }).click();
+		await expect(page.getByTestId('offline-state')).toHaveText('Not saved yet');
+		await expect(cloud(page)).toHaveAttribute('data-status', 'none');
 	});
 });

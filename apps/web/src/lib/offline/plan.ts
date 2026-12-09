@@ -31,32 +31,51 @@ export interface Plan {
 	kept: number;
 	/** Saved keys nothing wants any more (a photo or a card that was removed): deleted after a full download. */
 	stale: string[];
+	/** Files left for later by `skip` (photos on mobile data). */
+	waiting: number;
 }
+
+export interface PlanOptions {
+	/**
+	 * Fetch every page again (the build or the content changed since the copy). Otherwise only missing pages are
+	 * fetched: a page's HTML only changes with the build or the content.
+	 */
+	refreshPages?: boolean;
+	/** Files not to fetch this time (kept if saved, not counted as stale). */
+	skip?: (url: string) => boolean;
+}
+
+/** Photos: what waits for Wi-Fi on mobile data. */
+export const isPhoto = (url: string): boolean => /^\/(media|area-media)\//.test(url);
 
 export const keyOf = (u: string): string => offlineKey(new URL(u, 'https://offline.invalid'));
 
 export function planDownload(
 	manifest: { pages: readonly string[]; files: readonly string[] },
 	have: ReadonlySet<string>,
+	{ refreshPages = true, skip }: PlanOptions = {},
 ): Plan {
 	const wanted = new Set<string>();
 	const fetch: PlanItem[] = [];
 	let kept = 0;
+	let waiting = 0;
 	for (const url of manifest.pages) {
 		const key = keyOf(url);
 		if (wanted.has(key)) continue;
 		wanted.add(key);
-		fetch.push({ url, key, page: true });
+		if (!refreshPages && have.has(key)) kept++;
+		else fetch.push({ url, key, page: true });
 	}
 	for (const url of manifest.files) {
 		const key = keyOf(url);
 		if (wanted.has(key)) continue;
 		wanted.add(key);
 		if (have.has(key)) kept++;
+		else if (skip?.(url) === true) waiting++;
 		else fetch.push({ url, key, page: false });
 	}
 	const stale = [...have].filter((k) => !wanted.has(k) && k !== OFFLINE_META_PATH);
-	return { fetch, kept, stale };
+	return { fetch, kept, stale, waiting };
 }
 
 /** "240 MB", "1.2 GB", "800 kB". */
