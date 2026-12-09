@@ -95,7 +95,7 @@ test.describe('offline copy @offline', () => {
 
 		await page.getByRole('button', { name: 'Sync now' }).click();
 		await expect(page.getByTestId('offline-state')).toHaveText('Saved', { timeout: 90_000 });
-		await expect(page.getByText('Up to date')).toBeVisible();
+		await expect(page.getByText('Up to date', { exact: true })).toBeVisible();
 		await expect(cloud(page)).toHaveAttribute('data-status', 'synced');
 
 		await page.getByRole('button', { name: 'Remove from this device' }).click();

@@ -115,7 +115,7 @@
 		{/snippet}
 	</PageHeader>
 
-	<div class="grid gap-4 md:grid-cols-2 md:gap-6">
+	<div class="grid gap-4 md:grid-cols-2 md:items-start md:gap-6">
 		<section
 			class="relative overflow-hidden panel p-5 md:p-6"
 			aria-label="Offline copy on this device"
@@ -205,7 +205,7 @@
 					<p class="text-sm text-muted-foreground">
 						It starts by itself a few seconds after the app opens online{size === null
 							? ''
-							: `: about ${size}, photos over Wi-Fi only`}.
+							: `: about ${size} (on mobile data the photos wait for Wi-Fi)`}.
 					</p>
 				{/if}
 
@@ -287,8 +287,8 @@
 					</li>
 				{/if}
 				<li>
-					The cloud at the top shows the state: a cloud with a tick is up to date, a dot means it is
-					updating or something waits.
+					The cloud beside the theme button shows the state: a cloud with a tick is up to date, a
+					dot means it is updating or something waits.
 				</li>
 				<li>Before a flight or a border, open the app on Wi-Fi once and check the tick.</li>
 			</ul>
