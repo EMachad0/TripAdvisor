@@ -133,7 +133,25 @@ export function linkParts(s: string | null | undefined): LinkPart[] {
 const enc = encodeURIComponent;
 export const gmaps = (q: string): string =>
 	`https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
-export const amaps = (q: string): string => `https://maps.apple.com/?q=${enc(q)}`;
+export const appleMaps = (q: string): string => `https://maps.apple.com/?q=${enc(q)}`;
+/** Amap (高德) searching an address: the map for mainland China, where Google is blocked and Apple adds nothing. */
+export const amapSearch = (q: string): string =>
+	`https://uri.amap.com/search?keyword=${enc(q)}&src=atr&callnative=1`;
+/**
+ * The map buttons for an address: in mainland China (`country` "china") only Amap, since Google Maps is blocked
+ * there; anywhere else, or when the country is not known, Google Maps and Apple Maps.
+ */
+export function addressMaps(
+	address: string,
+	country?: string | null,
+): { label: string; href: string }[] {
+	return country === 'china'
+		? [{ label: 'Amap 高德', href: amapSearch(address) }]
+		: [
+				{ label: 'Google Maps', href: gmaps(address) },
+				{ label: 'Apple Maps', href: appleMaps(address) },
+			];
+}
 export const uberTo = (d: string, o?: string): string =>
 	`https://m.uber.com/ul/?action=setPickup&${o !== undefined && o !== '' ? `pickup%5Bformatted_address%5D=${enc(o)}` : 'pickup=my_location'}&dropoff%5Bformatted_address%5D=${enc(d)}`;
 export const gdirections = (o: string, d: string): string =>

@@ -73,11 +73,13 @@ test.describe('owner @readonly', () => {
 		await expect(voucher).toContainText('after 14:00 UTC+8');
 		await expect(voucher).toContainText('4 nights');
 		await expect(voucher).toContainText('by 12:00 UTC+8');
-		await expect(s.getByRole('link', { name: 'Google Maps' })).toHaveAttribute(
+		// Harbin is in mainland China: one Amap search of the address, no Google or Apple Maps.
+		await expect(s.getByRole('link', { name: /Amap/ })).toHaveAttribute(
 			'href',
-			/google\.com\/maps\/search\/\?api=1&query=1%20Central%20Street/,
+			/uri\.amap\.com\/search\?keyword=1%20Central%20Street/,
 		);
-		await expect(s.getByRole('link', { name: 'Apple Maps' })).toBeVisible();
+		await expect(s.getByRole('link', { name: 'Google Maps' })).toHaveCount(0);
+		await expect(s.getByRole('link', { name: 'Apple Maps' })).toHaveCount(0);
 		await expect(s.getByRole('link', { name: 'Uber here' })).toBeVisible();
 		// A note that already carries its offset gets no second label.
 		await expect(s).toContainText('Check in 14:00 (UTC+8).');

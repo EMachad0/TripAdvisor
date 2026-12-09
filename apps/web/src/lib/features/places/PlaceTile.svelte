@@ -129,7 +129,7 @@
 			{:else}
 				<span></span>
 			{/if}
-			<!-- eslint-disable svelte/no-navigation-without-resolve -- external Google Maps URL, not an app route -->
+			<!-- eslint-disable svelte/no-navigation-without-resolve -- external maps URL (Amap or Google), not an app route -->
 			<a
 				class="z-10 -my-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-xl text-ink-3 transition-colors hover:bg-muted hover:text-cat max-md:absolute max-md:top-1 max-md:right-1 md:relative md:size-10"
 				href={mapUrl(place)}

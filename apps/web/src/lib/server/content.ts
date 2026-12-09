@@ -180,6 +180,7 @@ function placeModel(p: PlaceFile): ContentPlace {
 		tags,
 		...(p.why === undefined ? {} : { why: p.why }),
 		loc: typeof lat === 'number' && typeof lng === 'number' ? { lat, lng } : null,
+		...(p.country === 'china' ? { amap: platform.amapHref(p) } : {}),
 		brl: cost.brl ?? 0,
 		costLabel: platform.fmtBRL(cost.brl),
 		budgeted: platform.countsAgainstBudget(p),

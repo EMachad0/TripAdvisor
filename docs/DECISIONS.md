@@ -28,7 +28,7 @@ Made AFK by the orchestrator while building the curator platform. Change them if
 
 ## Rendering
 - Pure function `renderPlacePage(place) → HTML` in `platform/lib/`, so the game can reuse it. Fonts bundled locally (no CDN needed at view time). Light/dark via `prefers-color-scheme` plus a toggle.
-- Maps: coordinates + deep links per country (China → Amap/Baidu, Korea → Naver/Kakao, else Google/Apple) and an OpenStreetMap embed.
+- Maps: coordinates + deep links per country (China → a single Amap button that opens the app on the listing on Android when `amap_poiid` is set, Korea → Naver/Kakao, else Google/Apple) and an OpenStreetMap embed.
 
 ## Screenshots
 - Playwright-core driving the installed Google Chrome (`channel: "chrome"`), desktop 1440 wide and phone 390 wide, light and dark.

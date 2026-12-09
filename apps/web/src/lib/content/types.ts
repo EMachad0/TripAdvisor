@@ -67,6 +67,8 @@ export interface ContentPlace {
 	tags: string[];
 	why?: string;
 	loc: { lat: number; lng: number } | null;
+	/** Mainland China only: the Amap link (the listing with `amap_poiid`, else a name search near the pin). */
+	amap?: string;
 	brl: number;
 	costLabel: string;
 	budgeted: boolean;

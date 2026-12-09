@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { TripPlace } from '@atr/shared/trip';
 import { calendarModel, dayArg, daySheetModel } from './calendar.ts';
 import {
+	addressMaps,
 	bookingLine,
 	bookingPrice,
 	countryName,
@@ -117,6 +118,24 @@ describe('format', () => {
 		expect(uberTo('A B')).toContain('pickup=my_location&dropoff%5Bformatted_address%5D=A%20B');
 		expect(countryName('brazil', COUNTRIES)).toBe('Brazil');
 		expect(countryName('japan', COUNTRIES)).toBe('Japan');
+	});
+
+	it('maps an address in mainland China with Amap alone, elsewhere with Google and Apple', () => {
+		expect(addressMaps('哈尔滨 中央大街 1号', 'china')).toEqual([
+			{
+				label: 'Amap 高德',
+				href: `https://uri.amap.com/search?keyword=${encodeURIComponent('哈尔滨 中央大街 1号')}&src=atr&callnative=1`,
+			},
+		]);
+		expect(addressMaps('1 Main St', 'japan').map((m) => m.label)).toEqual([
+			'Google Maps',
+			'Apple Maps',
+		]);
+		expect(addressMaps('1 Main St').map((m) => m.label)).toEqual(['Google Maps', 'Apple Maps']);
+		expect(addressMaps('1 Main St', 'hong-kong').map((m) => m.href)).toEqual([
+			'https://www.google.com/maps/search/?api=1&query=1%20Main%20St',
+			'https://maps.apple.com/?q=1%20Main%20St',
+		]);
 	});
 
 	it('writes a booked leg as one line: local price, R$, the day booked and where', () => {

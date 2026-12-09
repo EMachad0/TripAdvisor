@@ -199,8 +199,12 @@ export const noMatchHint = (f: PlacesFilter): string =>
 		? 'Try “Everywhere”, any kind, or All.'
 		: 'Try another word.';
 
-/** Google Maps for a place: its pin, else a search by name and city (old placeRow). */
-export function mapUrl(p: Pick<ContentPlace, 'loc' | 'name' | 'cityName'>): string {
+/**
+ * The map for a place: Amap in mainland China (Google Maps is blocked there), else Google Maps at its pin, or a
+ * search by name and city (old placeRow).
+ */
+export function mapUrl(p: Pick<ContentPlace, 'loc' | 'name' | 'cityName' | 'amap'>): string {
+	if (p.amap !== undefined) return p.amap;
 	return p.loc === null
 		? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name} ${p.cityName}`)}`
 		: `https://www.google.com/maps/search/?api=1&query=${String(p.loc.lat)},${String(p.loc.lng)}`;

@@ -100,7 +100,7 @@ export const BLOCKS = {
     example: { type: 'cost_breakdown', items: [{ label: 'Entry ticket', local: 30, brl: 22.8, note: 'Winter price' }, { label: 'Metro round trip', local: 6, brl: 4.56 }, { label: 'Tea in the pavilion', local: 50, brl: 38, optional: true }], note: 'Free for under-1.3 m children.' },
   },
   map: {
-    summary: 'Location card: the local-script address big enough to show a taxi driver, map deep links for the country (China → Amap/Baidu, Korea → Naver/Kakao, others → Google/Apple; Amap opens the real listing when `location.amap_poiid` is set, else searches the name around the pin) and a static OpenStreetMap image with a pin (made at build time). Data comes from top-level `location`.',
+    summary: 'Location card: the local-script address big enough to show a taxi driver, map deep links for the country (China → a single Amap button: with `location.amap_poiid` it opens the real listing, and on Android the Amap app on that exact listing; without it, a name search around the pin. Always fill `amap_poiid` for China. Korea → Naver/Kakao, others → Google/Apple) and a static OpenStreetMap image with a pin (made at build time). Data comes from top-level `location`.',
     spec: t.object({
       zoom: t.opt(t.int({ min: 10, max: 19, example: 16 })),
       note: t.opt(t.markdown({ max: 300, desc: 'Getting-there advice.', example: 'Enter by the **north gate**; the south side is a souvenir maze.' })),

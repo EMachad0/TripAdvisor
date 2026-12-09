@@ -166,6 +166,8 @@ export declare function bookingLevel(p: unknown): 'required' | 'recommended' | '
 export declare function bookingLinks(p: unknown): { label: string; url: string; note?: string }[];
 export declare function bookBadgeText(ba: unknown): string | null;
 export declare function countsAgainstBudget(p: unknown): boolean;
+/** The Amap link of a mainland China place: its listing with `location.amap_poiid`, else a name search near it. */
+export declare function amapHref(p: unknown): string;
 export declare function isStay(p: unknown): boolean;
 export declare function eventDays(item: unknown): WhenRange[];
 export declare function whenLabel(item: unknown): string | null;

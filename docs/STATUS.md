@@ -176,7 +176,7 @@ npm test                    # 46+ tests (offline)
 ```
 
 ### Known gaps
-- CJK/Thai text uses system fonts (only Latin fonts are bundled). The Amap/Baidu/Naver deep links haven't been tested on a real phone.
+- CJK/Thai text uses system fonts (only Latin fonts are bundled). The Amap intent link (Android, with `amap_poiid`) was tested on a real phone and opens the exact listing in the Amap app; the Naver/Kakao links haven't been.
 - Commons often has no photo of bars or of places at night, so nightlife heroes may be area photos or the photo-free hero.
 - Trip.com/Klook pages block automated fetches, so booking links found there are recorded as unverified in `confidence_note`.
 - `cheap_meal_brl` per country in `config/trip.yaml` is an estimate.

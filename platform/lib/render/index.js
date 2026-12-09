@@ -9,7 +9,7 @@ import { COUNTRIES, CATEGORIES, FAME_CHIP } from '../schema/enums.js';
 
 export { esc, md, mdInline } from './escape.js';
 export { styles, copyAssets } from './assets.js';
-export { mapLinks, countsAgainstBudget, flagChips } from './blocks.js';
+export { mapLinks, amapHref, countsAgainstBudget, flagChips } from './blocks.js';
 export { bookingLinks, bookingLevel, bookBadgeText, bookAheadList } from '../booking.js';
 import { bookingLevel } from '../booking.js';
 

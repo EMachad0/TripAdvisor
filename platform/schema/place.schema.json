@@ -639,7 +639,7 @@
         },
         "amap_poiid": {
           "type": "string",
-          "description": "Amap (高德) POI id; makes the Amap button open the real listing. Get it from Amap → Share → copy link: the surl.amap.com short link redirects to wb.amap.com/?p=<POIID>,lat,lng,…; or from a www.amap.com/place/<POIID> URL.",
+          "description": "Amap (高德) POI id; always fill it for China. It makes the Amap button (the only map button on a China page) open the real listing, and on Android the Amap app on that listing. Get it from Amap → Share → copy link: the surl.amap.com short link redirects to wb.amap.com/?p=<POIID>,lat,lng,…; or from a www.amap.com/place/<POIID> URL.",
           "examples": [
             "B001557EGG"
           ],

@@ -214,11 +214,12 @@ export function amapHref(place) {
 }
 
 /**
- * Android-only intent link that opens the Amap app straight on the POI (needs `location.amap_poiid`), or null.
- * UNDER TEST on Android Chrome: it uses Amap's `amapuri://poi/detail` scheme
- * (https://lbs.amap.com/api/amap-mobile/guide/android/search) wrapped in a Chrome `intent://` URL, with the
- * poidetail web page as the fallback when the app is not installed. Chrome only hands an intent to the app on a
- * real tap in the same tab, so the link must not open a new tab (`newTab: false`).
+ * The Android form of the Amap button: an intent link that opens the Amap app straight on the POI (needs
+ * `location.amap_poiid`), or null. It wraps Amap's `amapuri://poi/detail` scheme
+ * (https://lbs.amap.com/api/amap-mobile/guide/android/search) in a Chrome `intent://` URL, with the poidetail web
+ * page as the fallback when the app is not installed. Tested on Android Chrome: it lands on the exact listing.
+ * Chrome only hands an intent to the app on a real tap in the same tab, so this href must not open a new tab.
+ * The page renders the https link and swaps this one in on Android (`AMAP_ANDROID_SWAP`).
  */
 export function amapIntentHref(place) {
   const loc = place.location || {};
@@ -232,17 +233,18 @@ export function amapIntentHref(place) {
   return `intent://poi/detail?${query}#Intent;scheme=amapuri;package=com.autonavi.minimap;S.browser_fallback_url=${encodeURIComponent(amapHref(place))};end`;
 }
 
+/**
+ * The map buttons for a place. China gets one, Amap (Google is blocked there), whose
+ * `android` field, when the place has `amap_poiid`, is the intent href Android should use instead of `href`.
+ */
 export function mapLinks(place) {
   const { lat, lng } = place.location || {};
   const name = place.name_local || place.name;
   const q = encodeURIComponent(name);
   const links = [];
   if (place.country === 'china') {
-    links.push({ label: 'Amap 高德', href: amapHref(place), primary: true });
-    const intent = amapIntentHref(place);
-    if (intent) links.push({ label: 'Amap app (Android)', href: intent, newTab: false });
-    links.push({ label: 'Baidu 百度', href: `https://api.map.baidu.com/marker?location=${lat},${lng}&title=${q}&content=${encodeURIComponent(place.location?.address_local || place.location?.address || '')}&output=html&coord_type=wgs84&src=atr` });
-    links.push({ label: 'Apple Maps', href: `https://maps.apple.com/?ll=${lat},${lng}&q=${encodeURIComponent(place.name)}` });
+    const android = amapIntentHref(place);
+    links.push({ label: 'Amap 高德', href: amapHref(place), primary: true, ...(android ? { android } : {}) });
   } else if (place.country === 'korea') {
     links.push({ label: 'Naver Map', href: `https://map.naver.com/p/search/${q}?c=${lng},${lat},16,0,0,0,dh`, primary: true });
     links.push({ label: 'KakaoMap', href: `https://map.kakao.com/link/map/${q},${lat},${lng}` });
@@ -253,6 +255,16 @@ export function mapLinks(place) {
   return links;
 }
 
+/**
+ * On Android, every link with `data-amap-android` takes that href (the intent that opens the Amap app on the
+ * listing) and stays in the same tab; elsewhere it keeps its https href and opens a new tab. Decided in the browser,
+ * so a page cached or shared across devices stays right. Inline, so it runs wherever the page HTML is served.
+ */
+export const AMAP_ANDROID_SWAP = `<script>(function(){if(!/Android/i.test(navigator.userAgent))return;var l=document.querySelectorAll('a[data-amap-android]');for(var i=0;i<l.length;i++){var a=l[i];a.setAttribute('href',a.getAttribute('data-amap-android'));a.removeAttribute('target');a.removeAttribute('rel');}})();</script>`;
+
+const mapLink = (l) =>
+  `<a${l.primary ? ' class="primary"' : ''} href="${esc(l.href)}" target="_blank" rel="noopener"${l.android ? ` data-amap-android="${esc(l.android)}"` : ''}>${ICONS.pin} ${esc(l.label)}</a>`;
+
 export function map(b, ctx) {
   const p = ctx.place;
   const loc = p.location || {};
@@ -261,7 +273,8 @@ export function map(b, ctx) {
   const frame = sm
     ? `<a class="map__frame map__frame--static" href="${esc(osm)}" target="_blank" rel="noopener" aria-label="Open ${esc(shortName(p))} on OpenStreetMap"><img src="${esc(sm.url)}" width="${sm.width}" height="${sm.height}" alt="Map around ${esc(shortName(p))}" loading="lazy" decoding="async"><span class="map__pin" aria-hidden="true"><svg viewBox="0 0 32 44" width="34" height="46"><path d="M16 1C7.7 1 1 7.6 1 15.8 1 27 16 43 16 43s15-16 15-27.2C31 7.6 24.3 1 16 1z" fill="currentColor" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="5.5" fill="#fff"/></svg></span>${loc.approximate ? '<span class="map__approx">Approximate location</span>' : ''}<span class="map__osm">© OpenStreetMap contributors</span></a>`
     : typeof loc.lat === 'number' ? `<a class="map__frame" href="${esc(osm)}" target="_blank" rel="noopener"><div class="map__ph" aria-hidden="true">${ICONS.pin}<span>Open map</span></div><span class="map__coords">${loc.lat.toFixed(4)}, ${loc.lng.toFixed(4)}</span></a>` : '';
-  const chinaNote = p.country === 'china' ? '<p class="map__fine">Google Maps is blocked and offset in mainland China — use Amap or Baidu (or Apple Maps).</p>' : '';
+  const chinaNote = p.country === 'china' ? '<p class="map__fine">Google Maps is blocked and offset in mainland China: use Amap.</p>' : '';
+  const links = mapLinks(p);
   return `<section class="block wrap">${heading('Location', `Finding ${shortName(p)}`)}
 <div class="map"${frame ? '' : ' style="grid-template-columns:1fr"'}>
   <div class="map__card">
@@ -271,7 +284,7 @@ export function map(b, ctx) {
     ${loc.approximate ? `<p class="map__fine map__fine--approx">${ICONS.pin} The pin is approximate: it marks the block or complex, not the door. Use the address.</p>` : ''}
     ${b.note ? `<div class="map__note rich">${md(b.note)}</div>` : ''}
     ${chinaNote}
-    <div class="map__links">${mapLinks(p).map((l) => `<a${l.primary ? ' class="primary"' : ''} href="${esc(l.href)}"${l.newTab === false ? '' : ' target="_blank" rel="noopener"'}>${ICONS.pin} ${esc(l.label)}</a>`).join('')}</div>
+    <div class="map__links">${links.map(mapLink).join('')}</div>${links.some((l) => l.android) ? AMAP_ANDROID_SWAP : ''}
   </div>
   ${frame}
 </div></section>`;

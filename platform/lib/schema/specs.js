@@ -86,7 +86,7 @@ export const placeSpec = t.object({
     lng: t.number({ min: -180, max: 180, example: 121.4921 }),
     nearest_transit: t.opt(t.string({ max: 80, example: 'Yuyuan Garden (Line 10), Exit 1' })),
     approximate: t.opt(t.boolean({ desc: 'true when the pin is only near the place (the building is not on OpenStreetMap, you pinned the block or the mall). The map says "approximate location".', example: true })),
-    amap_poiid: t.opt(t.string({ pattern: /^B[0-9A-Z]{9}$/, patternHint: 'B then 9 capital letters or digits, e.g. B001557EGG', desc: 'Amap (高德) POI id; makes the Amap button open the real listing. Get it from Amap → Share → copy link: the surl.amap.com short link redirects to wb.amap.com/?p=<POIID>,lat,lng,…; or from a www.amap.com/place/<POIID> URL.', example: 'B001557EGG' })),
+    amap_poiid: t.opt(t.string({ pattern: /^B[0-9A-Z]{9}$/, patternHint: 'B then 9 capital letters or digits, e.g. B001557EGG', desc: 'Amap (高德) POI id; always fill it for China. It makes the Amap button (the only map button on a China page) open the real listing, and on Android the Amap app on that listing. Get it from Amap → Share → copy link: the surl.amap.com short link redirects to wb.amap.com/?p=<POIID>,lat,lng,…; or from a www.amap.com/place/<POIID> URL.', example: 'B001557EGG' })),
   }),
   sources: t.array(sourceSpec, { min: 2, desc: 'At least 2 real sources you actually read.' }),
   confidence: t.enum(CONFIDENCE, { desc: 'How sure you are about prices/hours/booking. Be honest.', example: 'high' }),

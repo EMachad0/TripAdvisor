@@ -40,7 +40,7 @@ test('every block example renders', () => {
 test('fixture page: sources footer, credits, deep links, budget share', () => {
   const html = renderPlacePage(fixturePlace(), { credits: fixtureCredits(), budgetPerDay: 170, places: { 'nanxiang-mantou-dian': { id: 'nanxiang-mantou-dian', name: 'Nanxiang', category: 'food' } } });
   assert.match(html, /uri\.amap\.com/);
-  assert.match(html, /api\.map\.baidu\.com/);
+  assert.doesNotMatch(html, /baidu/i);
   assert.match(html, /CC BY-SA 3\.0/);
   assert.match(html, /Stefan Fussan/);
   assert.match(html, /% of your R\$ 170\/day China budget/);
@@ -50,9 +50,10 @@ test('fixture page: sources footer, credits, deep links, budget share', () => {
   assert.match(html, /prefers-color-scheme|atr-theme/);
 });
 
-test('China Amap link: the real listing with amap_poiid, else a name search around the GCJ-02 point', () => {
+test('China gets one map link, Amap: the real listing with amap_poiid, else a name search around the GCJ-02 point', () => {
   const p = fixturePlace();
-  const amap = (place) => mapLinks(place).find((l) => l.label.startsWith('Amap')).href;
+  assert.deepEqual(mapLinks(p).map((l) => l.label), ['Amap 高德']);
+  const amap = (place) => mapLinks(place)[0].href;
   const search = new URL(amap(p));
   assert.equal(search.origin + search.pathname, 'https://uri.amap.com/search');
   assert.equal(search.searchParams.get('keyword'), p.name_local);
@@ -61,18 +62,31 @@ test('China Amap link: the real listing with amap_poiid, else a name search arou
   const g = wgs84ToGcj02(p.location.lat, p.location.lng);
   assert.ok(Math.abs(lng - g.lng) < 1e-5 && Math.abs(lat - g.lat) < 1e-5, 'center is the GCJ-02 point');
   p.location.amap_poiid = 'B001557EGG';
+  assert.deepEqual(mapLinks(p).map((l) => l.label), ['Amap 高德']);
   assert.equal(amap(p), 'https://uri.amap.com/poidetail?poiid=B001557EGG&src=atr&callnative=1');
-  assert.match(mapLinks(p).find((l) => l.label.startsWith('Baidu')).href, /coord_type=wgs84/);
+  const html = renderPlacePage(p, { credits: fixtureCredits() });
+  const links = html.match(/<div class="map__links">([\s\S]*?)<\/div>/)[1];
+  assert.equal(links.match(/<a /g).length, 1);
+  assert.doesNotMatch(html, /baidu|maps\.apple\.com|google\.com\/maps/i);
+  assert.match(html, /use Amap\./);
 });
 
-test('Amap app (Android) intent link: only with amap_poiid, same tab, amapuri scheme with the poidetail fallback', () => {
+test('other countries keep their map links', () => {
   const p = fixturePlace();
-  const intentLink = (place) => mapLinks(place).find((l) => l.label === 'Amap app (Android)');
-  const anchor = (html) => html.match(/<a[^>]*href="intent:[^"]*"[^>]*>/)?.[0];
-  assert.equal(intentLink(p), undefined);
-  assert.equal(anchor(renderPlacePage(p, { credits: fixtureCredits() })), undefined);
+  p.country = 'japan';
+  assert.deepEqual(mapLinks(p).map((l) => l.label), ['Google Maps', 'Apple Maps']);
+  p.country = 'korea';
+  assert.deepEqual(mapLinks(p).map((l) => l.label), ['Naver Map', 'KakaoMap']);
+});
+
+test('Amap on Android: the intent href rides on the one Amap link only with amap_poiid, swapped in by the page', () => {
+  const p = fixturePlace();
+  const amapA = (html) => html.match(/<a[^>]*uri\.amap\.com[^>]*>/)?.[0];
+  assert.equal(mapLinks(p)[0].android, undefined);
+  let html = renderPlacePage(p, { credits: fixtureCredits() });
+  assert.doesNotMatch(html, /intent:|data-amap-android/);
   p.location.amap_poiid = 'B001557EGG';
-  const href = intentLink(p).href;
+  const href = mapLinks(p)[0].android;
   const fallback = 'https://uri.amap.com/poidetail?poiid=B001557EGG&src=atr&callnative=1';
   assert.match(href, /^intent:\/\/poi\/detail\?poiid=B001557EGG&/);
   assert.ok(href.includes(';scheme=amapuri;'), href);
@@ -80,10 +94,11 @@ test('Amap app (Android) intent link: only with amap_poiid, same tab, amapuri sc
   assert.ok(href.includes(`;S.browser_fallback_url=${encodeURIComponent(fallback)};end`), href);
   const g = wgs84ToGcj02(p.location.lat, p.location.lng);
   assert.ok(href.includes(`&lat=${g.lat.toFixed(6)}&lon=${g.lng.toFixed(6)}`), href);
-  const a = anchor(renderPlacePage(p, { credits: fixtureCredits() }));
-  assert.ok(a, 'the intent link is rendered');
-  assert.doesNotMatch(a, /target=/);
-  assert.ok(a.includes(`href="${href.replaceAll('&', '&amp;')}"`), a);
+  html = renderPlacePage(p, { credits: fixtureCredits() });
+  const a = amapA(html);
+  assert.ok(a.includes(`href="${fallback.replaceAll('&', '&amp;')}"`), a);
+  assert.ok(a.includes(`data-amap-android="${href.replaceAll('&', '&amp;')}"`), a);
+  assert.match(html, /\/Android\/i\.test\(navigator\.userAgent\)/);
 });
 
 test('wgs84ToGcj02: Shanghai shifts ~450 m to the known Amap point; outside China unchanged', () => {

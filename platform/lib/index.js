@@ -1,7 +1,7 @@
 // Public, read-only API for the game. Import from 'platform/lib/index.js'.
 export { loadPlaces, loadAreas, loadCredits, findPlaceFiles, findAreaFiles, resolvePlace, resolveArea } from './load.js';
 export { validatePlace, validateArea, validatePlaceFile, validateAreaFile, validateAll } from './validate.js';
-export { countsAgainstBudget, flagChips } from './render/index.js';
+export { countsAgainstBudget, flagChips, amapHref } from './render/index.js';
 export { isStay, isAttraction, focusPos, hasPlaceholders } from './kinds.js';
 export { loadTaste, readTaste, tasteSpec, mustDoStatus, mustDoKeys, statedWeight, tagSignals, categoryTargets, interestWeights, tasteDisagreements, formatStatedTaste } from './taste.js';
 export { nextTasks, formatNext } from './next.js';
