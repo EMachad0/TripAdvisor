@@ -65,6 +65,27 @@ test('China Amap link: the real listing with amap_poiid, else a name search arou
   assert.match(mapLinks(p).find((l) => l.label.startsWith('Baidu')).href, /coord_type=wgs84/);
 });
 
+test('Amap app (Android) intent link: only with amap_poiid, same tab, amapuri scheme with the poidetail fallback', () => {
+  const p = fixturePlace();
+  const intentLink = (place) => mapLinks(place).find((l) => l.label === 'Amap app (Android)');
+  const anchor = (html) => html.match(/<a[^>]*href="intent:[^"]*"[^>]*>/)?.[0];
+  assert.equal(intentLink(p), undefined);
+  assert.equal(anchor(renderPlacePage(p, { credits: fixtureCredits() })), undefined);
+  p.location.amap_poiid = 'B001557EGG';
+  const href = intentLink(p).href;
+  const fallback = 'https://uri.amap.com/poidetail?poiid=B001557EGG&src=atr&callnative=1';
+  assert.match(href, /^intent:\/\/poi\/detail\?poiid=B001557EGG&/);
+  assert.ok(href.includes(';scheme=amapuri;'), href);
+  assert.ok(href.includes(';package=com.autonavi.minimap;'), href);
+  assert.ok(href.includes(`;S.browser_fallback_url=${encodeURIComponent(fallback)};end`), href);
+  const g = wgs84ToGcj02(p.location.lat, p.location.lng);
+  assert.ok(href.includes(`&lat=${g.lat.toFixed(6)}&lon=${g.lng.toFixed(6)}`), href);
+  const a = anchor(renderPlacePage(p, { credits: fixtureCredits() }));
+  assert.ok(a, 'the intent link is rendered');
+  assert.doesNotMatch(a, /target=/);
+  assert.ok(a.includes(`href="${href.replaceAll('&', '&amp;')}"`), a);
+});
+
 test('wgs84ToGcj02: Shanghai shifts ~450 m to the known Amap point; outside China unchanged', () => {
   // Lai Lai Xiao Long, 506 Tianjin Rd: WGS-84 from OSM vs the point Amap's own share link gives (31.236125, 121.477126).
   const g = wgs84ToGcj02(31.23811, 121.47264);

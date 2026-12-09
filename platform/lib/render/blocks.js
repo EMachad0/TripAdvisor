@@ -213,6 +213,25 @@ export function amapHref(place) {
   return `https://uri.amap.com/search?keyword=${keyword}${center}&view=map&src=atr&callnative=1`;
 }
 
+/**
+ * Android-only intent link that opens the Amap app straight on the POI (needs `location.amap_poiid`), or null.
+ * UNDER TEST on Android Chrome: it uses Amap's `amapuri://poi/detail` scheme
+ * (https://lbs.amap.com/api/amap-mobile/guide/android/search) wrapped in a Chrome `intent://` URL, with the
+ * poidetail web page as the fallback when the app is not installed. Chrome only hands an intent to the app on a
+ * real tap in the same tab, so the link must not open a new tab (`newTab: false`).
+ */
+export function amapIntentHref(place) {
+  const loc = place.location || {};
+  if (!loc.amap_poiid) return null;
+  let coords = '';
+  if (typeof loc.lat === 'number' && typeof loc.lng === 'number') {
+    const g = wgs84ToGcj02(loc.lat, loc.lng);
+    coords = `&lat=${g.lat.toFixed(6)}&lon=${g.lng.toFixed(6)}`;
+  }
+  const query = `poiid=${encodeURIComponent(loc.amap_poiid)}&poiname=${encodeURIComponent(place.name_local || place.name)}${coords}`;
+  return `intent://poi/detail?${query}#Intent;scheme=amapuri;package=com.autonavi.minimap;S.browser_fallback_url=${encodeURIComponent(amapHref(place))};end`;
+}
+
 export function mapLinks(place) {
   const { lat, lng } = place.location || {};
   const name = place.name_local || place.name;
@@ -220,6 +239,8 @@ export function mapLinks(place) {
   const links = [];
   if (place.country === 'china') {
     links.push({ label: 'Amap 高德', href: amapHref(place), primary: true });
+    const intent = amapIntentHref(place);
+    if (intent) links.push({ label: 'Amap app (Android)', href: intent, newTab: false });
     links.push({ label: 'Baidu 百度', href: `https://api.map.baidu.com/marker?location=${lat},${lng}&title=${q}&content=${encodeURIComponent(place.location?.address_local || place.location?.address || '')}&output=html&coord_type=wgs84&src=atr` });
     links.push({ label: 'Apple Maps', href: `https://maps.apple.com/?ll=${lat},${lng}&q=${encodeURIComponent(place.name)}` });
   } else if (place.country === 'korea') {
@@ -250,7 +271,7 @@ export function map(b, ctx) {
     ${loc.approximate ? `<p class="map__fine map__fine--approx">${ICONS.pin} The pin is approximate: it marks the block or complex, not the door. Use the address.</p>` : ''}
     ${b.note ? `<div class="map__note rich">${md(b.note)}</div>` : ''}
     ${chinaNote}
-    <div class="map__links">${mapLinks(p).map((l) => `<a${l.primary ? ' class="primary"' : ''} href="${esc(l.href)}" target="_blank" rel="noopener">${ICONS.pin} ${esc(l.label)}</a>`).join('')}</div>
+    <div class="map__links">${mapLinks(p).map((l) => `<a${l.primary ? ' class="primary"' : ''} href="${esc(l.href)}"${l.newTab === false ? '' : ' target="_blank" rel="noopener"'}>${ICONS.pin} ${esc(l.label)}</a>`).join('')}</div>
   </div>
   ${frame}
 </div></section>`;
