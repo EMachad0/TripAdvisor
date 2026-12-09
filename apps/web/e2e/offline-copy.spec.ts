@@ -1,0 +1,86 @@
+// The offline copy (Prep → Offline): one download saves every screen and every place and area page, so they open
+// with no network even if they were never visited; a page that is not saved goes to its saved parent; one saved
+// photo answers every width; removing the copy forgets it. Runs as the guest (the download writes nothing).
+// @offline
+import { expect, test, type Page } from '@playwright/test';
+import { STORAGE } from './support';
+
+const PLACE = '/place/harbin-ice-world';
+
+async function controlled(page: Page): Promise<void> {
+	await page.waitForFunction(() => navigator.serviceWorker.controller !== null, undefined, {
+		timeout: 20_000,
+	});
+}
+
+test.describe('offline copy @offline', () => {
+	test.use({ storageState: STORAGE.guest });
+
+	test('save, then every screen and place page opens offline; remove forgets it', async ({
+		page,
+		context,
+	}) => {
+		test.setTimeout(120_000);
+		await page.goto('/prep/offline');
+		await controlled(page);
+		await expect(page.getByRole('heading', { level: 1, name: 'Offline' })).toBeVisible();
+		await expect(page.getByRole('link', { name: 'Offline' })).toHaveAttribute(
+			'aria-current',
+			'page',
+		);
+		await expect(page.getByTestId('offline-state')).toHaveText('Not saved yet');
+		await page.waitForLoadState('networkidle');
+
+		await page.getByRole('button', { name: 'Save for offline' }).click();
+		await expect(page.getByTestId('offline-state')).toHaveText('Saved', { timeout: 90_000 });
+		await expect(page.getByText('Up to date')).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Update offline copy' })).toBeEnabled();
+
+		await context.setOffline(true);
+		await page.close();
+		const cold = await context.newPage();
+
+		// Never opened online, saved by the download.
+		await cold.goto('/money');
+		await expect(cold.getByRole('heading', { level: 1, name: 'Money' })).toBeVisible();
+		await cold.goto(PLACE);
+		await expect(cold.locator('h1')).toContainText('Harbin Ice');
+		await cold.goto(`${PLACE}?embed=1`);
+		await expect(cold.locator('html')).toHaveAttribute('data-embed', '1');
+		await cold.goto('/area/harbin');
+		await expect(cold.locator('h1')).toBeVisible();
+
+		// Not saved: the nearest saved screen.
+		await cold.goto('/today/2027-01-30');
+		await expect(cold).toHaveURL(/\/today$/);
+		await cold.goto('/trip');
+		await expect(cold).toHaveURL(/\/trip\/itinerary$/);
+		await expect(cold.getByRole('heading', { level: 1, name: 'Itinerary' })).toBeVisible();
+
+		// One saved photo answers every width: up to its own from the copy, larger ones when the network fails.
+		const widths = await cold.evaluate(async () => {
+			const cache = await caches.open('offline');
+			await cache.put(
+				'/media/e2e-test/photo.webp',
+				new Response('saved-1280', {
+					headers: { 'content-type': 'image/webp', 'x-atr-width': '1280' },
+				}),
+			);
+			const read = async (w: number): Promise<string> => {
+				const res = await fetch(`/media/e2e-test/photo-${String(w)}.webp`);
+				return `${String(res.status)} ${await res.text()}`;
+			};
+			const out = [await read(640), await read(2048)];
+			await cache.delete('/media/e2e-test/photo.webp');
+			return out;
+		});
+		expect(widths).toEqual(['200 saved-1280', '200 saved-1280']);
+
+		await context.setOffline(false);
+		await cold.goto('/prep/offline');
+		await expect(cold.getByTestId('offline-state')).toHaveText('Saved');
+		await cold.getByRole('button', { name: 'Remove from this device' }).click();
+		await cold.getByRole('alertdialog').getByRole('button', { name: 'Remove' }).click();
+		await expect(cold.getByTestId('offline-state')).toHaveText('Not saved yet');
+	});
+});

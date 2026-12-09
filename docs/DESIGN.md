@@ -71,6 +71,9 @@ which the theme toggle keeps in step. The icons in `static/icons/` are drawn fro
 `node apps/web/scripts/pwa-icons.ts`. The manifest and icons are static files, served without a sign-in (the browser
 fetches a manifest without cookies).
 
+Prep → Offline saves the whole site on the device in one download (every screen, place and area page, photo and
+map), so the installed app opens all of it with no network; see DECISIONS.md, "Offline copy".
+
 ## Visual language
 
 Warm paper, ink, and one accent. An editorial travel journal, not a dashboard kit.

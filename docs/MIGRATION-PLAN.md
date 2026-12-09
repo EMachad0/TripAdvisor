@@ -604,6 +604,7 @@ Today there is none: a failed write is lost and a cold offline load fails. The t
 4. **Idempotency.** `ownerMutation` records each `clientOpId` in `appliedOps` and returns early on a replay.
 5. **Conflicts.** There is one writer, so last write wins. Trip `update` sends changed fields only.
 6. **Not offline:** login, the first visit on a new device, the dashboard.
+7. **Offline copy** (added after the cutover, DECISIONS.md "Offline copy"): Prep → Offline downloads every screen, place and area page, photo and map into an `offline` cache, so pages never opened online open too.
 
 Exit tests (`e2e/offline.spec.ts`):
 - `context.setOffline(true)`, then tick a task, add a note and change days; reload; `setOffline(false)`. Each row exists exactly once in `/ops/export`.
