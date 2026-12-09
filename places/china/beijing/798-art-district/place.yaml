@@ -35,6 +35,7 @@ location:
   address_local: 北京市朝阳区酒仙桥路4号 798艺术区
   lat: 39.98281
   lng: 116.49048
+  amap_poiid: B000A81FY5
   nearest_transit: "Gaojiayuan (Lines 12 and 14), about 550 m"
   approximate: true
 

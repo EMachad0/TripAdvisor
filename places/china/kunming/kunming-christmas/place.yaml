@@ -51,6 +51,7 @@ location:
   address_local: 昆明市五华区翠湖南路67号 翠湖公园
   lat: 25.05149
   lng: 102.70252
+  amap_poiid: B0367065BF
   nearest_transit: "No metro at the gate: 1–1.5 km walk from Lines 2, 3 or 5; buses 1 and 101"
 
 sources:

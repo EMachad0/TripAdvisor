@@ -34,6 +34,7 @@ location:
   address_local: 北京市东城区方砖厂胡同1号 方砖厂69号炸酱面
   lat: 39.93671
   lng: 116.39175
+  amap_poiid: B0FFHOVAWI
   approximate: true
   nearest_transit: "Shichahai (Line 8), Exit C, 573 m / 8 min walk (Ctrip)"
 

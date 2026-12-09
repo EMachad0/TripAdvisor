@@ -33,6 +33,7 @@ location:
   address_local: "杭州市上城区之江路 钱江新城城市阳台"
   lat: 30.2442
   lng: 120.2125
+  amap_poiid: B023B1FB36
   nearest_transit: "Civic Center (Lines 4/7), exits K, L or N2"
 
 sources:

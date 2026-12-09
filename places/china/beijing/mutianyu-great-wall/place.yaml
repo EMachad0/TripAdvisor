@@ -51,6 +51,7 @@ location:
   address_local: 北京市怀柔区渤海镇慕田峪长城
   lat: 40.43442
   lng: 116.56346
+  amap_poiid: B000A09F5A
   nearest_transit: "Mutianyu Roundabout (buses H23/H24/H35/H36 from Huairou Beidajie)"
 
 sources:

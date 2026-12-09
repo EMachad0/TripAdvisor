@@ -45,6 +45,7 @@ location:
   address_local: 陕西省西安市临潼区秦陵北路 秦始皇帝陵博物院
   lat: 34.38736
   lng: 109.27767
+  amap_poiid: B0FFGXMLTU
   nearest_transit: "Tourist Line 5 (306) bus, terminus; or Metro Line 9 to Huaqing Pool + bus"
 
 sources:

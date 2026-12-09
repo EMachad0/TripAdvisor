@@ -39,6 +39,7 @@ location:
   address_local: 上海市静安区西康路608号
   lat: 31.2370
   lng: 121.4417
+  amap_poiid: B0L1SHQDQW
   nearest_transit: "Changping Road (Line 7), Exit 4, about 500 m"
 
 sources:

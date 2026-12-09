@@ -37,6 +37,7 @@ location:
   address_local: 杭州市西湖区南山路15号 雷峰塔景区
   lat: 30.23388
   lng: 120.14501
+  amap_poiid: B023B09LKR
   nearest_transit: "Bus 4, 1314 or West Lake Shuttle 4 to Jingsi (净寺)"
 
 sources:

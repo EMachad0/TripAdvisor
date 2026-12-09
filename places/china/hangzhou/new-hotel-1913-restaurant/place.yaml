@@ -45,6 +45,7 @@ location:
   address_local: 杭州市西湖区北山街58号 新新饭店 1913餐厅
   lat: 30.25816
   lng: 120.13904
+  amap_poiid: B023B02UB8
   nearest_transit: "Xinxin Hotel bus stop (新新饭店) at the door; Longxiangqiao (Line 1) is about 2.5 km"
 
 sources:

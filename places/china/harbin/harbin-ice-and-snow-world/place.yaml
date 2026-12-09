@@ -50,6 +50,7 @@ location:
   address_local: 哈尔滨市松北区太阳岛冰景路 哈尔滨冰雪大世界
   lat: 45.7753
   lng: 126.5564
+  amap_poiid: B01C317HZ0
   nearest_transit: "Ice and Snow World station (Line 2), next to the park; 20–30 min from the centre"
 
 sources:

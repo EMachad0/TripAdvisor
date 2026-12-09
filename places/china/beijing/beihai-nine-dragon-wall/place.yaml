@@ -37,6 +37,7 @@ location:
   address_local: 北京市西城区文津街1号 北海公园（北门进）九龙壁
   lat: 39.93047
   lng: 116.38134
+  amap_poiid: B000A80UL1
   nearest_transit: "Beihai North (Line 6), Exit B or D, then about 6 min to the North Gate"
 
 sources:

@@ -35,6 +35,7 @@ location:
   address_local: "北京市朝阳区四惠桥东 通惠河畔 九号温泉生活馆"
   lat: 39.90369
   lng: 116.49577
+  amap_poiid: B000A85XU0
   approximate: true
   nearest_transit: "Sihui (Line 1 / Batong Line), Exit B, then a 15–20 min walk or a short Didi"
 

@@ -51,6 +51,7 @@ location:
   address_local: 陕西省西安市碑林区钟楼
   lat: 34.26101
   lng: 108.94234
+  amap_poiid: B001D09TAA
   nearest_transit: "Guangji Street (Line 6), for the Muslim Quarter"
 
 sources:

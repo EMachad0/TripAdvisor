@@ -40,7 +40,7 @@
     },
     "content_hash": {
       "type": "string",
-      "description": "sha256 of place.yaml at review time.",
+      "description": "sha256 of place.yaml at review time, without `amap_poiid` lines (navigation metadata, not a fact).",
       "maxLength": 80
     },
     "facts": {

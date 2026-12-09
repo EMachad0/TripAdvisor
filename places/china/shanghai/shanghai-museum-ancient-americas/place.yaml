@@ -52,6 +52,7 @@ location:
   address_local: 上海市黄浦区人民大道201号 上海博物馆（人民广场馆）
   lat: 31.2302
   lng: 121.4710
+  amap_poiid: B001535BBC
   nearest_transit: People's Square (Lines 1 / 2 / 8), Exit 1
 
 sources:

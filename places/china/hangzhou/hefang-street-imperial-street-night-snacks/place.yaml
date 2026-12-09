@@ -34,6 +34,7 @@ location:
   address_local: 杭州市上城区中山中路 鼓楼（河坊街口）
   lat: 30.24034
   lng: 120.16679
+  amap_poiid: B023B015D8
   nearest_transit: "Wushan Square (Line 7), then about 700 m (9 min) east along Hefang Street"
 
 sources:

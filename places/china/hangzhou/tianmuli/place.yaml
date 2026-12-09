@@ -32,6 +32,7 @@ location:
   address_local: 杭州市西湖区天目山路398号 天目里
   lat: 30.2688
   lng: 120.0946
+  amap_poiid: B0LKVH3MZP
   nearest_transit: "Gudun Road (Line 3), at Tianmushan Rd × Gudun Rd"
 
 sources:

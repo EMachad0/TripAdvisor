@@ -33,6 +33,7 @@ location:
   address_local: 上海市黄浦区雁荡路109号 INS新乐园
   lat: 31.21981
   lng: 121.46568
+  amap_poiid: B0H0SR7BST
   nearest_transit: "Xintiandi area (Lines 10, 13); DiDi works by searching \"INS\""
 
 sources:

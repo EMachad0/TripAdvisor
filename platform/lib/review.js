@@ -39,7 +39,7 @@ export const reviewSpec = t.object({
   type: t.opt(t.enum(['place', 'area'], { desc: 'What was reviewed. Missing = place (files written before areas could be reviewed).', example: 'place' })),
   reviewed: t.date({ example: '2026-11-10' }),
   verdict: t.enum(['pass', 'fix'], { desc: 'fix when there is any blocker or should.', example: 'fix' }),
-  content_hash: t.string({ max: 80, desc: 'sha256 of place.yaml at review time.' }),
+  content_hash: t.string({ max: 80, desc: 'sha256 of place.yaml at review time, without `amap_poiid` lines (navigation metadata, not a fact).' }),
   facts: factsSpec,
   issues: t.array(issueSpec, { max: 40 }),
   resolved: t.opt(t.array(t.object({
@@ -134,7 +134,18 @@ Do three things:
 Finish with the JSON object and nothing else.`;
 }
 
-export const contentHash = (file) => { try { return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'); } catch { return null; } };
+// `location.amap_poiid` is navigation metadata (it only points the Amap button at a listing), not a fact, so
+// adding or changing it must not make a review stale. Only whole lines that hold nothing but an exact POI id are
+// left out of the hash, so no fact can hide on such a line.
+export const AMAP_POIID_LINE = /^[ \t]*amap_poiid:[ \t]*["']?B[0-9A-Z]{9}["']?[ \t]*\r?\n/gm;
+/** sha256 of the page file as a review sees it: the bytes, minus `amap_poiid` lines. null when unreadable. */
+export const contentHash = (file) => {
+  try {
+    // latin1 maps each byte to one char and back, so files without such a line hash exactly as before.
+    const text = fs.readFileSync(file).toString('latin1').replace(AMAP_POIID_LINE, '');
+    return crypto.createHash('sha256').update(Buffer.from(text, 'latin1')).digest('hex');
+  } catch { return null; }
+};
 export const verdictOf = (issues) => ((issues || []).some((i) => i.severity === 'blocker' || i.severity === 'should') ? 'fix' : 'pass');
 
 /** All reviews: Map id → review object (invalid files are skipped). */

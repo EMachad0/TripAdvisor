@@ -46,6 +46,7 @@ location:
   address_local: 北京市东城区天坛内东里7号 天坛公园东门
   lat: 39.88225
   lng: 116.40662
+  amap_poiid: B000A81CB2
   nearest_transit: "Tiantan Dongmen (Line 5), Exit A, at the East Gate"
 
 sources:

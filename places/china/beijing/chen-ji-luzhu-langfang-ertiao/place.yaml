@@ -34,6 +34,7 @@ location:
   address_local: 北京市西城区廊房二条82号 陈记卤煮小肠
   lat: 39.89569
   lng: 116.3898
+  amap_poiid: B000A27129
   approximate: true
   nearest_transit: "Qianmen (Line 2), Exit C (south-west), about 550 m"
 

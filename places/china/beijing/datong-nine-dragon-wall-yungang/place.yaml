@@ -48,6 +48,7 @@ location:
   address_local: 山西省大同市平城区 大同古城 和阳街 九龙壁
   lat: 40.09183
   lng: 113.29682
+  amap_poiid: B0160005JK
   nearest_transit: "Datong South (fast trains from Beijing North / Qinghe), then shuttle or taxi"
 
 sources:
