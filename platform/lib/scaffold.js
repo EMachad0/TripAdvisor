@@ -116,7 +116,7 @@ location:
   lat: TODO                    # decimal degrees, e.g. 31.2272
   lng: TODO                    # e.g. 121.4921
   nearest_transit: TODO        # e.g. "Yuyuan Garden (Line 10), Exit 1"
-  # approximate: true          # the pin is only near the place (find coordinates with: ./atr geo "<name>" --country ${country})
+  # approximate: true          # the pin is only near the place (find coordinates with: ./atr geo "<name>" --country ${country})${country === 'china' ? '\n  # amap_poiid: B001557EGG    # Amap POI id: Amap → Share → copy link; the surl.amap.com link redirects to wb.amap.com/?p=<POIID>,…' : ''}
 
 sources:                       # ≥ 2 real pages you read; checked = date you read them
   - url: https://TODO

@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderPlacePage, renderPlaceCard, renderAreaCard, md, mdInline } from '../lib/render/index.js';
 import { BLOCKS, BLOCK_TYPES } from '../lib/schema/blocks.js';
+import { mapLinks } from '../lib/render/blocks.js';
+import { wgs84ToGcj02 } from '../lib/gcj02.js';
 import { fixturePlace, fixtureCredits } from './helpers.js';
 
 test('markdown subset escapes HTML and neutralises non-http links', () => {
@@ -46,6 +48,29 @@ test('fixture page: sources footer, credits, deep links, budget share', () => {
   assert.match(html, /href="\.\.\/nanxiang-mantou-dian\/"/);
   assert.match(html, /pair--missing/); // the-bund does not exist
   assert.match(html, /prefers-color-scheme|atr-theme/);
+});
+
+test('China Amap link: the real listing with amap_poiid, else a name search around the GCJ-02 point', () => {
+  const p = fixturePlace();
+  const amap = (place) => mapLinks(place).find((l) => l.label.startsWith('Amap')).href;
+  const search = new URL(amap(p));
+  assert.equal(search.origin + search.pathname, 'https://uri.amap.com/search');
+  assert.equal(search.searchParams.get('keyword'), p.name_local);
+  assert.equal(search.searchParams.get('callnative'), '1');
+  const [lng, lat] = search.searchParams.get('center').split(',').map(Number);
+  const g = wgs84ToGcj02(p.location.lat, p.location.lng);
+  assert.ok(Math.abs(lng - g.lng) < 1e-5 && Math.abs(lat - g.lat) < 1e-5, 'center is the GCJ-02 point');
+  p.location.amap_poiid = 'B001557EGG';
+  assert.equal(amap(p), 'https://uri.amap.com/poidetail?poiid=B001557EGG&src=atr&callnative=1');
+  assert.match(mapLinks(p).find((l) => l.label.startsWith('Baidu')).href, /coord_type=wgs84/);
+});
+
+test('wgs84ToGcj02: Shanghai shifts ~450 m to the known Amap point; outside China unchanged', () => {
+  // Lai Lai Xiao Long, 506 Tianjin Rd: WGS-84 from OSM vs the point Amap's own share link gives (31.236125, 121.477126).
+  const g = wgs84ToGcj02(31.23811, 121.47264);
+  assert.ok(Math.abs(g.lat - 31.2361) < 0.0003, `lat ${g.lat}`);
+  assert.ok(Math.abs(g.lng - 121.4771) < 0.0003, `lng ${g.lng}`);
+  assert.deepEqual(wgs84ToGcj02(35.6812, 139.7671), { lat: 35.6812, lng: 139.7671 });
 });
 
 test('fragment + inline css options', () => {

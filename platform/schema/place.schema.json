@@ -636,6 +636,14 @@
           "examples": [
             true
           ]
+        },
+        "amap_poiid": {
+          "type": "string",
+          "description": "Amap (高德) POI id; makes the Amap button open the real listing. Get it from Amap → Share → copy link: the surl.amap.com short link redirects to wb.amap.com/?p=<POIID>,lat,lng,…; or from a www.amap.com/place/<POIID> URL.",
+          "examples": [
+            "B001557EGG"
+          ],
+          "pattern": "^B[0-9A-Z]{9}$"
         }
       },
       "required": [
