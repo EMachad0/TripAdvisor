@@ -413,7 +413,7 @@
 			</div>
 			{#if hasSide}
 				<div class="flex min-w-0 flex-col gap-3 @2xl:pt-9">
-					{#if l.address}<AddressBlock address={l.address} />{/if}
+					{#if l.address}<AddressBlock address={l.address} country={l.country} />{/if}
 					{@render note(off.start)}
 					{@render bookingLink()}
 					{#if here && here.n > 0}
@@ -439,7 +439,7 @@
 				{or(l.title, 'Untitled')}
 			</h3>
 			{@render bookedLine()}
-			{#if l.address}<AddressBlock address={l.address} />{/if}
+			{#if l.address}<AddressBlock address={l.address} country={l.country} />{/if}
 			{@render note(off.start)}
 			{@render bookingLink()}
 		</div>

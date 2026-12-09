@@ -58,9 +58,15 @@ test.describe('owner', () => {
 		// added by the curator after the first run and not swiped yet
 		await expect(row(page, 'khao-san-road').locator('[data-new]')).toHaveText('New');
 		await expect(row(page, 'hongyadong-night').locator('[data-new]')).toHaveCount(0);
+		// Mainland China: the Maps button opens Amap, not Google Maps (blocked there).
 		await expect(
 			row(page, 'great-wall-mutianyu').getByRole('link', {
 				name: 'Open Great Wall at Mutianyu in Maps',
+			}),
+		).toHaveAttribute('href', /^https:\/\/uri\.amap\.com\//);
+		await expect(
+			row(page, 'chatuchak-weekend-market').getByRole('link', {
+				name: 'Open Chatuchak Weekend Market in Maps',
 			}),
 		).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
 

@@ -1,17 +1,23 @@
-<!-- An address with the ways to get there (the old placeBlock): Google Maps, Apple Maps, Uber here, Copy address. -->
+<!--
+	An address with the ways to get there (the old placeBlock): Uber here, the maps for its country (Amap alone in
+	mainland China, else Google Maps and Apple Maps), Copy address.
+-->
 <script lang="ts">
 	import MapPinIcon from '@lucide/svelte/icons/map-pin';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { copyText } from '../actions.ts';
-	import { amaps, gmaps, uberTo } from '../format.ts';
+	import { addressMaps, uberTo } from '../format.ts';
 	import Label from './Label.svelte';
 
 	interface Props {
 		address: string;
 		label?: string;
+		/** The country id the address is in (a stay's `country`); "china" swaps Google and Apple for Amap. */
+		country?: string | undefined;
 	}
 
-	let { address, label = 'Address' }: Props = $props();
+	let { address, label = 'Address', country }: Props = $props();
+	const maps = $derived(addressMaps(address, country));
 </script>
 
 <div class="flex flex-col gap-2.5">
@@ -28,12 +34,11 @@
 		<Button size="sm" href={uberTo(address)} target="_blank" rel="noopener noreferrer"
 			>Uber here</Button
 		>
-		<Button variant="outline" size="sm" href={gmaps(address)} target="_blank" rel="noopener noreferrer"
-			>Google Maps</Button
-		>
-		<Button variant="outline" size="sm" href={amaps(address)} target="_blank" rel="noopener noreferrer"
-			>Apple Maps</Button
-		>
+		{#each maps as m (m.label)}
+			<Button variant="outline" size="sm" href={m.href} target="_blank" rel="noopener noreferrer"
+				>{m.label}</Button
+			>
+		{/each}
 		<Button
 			variant="ghost"
 			size="sm"

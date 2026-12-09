@@ -161,7 +161,7 @@
 		</span>
 	</button>
 	<span class="flex shrink-0 items-center">
-		<!-- eslint-disable svelte/no-navigation-without-resolve -- external Google Maps URL, not an app route -->
+		<!-- eslint-disable svelte/no-navigation-without-resolve -- external maps URL (Amap or Google), not an app route -->
 		<a
 			class="grid size-11 place-items-center rounded-full text-ink-3 transition-colors hover:bg-muted hover:text-cat md:size-10"
 			href={mapUrl(place)}

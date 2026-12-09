@@ -234,6 +234,8 @@ describe('findPlaces and groupByCity', () => {
 		expect(mapUrl({ loc: null, name: 'The Bund', cityName: 'Shanghai' })).toBe(
 			'https://www.google.com/maps/search/?api=1&query=The%20Bund%20Shanghai',
 		);
+		const amap = 'https://uri.amap.com/poidetail?poiid=B001557EGG&src=atr&callnative=1';
+		expect(mapUrl({ loc: { lat: 31.2, lng: 121.5 }, name: 'x', cityName: 'y', amap })).toBe(amap);
 	});
 });
 

@@ -20,7 +20,7 @@ The curator composes a place page from a library of **rich blocks**, without wri
 - Quick facts strip (cost in R$, time needed, best time of day, book-ahead badge)
 - Book-ahead timeline (when to book relative to visit date, how)
 - Cost breakdown (ticket, transport, extras) in R$ + local
-- Map / location (embed or static, link to maps app; China note: Amap/Baidu vs Google)
+- Map / location (embed or static, link to maps app; China: a single Amap button, Google is blocked there)
 - Insider tips, "what locals do", pitfalls
 - Food/drink menu highlights (for Eat / nightlife places)
 - Quote / vibe block, "pairs well with" nearby places
