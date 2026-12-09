@@ -9,6 +9,8 @@
 	import { DecideData } from '#lib/features/decide/data.svelte.js';
 	import { useTrip } from '#lib/features/money/trip-query.svelte.js';
 	import { openTasks } from '#lib/features/prep/model.js';
+	import { offlineCopy } from '#lib/offline/download.svelte.js';
+	import OfflineIndicator from '#lib/offline/OfflineIndicator.svelte';
 	import { setWriterRole, write } from '#lib/sync/write.js';
 	import type { LayoutProps } from './$types';
 
@@ -25,6 +27,14 @@
 		const target = hashTarget(location.hash);
 		// eslint-disable-next-line svelte/no-navigation-without-resolve -- hashTarget builds paths of existing routes from the old hash
 		if (target !== null) void goto(target, { replaceState: true });
+	});
+
+	// The offline copy keeps itself up to date: on start, back online, back to the front, and on new content.
+	onMount(() => {
+		offlineCopy.start(() => data.content.version);
+	});
+	$effect(() => {
+		offlineCopy.auto(data.content.version);
 	});
 
 	// Section badges (old secBadge): Decide counts what is left to call, Prep the open tasks.
@@ -50,5 +60,8 @@
 </script>
 
 <AppShell role={data.me.role} username={data.me.username} {badges}>
+	{#snippet status()}
+		<OfflineIndicator contentVersion={data.content.version} />
+	{/snippet}
 	{@render children()}
 </AppShell>

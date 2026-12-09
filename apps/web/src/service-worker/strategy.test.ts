@@ -1,8 +1,11 @@
 import { describe, expect, test } from 'vitest';
 import {
 	cacheable,
+	fallbackPath,
 	offlineHtml,
+	offlineKey,
 	precachesToKeep,
+	requestedWidth,
 	savedPagePaths,
 	strategyOf,
 	type RequestFacts,
@@ -93,6 +96,22 @@ describe('precachesToKeep', () => {
 		expect(precachesToKeep([], 'precache-a')).toEqual(['precache-a']);
 		expect(precachesToKeep(['precache-a'], 'precache-b', 1)).toEqual(['precache-b']);
 	});
+
+	test('the build the offline copy was saved under stays, however old', () => {
+		const names = ['precache-a', 'precache-b', 'precache-c', 'precache-d'];
+		expect(precachesToKeep(names, 'precache-e', 3, ['precache-a'])).toEqual([
+			'precache-a',
+			'precache-c',
+			'precache-d',
+			'precache-e',
+		]);
+		// already among the newest, or gone: nothing extra
+		expect(precachesToKeep(names, 'precache-e', 3, ['precache-d', 'precache-z'])).toEqual([
+			'precache-c',
+			'precache-d',
+			'precache-e',
+		]);
+	});
 });
 
 describe('offline page', () => {
@@ -108,5 +127,60 @@ describe('offline page', () => {
 		expect(html).toContain('You are offline');
 		expect(html).toContain('href="/a&#34;b"');
 		expect(offlineHtml([])).toContain('No pages are saved on this device yet');
+	});
+});
+
+describe('the offline copy', () => {
+	const u = (p: string) => new URL(p, ORIGIN);
+
+	test("the download's own requests go straight to the network", () => {
+		expect(of('/media/yu-garden/pond-1280.webp', { bypass: true })).toBe('skip');
+		expect(of('/places', { mode: 'navigate', bypass: true })).toBe('skip');
+		expect(of('/places', { mode: 'navigate', bypass: false })).toBe('page');
+	});
+
+	test('one key per photo whatever the width, and no query except the sheet variant', () => {
+		expect(offlineKey(u('/media/yu-garden/pond-640.webp'))).toBe('/media/yu-garden/pond.webp');
+		expect(offlineKey(u('/media/yu-garden/pond-2048.webp'))).toBe('/media/yu-garden/pond.webp');
+		expect(offlineKey(u('/media/yu-garden/tea-house-2-1280.webp'))).toBe(
+			'/media/yu-garden/tea-house-2.webp',
+		);
+		expect(offlineKey(u('/area-media/china/bund-night-1280.webp'))).toBe(
+			'/area-media/china/bund-night.webp',
+		);
+		expect(offlineKey(u('/route-map/overview.webp?v=3'))).toBe('/route-map/overview.webp');
+		expect(offlineKey(u('/map/yu-garden.webp'))).toBe('/map/yu-garden.webp');
+		expect(offlineKey(u('/place/yu-garden?embed=1'))).toBe('/place/yu-garden?embed=1');
+		expect(offlineKey(u('/area/shanghai?embed=1&x=1'))).toBe('/area/shanghai?embed=1');
+		expect(offlineKey(u('/place/yu-garden'))).toBe('/place/yu-garden');
+		expect(offlineKey(u('/places/answers?embed=1'))).toBe('/places/answers');
+	});
+
+	test('the width a photo asks for', () => {
+		expect(requestedWidth(u('/media/yu-garden/pond-2048.webp'))).toBe(2048);
+		expect(requestedWidth(u('/area-media/china/bund-640.webp'))).toBe(640);
+		expect(requestedWidth(u('/map/yu-garden.webp'))).toBeNull();
+		expect(requestedWidth(u('/assets/fonts/inter-latin-400-normal.woff2'))).toBeNull();
+	});
+
+	test('a page that is not saved goes to its nearest saved parent, never home', () => {
+		const saved = [
+			'/',
+			'/today',
+			'/trip/itinerary',
+			'/trip/calendar',
+			'/trip/map',
+			'/places',
+			'/places/answers',
+			'/place/yu-garden',
+		];
+		expect(fallbackPath('/today/2027-01-30', saved)).toBe('/today');
+		expect(fallbackPath('/trip', saved)).toBe('/trip/itinerary');
+		expect(fallbackPath('/trip/calendar/2027-01-30', saved)).toBe('/trip/calendar');
+		expect(fallbackPath('/trip/map/japan/tokyo', saved)).toBe('/trip/map');
+		expect(fallbackPath('/places/answers/esim-china', saved)).toBe('/places/answers');
+		expect(fallbackPath('/places/shanghai', saved)).toBe('/places');
+		expect(fallbackPath('/place/not-saved', saved)).toBeNull();
+		expect(fallbackPath('/money', saved)).toBeNull();
 	});
 });

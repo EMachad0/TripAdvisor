@@ -25,10 +25,12 @@
 		role: 'owner' | 'guest';
 		username: string | null;
 		badges?: TabBadges;
+		/** A small status beside the theme toggle (the offline copy's cloud). */
+		status?: Snippet;
 		children: Snippet;
 	}
 
-	let { role, username, badges = {}, children }: Props = $props();
+	let { role, username, badges = {}, status, children }: Props = $props();
 	const ICONS: Record<Tab['path'], Component> = {
 		'/': Sun,
 		'/trip': RouteIcon,
@@ -119,6 +121,7 @@
 					>Guest · read only</span
 				>
 			{/if}
+			{@render status?.()}
 			<ThemeToggle />
 			<form method="post" action={resolve('/logout')}>
 				<Button type="submit" variant="ghost" size="icon" aria-label="Sign out" title="Sign out">
