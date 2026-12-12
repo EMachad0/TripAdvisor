@@ -14,7 +14,7 @@ Route updated 2026-11-14 (Japan 16 days to Feb 5, Hong Kong 4 days from Feb 5; d
 
 | Country | Dates | Days | Cities | Work / vacation | "Everything else" budget / day |
 |---|---|---|---|---|---|
-| China | Dec 6, 2026 – Jan 2, 2027 | 27 | Shanghai → Huangshan* → Shanghai → Beijing → Xi'an* → Fenghuang + Zhangjiajie → Chengdu* → Chongqing (see "China order" below) | Vacation until Dec 24; holiday Dec 25–27; work Dec 28–31 | R$170 |
+| China | Dec 6, 2026 – Jan 2, 2027 | 27 | Shanghai → Beijing → Xi'an* → Fenghuang + Zhangjiajie → Chengdu* → Chongqing (see "China order" below) | Vacation until Dec 24; holiday Dec 25–27; work Dec 28–31 | R$170 |
 | Thailand | Jan 2 – Jan 10 | 8 | Chiang Mai 3–4 nights (arrive CNX Jan 2) → Bangkok 4–5 (agreed 2026-11-14; the move is Tue Jan 5 or Wed Jan 6, left open; exit stays Sun Jan 10, with Sat Jan 9 free in Bangkok) | Work Mon Jan 4 – Fri Jan 8; Sat Jan 9 free | R$100 |
 | Singapore | Sun Jan 10 (layover day) | 1 | Jewel Changi, airport-only if the flight lands mid-afternoon; no bed (red-eye SIN → ICN) | Free (Sunday) | R$120 |
 | Korea | Jan 11 – Jan 20 | 9 | Mostly Seoul (Hwacheon day trip) | Work Jan 11–15 and 18–19; weekend Jan 16–17 free | R$140 |
@@ -56,16 +56,14 @@ On the site this is the leg `g12-shanghai-beijing`, between `cn-shanghai-2` and 
 
 | Stop | Nights | Dates | Status |
 |---|---|---|---|
-| Shanghai | 3 (now 7) | Dec 6–9, extended to Sun Dec 13 | Fixed start. Dayin Hostel East Nanjing Road (`dayin-hostel-east-nanjing-road`), booked Dec 6–9; on Dec 9 the traveler said the stay is extended to Sun Dec 13 (the G12 day). **Not yet in the live trip data**: update the `cn-shanghai` leg from the laptop (`./atr trip update`). |
-| Huangshan (mountain only) | 0 (was 2) | Day trip from Shanghai on Fri Dec 11 or Sat Dec 12, not decided | **Flexible**: no nights there any more (Dec 9: the Shanghai stay runs to Dec 13). Maybe a day trip from Shanghai on Dec 11 or 12; nothing booked. **Not yet in the live trip data**: the `cn-huangshan` stay leg (Dec 9–11) still needs changing from the laptop. |
-| Shanghai again | 2 | Fri Dec 11 – Sun Dec 13 | Weekend (friend, INS Land) |
+| Shanghai | 7 | Dec 6–13 | Fixed start. Dayin Hostel East Nanjing Road (`dayin-hostel-east-nanjing-road`) the whole time: booked Dec 6–9, extended to Sun Dec 13 (the G12 day). The price of the extra nights is not recorded. |
 | Beijing | 3 | Dec 13–16 | Arrives Sun Dec 13 on train G12 from Shanghai Hongqiao, 14:24 UTC+8 at Beijing South (booked, see "Booked trains") |
 | Xi'an | 2 (1 on the night train) | Dec 16–18 | **Flexible**: decided in Beijing by about Dec 14; if cut, fly Beijing → Zhangjiajie |
 | Fenghuang + Zhangjiajie | 5 | Dec 18–23 | One block, split on the ground by weather; may grow |
 | Chengdu | 3 | Dec 23–26 | **Flexible**: Christmas here; may be traded for the block or Chongqing |
 | Chongqing | 7 | Sat Dec 26 – Jan 2 | Work nights Dec 28–30, NYE drone show, exit from CKG |
 
-The three flexible stops are not commitments. Fixed: Shanghai on Dec 6, in Chongqing by Mon Dec 28, out of Chongqing (CKG) on Sat Jan 2 to Chiang Mai. Everything from Dec 16 to Dec 28 is open by design, and no days are assigned inside a stop. Harbin, Dali, Yangshuo and Hongcun are out. The traveler says nobody in Brazil works on Dec 31, so that night is free.
+The two flexible stops (Xi'an, Chengdu) are not commitments. Fixed: Shanghai on Dec 6, in Chongqing by Mon Dec 28, out of Chongqing (CKG) on Sat Jan 2 to Chiang Mai. Everything from Dec 16 to Dec 28 is open by design, and no days are assigned inside a stop. Harbin, Dali, Yangshuo, Hongcun and Huangshan are out (Huangshan skipped, traveler, Dec 12). The traveler says nobody in Brazil works on Dec 31, so that night is free.
 
 "Everything else" = attractions, local transport, nightlife (not beds, not daily food).
 
