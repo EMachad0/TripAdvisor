@@ -1,6 +1,7 @@
 id: beijing-xingshe-youth-hostel
 name: "Beijing Xingshe Youth Hostel"
 short_name: Xingshe Hostel
+name_local: 行舍青年酒店
 country: china
 city: beijing
 area: Xicheng · Xinjiekou
@@ -47,9 +48,12 @@ sources:
   - url: https://en.wikipedia.org/wiki/Beijing
     title: "Beijing — Wikipedia (climate normals 1991–2020)"
     checked: 2026-11-10
+  - url: https://www.chinaholiday.com/big5/city_104/253742.html
+    title: "行舍青年酒店(北京护国寺平安里地铁站店) — 中國假日旅游網 (Chinese name, address, opened 2018)"
+    checked: 2026-12-13
 confidence: medium
 confidence_note: "Verified: it exists, has dated Dec 2026 prices, and Oct 2026 reviews by guests from India and Canada. No source says outright that it registers foreign passports; inferred from those reviews. Booking.com shows two reviews naming \"HIPPO Hostel\", so the listing may mix in another property or an old name. Hostelworld says cards accepted, Booking.com cash. The map pin is the street, not the door."
-last_updated: 2026-11-10
+last_updated: 2026-12-13
 
 blocks:
   - type: hero
@@ -116,7 +120,7 @@ blocks:
       - { file: rooftop-terrace, caption: "The roof terrace, with its pavilion and long table" }
       - { file: pod-bed, caption: "A curtained pod bed in a dorm" }
   - type: map
-    note: "The pin marks Xinjiekou South Street, not the door: show the driver the Chinese address."
+    note: "The pin marks Xinjiekou South Street, not the door. In Amap, search 行舍青年酒店; show the driver the Chinese address."
   - type: tips
     variant: insider
     items:
