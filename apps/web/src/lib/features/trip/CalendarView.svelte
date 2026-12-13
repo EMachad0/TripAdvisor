@@ -172,7 +172,7 @@
 							{#each m.periods as r (r.from)}
 								<div
 									class={cn(
-										'flex shrink-0 items-center gap-2.5 rounded-full py-2 pr-4 pl-2 text-sm whitespace-nowrap xl:rounded-xl xl:py-2 xl:pr-3',
+										'flex shrink-0 items-center gap-2.5 rounded-full py-2 pr-4 pl-2 text-sm whitespace-nowrap xl:min-w-0 xl:rounded-xl xl:py-2 xl:pr-3 xl:whitespace-normal',
 										r.kind === 'work' ? 'bg-foreground/6' : 'bg-ok/10',
 									)}
 								>
@@ -190,10 +190,10 @@
 									<span class="flex min-w-0 items-baseline gap-1.5 xl:flex-col xl:gap-0">
 										<b class="font-semibold">{r.kind === 'work' ? 'Work' : 'Vacation'}</b>
 										<span class="text-muted-foreground nums xl:text-xs"
-											>{fmtShort(r.from)}{r.from !== r.to ? ` – ${fmtShort(r.to)}` : ''} · {plural(
-												r.n,
-												'weekday',
-											)}</span
+											><span class="whitespace-nowrap"
+												>{fmtShort(r.from)}{r.from !== r.to ? ` – ${fmtShort(r.to)}` : ''}</span
+											>
+											<span class="whitespace-nowrap">· {plural(r.n, 'weekday')}</span></span
 										>
 									</span>
 								</div>
