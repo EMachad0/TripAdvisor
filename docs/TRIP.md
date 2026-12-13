@@ -8,7 +8,7 @@ Route updated 2026-11-14 (Japan 16 days to Feb 5, Hong Kong 4 days from Feb 5; d
 - Budget-minded: hostels, local food, fine with overnight trains and buses, wants to try capsule/pod hotels.
 - Wants a **balanced mix**: culture, food, nightlife, nature, odd local experiences, etc.
 - Bars, parties, nightlife and restaurants count as attractions.
-- **Luggage:** a 40 L backpack, the Decathlon Forclaz Travel 500 in black (Decathlon Brazil ref 8735937, 55 × 32 × 27 cm, padlock-compatible main zip; bought 2026-11-14, arrived 2026-11-24 and the traveler is keeping it), plus a daily backpack as the personal item. Packed weight not known yet. Low-cost fares with a cabin-only allowance are a risk; check the weight limit before booking.
+- **Luggage:** a 40 L backpack, the Decathlon Forclaz Travel 500 in black (Decathlon Brazil ref 8735937, 55 × 32 × 27 cm, padlock-compatible main zip; bought 2026-11-14, arrived 2026-11-24 and the traveler is keeping it), plus a daily backpack as the personal item. Packed weight 6.8 kg. Low-cost fares with a cabin-only allowance are a risk; check the weight limit before booking.
 
 ## Route
 
@@ -27,18 +27,21 @@ Singapore is a one-day stop just to see Jewel Changi (decided 2026-11-13; about 
 
 The day plan: the traveler prefers staying at the airport, close to Jewel. Jewel's landside area fills about 6 hours, not 13, so book an **afternoon** Bangkok → Singapore flight (landing about 15:00–16:00), stay airport-only for the evening light shows (20:00, 21:00, 22:00 on Sundays), then check in for a red-eye to Seoul (about 22:30–03:00). If the only cheap flight lands around midday, leave the bags at left luggage and spend the afternoon in the city (Gardens by the Bay, a hawker dinner), back at Jewel for the 21:00 or 22:00 show.
 
-## Booked flights (all bought 2026-11-14)
+## Booked flights
 
-Where each ticket was bought, so the booking can be found again. Booking references and PINs are not kept here; they are in the confirmation emails and in each site's account.
+The flights between countries and the flight home were all bought on 2026-11-14; the domestic flight FU6764 (Xi'an → Zhangjiajie) was bought on 2026-12-13. Where each ticket was bought, so the booking can be found again. Booking references and PINs are not kept here; they are in the confirmation emails and in each site's account.
 
 | Date | Flight | Times (local) | Bought on | Bags on the fare | Status |
 |---|---|---|---|---|---|
+| Fri Dec 18 | Xi'an XIY T3 → Zhangjiajie DYG T2, Fuzhou Airlines FU6764 | 19:55 → 21:10 | **Trip.com** (My Bookings), Dec 13 | 7 kg carry-on + 20 kg checked | Confirmed |
 | Sat Jan 2 | Chongqing CKG → Chiang Mai CNX, West Air PN6595 | 15:25 → 17:15 | **Trip.com** (My Bookings) | 7 kg carry-on + 20 kg checked | Confirmed |
 | Sun Jan 10 | Bangkok BKK → Singapore SIN, Singapore Airlines SQ 707 | 12:00 → 15:35 | **singaporeair.com** (airline site, paid in THB) | 7 kg cabin + 25 kg checked | Confirmed |
 | Mon Jan 11 | Singapore SIN → Seoul ICN, Jeju Air 7C2624 | 01:10 → 08:40 | **jejuair.net** (airline site, My Bookings as a member) | 10 kg cabin + 15 kg checked | Confirmed |
 | Wed Jan 20 | Seoul ICN → Tokyo Haneda HND, Peach MM808 | 22:50 → 00:55 Thu Jan 21 | **Booking.com** (Flights) | personal item + 5 kg carry-on + 20 kg checked | Confirmed. Booked by mistake; refund requested through Booking.com on Nov 14, answer due by email. If refused, the traveler keeps it. Lands after the last trains. |
 | Fri Feb 5 | Osaka KIX → Hong Kong HKG, Greater Bay Airlines HB353 | 13:30 → 17:15 | **Booking.com** (Flights) | personal item + 7 kg carry-on + 20 kg checked | Confirmed |
 | Tue Feb 9 | Hong Kong HKG → São Paulo GRU, Ethiopian ET645 + ET506 via Addis Ababa | 23:55 → 16:00 Wed Feb 10 | **Trip.com** (My Bookings) | personal item + 7 kg carry-on + 2 × 23 kg checked | Confirmed |
+
+On the site FU6764 is the leg `fu6764-xian-zhangjiajie`.
 
 Not booked on purpose: São Paulo → Joinville (decided in Hong Kong) and Chiang Mai → Bangkok (Tue Jan 5 or Wed Jan 6, decided on the spot).
 
@@ -49,8 +52,9 @@ Booking references, passport numbers and card details are never written here or 
 | Date | Train | Times (local) | Seat | Bought on | Price | Status |
 |---|---|---|---|---|---|---|
 | Sun Dec 13 | G12 (Fuxing), Shanghai Hongqiao → Beijing South, 4 h 24 min, stops at Nanjing South and Jinan West | 10:00 UTC+8 → 14:24 UTC+8 | 2nd class, car 10, seat 07F (window) | **Trip.com** (My Bookings), Nov 30 | ¥740, including a ¥48 booking fee (≈ R$ 618 at 1 CNY = R$ 0.8357, ECB rate of 2026-11-30) | Ticket issued. The passport is the ticket. Gate 1A/1B per Trip.com; it may change, check the boards. |
+| Wed Dec 16 | D43 (night sleeper), Beijing West → Xi'an, 11 h 54 min | 20:29 UTC+8 → 08:23 UTC+8 Thu Dec 17 | 2nd class sleeper (coach and berth in the confirmation email) | **Trip.com** (My Bookings), Dec 13 | ¥388, including a ¥38 booking fee | Issuing on Dec 13; passport is the ticket; gate 4 waiting room per Trip.com |
 
-On the site this is the leg `g12-shanghai-beijing`, between `cn-shanghai-2` (the Dayin extension, Dec 9–13) and `cn-beijing`, tied to the card `fuxing-train-shanghai-beijing`.
+On the site this is the leg `g12-shanghai-beijing`, between `cn-shanghai-2` (the Dayin extension, Dec 9–13) and `cn-beijing`, tied to the card `fuxing-train-shanghai-beijing`. D43 is the leg `d43-beijing-xian`.
 
 ## China order (agreed 2026-11-14)
 
@@ -58,12 +62,12 @@ On the site this is the leg `g12-shanghai-beijing`, between `cn-shanghai-2` (the
 |---|---|---|---|
 | Shanghai | 7 | Dec 6–13 | Fixed start. Dayin Hostel East Nanjing Road (`dayin-hostel-east-nanjing-road`) the whole time: booked Dec 6–9, extended to Sun Dec 13 (the G12 day). The price of the extra nights is not recorded. |
 | Beijing | 3 | Dec 13–16 | **Booked** at Beijing Xingshe Youth Hostel (`beijing-xingshe-youth-hostel`), Xinjiekou, Xicheng: bought on Booking.com on Dec 12, ¥254.84 for the 3 nights. Arrives Sun Dec 13 on train G12 from Shanghai Hongqiao, 14:24 UTC+8 at Beijing South (booked, see "Booked trains") |
-| Xi'an | 2 (1 on the night train) | Dec 16–18 | **Flexible**: decided in Beijing by about Dec 14; if cut, fly Beijing → Zhangjiajie |
-| Fenghuang + Zhangjiajie | 5 | Dec 18–23 | One block, split on the ground by weather; may grow |
+| Xi'an | 2 (1 on the night train) | Dec 16–18 | **Booked** at Desti Youth Hostel (`desti-youth-park-hostel-xian`), Hostelworld. Arrives Thu Dec 17 08:23 on night train D43 (booked); leaves Fri Dec 18 on FU6764 to Zhangjiajie (booked) |
+| Fenghuang + Zhangjiajie | 5 | Dec 18–23 | Starts with the FU6764 arrival at Zhangjiajie DYG, 21:10 Fri Dec 18. One block, split on the ground by weather; may grow |
 | Chengdu | 3 | Dec 23–26 | **Flexible**: Christmas here; may be traded for the block or Chongqing |
 | Chongqing | 7 | Sat Dec 26 – Jan 2 | Work nights Dec 28–30, NYE drone show, exit from CKG |
 
-The two flexible stops (Xi'an, Chengdu) are not commitments. Fixed: Shanghai on Dec 6, in Chongqing by Mon Dec 28, out of Chongqing (CKG) on Sat Jan 2 to Chiang Mai. Everything from Dec 16 to Dec 28 is open by design, and no days are assigned inside a stop. Harbin, Dali, Yangshuo, Hongcun and Huangshan are out (Huangshan skipped, traveler, Dec 12). The traveler says nobody in Brazil works on Dec 31, so that night is free.
+The flexible stop (Chengdu) is not a commitment; Xi'an was booked on Dec 13 (D43 in, FU6764 out). Fixed: Shanghai on Dec 6, in Chongqing by Mon Dec 28, out of Chongqing (CKG) on Sat Jan 2 to Chiang Mai. Everything from the Zhangjiajie arrival on Dec 18 to Dec 28 is open by design, and no days are assigned inside a stop. Harbin, Dali, Yangshuo, Hongcun and Huangshan are out (Huangshan skipped, traveler, Dec 12). The traveler says nobody in Brazil works on Dec 31, so that night is free.
 
 "Everything else" = attractions, local transport, nightlife (not beds, not daily food).
 
