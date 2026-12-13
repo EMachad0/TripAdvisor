@@ -62,7 +62,7 @@ On the site this is the leg `g12-shanghai-beijing`, between `cn-shanghai-2` (the
 |---|---|---|---|
 | Shanghai | 7 | Dec 6–13 | Fixed start. Dayin Hostel East Nanjing Road (`dayin-hostel-east-nanjing-road`) the whole time: booked Dec 6–9, extended to Sun Dec 13 (the G12 day). The price of the extra nights is not recorded. |
 | Beijing | 3 | Dec 13–16 | **Booked** at Beijing Xingshe Youth Hostel (`beijing-xingshe-youth-hostel`), Xinjiekou, Xicheng: bought on Booking.com on Dec 12, ¥254.84 for the 3 nights. Arrives Sun Dec 13 on train G12 from Shanghai Hongqiao, 14:24 UTC+8 at Beijing South (booked, see "Booked trains") |
-| Xi'an | 2 (1 on the night train) | Dec 16–18 | **Booked** at Desti Youth Hostel (`desti-youth-park-hostel-xian`), Hostelworld. Arrives Thu Dec 17 08:23 on night train D43 (booked); leaves Fri Dec 18 on FU6764 to Zhangjiajie (booked) |
+| Xi'an | 2 (1 on the night train) | Dec 16–18 | **Booked** at Desti Youth Hostel (`desti-youth-park-hostel-xian`), Hostelworld. Arrives Thu Dec 17 08:23 on night train D43 (booked); leaves Fri Dec 18 on FU6764 to Zhangjiajie (booked). Terracotta Army (`terracotta-army`) **booked** for Thu Dec 17, 09:30 UTC+8 entry, ¥120, on the museum's official WeChat account with the passport (bring the original); leg `terracotta-army-dec17`. Go straight from the station off D43 (Didi ~45–60 min) |
 | Fenghuang + Zhangjiajie | 5 | Dec 18–23 | Starts with the FU6764 arrival at Zhangjiajie DYG, 21:10 Fri Dec 18. One block, split on the ground by weather; may grow |
 | Chengdu | 3 | Dec 23–26 | **Flexible**: Christmas here; may be traded for the block or Chongqing |
 | Chongqing | 7 | Sat Dec 26 – Jan 2 | Work nights Dec 28–30, NYE drone show, exit from CKG |
