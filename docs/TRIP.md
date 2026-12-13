@@ -50,14 +50,14 @@ Booking references, passport numbers and card details are never written here or 
 |---|---|---|---|---|---|---|
 | Sun Dec 13 | G12 (Fuxing), Shanghai Hongqiao → Beijing South, 4 h 24 min, stops at Nanjing South and Jinan West | 10:00 UTC+8 → 14:24 UTC+8 | 2nd class, car 10, seat 07F (window) | **Trip.com** (My Bookings), Nov 30 | ¥740, including a ¥48 booking fee (≈ R$ 618 at 1 CNY = R$ 0.8357, ECB rate of 2026-11-30) | Ticket issued. The passport is the ticket. Gate 1A/1B per Trip.com; it may change, check the boards. |
 
-On the site this is the leg `g12-shanghai-beijing`, between `cn-shanghai-2` and `cn-beijing`, tied to the card `fuxing-train-shanghai-beijing`.
+On the site this is the leg `g12-shanghai-beijing`, between `cn-shanghai-2` (the Dayin extension, Dec 9–13) and `cn-beijing`, tied to the card `fuxing-train-shanghai-beijing`.
 
 ## China order (agreed 2026-11-14)
 
 | Stop | Nights | Dates | Status |
 |---|---|---|---|
 | Shanghai | 7 | Dec 6–13 | Fixed start. Dayin Hostel East Nanjing Road (`dayin-hostel-east-nanjing-road`) the whole time: booked Dec 6–9, extended to Sun Dec 13 (the G12 day). The price of the extra nights is not recorded. |
-| Beijing | 3 | Dec 13–16 | Arrives Sun Dec 13 on train G12 from Shanghai Hongqiao, 14:24 UTC+8 at Beijing South (booked, see "Booked trains") |
+| Beijing | 3 | Dec 13–16 | **Booked** at Beijing Xingshe Youth Hostel (`beijing-xingshe-youth-hostel`), Xinjiekou, Xicheng: bought on Booking.com on Dec 12, ¥254.84 for the 3 nights. Arrives Sun Dec 13 on train G12 from Shanghai Hongqiao, 14:24 UTC+8 at Beijing South (booked, see "Booked trains") |
 | Xi'an | 2 (1 on the night train) | Dec 16–18 | **Flexible**: decided in Beijing by about Dec 14; if cut, fly Beijing → Zhangjiajie |
 | Fenghuang + Zhangjiajie | 5 | Dec 18–23 | One block, split on the ground by weather; may grow |
 | Chengdu | 3 | Dec 23–26 | **Flexible**: Christmas here; may be traded for the block or Chongqing |

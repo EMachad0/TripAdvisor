@@ -20,14 +20,13 @@ countries:
     days: 27
     budget_brl_per_day: 170
     cheap_meal_brl: 21          # rough reference for food pages (≈ ¥25 bowl of noodles)
-    cities: [shanghai, huangshan, beijing, xian, fenghuang, zhangjiajie, chengdu, chongqing]
-    # Order agreed with the traveler 2026-11-14. FLEXIBLE stops (not commitments, the traveler may cut them): Huangshan, Xi'an, Chengdu.
+    cities: [shanghai, beijing, xian, fenghuang, zhangjiajie, chengdu, chongqing]
+    # Order agreed with the traveler 2026-11-14. FLEXIBLE stops (not commitments, the traveler may cut them): Xi'an, Chengdu.
+    # Huangshan was skipped (traveler, 2026-12-12): Shanghai became one stay, Dec 6–13, at the same hostel.
     # Fixed: Shanghai Dec 6; in Chongqing by Mon Dec 28 (work nights); out of Chongqing CKG on Sat Jan 2. Dec 16–28 is open by design.
-    # Out: Harbin, Dali, Yangshuo, Hongcun. No days are assigned inside a stop.
+    # Out: Harbin, Dali, Yangshuo, Hongcun, Huangshan. No days are assigned inside a stop.
     route:
-      - { area: shanghai, nights: 3 }                                   # Dec 6–9
-      - { area: huangshan, name: Huangshan (flexible), nights: 2 }      # Dec 9–11; if cut, Shanghai is one stay to Dec 13
-      - { area: shanghai-weekend, name: Shanghai again (weekend), lat: 31.2304, lng: 121.4737, nights: 2 }   # Fri Dec 11 – Sun Dec 13
+      - { area: shanghai, nights: 7 }                                   # Dec 6–13 (Dayin Hostel the whole time; leaves on the G12)
       - { area: beijing, nights: 3 }                                    # Dec 13–16, arriving on the Fuxing train
       - { area: xian, name: Xi'an (flexible), nights: 2 }               # Dec 16–18, first night on the night train; decided in Beijing by ~Dec 14
       - { area: fenghuang }                                             # Fenghuang + Zhangjiajie are one block of 5 nights, Dec 18–23,
