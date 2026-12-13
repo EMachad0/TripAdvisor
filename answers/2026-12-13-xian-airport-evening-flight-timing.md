@@ -2,8 +2,13 @@
 question: For the 19:55 flight out of Xi'an, should I go to the airport right after check-out and wait in a lounge? Are there any?
 asked: 2026-12-13
 about: xian
-tldr: "Don't go straight after the 12:00 check-out: that is 6 h or more at the airport. Leave the bag at the hostel, spend the afternoon in town, take the metro at about 16:30 UTC+8 and be at T3 by about 18:00 UTC+8. Lounges at T3 exist. Trip.com sells the Air Changan VIP Lounge for ¥88 (≈ R$ 76) with meals, and it is worth it for dinner (as of Dec 2026)."
+tldr: "Don't go straight after the 12:00 check-out: that is 6+ h at the airport. Leave the bag at the hostel, spend the afternoon in town, take the metro at about 16:30 UTC+8 and be at T3 by about 18:00 UTC+8. Two T3 domestic lounges, Air Changan V36 and Simple Business Club V33, take Priority Pass (Nubank Ultravioleta: 4 free visits a year), so skip the ¥88 (≈ R$ 76) Trip.com add-on (as of Dec 2026)."
+updated: 2026-12-13
 sources:
+  - title: Priority Pass, Xi'an Xianyang lounges (Air Changan V36 and Simple Business Club V33 at T3)
+    url: https://www.prioritypass.com/lounges/china/xian-xianyang-international
+  - title: Nubank blog, Priority Pass visits with Ultravioleta
+    url: https://blog.nubank.com.br/priority-pass-salas-vip-nubank-ultravioleta/
   - title: Trip.com booking add-ons page for FU6764 (Air Changan VIP Lounge, T3, ¥88 per pass; read 2026-12-13)
     url: https://www.trip.com/flights/
   - title: 7 bookable Xi'an airport lounges (XIY), 2026 guide
@@ -23,13 +28,13 @@ The flight is Fuzhou Airlines FU6764, Fri 18 Dec, 19:55 UTC+8 from Xi'an Xianyan
 4. **About 18:00 UTC+8:** arrive at T3 and drop the bag. Domestic check-in usually closes 45 minutes before departure, around 19:10 UTC+8.
 5. **Airside, about 18:30–19:25 UTC+8:** dinner in a lounge, then boarding.
 
-**Lounges at T3, domestic:**
+**Lounges at T3, domestic, with Priority Pass** (Nubank Ultravioleta: 4 free visits a year on a rolling 365 days; check how many are left in the Nubank app):
 
-- **Air Changan VIP Lounge:** ¥88 (≈ R$ 76) per pass on Trip.com with meals, snacks and drinks. You can add it from the Trip.com order. ¥88 (≈ R$ 76) for dinner and a quiet hour is a fair trade.
-- **Take a Nap:** charged by the hour, about US$17–25 (≈ R$ 98–143) on reseller sites. Only worth it if you arrive very early and want to sleep.
-- **V33 / Simple Business Club:** from about US$20 (≈ R$ 115) on reseller sites.
-- **China Southern Pearl Lounge:** for China Southern and partner airlines. Fuzhou Airlines is not one of them.
+- **Air Changan VIP Lounge V36:** open 04:30–23:45 UTC+8, with meals, snacks and drinks. Trip.com sells the same lounge for ¥88 (≈ R$ 76), but with Priority Pass it is free.
+- **Simple Business Club & VIP Lounge V33:** domestic side, after security next to gate 40, open 06:30–22:30 UTC+8, with a buffet and soft drinks.
+- Show the Priority Pass digital card from the Nubank app and the boarding pass. Neither listing restricts airlines.
+- With only 4 visits a year, an hour before a short flight is a weak use of one. Save them for longer waits if the year's count is low.
 
-The reseller prices are undated third-party listings. Check the price before you buy.
+**Other T3 options:** Take a Nap, charged by the hour, about US$17–25 (≈ R$ 98–143) on reseller sites. The China Southern Pearl Lounge is only for China Southern and partner airlines, which does not include Fuzhou Airlines. Priority Pass does not say whether a lounge is temporarily closed, so check its app on the day.
 
 Rates: 1 CNY = R$ 0,8588 and 1 USD = R$ 5,737 (frankfurter.dev, ECB reference rate, 2026-12-11).
