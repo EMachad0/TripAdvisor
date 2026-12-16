@@ -1,0 +1,142 @@
+id: haiwanju-zengguang-road
+name: "Haiwanju: Big-Bowl Zhajiangmian"
+short_name: Haiwanju Zengguang Road
+name_local: 海碗居（增光路总店）
+name_romanized: Hǎiwǎnjū
+country: china
+city: beijing
+area: Haidian · Ganjiakou
+category: food
+fame: hidden
+tags: [zhajiangmian, noodles, old-beijing, cheap-eats, walk-in]
+kind: Eat
+why: "The flagship of an old-Beijing noodle hall: zhajiangmian in a big bowl with 8 side vegetables, about ¥28 a set, wooden benches and a giant porcelain bowl."
+
+cost:
+  local: 28
+  currency: CNY
+  brl: 24.17
+  note: "Zhajiangmian set ¥28 (Visit Beijing, Jun 2025). Average spend with side dishes ¥60–70 a head (Ctrip, Visit Beijing)"
+fx: { rate: 0.8632, date: 2026-12-15, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 45 min–1 h
+best_time: "Early dinner, before the evening rush"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "11:00–22:00 (UTC+8) per Ctrip (listing checked 16 Dec 2026); Tuniu and older guides say 11:00–23:00"
+  winter: "No source lists winter hours or a Christmas/New Year closure for this branch. Older listings (Visit Beijing 2017, Tuniu) give 11:00–23:00 and name no closed day."
+
+location:
+  address: "11 Zengguang Road, Haidian, Beijing (northwest of the Ganjiakou Building)"
+  address_local: 北京市海淀区增光路11号 海碗居
+  lat: 39.92663
+  lng: 116.32468
+  nearest_transit: "Erligou (Lines 6 and 16), Exit C, 898 m / 12 min walk (Ctrip)"
+
+sources:
+  - url: https://www.visitbeijing.com.cn/article/4Mz3sq1Ut1x
+    title: "Visit Beijing (6 Jun 2025): 北京必吃6家炸酱面, lists 海碗居(增光路总店), 海淀区增光路11号, big bowl, 8 菜码, ¥28 a set, ¥70 a head"
+    checked: 2026-12-16
+  - url: https://gs.ctrip.com/html5/you/foods/fooddetail/0/157902.html
+    title: "Ctrip: 海碗居(增光路店), hours 11:00–22:00, ¥60 a head, 4.6 from 1,374 reviews, Erligou Exit C 898 m, recommended dishes"
+    checked: 2026-12-16
+  - url: https://m.tuniu.com/restaurant/3534158/
+    title: "Tuniu: 海碗居北京菜(增光路总店), 增光路11号 (甘家口大厦西北), 11:00–23:00, ¥65 a head, tel 010-88374993"
+    checked: 2026-12-16
+  - url: https://english.visitbeijing.com.cn/article/47ONpW3SVzx
+    title: "Visit Beijing English (19 Jun 2017): chain profile, waiters in Old Beijing clothes, formal greetings; 11 Zengguang Lu, 11 am–11 pm"
+    checked: 2026-12-16
+  - url: https://en.wikipedia.org/wiki/Erligou_station
+    title: "Wikipedia: Erligou station, Beijing Subway Lines 6 and 16"
+    checked: 2026-12-16
+  - url: https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/paymentservices/202408/t20240830_3785647.html
+    title: "Beijing government: Payment services for new arrivals (foreign cards on Alipay / WeChat Pay; merchants must accept cash)"
+    checked: 2026-12-16
+  - url: https://en.wikipedia.org/wiki/Beijing
+    title: "Wikipedia: Beijing climate table (1991–2020 normals; December 3.7 / −5.0 °C)"
+    checked: 2026-12-16
+confidence: medium
+confidence_note: "Address, big bowl, 8 toppings and the ¥28 set: Visit Beijing (Jun 2025). Hours differ: Ctrip 11:00–22:00, Tuniu 11:00–23:00; no source dated 2026 states them, and none lists a closed day. No queue data: Ctrip reviewers say only that it is busy at mealtimes. Amap POI id not found: Amap search and Dianping are behind a slider here. Photos are from Ctrip's page for this branch, undated."
+last_updated: 2026-12-16
+
+blocks:
+  - type: hero
+    image: dining-room
+    caption: "The dining hall: wooden tables, benches, lanterns and the giant 海碗居 bowl"
+    hook: Thick noodles, a dark pork-and-bean sauce and eight little dishes of vegetables you tip in yourself.
+  - type: quick_facts
+    time_needed: 45 min–1 h
+    best_time: Early dinner
+    extra:
+      - { label: Solo, value: "Yes: one set is a meal", detail: "Visit Beijing: a big bowl of noodles with 8 toppings" }
+      - { label: Menu, value: Old-Beijing dishes, detail: "Ctrip lists 20 recommended dishes besides the noodles" }
+  - type: highlights
+    items:
+      - title: The big bowl
+        text: "The name means *big-bowl house*. Visit Beijing (2025) says the zhajiangmian comes in a **大海碗**, a big bowl, with diced pork in the sauce that it calls 肥瘦适中, a balance of lean and fat."
+      - title: Eight toppings
+        text: "Each set comes with **8 菜码**, side dishes such as shredded cucumber, bean sprouts and green garlic, which you mix into the noodles."
+      - title: Cheap for the city
+        text: "The noodle set is about **¥28** (R$24). With a couple of side dishes, Ctrip users spend about ¥60 a head."
+      - title: Old Beijing on purpose
+        text: "Visit Beijing (2025) calls the room thoroughly old-Beijing in style. Its 2017 profile of the chain describes waiters in Old Beijing clothes giving the formal greetings of a century ago."
+  - type: prose
+    title: The flagship
+    text: |-
+      Haiwanju is a small Beijing chain, and the Zengguang Road shop is the one it calls its flagship (总店). Visit Beijing put it on its 2025 list of six zhajiangmian places worth the trip, for the generous bowl, the eight side vegetables and the strong old-Beijing feel of the room.
+
+      Zhajiangmian is the city's everyday noodle dish: thick wheat noodles, a salty fried bean paste with diced pork, and raw vegetables on the side. Stir it all together until every strand is brown. Visit Beijing suggests pairing it with old Beijing snacks such as douzhi and jiaoquan, and Ctrip's list of recommended dishes runs to twenty, so you can add a plate or two.
+  - type: gallery
+    feature: false
+    images:
+      - { file: shopfront, caption: "The long red signboard on Zengguang Road: 老北京炸酱面" }
+      - { file: noodles-toppings, caption: "The noodles in their bowl, ringed by the side vegetables and the sauce" }
+      - { file: jingjiang-rousi, caption: "Jingjiang rousi: shredded pork in sweet bean sauce on tofu skin" }
+  - type: quote
+    variant: vibe
+    text: Wooden benches, red lanterns and a noisy room, with a bowl of noodles you stir until it all turns brown.
+  - type: cost_breakdown
+    items:
+      - { label: "Zhajiangmian set (noodles, sauce, 8 toppings)", local: 28, brl: 24.17 }
+  - type: menu
+    items:
+      - name: Old Beijing zhajiangmian
+        name_local: 老北京炸酱面
+        price_local: 28
+        price_brl: 24.17
+        note: "The big-bowl set with 8 toppings, ¥28 (Visit Beijing, Jun 2025)"
+        tag: must-try
+      - name: Shredded pork in sweet bean sauce
+        name_local: 京酱肉丝
+        note: "On Ctrip's recommended list; price not found"
+      - name: Fried meatballs
+        name_local: 干炸丸子
+        note: "On Ctrip's recommended list; price not found"
+      - name: Guan-family ma doufu
+        name_local: 关家麻豆腐
+        note: "An old Beijing bean dish; on Ctrip's recommended list"
+      - name: Pea cake / donkey roll
+        name_local: 豌豆黄 / 驴打滚
+        note: "Old Beijing sweets; on Ctrip's recommended list"
+    note: "Only the noodle set has a current price. Ctrip's list also has 爆肚 (tripe), if you want to avoid offal."
+  - type: map
+    note: "The restaurant is on Zengguang Road, northwest of the Ganjiakou Building. Look for the long red 老北京炸酱面 signboard."
+  - type: tips
+    variant: insider
+    items:
+      - "Order the zhajiangmian and stir in the toppings before the sauce goes cold."
+      - "**Paying:** no source says which apps this branch takes. Beijing's official guide says Visa and Mastercard can be linked to **Alipay** and **WeChat Pay**, and every merchant must accept RMB cash; carry small notes as a backup."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Haiwanju has other branches. The **Zengguang Road** one, No. 11, is the flagship on Visit Beijing's list."
+      - "Hours differ between listings (22:00 or 23:00 close). Don't count on a late meal; aim for dinner before 21:00."
+  - type: weather
+    temp_low_c: -5
+    temp_high_c: 4
+    conditions: Dry and freezing
+    note: "Everything is indoors; a hot bowl after a cold walk from the metro."
+    wear: "Warm coat, hat and gloves for the walk"

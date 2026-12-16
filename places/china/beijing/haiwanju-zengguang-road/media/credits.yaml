@@ -1,0 +1,56 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: shopfront
+  title: CggYsVc_yQ-APpEXAAoJRf5PBdM705.jpg
+  author: Ctrip
+  license: All rights reserved (personal use)
+  source_url: https://gs.ctrip.com/html5/you/foods/fooddetail/0/157902.html
+  original_url: https://dimg04.c-ctrip.com/images/fd/tg/g5/M06/05/EC/CggYsVc_yQ-APpEXAAoJRf5PBdM705.jpg
+  width: 1934
+  height: 967
+  widths:
+    - 640
+    - 1280
+    - 1934
+  fetched: 2026-12-16
+  origin: web
+- file: dining-room
+  title: CggYsVc_yRGAfbJUAAr5FaZVUgM924.jpg
+  author: Ctrip
+  license: All rights reserved (personal use)
+  source_url: https://gs.ctrip.com/html5/you/foods/fooddetail/0/157902.html
+  original_url: https://dimg04.c-ctrip.com/images/fd/tg/g5/M04/05/EC/CggYsVc_yRGAfbJUAAr5FaZVUgM924.jpg
+  width: 1920
+  height: 960
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-16
+  origin: web
+- file: noodles-toppings
+  title: 0106n12000s3jfikyDD02.jpg
+  author: Ctrip
+  license: All rights reserved (personal use)
+  source_url: https://gs.ctrip.com/html5/you/foods/fooddetail/0/157902.html
+  original_url: https://dimg04.c-ctrip.com/images/0106n12000s3jfikyDD02.jpg
+  width: 850
+  height: 650
+  widths:
+    - 640
+    - 850
+  fetched: 2026-12-16
+  origin: web
+- file: jingjiang-rousi
+  title: 100v0e00000078t8o9AA0.jpg
+  author: Ctrip
+  license: All rights reserved (personal use)
+  source_url: https://gs.ctrip.com/html5/you/foods/fooddetail/0/157902.html
+  original_url: https://dimg04.c-ctrip.com/images/100v0e00000078t8o9AA0.jpg
+  width: 1920
+  height: 1280
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-16
+  origin: web

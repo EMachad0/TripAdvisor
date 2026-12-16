@@ -1,0 +1,16 @@
+# Independent review of haiwanju-zengguang-road. Written by `./atr review`; do not edit by hand.
+id: haiwanju-zengguang-road
+type: place
+reviewed: 2026-12-16
+verdict: pass
+content_hash: 75872efe5c9bcbc9cd1e5e9edcf3d35d5872804a23e8cfc5cfdd9432991d6694
+facts:
+  supported: 4
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved: []
+rereview_of: 56d039a80192bb04e012cfa5cdedf9528b4f890f8be0aa8de9083a2936406d57
+summary: I checked every changed line against its source, and each one holds up. Ctrip shows 11:00-22:00 for this branch. Tuniu and Visit Beijing English (2017) both give 11:00-23:00 and name no closed day. Visit Beijing (2025) says "炸酱面用“大海碗”盛装…炸酱肉丁肥瘦适中", which matches the new highlight text. No earlier findings needed closing. I saw no blocker in the unchanged content, but I only re-read that text. I did not take screenshots or re-check the unchanged facts against their sources, so this pass does not vouch for them.
+model: claude-opus-5-5
+cost_usd: 0.372
