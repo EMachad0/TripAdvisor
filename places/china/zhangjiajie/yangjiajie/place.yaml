@@ -1,0 +1,198 @@
+id: yangjiajie
+name: "Yangjiajie and Wulong Village"
+short_name: Yangjiajie
+name_local: 杨家界
+name_romanized: Yángjiājiè
+country: china
+city: zhangjiajie
+area: Forest Park · west zone
+category: nature
+fame: hidden
+tags: [cold-outdoors, hiking, sandstone-pillars, scramble, cable-car, quiet]
+kind: See
+why: "The forest park's emptiest zone: sandstone walls, a bandit fort reached through a 30 cm squeeze, an iron ladder to the top. In your park ticket."
+cost:
+  local: 239
+  currency: CNY
+  brl: 204.87
+  note: "The same 4-day park ticket as Yuanjiajie and Tianzi: by eco-bus from Yuanjiajie, Yangjiajie costs nothing extra"
+fx: { rate: 0.8572, date: 2026-12-16, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "3–4 h (Great Wall + Wulong Village)"
+best_time: Afternoon after Yuanjiajie, dry day
+
+book_ahead:
+  required: true
+  lead_days: 1
+  lead_time: Every park day needs its own timed slot; book the day before
+  method: passport-registered
+  links:
+    - label: Klook (park admission ticket)
+      url: https://www.klook.com/activity/101803-zhangjiajie-national-forest-park/
+      note: "Dated park ticket, verified at the gate with your passport. Yangjiajie has no ticket of its own"
+    - label: Trip.com (forest-park ticket)
+      url: https://www.trip.com/travel-guide/attraction/zhangjiajie/zhangjiajie-national-forest-park-10559092/
+      note: "The 4-day park ticket, with your passport number"
+  passport: true
+
+hours:
+  summary: "Daily 07:00–17:00 like the park (gates ~07:30 off-season). Cable car 08:30–18:00 (Amap listing)"
+  winter: "No December 2026 notice found. The last announced cable-car stop was Feb 17 – Mar 4, 2025; one guide says Nov–Mar is the usual maintenance season, another that it runs year-round. Amap tags one upper-station gate as suspended. Wulong Village trail closes at times for repairs."
+
+location:
+  address: "Yangjiajie zone, west side of Zhangjiajie National Forest Park, Wulingyuan District, Zhangjiajie, Hunan"
+  address_local: 张家界市武陵源区 张家界国家森林公园 杨家界景区 乌龙寨
+  lat: 29.36032
+  lng: 110.41659
+  amap_poiid: B02E80MNH8
+  nearest_transit: "Eco-bus: 杨家界 (cable car upper station) or 乌龙寨路口 stop, ~10 min from Yuanjiajie"
+  approximate: true
+
+sources:
+  - url: https://chinafortravelers.com/guides/yangjiajie-zhangjiajie/
+    title: "Yangjiajie: Peak Walls & Wulong Village — China for Travelers (updated 2026-12-05; fares, times, passes, bus stops)"
+    checked: 2026-12-17
+  - url: https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/yangjiajie.htm
+    title: "Yangjiajie Scenic Area — TravelChinaGuide (route plans, distances, ladders, winter gloves, cable car, West Gate warning)"
+    checked: 2026-12-17
+  - url: https://travelchinawith.me/attractions/hunan/zhangjiajie/zhangjiajie-cable-cars-guide/
+    title: "Zhangjiajie cable cars guide — Travel China With Me (updated 2026-12-04; Yangjiajie cable car ¥76, 1,876 m, park ticket ¥239)"
+    checked: 2026-12-17
+  - url: https://travelchinawith.me/china-destinations/zhangjiajie/snow-in-zhangjiajie/
+    title: "Snow in Zhangjiajie — Travel China With Me (updated 2026-12-15; Yangjiajie in winter, Jan 2026 snow, Dec–Jan maintenance)"
+    checked: 2026-12-17
+  - url: https://hn.rednet.cn/content/646946/54/14692552.html
+    title: "杨家界索道2月17日起停机检修 — Rednet (2025-02-11; cable car maintenance Feb 17 – Mar 4, 2025; 1,876 m, 5.2 min, opened 2014)"
+    checked: 2026-12-17
+  - url: https://uri.amap.com/poidetail?poiid=B02E80MNH8&src=atr&callnative=1
+    title: "杨家界风景区 — Amap listing (hours 07:00–17:00; cable car listing 08:30–18:00; upper-station gate tagged 暂停营业)"
+    checked: 2026-12-17
+  - url: https://chinafortravelers.com/guides/zhangjiajie-national-park/
+    title: "Zhangjiajie National Park guide — China for Travelers (east gate, Bailong eco-bus 20–25 min, lift fares, timed slot per entry)"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Zhangjiajie-Jijiehao-Hostel/Zhangjiajie/331131?from=2026-12-21&to=2026-12-22&guests=1&currency=CNY"
+    title: "Zhangjiajie Jijiehao Hostel — Hostelworld (5 min by taxi, 15 min on foot to the park east gate)"
+    checked: 2026-12-17
+  - url: https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/weather-december.htm
+    title: Zhangjiajie weather in December — TravelChinaGuide (downtown 4–12 °C; scenic areas ~1,000 m rarely above 10 °C, below 0 at night)
+    checked: 2026-12-17
+confidence: medium
+confidence_note: "Times, distances and the ¥76 fare agree across 2026 guides; no official page opened. Cable-car status for Dec 2026 unconfirmed: no notice found, sources disagree on winter maintenance, and Amap marks one upper-station gate as suspended (status checked 2026-12-17). Pin: Wulong Village, from OpenStreetMap. Hero is summer. Klook/Trip.com booking pages bot-blocked: Klook terms from a search snippet."
+last_updated: 2026-12-17
+
+blocks:
+  - type: hero
+    image: natural-great-wall
+    hook: Sandstone walls in rows, a bandit fort through a 30 cm gap, and almost nobody else.
+    caption: The Natural Great Wall, Yangjiajie's rows of sandstone walls
+  - type: quick_facts
+    time_needed: "3–4 h (Great Wall + Wulong Village)"
+    best_time: Afternoon after Yuanjiajie, dry day
+    extra:
+      - label: Extra cost
+        value: ¥0 by eco-bus
+        detail: Cable car ¥76 (R$65) one way, optional
+      - label: Difficulty
+        value: Scramble + ladder
+        detail: Natural Great Wall alone is near-flat, ~1 h
+      - label: Crowds
+        value: Quietest zone
+        detail: Of the park's four; in winter almost empty
+  - type: highlights
+    items:
+      - title: Walls, not pillars
+        text: "Yuanjiajie has free-standing towers; Yangjiajie has **rows of blade-thin sandstone walls**, the stage before they split into pillars. The Natural Great Wall (天然长城) viewpoint is a near-flat hour from the eco-bus."
+      - title: Wulong Village, the bandit fort
+        text: "A cliff fort used as a bandit stronghold into the Republic era, reached by three squeezes: one-person cliff steps, a stoop tunnel and the **One-Man Pass, about 30 cm wide**. The huts on top are rebuilt; the climb is the point."
+      - title: Tianbo Mansion overlook
+        text: "Not a building: a railed deck on a rock peak above the fort, reached by an **iron bridge and a near-vertical iron ladder**. It looks across a dozen walls lined up like an army, a wider view than the Great Wall platform."
+      - title: The park to yourself
+        text: "The quietest of the forest park's four zones in any season, and in winter a guide says it \"drops to almost no one\". Snow reached it in January 2026, with rime on the trees."
+  - type: prose
+    title: Is it worth a half day?
+    dropcap: true
+    text: |-
+      If you get **one clear day** on the plateau, spend the morning at Yuanjiajie and Tianzi Mountain, the famous views. Yangjiajie is one eco-bus stop west of Yuanjiajie and fits into the afternoon: the Natural Great Wall takes an hour, Wulong Village and Tianbo Mansion another 2–2.5 hours. A guide calls that pairing the classic day: pillars with the crowds, then walls without them.
+
+      With **two or more park days** on your 4-day ticket, Yangjiajie earns its own half day. It is the closest you get to walking *between* the formations rather than looking across a valley at them, and the fort climb is the most fun stretch of trail in the park.
+
+      Skip Wulong Village if the steps are wet or icy, or if heights bother you. The passes need hands and feet, and the ladder rungs are round iron rods. The Natural Great Wall alone is still worth the stop.
+  - type: gallery
+    images:
+      - { file: peak-walls-ridge, caption: "Yangjiajie's peak walls from the plateau" }
+      - { file: wulongzhai-pass, caption: "A slot on the Wulong Village trail: one person at a time", focus: center }
+      - { file: wall-pavilion, caption: "A clifftop pavilion on top of a wall face" }
+      - { file: walls-in-mist, caption: "The walls in cloud, a likely December view" }
+  - type: quote
+    variant: vibe
+    text: Bags off, turn sideways, breathe in, and come out on a ledge with nobody else on it.
+  - type: book_ahead
+    steps:
+      - days_before: 1
+        text: "No ticket of its own: book the **forest-park ticket** with a timed slot at the **east gate**. Already hold the 4-day ticket? Each later day needs a fresh slot in the **张家界一机游** WeChat mini-program, or ask gate staff."
+      - days_before: 0
+        text: "Check the forecast at breakfast. If it rained overnight or froze, plan for the Natural Great Wall only and skip Wulong Village."
+    passport_note: Entry is by **passport scan** at the gate.
+  - type: prose
+    title: The route from Jijiehao Hostel
+    text: |-
+      1. **Hostel to the [east gate](https://uri.amap.com/poidetail?poiid=B02E800EFM&src=atr&callnative=1)** (标志门): 5 min by taxi or about 15 min on foot. Enter at your slot time.
+      2. **Eco-bus to the [Bailong Elevator lower station](https://uri.amap.com/poidetail?poiid=B0FFFTKZY8&src=atr&callnative=1)**, 20–25 min. Ride it up (¥65) and do Yuanjiajie in the morning.
+      3. **Eco-bus from the [No. 1 Bridge stop](https://uri.amap.com/poidetail?poiid=B0FFFL3M7B&src=atr&callnative=1)** (天下第一桥) to Yangjiajie, about 10 min. Get off at the [Yangjiajie eco-bus station](https://uri.amap.com/poidetail?poiid=B0FFFL3LPU&src=atr&callnative=1) by the [cable car upper station](https://uri.amap.com/poidetail?poiid=B0FFFRO9M8&src=atr&callnative=1).
+      4. **[Natural Great Wall viewpoint](https://uri.amap.com/poidetail?poiid=B0FFG1UI18&src=atr&callnative=1)**: 5 min on foot from the cable car upper station, 10 min up a long slope from the eco-bus station (or ride on to the 天然长城观景台 stop). About 1 h there and back.
+      5. **[Wulong Village](https://uri.amap.com/poidetail?poiid=B0FFGM5A8L&src=atr&callnative=1)**: about 30 min on foot from the cable car station to the [fort gate](https://uri.amap.com/poidetail?poiid=B0M3MPXZIY&src=atr&callnative=1) (15 min from the 乌龙寨路口 bus stop), then the three passes and the ladder to **[Tianbo Mansion](https://uri.amap.com/poidetail?poiid=B02E800I0R&src=atr&callnative=1)**. Same way back: 2–2.5 h in all. There is no loop.
+      6. **Out**: eco-bus on to Tianzi Mountain and its cable car down (¥72), or back to the Bailong Elevator. Be at a bus stop by about **17:00**.
+
+      The far spur, One Step to Heaven (一步登天) and the cliff-side Air Corridor, adds 3–4 h out and back: a second visit, not a December afternoon.
+  - type: cost_breakdown
+    items:
+      - label: 4-day forest-park ticket (eco-buses included)
+        local: 239
+        brl: 204.87
+        note: Shared with Yuanjiajie and Tianzi; Yangjiajie adds nothing
+      - label: Bailong Elevator, up
+        local: 65
+        brl: 55.72
+        optional: true
+      - label: Tianzi Mountain cable car, down
+        local: 72
+        brl: 61.72
+        optional: true
+      - label: Yangjiajie cable car, one way
+        local: 76
+        brl: 65.15
+        optional: true
+        note: Only to start from the valley; never ride it down mid-visit
+  - type: map
+    zoom: 14
+    note: "The pin is Wulong Village. The eco-bus stops (杨家界, 乌龙寨路口) are a short walk east. The [cable car lower station](https://uri.amap.com/poidetail?poiid=B0JKNZDSF4&src=atr&callnative=1) is by the West Gate, far from everything."
+  - type: tips
+    variant: insider
+    items:
+      - "Ride the Yangjiajie cable car **up** if you use it at all. Its lower station is beside the quiet West Gate, away from everything else in the park."
+      - "Take only a small daypack into Wulong Village: bags come off at the One-Man Pass."
+      - "Bring **gloves**: the iron handrails and ladder rungs are cold in winter. Come down the ladders facing the rungs."
+      - "Food on top: Chinese and fast-food restaurants at the eco-bus station, snack stalls at the cable car station. Kiosks are few and pricey; carry water."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Moss on the stone steps makes them slippery after rain, and the ladder rungs are bare rods. On a frosty or snowy morning, the Wulong Village climb is not worth the risk."
+      - "Do not exit by the **West Gate**: there is almost no public transport or taxis there. Leave by eco-bus."
+      - "The entrance trail map has errors: one guide found a missing shortcut and an understated distance. Use Amap and ask staff at junctions."
+      - "Macaques gather on some trails: keep food and plastic bags out of sight."
+  - type: weather
+    temp_low_c: 0
+    temp_high_c: 10
+    conditions: Cold, damp, often in cloud; frost possible
+    note: "Yangjiajie tops out at 1,130 m (One Step to Heaven). Guide figure for the park's ~1,000 m scenic areas in December: above freezing by day but rarely over 10 °C, below 0 °C after sunset; downtown averages 4–12 °C. Fog and cold rain are common; snow tends to come late December or January. The iron ladders get slick when wet."
+    wear: Warm layers, gloves with grip, non-slip hiking shoes, a poncho
+  - type: pairs_well
+    items:
+      - id: zhangjiajie-national-forest-park
+        note: The same ticket; Yuanjiajie and Tianzi are one eco-bus stop away
+      - id: zhangjiajie-jijiehao-hostel
+        note: Your bed, 5 min by taxi from the east gate
+      - id: zhangjiajie-christmas-wulingyuan
+        note: Christmas in Wulingyuan town after a day on the plateau
+      - id: tianmen-mountain
+        note: The city-side mountain for another clear day

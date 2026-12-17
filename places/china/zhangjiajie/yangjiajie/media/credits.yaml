@@ -1,0 +1,68 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: natural-great-wall
+  title: Zhangjiajie-Natural-Great-Wall-2-copy.jpg
+  author: Sailingstone Travel
+  license: All rights reserved (personal use)
+  source_url: https://sailingstonetravel.com/zhangjiajie-national-forest-park-yuanjiajie-yangjiajie/
+  original_url: https://i1.wp.com/sailingstonetravel.com/wp-content/uploads/2019/05/Zhangjiajie-Natural-Great-Wall-2-copy.jpg?fit=1700%2C1106&ssl=1
+  width: 1700
+  height: 1106
+  widths:
+    - 640
+    - 1280
+    - 1700
+  fetched: 2026-12-17
+  origin: web
+- file: peak-walls-ridge
+  title: yangjiajie-hero.jpg
+  author: China for Travelers
+  license: All rights reserved (personal use)
+  source_url: https://chinafortravelers.com/guides/yangjiajie-zhangjiajie/
+  original_url: https://chinafortravelers.com/images/yangjiajie-zhangjiajie-guide/yangjiajie-hero.jpg
+  width: 1400
+  height: 1050
+  widths:
+    - 640
+    - 1280
+    - 1400
+  fetched: 2026-12-17
+  origin: web
+- file: wulongzhai-pass
+  title: wulongzhai-pass.jpg
+  author: China for Travelers
+  license: All rights reserved (personal use)
+  source_url: https://chinafortravelers.com/guides/yangjiajie-zhangjiajie/
+  original_url: https://chinafortravelers.com/images/yangjiajie-zhangjiajie-guide/wulongzhai-pass.jpg
+  width: 1080
+  height: 1440
+  widths:
+    - 640
+    - 1080
+  fetched: 2026-12-17
+  origin: web
+- file: wall-pavilion
+  title: yangjiajie-peak-walls.jpg
+  author: China for Travelers
+  license: All rights reserved (personal use)
+  source_url: https://chinafortravelers.com/guides/yangjiajie-zhangjiajie/
+  original_url: https://chinafortravelers.com/images/yangjiajie-zhangjiajie-guide/yangjiajie-peak-walls.jpg
+  width: 1200
+  height: 900
+  widths:
+    - 640
+    - 1200
+  fetched: 2026-12-17
+  origin: web
+- file: walls-in-mist
+  title: img_45_d20240307164232.jpg
+  author: Zhangjiajie Tour Guide
+  license: All rights reserved (personal use)
+  source_url: https://www.zhangjiajietourguide.com/photo-p277-5571-yangjiajie.html
+  original_url: https://www.zhangjiajietourguide.com/public/upload/photo/yangjiajie-scenic-area/img_45_d20240307164232.jpg
+  width: 1080
+  height: 731
+  widths:
+    - 640
+    - 1080
+  fetched: 2026-12-17
+  origin: web
