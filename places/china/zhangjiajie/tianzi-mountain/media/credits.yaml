@@ -1,0 +1,76 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: tianzi-panorama
+  title: File:1 tianzishan wulingyuan zhangjiajie 2012.jpg
+  author: chensiyuan
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:1_tianzishan_wulingyuan_zhangjiajie_2012.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/7/77/1_tianzishan_wulingyuan_zhangjiajie_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Panoramic view from Mount Tianzi Shan, Wulingyuan Zhangjiajie hunan China tujia miao 2012
+  width: 8841
+  height: 4415
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-17
+  origin: commons
+- file: cable-car-winter
+  title: File:Monts Tianzi et téléphérique, Zhangjiajie (2026).jpg
+  author: ICOLEF
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Monts_Tianzi_et_t%C3%A9l%C3%A9ph%C3%A9rique,_Zhangjiajie_(2026).jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/9/97/Monts_Tianzi_et_t%C3%A9l%C3%A9ph%C3%A9rique%2C_Zhangjiajie_%282026%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Tianzi Mountain pillars and the cable car, Zhangjiajie (Hunan, China).
+  width: 4800
+  height: 3600
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-17
+  origin: commons
+- file: snowy-platform
+  title: File:Belvédère enneigé des monts Tianzi, Zhangjiajie (2026).jpg
+  author: ICOLEF
+  license: CC BY-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0
+  source_url: https://commons.wikimedia.org/wiki/File:Belv%C3%A9d%C3%A8re_enneig%C3%A9_des_monts_Tianzi,_Zhangjiajie_(2026).jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/a/a3/Belv%C3%A9d%C3%A8re_enneig%C3%A9_des_monts_Tianzi%2C_Zhangjiajie_%282026%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Snowy viewpoint facing the Tianzi Mountain pillars in winter, Zhangjiajie (Hunan, China).
+  width: 4800
+  height: 3600
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-17
+  origin: commons
+- file: cloud-sea-platform
+  title: img_306_d20240806172859.jpg
+  author: Zhangjiajie Tour Guide
+  license: All rights reserved (personal use)
+  source_url: https://www.zhangjiajietourguide.com/photo-p270-5630-tianzi-mountain-zhangjiajie.html
+  original_url: https://www.zhangjiajietourguide.com/public/upload/photo/tianzi-mountain/img_306_d20240806172859.jpg
+  width: 1600
+  height: 1050
+  widths:
+    - 640
+    - 1280
+    - 1600
+  fetched: 2026-12-17
+  origin: web
+- file: ten-mile-train
+  title: 十里画廊.jpg
+  author: Klook
+  license: All rights reserved (personal use)
+  source_url: https://www.klook.com/zh-CN/activity/114422-shili-gallery/
+  original_url: https://res.klook.com/images/fl_lossy.progressive,q_85/c_fill,w_1200,h_630/activities/ylfitvdbmdzr4rigukdn/十里画廊.jpg
+  width: 1200
+  height: 630
+  widths:
+    - 640
+    - 1200
+  fetched: 2026-12-17
+  origin: web

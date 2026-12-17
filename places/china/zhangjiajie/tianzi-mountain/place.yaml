@@ -1,0 +1,194 @@
+id: tianzi-mountain
+name: "Tianzi Mountain"
+name_local: 天子山
+name_romanized: Tiānzǐ Shān
+country: china
+city: zhangjiajie
+area: Wulingyuan · Forest Park
+category: views
+fame: popular
+tags: [cold-outdoors, cable-car, sandstone-pillars, sea-of-clouds, real-name-ticket, winter-snow]
+kind: See
+why: "The widest pillar panorama in Wulingyuan, 1,262 m up and above the cloud line more often than any other viewpoint. In the park ticket; cable car ¥72."
+cost:
+  local: 311
+  currency: CNY
+  brl: 266.59
+  note: "4-day park ticket ¥239 (shared with your other park days) + cable car up ¥72. Walk down instead of riding: nothing more"
+fx: { rate: 0.8572, date: 2026-12-16, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 5–7 h from the hostel and back
+best_time: The first clear morning after rain; up by 09:00
+
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: Buy the park ticket the day before, with a slot at the East Gate
+  method: passport-registered
+  links:
+    - label: Trip.com (foreigner-friendly)
+      url: https://sg.trip.com/guide/attraction/zhangjiajie-national-forest-park.html
+      note: The forest-park ticket; Tianzi Mountain is inside it. Cable car bought on the spot
+  passport: true
+  notes: "There is no separate Tianzi ticket: it is one of the zones of the 4-day Forest Park ticket. If you already hold it, you only need that day's entry slot. Full booking details are on the Forest Park card."
+
+hours:
+  summary: "Park gates 07:00–17:00 in winter (Amap lists Tianzi 06:30). Cable car from 07:30; last car down normally about 17:00–17:30"
+  winter: "No Tianzi-specific notice for December 2026 found. Guides say cable cars stop during heavy snowfall and some get maintenance in Dec–Jan, and that the last descent can be pulled earlier on busy days. Daylight on Dec 20: sunrise 07:26, sunset 17:44."
+
+location:
+  address: Helong Park, Tianzi Mountain scenic area, Wulingyuan District, Zhangjiajie, Hunan
+  address_local: 张家界市武陵源区 天子山景区 贺龙公园
+  lat: 29.38379
+  lng: 110.48983
+  amap_poiid: B02E800EEW
+  nearest_transit: "Eco-bus: Helong Park stop (贺龙公园站), 3 min from the cable car top"
+
+sources:
+  - url: https://travelchinawith.me/attractions/hunan/zhangjiajie/tianzi-mountain/
+    title: "Tianzi Mountain guide — Travel China With Me (updated 2026-12-03; Helong Park loop, viewpoints, gates, trails)"
+    checked: 2026-12-17
+  - url: https://travelchinawith.me/china-destinations/zhangjiajie/snow-in-zhangjiajie/
+    title: "Snow in Zhangjiajie — Travel China With Me (updated 2026-12-15; Tianzi above the cloud line, snow season, closures)"
+    checked: 2026-12-17
+  - url: https://travelchinawith.me/attractions/hunan/zhangjiajie/zhangjiajie-cable-cars-guide/
+    title: "Zhangjiajie cable cars guide — Travel China With Me (updated 2026-12-04; Tianzi cable car ¥72, 2,084 m, 692 m rise)"
+    checked: 2026-12-17
+  - url: https://travelchinawith.me/attractions/hunan/zhangjiajie/zhangjiajie-ten-mile-gallery-tram/
+    title: "Ten-Mile Gallery tram — Travel China With Me (updated 2026-12-04; ¥38 one way, 07:00–18:00, walk 25–30 min)"
+    checked: 2026-12-17
+  - url: https://www.zhangjiajieguide.com/attractions/Zhangjiajie-national-forest-park/tickets.html
+    title: "Zhangjiajie National Forest Park tickets — Zhangjiajie Guide (¥239 ticket, East Gate Route A for the Tianzi cable car, tram ¥38/¥76)"
+    checked: 2026-12-17
+  - url: https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/tianzi-mountain.htm
+    title: "Tianzi Mountain — TravelChinaGuide (updated 2026-06-08; viewpoints, cable car 7–10 min, eco-bus times, trails)"
+    checked: 2026-12-17
+  - url: https://chinafortravelers.com/guides/tianzi-mountain-zhangjiajie/
+    title: "Tianzi Mountain guide — China for Travelers (updated 2026-12-05; last cable car, half-day route, sea of clouds)"
+    checked: 2026-12-17
+  - url: https://chinafortravelers.com/guides/zhangjiajie-national-park/
+    title: "Zhangjiajie National Park guide — China for Travelers (updated 2026-12-05; eco-bus hours, winter snow and rime)"
+    checked: 2026-12-17
+  - url: https://www.amap.com/place/B02E80MWZH
+    title: "天子山风景区 — Amap listing (hours 06:30–17:00; cable car listing B0FFFRT7WH 07:30–17:30), read via Amap API"
+    checked: 2026-12-17
+  - url: https://www.timeanddate.com/sun/china/zhangjiajie?month=12&year=2026
+    title: Zhangjiajie sunrise and sunset, December 2026 — timeanddate.com
+    checked: 2026-12-17
+  - url: https://en.wikipedia.org/wiki/Zhangjiajie
+    title: Zhangjiajie — Wikipedia (city climate normals, December)
+    checked: 2026-12-17
+confidence: medium
+confidence_note: "Prices agree across three late-2026 guides. Cable car hours are from Amap ('for reference') and one guide; no official Dec 2026 notice found, nor an eco-bus time from the East Gate to the cable car. Summit temperatures are my estimate from city normals; snow odds from one agency guide. Trip.com page bot-blocked here; URL from search results."
+last_updated: 2026-12-17
+
+blocks:
+  - type: hero
+    image: tianzi-panorama
+    hook: A whole basin of stone towers below the rim, and on cold mornings a lid of cloud with only the tips poking through.
+    caption: The Tianzi Mountain pillar forest from the summit rim
+  - type: quick_facts
+    time_needed: 5–7 h from the hostel and back
+    best_time: The first clear morning after rain; up by 09:00
+    extra:
+      - label: Summit height
+        value: 1,262 m
+        detail: "Kunlun Peak, Tianzi's highest point"
+      - label: Cable car
+        value: ¥72 one way
+        detail: 2,084 m long, 7–10 min ride, not in the park ticket
+      - label: Climbing on top
+        value: Almost none
+        detail: The Helong Park loop is boardwalks, 1.5–2 h
+  - type: highlights
+    items:
+      - title: The ten-thousand-peak view
+        text: "From the **Yunqingyan** platform in Helong Park you look down into the **West Sea** (西海), a basin packed with pillars. TravelChinaGuide calls it the largest platform over the West Sea peak forest."
+      - title: Imperial Brush Peak
+        text: "**御笔峰**: a row of thin towers that look like brushes stood upside down. **Fairy Scattering Flowers** (仙女散花), the rock beside it, is on the same stretch of boardwalk."
+      - title: Above the cloud line
+        text: "A snow guide ranks Tianzi first in Zhangjiajie for winter: at 1,262 m it sits above the cloud line more often than any other viewpoint, and snow stays 1–2 days longer than at Yuanjiajie."
+      - title: Ten-Mile Gallery on the way down
+        text: "If you take the stairs down, you land in **Ten-Mile Gallery** (十里画廊), a flat valley walk under the pillars, 25–30 min on foot or 10–15 min on the little tram."
+  - type: prose
+    title: How the day goes in December
+    dropcap: true
+    text: |-
+      Tianzi is the north end of the same Forest Park ticket that covers Yuanjiajie and Golden Whip Stream. Up top it is easy: a cable car lifts you 692 m in 7–10 minutes, a 3-minute eco-bus drops you at Helong Park, and a 1.5–2 hour boardwalk loop takes you past every famous view with no real climbing.
+
+      **The route from Jijiehao.** Walk to the East Gate, about 2.6 km and 35 min on Amap's route ([ticket office](https://uri.amap.com/poidetail?poiid=B0FFLH9521&src=atr&callnative=1)), or take a 5-minute taxi. Inside, take the **left lane, Route A**: it is the one for the Tianzi cable car, and staff turn back people in the wrong lane. The Route A eco-bus (东天线) runs from the [East Gate stop](https://uri.amap.com/poidetail?poiid=BV09216368&src=atr&callnative=1) to the [cable car lower station](https://uri.amap.com/poidetail?poiid=B0FFFV1TB3&src=atr&callnative=1); about 200 steps lead up to the check gate. Ride the [Tianzi cable car](https://uri.amap.com/poidetail?poiid=B0FFFRT7WH&src=atr&callnative=1) to the [upper station](https://uri.amap.com/poidetail?poiid=B0FFFRO94F&src=atr&callnative=1), then the eco-bus 3 min to the [Helong Park stop](https://uri.amap.com/poidetail?poiid=BV09216385&src=atr&callnative=1).
+
+      **The loop at the top.** In [Helong Park](https://uri.amap.com/poidetail?poiid=B02E800EEW&src=atr&callnative=1) walk past the [He Long statue](https://uri.amap.com/poidetail?poiid=B0FFFF75AD&src=atr&callnative=1), the [Yunqingyan platform](https://uri.amap.com/poidetail?poiid=B0FFG62F9J&src=atr&callnative=1) over the [West Sea](https://uri.amap.com/poidetail?poiid=B02E80MXWW&src=atr&callnative=1), [Imperial Brush Peak](https://uri.amap.com/poidetail?poiid=B02E80MXXX&src=atr&callnative=1), [Fairy Scattering Flowers](https://uri.amap.com/poidetail?poiid=B0FFFF9P7O&src=atr&callnative=1) and the [Tianzi Pavilion](https://uri.amap.com/poidetail?poiid=B02E80N86B&src=atr&callnative=1), whose top floor looks all round. With an hour to spare, tell the minibus driver *Dianjiangtai xiache* (点将台下车) and see [Dianjiangtai](https://uri.amap.com/poidetail?poiid=B0FFFF9QWF&src=atr&callnative=1) and Shentang Bay, which guides rate best for a sea of clouds and few visitors stop at.
+
+      **Two ways down.** Ride the cable car back (¥72) and the Route A bus to the gate. Or, on a dry day with good knees, walk down the [Wolong Ridge](https://uri.amap.com/poidetail?poiid=B0FFFF6GEG&src=atr&callnative=1) trail, more than 2,000 steps and about 2 hours, to [Ten-Mile Gallery](https://uri.amap.com/poidetail?poiid=B0FFF3LH57&src=atr&callnative=1). Walk the valley or ride the [tram](https://uri.amap.com/poidetail?poiid=B0HRO4JBLU&src=atr&callnative=1) (¥38) to the [Ten-Mile Gallery eco-bus stop](https://uri.amap.com/poidetail?poiid=B0JK6H3T4Q&src=atr&callnative=1), then the eco-bus about 20 min back to the East Gate. That saves ¥72 and adds the gallery. In ice or after snow, take the cable car: the stone steps are very slippery.
+  - type: gallery
+    images:
+      - { file: cloud-sea-platform, caption: "A sea of clouds from a Tianzi Mountain platform: the morning-after-rain view" }
+      - { file: cable-car-winter, caption: "The Tianzi cable car among the pillars, winter 2026" }
+      - { file: snowy-platform, caption: "A Tianzi viewpoint under snow in 2026: possible, but not usual before New Year" }
+      - { file: ten-mile-train, caption: "The Ten-Mile Gallery tram on the valley floor" }
+  - type: quote
+    variant: vibe
+    text: Cold boardwalk, breath in the air, and a basin of stone towers waiting for the cloud to drop.
+  - type: book_ahead
+    steps:
+      - days_before: 1
+        text: "Buy the 4-day Forest Park ticket on **Trip.com** with your passport, slot at the **East Gate**. Already have it? Book that day's entry slot (see the Forest Park card). Check the forecast first: go up on the clearest day."
+      - days_before: 0
+        text: "Scan your passport at the East Gate and take **Route A** (left). Buy the cable car ticket (¥72) at the lower station."
+    passport_note: "Bring the **same passport** the ticket was booked with: entry is by passport scan."
+  - type: cost_breakdown
+    items:
+      - label: 4-day Forest Park ticket (eco-buses and insurance included)
+        local: 239
+        brl: 204.87
+        note: One ticket for all your park days
+      - label: Tianzi cable car, up
+        local: 72
+        brl: 61.72
+      - label: Tianzi cable car, down
+        local: 72
+        brl: 61.72
+        optional: true
+        note: Or walk down the Wolong Ridge trail, about 2 h
+      - label: Ten-Mile Gallery tram, one way
+        local: 38
+        brl: 32.57
+        optional: true
+        note: Or walk it in 25–30 min
+  - type: map
+    zoom: 13
+    note: "The pin is **Helong Park** on the summit. From Wulingyuan enter at the **East Gate** (标志门), lane **Route A**, for the eco-bus to the cable car."
+  - type: tips
+    variant: insider
+    items:
+      - "Cloud sea odds are best on the first clear morning after rain, early: guides say 06:30–08:30. The first cable car is listed at 07:30, so be at the lower station when it opens."
+      - "Tianzi Pavilion is the sunset spot, but the last cable car down is around 17:00–17:30 and sunset on Dec 20 is 17:44. Staying for sunset means missing the last car down."
+      - "Combine with Yuanjiajie on one day: Bailong Elevator up, eco-bus across the plateau to Tianzi, cable car down. That is the Forest Park card's day 1."
+      - "Amap names the rock next to Imperial Brush Peak 仙女散花. A different rock, 仙女献花, is at Huangshizhai: search the right one."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "The cable car is the bottleneck: on busy afternoons the queue down can take 1–2 hours and the last car can be pulled earlier. In winter it is quiet, but start down by 16:00."
+      - "Heavy snowfall stops the cable cars. If it is closed, the only ways down are the trails, about 2 hours on wet stone."
+      - "Fog days are a real risk: if you can't see the next ridge from the gate, spend the day in Golden Whip Stream and come back on a clear one. The ticket lasts four days."
+  - type: weather
+    temp_low_c: -2
+    temp_high_c: 7
+    conditions: Cold, damp, often in cloud; frost possible; snow unlikely before late December
+    note: "Estimate for the 1,262 m summit: the city (219 m) averages 4.9–12.2 °C in December, and the top is about 1,000 m higher, roughly 5–6 °C colder. Snow season is late December to mid-February; the 2024–25 season's first snow hit Tianzi on Dec 31, so Dec 19–23 is early for it."
+    wear: Down jacket, thermals, hat, gloves, shoes with grip
+  - type: pairs_well
+    items:
+      - id: zhangjiajie-national-forest-park
+        note: The ticket, gates and booking for all of the park
+      - id: zhangjiajie-jijiehao-hostel
+        note: Your base, 35 min on foot from the East Gate
+      - id: zhangjiajie-christmas-wulingyuan
+        note: Christmas evening in Wulingyuan town after a park day
+      - id: zhangjiajie-grand-canyon-glass-bridge
+        note: Another big Wulingyuan-area day, separate ticket
+      - id: tianmen-mountain
+        note: The city-side mountain, for a second clear day
+      - id: qixing-mountain-sky-ladder
+        note: Another cliff-top day nearby
