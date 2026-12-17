@@ -1,22 +1,22 @@
 # Independent review of mad-monkey-chiang-mai. Written by `./atr review`; do not edit by hand.
 id: mad-monkey-chiang-mai
 type: place
-reviewed: 2026-11-12
+reviewed: 2026-12-17
 verdict: pass
-content_hash: ba09c60409038a7eb6f3241ee2005867b41374b3304e23e9dc078b2d0d2e077c
+content_hash: c0d16b7244a4b2d75088553eaf33894e61fe63e23fd2afa7ca213b3ae57d0bc9
 facts:
-  supported: 4
-  unsupported: 1
+  supported: 9
+  unsupported: 0
   contradicted: 0
 issues: []
 resolved:
   - field: why
-    problem: The page has no budget angle beyond the gap between the refundable and non-refundable rates. It does not say whether ฿671 is cheap or dear for a Chiang Mai dorm, and it does not mention that Hostelworld says booking direct gives free nights and loyalty perks.
-    evidence: "`why` now says '฿671 a bed, upper end for Chiang Mai dorms'. A new tip, blocks[7].items[2], covers booking direct. The Hostelworld detail page (https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Chiang-Mai/Chiang-Mai/318111?from=2027-01-09&to=2027-01-10&guests=1&currency=THB) still says: \"Remember if you book directly, you get additional free nights and loyalty perks.\""
-  - field: blocks[7].items[1]
-    problem: The cheapest-way-in tip says Hostelworld's Chiang Mai list shows dorms 'from about €5 (R$33)'. The cited page now shows dorms from €1.54. These are also undated 'from' prices, so they cannot be compared directly with the ฿671 rate for Sat 9 Jan. The same list shows Mad Monkey itself at 'Dorms From €17.54'.
-    evidence: "blocks[7].items[1] now gives the list's undated 'from' prices: dorms from under €2 and Mad Monkey at €17.54. It says a dated 9 Jan search returned nothing, so the traveler should compare live. sources[3] has a new title to match. Page 1 of https://www.hostelworld.com/hostels/asia/thailand/chiang-mai/ shows Rimnim Hostel Chiangmai at \"Dorms From €1.54\" and Mad Monkey Chiang Mai at \"Dorms From €17.54\"."
-rereview_of: 4210f63a0a5693aca6636d91a327d8500d1995439283355b11473755153d7885
-summary: Both earlier shoulds are fixed. The cheapest-way-in tip and the book-direct tip match the Hostelworld list and the hostel's detail page as they read today. The R$ conversions agree with the page's fx rate. Only 'near the top' rests on page 1 of 7 of the list. That is a mild interpretation and not a wrong fact, and no new blockers turned up.
+    problem: The page says there is a pub crawl on both nights of the weekend, Sat 2 and Sun 3 Jan. The hostel's own event list on Hostelworld for those dates has the pub crawl on Sun 3 Jan only, and the listing says crawls run on Tuesday, Friday and Sunday (2 Jan 2027 is a Saturday). The same claim appears in blocks[0].hook, blocks[1].extra[0].detail, blocks[2].social[1], blocks[3].items[0] and blocks[7].items[0]. confidence_note says the dated list shows a crawl every night from 2 to 6 Jan, but that city-events list also starts on 3 Jan.
+    evidence: "All six fields and confidence_note now say: Meet Up both nights, Trivia Sat 2, Quiz and pub crawl Sun 3. Hostelworld from=2027-01-03 search: \"MEET UP 3 Jan · Music Quiz 3 Jan · Chiang Mai Pub Crawl 3 Jan\". About text: \"Pub Crawls every Tuesday, Friday and Sunday\" (2 Jan is a Saturday). The Sat 2 search's list has a generic \"Pub Crawl\" daily 2–6 Jan, but that list includes City Events (Flower Festival, Kirtan), so it does not contradict the hostel's schedule."
+  - field: book_ahead.lead_time
+    problem: The free-cancellation cut-offs (29 Dec 23:59 for Sat 2 Jan, 30 Dec 23:59 for Sun 3 Jan) appear in no listed source. The rendered Hostelworld pages show only a 'Free Cancellation' label on each rate, with no date. The traveler would rely on these dates to book now without risk.
+    evidence: The newly cited Hostelworld availability feed for date-start=2027-01-02 says "If you cancel your booking before 23:59 29th Dec 2026 (UTC+07:00) your deposit will be refunded". For date-start=2027-01-03 it says "before 23:59 30th Dec 2026 (UTC+07:00)". The feed also shows 767.20 THB (Sat) and 712.40 THB (Sun), which match the page.
+rereview_of: e36316a5b59aed5018ca28f378fd3d4749459a0866a48d8b7ed7808625788be8
+summary: Both earlier findings are resolved. The event claims now match the hostel's own Sun 3 Jan list and its Tue/Fri/Sun crawl schedule. The cancellation cut-offs and the dorm prices are supported by the newly cited Hostelworld availability feed. The changed ฿500 cash deposit line matches Booking.com. No new blockers or shoulds.
 model: claude-opus-5-5
-cost_usd: 0.34
+cost_usd: 0.421

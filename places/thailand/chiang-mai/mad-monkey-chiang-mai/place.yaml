@@ -8,21 +8,29 @@ area: Chang Khlan · Tha Phae
 category: stay
 tags: [hostel, social, party, pool, bar, pub-crawl, coworking, female-dorm]
 kind: Stay
-why: "Highly social (atmosphere 9.9): saltwater pool, 19:00 half-price-beer meet-up, pub crawls. ฿671 a bed, upper end for Chiang Mai dorms."
+why: "The big party hostel for your Sat 2 – Sun 3 Jan weekend: 19:00 half-price-beer Meet Up both nights, pub crawl Sun 3, saltwater pool, atmosphere 9.8. ฿767 a bed."
 
 cost:
-  local: 671.37
+  local: 767.2
   currency: THB
-  brl: 110.71
-  note: "Hostelworld, 12-bed dorm, non-refundable rate, Sat 9 – Sun 10 Jan 2027, searched 12 Nov 2026"
-fx: { rate: 0.1649, date: 2026-11-11, source: "frankfurter.dev (ECB reference rate)" }
+  brl: 129.89
+  note: "Hostelworld, 12-bed mixed or female dorm, free-cancellation rate, Sat 2 – Sun 3 Jan 2027, searched 17 Dec 2026"
+fx: { rate: 0.1693, date: 2026-12-16, source: "frankfurter.dev (ECB reference rate)" }
 
 book_ahead:
-  required: false
+  required: recommended
+  lead_days: 4
+  lead_time: "Free cancellation until 29 Dec, 23:59 (UTC+7), for the Sat 2 Jan night"
+  method: platform
+  links:
+    - label: "Hostelworld, Sat 2 – Mon 4 Jan"
+      url: "https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Chiang-Mai/Chiang-Mai/318111?from=2027-01-02&to=2027-01-04&guests=1&currency=THB"
+      note: "12-bed dorm ฿767.20 Sat + ฿712.40 Sun, free cancellation (searched 17 Dec)"
+  notes: "On 17 Dec the 12-bed female dorm showed 'Only 4 beds left' for Sat 2 Jan, still New Year week. The Sun 3 Jan night cancels free until 30 Dec, 23:59 (UTC+7), so booking now costs nothing if plans change."
 
 hours:
-  summary: "24-hour front desk · check-in 14:00–24:00 · check-out by 12:00 · no curfew · adults only"
-  winter: "Chiang Mai's cool, dry season: about 16 °C at night, so the pool is for the afternoon. Saturday 9 Jan 2027 still showed every dorm type free on 12 Nov."
+  summary: "24-hour front desk · check-in 14:00–23:00 · check-out by 12:00 · no curfew · adults only"
+  winter: "Chiang Mai's cool, dry season: about 16 °C at night, so the pool is for the afternoon. You land at CNX on Sat 2 Jan at 17:15 (UTC+7), well inside the 23:00 check-in cut-off; the airport is about 5 km away (Booking.com)."
 
 location:
   address: "7/2 Soi 2 Kamphaeng Din Road, Chang Khlan, Mueang Chiang Mai 50100"
@@ -32,80 +40,89 @@ location:
   nearest_transit: "No metro: Tha Phae Gate is about 500 m away; red songthaews and Grab"
 
 sources:
-  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Chiang-Mai/Chiang-Mai/318111?from=2027-01-09&to=2027-01-10&guests=1&currency=THB"
-    title: "Mad Monkey Chiang Mai on Hostelworld, Sat 9 Jan 2027 search: dorm prices, events, rules, 9.8 (3,241), atmosphere 9.9, Nov 2026 reviews"
-    checked: 2026-11-12
-  - url: "https://www.booking.com/hotel/th/brick-house-hostel.en-gb.html?checkin=2027-01-09&checkout=2027-01-10&group_adults=1&selected_currency=THB"
-    title: "Booking.com listing under its old name, Brick House Hostel: same address, adults only, pool, 24-hour desk, ฿500 cash deposit"
-    checked: 2026-11-12
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Chiang-Mai/Chiang-Mai/318111?from=2027-01-02&to=2027-01-03&guests=1&currency=THB"
+    title: "Mad Monkey Chiang Mai on Hostelworld, Sat 2 Jan 2027 search: dorm prices, free cancellation, events 2–3 Jan, rules, 9.8 (3,355 reviews)"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Chiang-Mai/Chiang-Mai/318111?from=2027-01-03&to=2027-01-04&guests=1&currency=THB"
+    title: "Mad Monkey Chiang Mai on Hostelworld, Sun 3 Jan 2027 search: dorm prices and events that night"
+    checked: 2026-12-17
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/318111/availability/?guests=1&num-nights=1&date-start=2027-01-02&currency=THB&application=web"
+    title: "Hostelworld availability feed, Sat 2 Jan 2027: free cancellation available until 2026-12-29 23:59 (+07:00)"
+    checked: 2026-12-17
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/318111/availability/?guests=1&num-nights=1&date-start=2027-01-03&currency=THB&application=web"
+    title: "Hostelworld availability feed, Sun 3 Jan 2027: free cancellation available until 2026-12-30 23:59 (+07:00)"
+    checked: 2026-12-17
+  - url: "https://www.booking.com/hotel/th/brick-house-hostel.en-gb.html?checkin=2027-01-02&checkout=2027-01-03&group_adults=1&selected_currency=THB"
+    title: "Booking.com listing under its old name, Brick House Hostel: same address, adults only, pool, 24-hour desk, ฿500 cash deposit, airport 3.2 mi"
+    checked: 2026-12-17
   - url: https://www.openstreetmap.org/?mlat=18.7851&mlon=98.99757#map=17/18.7851/98.99757
     title: "OpenStreetMap: Mad Monkey Hostel Chiang Mai / Brick House Hostel, Kamphaeng Din Road Lane 2"
     checked: 2026-11-12
   - url: https://www.hostelworld.com/hostels/asia/thailand/chiang-mai/
-    title: "Hostelworld: Chiang Mai hostels list (undated 'from' prices): cheapest dorm from €1.54, Mad Monkey dorms from €17.54"
-    checked: 2026-11-12
+    title: "Hostelworld: Chiang Mai hostels list (undated 'from' prices): hostels from €2.91, Mad Monkey dorms from €14.41"
+    checked: 2026-12-17
   - url: https://en.wikipedia.org/wiki/Chiang_Mai
     title: "Chiang Mai (Wikipedia): January climate normals 1991–2020"
     checked: 2026-11-12
 confidence: medium
-confidence_note: "Prices and events are from one Hostelworld search read on 12 Nov 2026; prices move and the event calendar can change. Booking.com still lists the building as Brick House Hostel with no reviews, so I used it only for facilities and address. Wi-Fi speed and coworking-space hours are not published. The 500 m to Tha Phae Gate is measured on the map. Thai name and address are my own renderings."
-last_updated: 2026-11-12
+confidence_note: "Prices and events from Hostelworld, read 17 Dec 2026; prices move. Its hostel events list shows the crawl on Sun 3 Jan, not Sat 2 (listing: Tue, Fri, Sun). Cancellation cut-offs are from its availability feed. Booking.com (old name, no reviews) used only for facilities and address. Wi-Fi speed unpublished. 500 m to Tha Phae Gate measured on the map. Thai name and address are my renderings."
+last_updated: 2026-12-17
 
 blocks:
   - type: hero
     image: pool-courtyard
     caption: "The pool courtyard seen from the dorm walkways"
-    hook: "A pool, a bar and a crowd heading out every night, ten minutes on foot from the old city walls."
+    hook: "A pool, a bar and a crowd meeting at 19:00 every night, ten minutes on foot from the old city walls."
   - type: quick_facts
     extra:
-      - { label: Slot, value: Weekend night (Sat 9 Jan), detail: "Meet Up + Music Trivia that night; crawl is Sun 10" }
-      - { label: Vibe, value: Party-social, detail: "Atmosphere 9.9/10 on Hostelworld" }
-      - { label: Check-in, value: "14:00–24:00", detail: "24-hour front desk; check-out by 12:00" }
+      - { label: Slot, value: "Weekend, Sat 2 – Sun 3 Jan", detail: "19:00 Meet Up both nights (UTC+7); pub crawl Sun 3" }
+      - { label: Vibe, value: Party-social, detail: "Atmosphere 9.8/10 on Hostelworld" }
+      - { label: Check-in, value: "14:00–23:00", detail: "24-hour front desk; check-out by 12:00" }
   - type: stay
     style: hostel
     beds:
-      - label: "12-bed mixed or female dorm · Sat 9 Jan"
-        local: 671.37
-        brl: 110.71
-        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Chiang-Mai/Chiang-Mai/318111?from=2027-01-09&to=2027-01-10&guests=1&currency=THB"
-        note: "Non-refundable; ฿723.36 with free cancellation. Searched 12 Nov"
-      - label: "8-bed mixed dorm"
-        local: 722.23
-        brl: 119.1
-        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Chiang-Mai/Chiang-Mai/318111?from=2027-01-09&to=2027-01-10&guests=1&currency=THB"
-        note: "Non-refundable; ฿778.16 with free cancellation"
-      - label: "4-bed mixed dorm"
-        local: 773.09
-        brl: 127.48
-        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Chiang-Mai/Chiang-Mai/318111?from=2027-01-09&to=2027-01-10&guests=1&currency=THB"
-        note: "Non-refundable; ฿832.96 with free cancellation"
+      - label: "12-bed mixed or female dorm · Sat 2 Jan"
+        local: 767.2
+        brl: 129.89
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Chiang-Mai/Chiang-Mai/318111?from=2027-01-02&to=2027-01-03&guests=1&currency=THB"
+        note: "Free cancel to 29 Dec. Sun 3 Jan: ฿712.40 (R$120.61), free cancel to 30 Dec. Searched 17 Dec"
+      - label: "8-bed mixed dorm · Sat 2 Jan"
+        local: 822
+        brl: 139.16
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Chiang-Mai/Chiang-Mai/318111?from=2027-01-02&to=2027-01-03&guests=1&currency=THB"
+        note: "Free-cancellation rate"
+      - label: "4-bed mixed dorm · Sat 2 Jan"
+        local: 876.8
+        brl: 148.44
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Chiang-Mai/Chiang-Mai/318111?from=2027-01-02&to=2027-01-03&guests=1&currency=THB"
+        note: "Free-cancellation rate"
     rating:
       score: 9.8
       out_of: 10
       source: Hostelworld
-      reviews: 3241
-      atmosphere: 9.9
-      checked: 2026-11-12
+      reviews: 3355
+      atmosphere: 9.8
+      checked: 2026-12-17
     social:
-      - "**The Meet Up**: every day at 19:00 at the bar, with 50% off beers."
-      - "**Pub crawls every Tuesday, Friday and Sunday**, plus Music Bingo on Tuesdays and Karaoke on Thursdays."
-      - "A **saltwater pool** and an air-conditioned bar and restaurant; a tour desk books Sticky Waterfall, sanctuary and zipline days."
-      - "November 2026 reviews: \"Made the best friends\", \"Where the party is at\". Hostelworld's summary calls it highly social."
+      - "**The Meet Up**: every day at 19:00 (UTC+7) at the bar, with 50% off beers. Hostelworld lists it on both Sat 2 and Sun 3 Jan."
+      - "Hostel events on your dates (Hostelworld): **Music Trivia** on Sat 2 Jan; a **Music Quiz** and the **Chiang Mai Pub Crawl** on Sun 3 Jan."
+      - "A **saltwater pool** and an air-conditioned bar and restaurant; a tour desk books Sticky Waterfall, elephant sanctuary and zipline days."
+      - "Hostelworld's review summary calls it \"a highly social hostel perfect for solo travellers looking to meet people\"; Dec 2026 reviews praise the staff by name."
     good_to_know:
-      - "Air-con dorms with **360° privacy curtains**, a reading light and a socket at each bed; female dorms available."
+      - "Air-con dorms with **360° privacy curtains**, a reading light and a socket at each bed; female dorms cost the same as mixed."
       - "Free lock boxes, luggage storage and towels; a **co-working space** and a gym on site."
       - "Adults only, no smoking, no curfew. Booking.com asks for photo ID and a credit card at check-in."
-      - "Bring **฿500 cash** for the refundable damage deposit, collected on arrival and returned at check-out (Booking.com)."
+      - "Bring **฿500 cash** for the refundable damage deposit (Booking.com, under the old name; confirm at check-in)."
   - type: highlights
     items:
       - title: Instant crew
-        text: "A 19:00 meet-up every night and three pub crawls a week (Tue, Fri, Sun): the easiest way to go out in Chiang Mai alone."
+        text: "A 19:00 Meet Up every night, trivia on Sat 2 and a pub crawl on Sun 3: the easiest way to go out in Chiang Mai alone."
       - title: Pool in the cool season
         text: "A saltwater pool for the warm January afternoons (about 30 °C), before the evenings drop to 16 °C."
       - title: Old City on foot
         text: "Tha Phae Gate (about 500 m), the Night Bazaar and Wat Chedi Luang are listed as nearby: the old city is a walk, not a ride."
       - title: Work if you must
-        text: "A co-working space on site makes it a workable base if you bring the laptop for the Mon–Fri nights."
+        text: "A co-working space on site, if you stay on into your work nights from Mon 4 Jan."
   - type: gallery
     images:
       - { file: bar, caption: "The hostel bar, where the nightly meet-up starts" }
@@ -113,20 +130,20 @@ blocks:
       - { file: pool-table, caption: "Pool table in the bar area" }
   - type: cost_breakdown
     items:
-      - { label: "12-bed dorm bed, one night (non-refundable)", local: 671.37, brl: 110.71 }
+      - { label: "12-bed dorm bed, Sat 2 Jan (free cancellation)", local: 767.2, brl: 129.89 }
   - type: map
     note: "Down **Soi 2 off Kamphaeng Din Road**, south-east of the old city moat; drivers may know it by its old name, **Brick House Hostel**."
   - type: tips
     variant: insider
     items:
-      - "**Slot: weekend night, Sat 9 Jan.** That night Hostelworld lists the 19:00 **Meet Up and Music Trivia**, no crawl. The Sunday crawl falls on Sun 10 Jan, the day you fly to Seoul, and Fri 8 Jan is a work night."
-      - "**Cheapest way in:** Hostelworld's Chiang Mai list (undated 'from' prices, read 12 Nov) starts under **€2 (about R$10)** a dorm bed and puts Mad Monkey at €17.54 (R$109), near the top: you pay for the social scene. A dated 9 Jan search returned nothing, so compare live."
-      - "**Book direct?** Hostelworld itself says booking on Mad Monkey's own site gives extra free nights and loyalty perks; compare before paying."
-      - "The non-refundable rate is about ฿52 cheaper a night; pay the extra for free cancellation while your dates can still move."
+      - "**Slot: your free weekend, Sat 2 – Sun 3 Jan.** Hostelworld lists the 19:00 **Meet Up both nights**, Music Trivia on Sat and a Music Quiz plus the **pub crawl on Sun 3**. You land at 17:15 (UTC+7) on Sat, in time for the Meet Up."
+      - "**Take the free-cancellation rate:** on 17 Dec it was the cheapest one (฿767.20 Sat), while non-refundable cost ฿949.41 (R$160.74)."
+      - "**Cheapest way in:** Hostelworld's Chiang Mai list (undated 'from' prices, read 17 Dec) starts at **€2.91 (about R$17.83)** a bed; Mad Monkey is near the top. You pay for the social scene."
+      - "**Longer stay?** The listing says booking 14+ days ahead for 3+ nights saves 30%, and its loyalty programme gives perks and free stays; check which applies before you pay."
   - type: tips
     variant: pitfalls
     items:
-      - "It is built for nights out: with work from 19:00 to 04:00, the bar's busiest hours are your working hours. Test the co-working space and Wi-Fi on arrival."
+      - "It is built for nights out: from Mon 4 Jan your 19:00–04:00 (UTC+7) shifts land on the bar's busiest hours. Test the co-working space and Wi-Fi before you stay on."
       - "Some apps still show it as Brick House Hostel. Search both names before you tell a Grab driver."
   - type: weather
     temp_low_c: 16
