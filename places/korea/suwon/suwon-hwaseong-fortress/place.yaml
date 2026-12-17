@@ -31,8 +31,8 @@ hours:
   winter: "No winter closures: the foundation lists the fortress and palace as open every day of the year. The palace night opening ran only 1 May – 1 Nov in 2026, so in January the palace shuts at 18:00. Archery and the trolley do not run on rainy or snowy days. Free entry on the last Wednesday of the month falls on 27 Jan 2027, after your Korea days, so you pay ₩2,000."
 
 location:
-  address: "Paldalmun Gate, near 16 Jeongjo-ro 777beon-gil (Paldalmun info booth), Paldal-gu, Suwon"
-  address_local: 경기도 수원시 팔달구 정조로777번길 16 (팔달문 안내소)
+  address: "Paldalmun Info Booth, 16 Jeongjo-ro 777beon-gil, Paldal-gu, Suwon"
+  address_local: 경기도 수원시 팔달구 정조로777번길 16 팔달문 안내소
   lat: 37.27758
   lng: 127.01676
   nearest_transit: "Suwon Station (Line 1 / Suin–Bundang), exit 9, then bus to 팔달문"
@@ -127,7 +127,7 @@ blocks:
       - { label: "Line 1, Seoul Station ↔ Suwon, both ways", local: 4500, brl: 18.70, estimate: true, optional: true }
     note: "Hanbok wearers get in free."
   - type: map
-    note: "From **Suwon Station exit 9** (매산시장 stop), buses 11, 13, 35 and others run to the **팔달문** stop, then it's 5 minutes on foot. From Gangnam, express bus **3000** stops at 팔달문 too."
+    note: "From **Suwon Station exit 9** (매산시장 stop), buses 11, 13, 35 and others run to the **팔달문** stop, then it's 5 minutes on foot. From Gangnam, express bus **3000** stops at 팔달문 too. The info booth is by Paldalmun Gate."
   - type: tips
     variant: insider
     items:

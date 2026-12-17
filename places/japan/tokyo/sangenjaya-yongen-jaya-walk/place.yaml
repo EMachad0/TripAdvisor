@@ -30,8 +30,8 @@ hours:
   winter: "Nothing seasonal on the backstreets. The deck closes 29–31 Dec and 1 Jan, and on the 2nd Wednesday of each month. No 2nd Wednesday falls in the Japan dates (20 Jan – 4 Feb 2027: they are 13 Jan and 10 Feb), so the deck is open every day of the trip."
 
 location:
-  address: Sangenjaya 2-chōme backstreets, between Setagaya-dōri and Route 246, Setagaya, Tokyo
-  address_local: 東京都世田谷区三軒茶屋2丁目（世田谷通りと国道246号の間）
+  address: Sangenjaya 2-chome, Setagaya-ku, Tokyo
+  address_local: 東京都世田谷区三軒茶屋2丁目
   lat: 35.64165
   lng: 139.66591
   nearest_transit: Sangen-jaya (Tokyu Den-en-toshi Line), 5 min from Shibuya

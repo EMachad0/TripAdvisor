@@ -128,7 +128,7 @@ blocks:
       - { name: "Nomination", price_local: 0, price_brl: 0, note: "Free" }
     note: "The venue says these are totals, with no extra charge for foreign guests. Cash only for foreign customers."
   - type: map
-    note: "Yoshiwara is about **10 minutes on foot** southwest of **Minowa** station (Hibiya Line, Exit 1a). Show the Japanese address to a taxi driver if you come from Asakusa."
+    note: "Yoshiwara is about **10 minutes on foot** southwest of **Minowa** station (Hibiya Line, Exit 1a). From Asakusa, a taxi is easiest: set the Japanese address as the destination in GO or Uber."
   - type: tips
     variant: insider
     items:

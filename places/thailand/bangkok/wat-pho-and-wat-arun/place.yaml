@@ -29,8 +29,8 @@ hours:
   winter: "Dec–Jan are the coolest, driest months: the best time for a long outdoor walk. No Dec–Jan closures were listed when checked (Nov 2026). Hours can shift around Thai public holidays, so expect crowds and possible changes on Jan 1–2. The cross-river ferry runs during roughly the same hours as Wat Arun, so don't count on a crossing after 18:00."
 
 location:
-  address: "Wat Pho, Sanam Chai Rd, Phra Nakhon, Bangkok 10200 (Wat Arun is across the river)"
-  address_local: "วัดโพธิ์ (วัดพระเชตุพนวิมลมังคลาราม) ถนนสนามไชย เขตพระนคร กรุงเทพฯ 10200"
+  address: "Wat Pho, Sanam Chai Rd, Phra Nakhon, Bangkok 10200"
+  address_local: "วัดโพธิ์ ถนนสนามไชย เขตพระนคร กรุงเทพฯ 10200"
   lat: 13.74635
   lng: 100.49274
   nearest_transit: "Sanam Chai (MRT Blue Line), Exit 1, short walk"
@@ -99,7 +99,7 @@ blocks:
       - { label: "Thai massage at Wat Pho, 60 min", local: 520, brl: 85.75, optional: true }
       - { label: Sarong rental at Wat Arun (plus ฿100 refundable deposit), local: 20, brl: 3.3, optional: true }
   - type: map
-    note: "Wat Pho's riverside entrance is a 3–5 minute walk from **Tha Tien pier**, where the ferry to Wat Arun leaves. Pay the ferry in cash."
+    note: "Wat Pho's riverside entrance is a 3–5 minute walk from **Tha Tien pier**, where the ferry to Wat Arun leaves. Pay the ferry in cash. Wat Arun is across the river."
   - type: tips
     variant: insider
     items:

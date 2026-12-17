@@ -28,7 +28,7 @@ hours:
   winter: "November–February is the best time to visit, and crowds peak in December and January (Visit Thailand Today). It is the cool, dry season, so a midday visit is comfortable by Bangkok standards. No seasonal closures listed."
 
 location:
-  address: "Soi Wang Lang, Siriraj, Bangkok Noi, Bangkok 10700 (beside Siriraj Hospital)"
+  address: "Soi Wang Lang, Siriraj, Bangkok Noi, Bangkok 10700"
   address_local: "ตลาดวังหลัง ซอยวังหลัง แขวงศิริราช เขตบางกอกน้อย กรุงเทพฯ 10700"
   lat: 13.75451
   lng: 100.48596
@@ -144,7 +144,7 @@ blocks:
       - { label: Kanom bueng, local: 40, brl: 6.6 }
       - { label: "Cross-river ferry, both ways", local: 9, brl: 1.48, optional: true }
   - type: map
-    note: "From the Grand Palace side, walk to **Tha Chang** pier and take the cross-river ferry. On the Chao Phraya Express or tourist boat, get off at **Prannok (N10)**, also called Wang Lang."
+    note: "From the Grand Palace side, walk to **Tha Chang** pier and take the cross-river ferry. On the Chao Phraya Express or tourist boat, get off at **Prannok (N10)**, also called Wang Lang. The market is beside Siriraj Hospital."
   - type: tips
     variant: insider
     items:

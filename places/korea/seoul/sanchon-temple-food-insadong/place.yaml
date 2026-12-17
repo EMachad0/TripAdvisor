@@ -31,8 +31,8 @@ hours:
   winter: "The website says it is open all year round. No New Year notice found (Nov 2026); Jan 11–20 has no Korean public holiday. Indoors and heated."
 
 location:
-  address: 30-13 Insadong-gil, Jongno-gu, Seoul (in an alley off Insadong-gil)
-  address_local: 서울특별시 종로구 인사동길 30-13 (산촌)
+  address: 30-13 Insadong-gil, Jongno-gu, Seoul
+  address_local: 서울특별시 종로구 인사동길 30-13 산촌
   lat: 37.57326
   lng: 126.9861
   nearest_transit: "Anguk (Line 3), about 5 min walk"

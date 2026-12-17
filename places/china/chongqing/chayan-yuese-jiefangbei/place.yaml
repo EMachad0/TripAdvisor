@@ -29,8 +29,8 @@ hours:
   winter: "No Dec–Jan closures or holiday hours found for the Chongqing shops. Most drinks come hot or iced; 凤栖绿桂 is iced only."
 
 location:
-  address: "168 Bayi Road food street, street-front shop beside the Yudu Building entrance, Yuzhong, Chongqing"
-  address_local: 重庆市渝中区八一路好吃街168号临街商铺（渝都大厦入口旁）
+  address: "168 Bayi Road Food Street, Yuzhong District, Chongqing"
+  address_local: 重庆市渝中区八一路好吃街168号 茶颜悦色
   lat: 29.55892
   lng: 106.57407
   nearest_transit: "Jiefangbei: Xiaoshizi (Line 1/6) or Jiaochangkou (Line 1/2), 5–10 min walk"
@@ -143,7 +143,7 @@ blocks:
       - { label: Orchid Latte (幽兰拿铁), local: 18, brl: 15.85 }
       - { label: A second cup to compare, local: 18, brl: 15.85, optional: true }
   - type: map
-    note: "Show the taxi driver 渝都大厦 on Bayi Road food street. The **洪崖洞店** at 嘉滨路86号 is the backup at Hongyadong: 10:00–24:00 Mon–Thu, 09:00–24:00 Fri–Sun (UTC+8)."
+    note: "The shop is a street-front unit beside the **渝都大厦** (Yudu Building) entrance on Bayi Road food street; in DiDi, set the destination to **渝都大厦**. The **洪崖洞店** at 嘉滨路86号 is the backup at Hongyadong: 10:00–24:00 Mon–Thu, 09:00–24:00 Fri–Sun (UTC+8)."
   - type: tips
     variant: insider
     items:

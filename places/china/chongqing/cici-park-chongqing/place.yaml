@@ -29,8 +29,8 @@ hours:
   winter: "Listed so far for Dec 2026 (Techno Airlines, 11 Nov): Sat 12 Dec, Sat 19 Dec, Fri 25 Dec Christmas Pajama Party, and **Thu 31 Dec 'Time Factor - 太妃糖NYE 2027'** from 22:00 with Sunyoung. Nothing is listed yet for 26–30 Dec or 1–2 Jan. NYE ticket price not shown."
 
 location:
-  address: "Youth Cultural Space, 2nd floor, Gate 2 of Opening Port Park (Kaibu Yizhi Park), Longmenhao, Nan'an District, Chongqing"
-  address_local: 重庆市南岸区开埠遗址公园2号门（观光电梯下二楼 青年文化空间）
+  address: "Youth Cultural Space, 2F, Gate 2, Kaibu Yizhi Park, Longmenhao, Nan'an District, Chongqing"
+  address_local: 重庆市南岸区开埠遗址公园2号门 青年文化空间
   lat: 29.55391
   lng: 106.58935
   nearest_transit: "Shangxinjie (Line 6), Exit 2, then an 8–12 min walk"
@@ -123,7 +123,7 @@ blocks:
         note: "Listed for 31 Dec from 22:00; price not shown on Techno Airlines"
     note: "Craft beer is the main drink (chongqing.guide); no bar prices published. Pay with Alipay or WeChat Pay."
   - type: map
-    note: "Show the driver the Chinese address. Gate 2 is the park's middle-level entrance, beside the car park and the sightseeing lift; the club is two floors down."
+    note: "Gate 2 is the park's middle-level entrance, beside the car park and the sightseeing lift; the club is two floors down. Take the sightseeing lift down to the 2nd floor (观光电梯下二楼)."
   - type: tips
     variant: insider
     items:

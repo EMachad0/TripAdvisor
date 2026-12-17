@@ -30,8 +30,8 @@ hours:
   winter: "The official site warns the rocky sections need extra care in winter. Sunset is about 17:32 on 10 Jan and 17:42 on 20 Jan 2027; dark by about 18:00–18:10. A 16:00 start leaves you down well before a 21:00 work shift. The Yun Dong-ju Literary Museum at the end keeps winter hours 10:00–17:00 and closes Mondays."
 
 location:
-  address: "Start at Sajikdan Altar, Jongno-gu, 5 min from Gyeongbokgung Station Exit 1 (pin is the summit)"
-  address_local: 사직단 (종로구 사직동)
+  address: "Sajikdan, 89 Sajik-ro, Jongno-gu, Seoul"
+  address_local: 서울특별시 종로구 사직로 89 사직단
   lat: 37.585
   lng: 126.95788
   nearest_transit: "Gyeongbokgung (Line 3), Exit 1, 5 min to Sajikdan"
@@ -124,7 +124,7 @@ blocks:
         note: "7212 / 1020 / 7022, card fare"
   - type: map
     zoom: 14
-    note: "Start: **Gyeongbokgung Station Exit 1** → Sajikdan, then up along the wall. Finish: down the same way, or on to **Yun Dong-ju Hill** (bus 7212 / 1020 / 7022 back to Gyeongbokgung Station Exit 3)."
+    note: "Start: **Gyeongbokgung Station Exit 1** → Sajikdan, then up along the wall. Finish: down the same way, or on to **Yun Dong-ju Hill** (bus 7212 / 1020 / 7022 back to Gyeongbokgung Station Exit 3). The address is the start at Sajikdan; the pin is the summit."
   - type: tips
     variant: insider
     items:

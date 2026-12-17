@@ -30,7 +30,7 @@ hours:
   winter: "No winter closures or Christmas changes found. December averages 4.4–11 °C with about 11 wet days. Chongde Hall, one of the nine ticketed sights, is reported shut through 2026 with no notice. A night cruise runs roughly 19:00–22:00 (one guide); its December schedule was not found."
 
 location:
-  address: "Hongqiao (Rainbow Bridge), Fenghuang Ancient Town, Fenghuang County, Xiangxi, Hunan"
+  address: "Hongqiao Bridge, Fenghuang Ancient Town, Fenghuang County, Xiangxi, Hunan"
   address_local: 湖南省湘西州凤凰县 凤凰古城 虹桥
   lat: 27.9518
   lng: 109.60184
@@ -99,7 +99,7 @@ blocks:
       - { label: Nine-sight ticket (3 days), local: 128, brl: 105.82, optional: true }
       - { label: Night cruise (one guide's range ¥80–120), local: 80, brl: 66.14, optional: true, estimate: true }
   - type: map
-    note: "Show the driver **凤凰古城 虹桥**. The shuttle's Line 1 stops at Qifeng Square near Hongqiao; Line 2 at Nanhuali, the upstream end."
+    note: "The shuttle's Line 1 stops at Qifeng Square near Hongqiao; Line 2 at Nanhuali, the upstream end."
   - type: tips
     variant: insider
     items:

@@ -601,7 +601,7 @@
         },
         "address_local": {
           "type": "string",
-          "description": "Address in local script — shown big for taxi drivers.",
+          "description": "Address in local script, exactly as it should be pasted into Amap/DiDi (China) or the local ride and map apps: one address, optionally followed by the place name; no notes or parentheses (they go in the map block note).",
           "examples": [
             "上海市黄浦区安仁街218号"
           ],

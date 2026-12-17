@@ -112,7 +112,7 @@ hours:
 
 location:
   address: TODO
-  address_local: TODO          # address in local script — shown big for taxi drivers
+  address_local: TODO          # address in local script, pasteable into Amap/DiDi as is (no notes)
   lat: TODO                    # decimal degrees, e.g. 31.2272
   lng: TODO                    # e.g. 121.4921
   nearest_transit: TODO        # e.g. "Yuyuan Garden (Line 10), Exit 1"

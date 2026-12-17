@@ -43,7 +43,7 @@ hours:
   winter: "Winter hours run all of Nov–Mar at the ¥40 low-season price. Morning-session tickets must be checked by 12:00; afternoon checks start at 11:00. No Christmas closure is listed; the museum says it may close on irregular days. Jingshan keeps its low-season hours (06:30–20:00) Nov 1 – Mar 31."
 
 location:
-  address: "4 Jingshan Front Street, Dongcheng District, Beijing (enter at the Meridian Gate, south side)"
+  address: "4 Jingshan Front Street, Dongcheng District, Beijing"
   address_local: 北京市东城区景山前街4号 故宫博物院
   lat: 39.91743
   lng: 116.39078
@@ -115,7 +115,7 @@ blocks:
       - { label: Treasure Gallery, local: 10, brl: 8.27, optional: true }
       - { label: Gallery of Clocks, local: 10, brl: 8.27, optional: true }
   - type: map
-    note: "In from the south (Tiananmen East, Line 1), out at the north gate (Shenwumen). Jingshan's gates are on the west and east sides; the south gate is often closed. Shichahai (Line 8) is the nearest station after."
+    note: "In from the south (Tiananmen East, Line 1), out at the north gate (Shenwumen). Jingshan's gates are on the west and east sides; the south gate is often closed. Shichahai (Line 8) is the nearest station after. Enter at the Meridian Gate, on the south side."
   - type: tips
     variant: insider
     items:

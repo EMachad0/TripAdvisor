@@ -29,7 +29,7 @@ hours:
   winter: "No winter hours or New Year closures found for either shop. Qinyu's morning-only hours are the constraint: a Ctrip regular says the roujiamo is gone by noon."
 
 location:
-  address: "Qinyu: 19 Dongmutoushi, Beilin District, Xi'an. Lao Li Jia: 46 Luomashi Pedestrian Street (250 m east of the Bell Tower)"
+  address: "Qinyu Roujiamo, 19 Dongmutoushi, Beilin District, Xi'an"
   address_local: 西安市碑林区东木头市19号 秦豫肉夹馍
   lat: 34.2576
   lng: 108.94433
@@ -126,7 +126,7 @@ blocks:
         tag: veg
     note: "No printed menu prices found; per-person averages from Ctrip and Xian Private Tour."
   - type: map
-    note: "From Bell Tower station, Lao Li Jia is right of **Exit K** on Luomashi. Qinyu is further south on Dongmutoushi: show 东木头市19号 秦豫肉夹馍."
+    note: "From Bell Tower station, Lao Li Jia is right of **Exit K** on Luomashi. Lao Li Jia is at 46 Luomashi Pedestrian Street, 250 m east of the Bell Tower. Qinyu is further south on Dongmutoushi."
   - type: tips
     variant: insider
     items:

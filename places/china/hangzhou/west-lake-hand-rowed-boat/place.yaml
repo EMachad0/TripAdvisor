@@ -31,8 +31,8 @@ hours:
   winter: "The Feb 2026 Spring Festival notice gives 07:00–18:00 with last orders at 17:10; no separate December timetable is published. December sunset is 16:59–17:00 (UTC+8), so a 16:00 boarding ends in the last light. Wind, heavy rain or fog can suspend all boats; check at the pier."
 
 location:
-  address: "Hand-rowed boat pier on the Hubin Road lakeshore, about 900 m north of Longxiangqiao station, Hangzhou (also at Broken Bridge and Hubin No. 2 / No. 5 Park)"
-  address_local: 杭州西湖 湖滨路沿湖 手划船码头（龙翔桥站以北约900米）
+  address: "Hand-rowed Boat Pier, Hubin Road, Shangcheng District, Hangzhou"
+  address_local: 浙江省杭州市上城区湖滨路 手划船码头
   lat: 30.26104
   lng: 120.15164
   nearest_transit: "Longxiangqiao (Line 1), then 900 m north on the shore; Fengqi Road as close"
@@ -112,7 +112,7 @@ blocks:
       - { label: "Lesser Yingzhou island ticket, if you land (each)", local: 20, brl: 16.71, optional: true }
     note: "Total for two: ¥150 (R$125) for the hour; ¥190 (R$159) with the island landing. Cheaper: island ferry ¥70 each including the ¥20 island ticket (¥140 for two), or a self-row boat ¥30 an hour per boat (Hubin No. 6 Park, 08:30–15:30)."
   - type: map
-    note: "The pin is the hand-boat pier OpenStreetMap marks on Hubin Road, between Longxiangqiao and Broken Bridge. Other hand-boat piers: Broken Bridge, Hubin No. 2 and No. 5 Park, Majiawan, Hangfan, Lesser Yingzhou north."
+    note: "The pin is the hand-boat pier OpenStreetMap marks on Hubin Road, between Longxiangqiao and Broken Bridge. Other hand-boat piers: Broken Bridge, Hubin No. 2 and No. 5 Park, Majiawan, Hangfan, Lesser Yingzhou north. It is on the lakeshore about 900 m north of Longxiangqiao station (龙翔桥站以北约900米)."
   - type: tips
     variant: insider
     items:

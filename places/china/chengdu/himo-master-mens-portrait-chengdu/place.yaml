@@ -151,7 +151,7 @@ blocks:
       - { label: "Instead: 12 retouched photos (12张精修)", local: 1559, brl: 1288.20, optional: true }
     note: "Totals for one look, from Himo's price data for this city, read 30 Nov 2026. You choose the photo count in the mini-program when you book; a bundle can't be split or partly refunded."
   - type: map
-    note: "Taxi: show 银泰中心in99, then take the lift to the 4th floor, unit 401a. Himo's own store list gives this address."
+    note: "In DiDi, set the destination to **银泰中心in99**, then take the lift to the 4th floor, unit 401a. Himo's own store list gives this address."
   - type: tips
     variant: insider
     items:

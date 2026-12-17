@@ -41,8 +41,8 @@ hours:
   winter: "The shoot is outdoors at −5 to 4 °C. Winter price is US$135 instead of US$120 because a cloak is added. CET lists only outdoor locations: styling is indoors, the 40+ min shoot outside. CET can reschedule for heavy rain; ask what it does for snow or hard frost."
 
 location:
-  address: Studio near the Forbidden City; exact address sent on booking. Shoots by the palace walls or at the Imperial Ancestral Temple
-  address_local: 北京市东城区 故宫周边（太庙 / 故宫外围）
+  address: Imperial Ancestral Temple, East Chang'an Avenue, Dongcheng District, Beijing
+  address_local: 北京市东城区东长安街 太庙
   lat: 39.90998
   lng: 116.39363
   approximate: true
@@ -129,7 +129,7 @@ blocks:
       - { label: English-speaking companion (1–2 guests), local: 45, brl: 264.15 }
     note: "Extra retouched photos, a second costume, hotel transport and any site entry ticket cost extra; CET does not publish those prices, so ask before paying."
   - type: map
-    note: "The studio address comes with the booking confirmation. The pin is the Imperial Ancestral Temple, one of the two shoot locations, just east of Tian'anmen."
+    note: "The studio address comes with the booking confirmation. The pin is the Imperial Ancestral Temple, one of the two shoot locations, just east of Tian'anmen. The other shoot location is along the Forbidden City's outer walls."
   - type: tips
     variant: insider
     items:

@@ -30,8 +30,8 @@ hours:
   winter: "No seasonal hours found for this branch. It sits on the ground floor of an indoor mall, so the cold only matters in the outdoor queue, if there is one. Christmas and New Year hours were not published as of 24 Nov 2026."
 
 location:
-  address: "New World City mall, ground floor, West Nanjing Road at People's Square, Huangpu, Shanghai"
-  address_local: 喜茶(上海新世界城店) 黄浦区南京西路 新世界城1楼
+  address: "New World City 1F, West Nanjing Road, Huangpu District, Shanghai"
+  address_local: 上海市黄浦区南京西路 新世界城1楼 喜茶上海新世界城店
   lat: 31.2366
   lng: 121.4692
   nearest_transit: "People's Square (Lines 1, 2, 8)"

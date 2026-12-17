@@ -115,7 +115,7 @@ blocks:
       - file: twin-room
         caption: A private twin room
   - type: map
-    note: "Show the driver **张家界集结号公馆**. The pin is approximate."
+    note: "In DiDi, set the destination to **张家界集结号公馆**. The pin is approximate."
   - type: tips
     variant: insider
     items:

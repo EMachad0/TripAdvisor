@@ -31,8 +31,8 @@ hours:
   winter: "January is high season (a Nov 2026 report says the bars are “roaring”). No seasonal closures found. Several bars are closed or being merged and refitted in late 2026, so expect a few dark doorways."
 
 location:
-  address: "3-3/1 Sukhumvit Soi 4 (Soi Nana), Khlong Toei, Bangkok 10110"
-  address_local: "นานาพลาซ่า 3-3/1 ซอยสุขุมวิท 4 (ซอยนานา) แขวงคลองเตย เขตคลองเตย กรุงเทพฯ 10110"
+  address: "3-3/1 Sukhumvit Soi 4, Khlong Toei, Bangkok 10110"
+  address_local: "นานาพลาซ่า 3-3/1 ซอยสุขุมวิท 4 แขวงคลองเตย เขตคลองเตย กรุงเทพฯ 10110"
   lat: 13.74148
   lng: 100.55303
   nearest_transit: "BTS Nana Exit 3, about 5 min (300 m) down Soi 4"
@@ -134,7 +134,7 @@ blocks:
     items:
       - "**Slot: Sat 9 Jan**, your only free night in Bangkok."
       - "Go at **20:30**: happy-hour beers (฿99–110 at some bars until 23:00) and room to sit before the 22:00 crowd."
-      - "Not Soi Nana in Chinatown: tell drivers **Nana Plaza, Sukhumvit Soi 4**."
+      - "Not Soi Nana in Chinatown: in Grab or Bolt, search **Nana Plaza, Sukhumvit Soi 4**."
   - type: tips
     variant: pitfalls
     items:

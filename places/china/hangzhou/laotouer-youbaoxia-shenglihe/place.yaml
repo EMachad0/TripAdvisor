@@ -31,7 +31,7 @@ hours:
 
 location:
   address: "272 Xiawan Lane, Shengli River Food Street, Gongshu District, Hangzhou"
-  address_local: 杭州市拱墅区霞湾巷272号 老头儿油爆虾（胜利河美食街店）
+  address_local: 杭州市拱墅区霞湾巷272号 老头儿油爆虾胜利河美食街店
   lat: 30.29981
   lng: 120.1495
   approximate: true
@@ -138,7 +138,7 @@ blocks:
         note: "Sweet, chewy dessert to share"
     note: "No per-dish prices for this branch on any page I could open. Diners average **¥88 a head** (Dianping); a March 2025 blog dinner, 8 dishes plus Shaoxing wine at an unnamed Hangzhou branch, came to about ¥400."
   - type: map
-    note: "On Xiawan Lane in the Shengli River food street, Gongshu, north of the old city. Show the taxi driver 霞湾巷272号 老头儿油爆虾. About 4–5 km north of West Lake."
+    note: "On Xiawan Lane in the Shengli River food street, Gongshu, north of the old city. About 4–5 km north of West Lake."
   - type: tips
     variant: insider
     items:

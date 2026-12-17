@@ -36,7 +36,7 @@ hours:
   winter: "New Year's Eve is **Fri Feb 5, 2027** (HKO calendar). In 2026 all 14 fairs stayed open overnight on the eve until **07:00** on New Year's Day, and the MTR ran all night on every local line. Many restaurants close or cut hours over the holiday. Road closures around the park are normal on fair nights."
 
 location:
-  address: Victoria Park, Causeway Bay, Hong Kong Island (fair on the central pitches)
+  address: Victoria Park, Causeway Bay, Hong Kong
   address_local: 香港銅鑼灣維多利亞公園
   lat: 22.2813
   lng: 114.1892
@@ -146,7 +146,7 @@ blocks:
         optional: true
     note: "Only if you want flowers for the hostel; plants are a hassle to fly home with."
   - type: map
-    note: "In 2026 Causeway Bay **Exit E** led straight to the fair with one-way crowd control. Tin Hau **Exit A2** is a 3–5 min walk. Lockhart Road and East Point Road were pedestrianised on fair evenings."
+    note: "In 2026 Causeway Bay **Exit E** led straight to the fair with one-way crowd control. Tin Hau **Exit A2** is a 3–5 min walk. Lockhart Road and East Point Road were pedestrianised on fair evenings. The fair is on the central pitches."
   - type: tips
     variant: insider
     items:

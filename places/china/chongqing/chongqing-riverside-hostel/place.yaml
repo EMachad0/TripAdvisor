@@ -40,7 +40,7 @@ hours:
   winter: "All seven nights from 26 Dec to 2 Jan were on sale on 24 Nov with no minimum stay. New Year costs more: on Hostelworld the ensuite double is ¥188 on 26–30 Dec and ¥298 on 31 Dec and 1 Jan; the 12-bed dorm ¥42, then ¥55. The listings give central air conditioning, not radiators."
 
 location:
-  address: "No. 259-35 Baixiang Street (Rongchuang Baixiang Street), Yuzhong District, Chongqing"
+  address: "No. 259-35 Rongchuang Baixiang Street, Yuzhong District, Chongqing"
   address_local: 重庆市渝中区融创白象街259号附35号 阅江老院青年旅舍
   lat: 29.55402
   lng: 106.5761
@@ -176,7 +176,7 @@ blocks:
       - { days_before: 0, text: "Booking.com bookings cancel for free until **18:00 UTC+8** on arrival day. Check in 15:00–00:00 UTC+8 and tell the hostel your arrival time." }
     passport_note: "Bring the passport itself; Trip.com states that guests from all countries are welcome. Booking.com takes no cash at this hostel."
   - type: map
-    note: "From Jiaochangkou station, Exit 10A: walk 2 minutes to the Kaixuan Road lift (¥1; after 22:00 UTC+8 take the steps opposite it), go down, then follow the hostel's photo directions from the restaurant 山城赵二火锅. Taxis: give that restaurant's name. The hostel sends a map on WeChat after you book."
+    note: "From Jiaochangkou station, Exit 10A: walk 2 minutes to the Kaixuan Road lift (¥1; after 22:00 UTC+8 take the steps opposite it), go down, then follow the hostel's photo directions from the restaurant 山城赵二火锅. In DiDi, search that restaurant. The hostel sends a map on WeChat after you book."
   - type: tips
     variant: insider
     items:

@@ -120,7 +120,7 @@ blocks:
       - { file: rooftop-terrace, caption: "The roof terrace, with its pavilion and long table" }
       - { file: pod-bed, caption: "A curtained pod bed in a dorm" }
   - type: map
-    note: "The pin marks Xinjiekou South Street, not the door. In Amap, search 行舍青年酒店; show the driver the Chinese address."
+    note: "The pin marks Xinjiekou South Street, not the door. In Amap or DiDi, search **行舍青年酒店**."
   - type: tips
     variant: insider
     items:

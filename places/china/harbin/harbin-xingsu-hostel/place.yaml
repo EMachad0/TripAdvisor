@@ -37,7 +37,7 @@ hours:
   winter: "Nothing seasonal listed. Christmas Eve and Christmas night cost ¥10 more per dorm bed (¥68 vs ¥58) in the 2026-11-10 search. Quiet hours 00:00–08:00 (Ctrip). Ice and Snow World opening week has sold out the park in past years; the hostel showed plenty of beds on 2026-11-10."
 
 location:
-  address: "93 Xiaman Street, Daoli District, Harbin (opposite Central Street metro station)"
+  address: "93 Xiaman Street, Daoli District, Harbin"
   address_local: 哈尔滨市道里区霞曼街93号
   lat: 45.7681
   lng: 126.6114
@@ -129,7 +129,7 @@ blocks:
       - { file: kitchen-table, caption: "The shared kitchen and long table" }
       - { file: guests-dinner, caption: "Guests at a shared dinner in the common room" }
   - type: map
-    note: "The hostel asks guests to search **No. 93 Xiaman Street** on Amap or Google."
+    note: "The hostel asks guests to search **No. 93 Xiaman Street** on Amap or Google. It is opposite Central Street metro station."
   - type: tips
     variant: insider
     items:

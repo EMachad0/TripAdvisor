@@ -31,8 +31,8 @@ hours:
   winter: "No winter closures found. Reviewers say the outdoor pools, salt room and stone room may close around 22:00, so soak outside first. Business was strong in mid-January 2026, with a queue in the lobby (Economic Observer). Weekend and holiday tickets cost more."
 
 location:
-  address: "No. 9 Tonghui Riverside, east of Sihui Bridge, Chaoyang District, Beijing"
-  address_local: "北京市朝阳区四惠桥东 通惠河畔 九号温泉生活馆"
+  address: "No. 9 Hot Spring, 9 Xidian Village, Gaobeidian, Chaoyang District, Beijing"
+  address_local: "北京市朝阳区高碑店乡西店村9号 九号温泉生活馆"
   lat: 39.90369
   lng: 116.49577
   amap_poiid: B000A85XU0
@@ -121,7 +121,7 @@ blocks:
       - { label: "Night fee, inside 02:00–06:00", local: 59, brl: 50.49 }
       - { label: "Second main meal", local: 99, brl: 84.72, optional: true }
   - type: map
-    note: "Search **九号温泉生活馆** in Amap or Didi. Reviewers say the walk from Sihui Exit B takes 15–20 min, and most take a short taxi."
+    note: "Search **九号温泉生活馆** in Amap or Didi. Reviewers say the walk from Sihui Exit B takes 15–20 min, and most take a short taxi. It is on the Tonghui River, east of Sihui Bridge (四惠桥东)."
   - type: tips
     variant: insider
     items:

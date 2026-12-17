@@ -31,8 +31,8 @@ hours:
   winter: "No winter hours or Christmas closure found. Your Chengdu stop is Dec 23–26 (flexible); Check the Ctrip listing on the day."
 
 location:
-  address: "6–8, No. 46 Guojielou Street, Qingyang, Chengdu (opposite the Furong Hotel)"
-  address_local: 成都市青羊区过街楼街46号附6号、附8号（芙蓉饭店正对面）
+  address: "46-6 Guojielou Street, Qingyang District, Chengdu"
+  address_local: 成都市青羊区过街楼街46号附6号 老成都逸城鲜三样面
   lat: 30.6725
   lng: 104.0561
   approximate: true
@@ -125,7 +125,7 @@ blocks:
         note: "Michelin's dessert pick; price not found"
     note: "No per-dish prices found; budget Ctrip's ¥19 average. English menu reported by Ctrip and Trip.com."
   - type: map
-    note: "Opposite the Furong Hotel on Guojielou Street; look for No. 46."
+    note: "Opposite the Furong Hotel on Guojielou Street; look for No. 46. The shop spans Nos. 46-6 and 46-8 (附6号、附8号)."
   - type: tips
     variant: insider
     items:

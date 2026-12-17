@@ -38,8 +38,8 @@ hours:
   winter: "No Dec 2026 schedule yet: Chongqing posts each month's dates at the end of the month before. **NYE 2025 had a special 50-minute, 8,000-drone show at 23:25** (over 300,000 watched). The NYE 2026 show is not announced yet. Fog and drizzle are common in December."
 
 location:
-  address: Changjiahui Shopping Park, Nanbin Road, Nan'an District, Chongqing (riverside, next to the Planning Exhibition Hall)
-  address_local: 重庆市南岸区南滨路 长嘉汇购物公园（重庆市规划展览馆旁）
+  address: Changjiahui Shopping Park, Nanbin Road, Nan'an District, Chongqing
+  address_local: 重庆市南岸区南滨路 长嘉汇购物公园
   lat: 29.5813
   lng: 106.5821
   nearest_transit: Zidanshi (Loop Line), Exit 2, then about 20 min walk
@@ -126,7 +126,7 @@ blocks:
     note: "Practically free. Spend the saved budget on hotpot afterwards in the Danzishi old street right behind the riverside."
   - type: map
     zoom: 15
-    note: "Ask the taxi for **长嘉汇** (Changjiahui). The launch pad by the Planning Exhibition Hall is closed off; stand on Nanbin Road on either side of it."
+    note: "In DiDi, set the destination to **长嘉汇** (Changjiahui), on the riverside next to the Planning Exhibition Hall (重庆市规划展览馆). The launch pad by the Planning Exhibition Hall is closed off; stand on Nanbin Road on either side of it."
   - type: tips
     variant: insider
     items:

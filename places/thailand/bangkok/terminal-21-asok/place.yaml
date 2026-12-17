@@ -28,8 +28,8 @@ hours:
   winter: "No special hours or closures listed for early January. Pier 21 follows mall hours; the Monchai blog notes hours may vary on holidays."
 
 location:
-  address: "88 Sukhumvit Soi 19 (Wattana), Sukhumvit Rd, North Khlong Toei, Watthana, Bangkok 10110"
-  address_local: "เทอร์มินอล 21 อโศก 88 ซอยสุขุมวิท 19 (วัฒนา) ถนนสุขุมวิท แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ 10110"
+  address: "Terminal 21, 88 Sukhumvit Soi 19, Sukhumvit Rd, North Khlong Toei, Watthana, Bangkok 10110"
+  address_local: "เทอร์มินอล 21 อโศก 88 ซอยสุขุมวิท 19 ถนนสุขุมวิท แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ 10110"
   lat: 13.73787
   lng: 100.56041
   nearest_transit: "BTS Asok, Exit 1; MRT Sukhumvit, Exit 3"

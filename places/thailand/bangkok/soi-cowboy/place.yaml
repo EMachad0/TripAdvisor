@@ -30,8 +30,8 @@ hours:
   winter: "January is high season, so expect a full street. No seasonal closures found. Shops (7-Eleven) sell alcohol 11:00–24:00 only, under the 2026 rules."
 
 location:
-  address: "Soi Cowboy, between Sukhumvit Soi 21 (Asok Montri Rd) and Soi 23, Khlong Toei Nuea, Watthana, Bangkok 10110"
-  address_local: "ซอยคาวบอย ระหว่างซอยสุขุมวิท 21 (อโศกมนตรี) กับซอยสุขุมวิท 23 แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ 10110"
+  address: "Soi Cowboy, Sukhumvit Rd, Khlong Toei Nuea, Watthana, Bangkok 10110"
+  address_local: "ซอยคาวบอย ถนนสุขุมวิท แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ 10110"
   lat: 13.737
   lng: 100.56214
   nearest_transit: "BTS Asok or MRT Sukhumvit, about 2 min walk"
@@ -115,7 +115,7 @@ blocks:
       - { name: "Lady drink", price_local: 250, price_brl: 41.75, note: "฿180–350, always optional", tag: drink }
     note: "Ask the price before you order and pay per round if you can. Some clubs charge a cover (up to ฿600 per one guide)."
   - type: map
-    note: "Enter from **Asok Montri Road (Sukhumvit Soi 21)**, a short walk from BTS Asok and MRT Sukhumvit. **Nana Plaza** is one BTS stop west (BTS Nana, then 7–10 min down Soi 4)."
+    note: "Enter from **Asok Montri Road (Sukhumvit Soi 21)**, a short walk from BTS Asok and MRT Sukhumvit. **Nana Plaza** is one BTS stop west (BTS Nana, then 7–10 min down Soi 4). The lane runs between Sukhumvit Soi 21 and Soi 23."
   - type: tips
     variant: insider
     items:

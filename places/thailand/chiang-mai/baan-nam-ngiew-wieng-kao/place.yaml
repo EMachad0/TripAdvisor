@@ -30,8 +30,8 @@ hours:
   winter: "No New Year closure found. On the trip, only Mon Jan 4 and Tue Jan 5 (and Wed Jan 6 if you are still in Chiang Mai) fit; Sat Jan 2 and Sun Jan 3 do not. Hours are from one listing, so call +66 83 007 7888 before you go."
 
 location:
-  address: "Soi Business Park 2, east Chiang Mai (Michelin: 99/4 Mu 5, Nong Pa Khrang, Mueang Chiang Mai 50000)"
-  address_local: "บ้านน้ำเงี้ยวเวียงเก่า (ยายแอ๋ว) ซอยบิสสิเนส พาร์ค 2 ติดบริค โฮเทล อ.เมืองเชียงใหม่"
+  address: "Baan Nam Ngiew Wieng Kao, 99/4 Mu 5, Nong Pa Khrang, Mueang Chiang Mai 50000"
+  address_local: "บ้านน้ำเงี้ยวเวียงเก่า ยายแอ๋ว ซอยบิสสิเนส พาร์ค 2 อ.เมืองเชียงใหม่ จ.เชียงใหม่"
   lat: 18.76244
   lng: 99.02471
   nearest_transit: "No metro: Grab from the old city"
@@ -119,7 +119,7 @@ blocks:
         note: "Northern blood rice, a side a 2024 reviewer paired with the soup; price not found."
     note: "Only one price was published. Bring cash; under ฿100 a person per Wongnai."
   - type: map
-    note: "Wongnai reviewers: turn into Business Park Soi 2; the shop is next to the Brick hotel, with street parking in front. The pin is Wongnai's and the addresses disagree, so send the Thai name to your Grab driver."
+    note: "Wongnai reviewers: turn into Business Park Soi 2; the shop is next to the Brick hotel, with street parking in front. The pin is Wongnai's and the addresses disagree, so in Grab, search the Thai name. The English address is Michelin's."
   - type: tips
     variant: insider
     items:

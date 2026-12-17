@@ -129,7 +129,7 @@ blocks:
       - { label: "Train Xipu ↔ Dujiangyan (¥10 each way)", local: 20, brl: 16.53, note: "From Chengdu East/South up to ~¥27 each way" }
       - { label: "Didi straight from Chengdu, one way (instead of the train)", local: 100, brl: 82.67, optional: true }
   - type: map
-    note: "Ride **Metro Line 2** to **Xipu** (犀浦), change across the platform to the intercity train to **Dujiangyan station**, then a short taxi to **融创茂** (Sunac Mall). The bookstore is on the **2nd floor**. Show the driver the Chinese address."
+    note: "Ride **Metro Line 2** to **Xipu** (犀浦), change across the platform to the intercity train to **Dujiangyan station**, then a short taxi to **融创茂** (Sunac Mall). The bookstore is on the **2nd floor**."
   - type: tips
     variant: insider
     items:

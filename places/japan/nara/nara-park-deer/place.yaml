@@ -39,8 +39,8 @@ hours:
   winter: "Jan 23, 2027 (Sat): Wakakusa Yamayaki, fireworks 18:15 and hill burning 18:30. Jan 31 (Sun): free winter deer calling, 10:00. Feb 3 (Wed): Setsubun lanterns at Kasuga Taisha, lit about 18:00. Kasuga's inner area is closed on the mornings of Jan 21, Feb 1 and Feb 3."
 
 location:
-  address: "Nara Park, Nara (park office: 30 Noboriōji-chō, Nara 630-8501)"
-  address_local: "奈良公園（奈良県奈良市登大路町30）"
+  address: "Nara Park, 30 Noboriojicho, Nara 630-8501"
+  address_local: "奈良県奈良市登大路町30 奈良公園"
   lat: 34.68545
   lng: 135.84341
   nearest_transit: "Kintetsu Nara, about 5 min walk; JR Nara about 20 min"
@@ -176,7 +176,7 @@ blocks:
     note: "The park, Nigatsudo and the outer Kasuga worship hall are free. Yamayaki can also be seen from places outside the paid areas."
   - type: map
     zoom: 15
-    note: "Get off at **Kintetsu-Nara**, not JR Nara: it's the station next to the park. There are **no bins** in the park, so carry your rubbish out."
+    note: "Get off at **Kintetsu-Nara**, not JR Nara: it's the station next to the park. There are **no bins** in the park, so carry your rubbish out. The street address is the park office's."
   - type: tips
     variant: insider
     items:

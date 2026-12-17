@@ -38,7 +38,7 @@ hours:
   winter: "Same hours all year; the off-peak ¥30 price starts Dec 1. Monday Dec 28 is a normal closing day. Fri Jan 1, 2027 is a public holiday: open, but crowded. The famous lantern festival runs around Chinese New Year (Feb 6, 2027), after your China dates."
 
 location:
-  address: 168 Fuyou Road, Huangpu, Shanghai (north gate; the bazaar surrounds the garden)
+  address: Yu Garden, 168 Fuyou Road, Huangpu District, Shanghai
   address_local: 上海市黄浦区福佑路168号 豫园
   lat: 31.2289
   lng: 121.4880
@@ -139,7 +139,7 @@ blocks:
         note: Free to wander, best after dark
   - type: map
     zoom: 16
-    note: "From **Yuyuan Garden station**, walk south to the **north gate** on Fuyou Road. The south gate sits at the end of the zigzag bridge, inside the bazaar."
+    note: "From **Yuyuan Garden station**, walk south to the **north gate** on Fuyou Road. The south gate sits at the end of the zigzag bridge, inside the bazaar. The bazaar surrounds the garden."
   - type: tips
     variant: insider
     items:

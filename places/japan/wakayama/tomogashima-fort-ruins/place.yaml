@@ -41,8 +41,8 @@ hours:
   winter: "From Jan 1 to the end of February the ferry runs only on Saturdays, Sundays and holidays (not Dec 29–Jan 3). In your Japan window (now Jan 4–22, 2027) that's Jan 9, 10, 11 (Coming-of-Age Day), 16 and 17; Jan 9 needs the Japan dates to start before Jan 10. Boats are cancelled in bad weather; the operator posts each day's status on its site."
 
 location:
-  address: "Tomogashima (Okinoshima), Kada, Wakayama. Ferry from Kada port"
-  address_local: 和歌山県和歌山市加太 友ヶ島（加太港から友ヶ島汽船）
+  address: "Tomogashima, Kada, Wakayama, Wakayama"
+  address_local: 和歌山県和歌山市加太 友ヶ島
   lat: 34.28334
   lng: 135.00849
   nearest_transit: "Kada station (Nankai Kada line), 20 min walk to Kada port"
@@ -119,7 +119,7 @@ blocks:
       - { label: "Nankai train Namba–Kada, return", local: 1920, brl: 67.39, estimate: true }
   - type: map
     zoom: 13
-    note: "The pin is the island's ferry pier and information centre. **Kada port** is on the mainland across the strait, a 20-min walk from Kada station."
+    note: "The pin is the island's ferry pier and information centre. **Kada port** is on the mainland across the strait, a 20-min walk from Kada station. Take the Tomogashima Kisen ferry (友ヶ島汽船) from Kada port."
   - type: tips
     variant: insider
     items:

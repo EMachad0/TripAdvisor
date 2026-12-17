@@ -42,7 +42,7 @@ hours:
   winter: "Off-season hours (1 Nov – 31 Mar) apply on all your Beijing days, 13–16 Dec; no December closures listed. Official pages disagree: a 2024 one says halls until 18:00 (last entry 17:30) and park 06:00, Visit Beijing says the park shuts 21:00. Plan on 16:30 for the halls; to confirm, call +86-10-67028866 (English 08:00–17:00). Sunset about 16:50. None of the park's December talks is on your dates."
 
 location:
-  address: "7 Tiantan Neidongli, Dongcheng District, Beijing (East Gate on Tiantan East Road)"
+  address: "Temple of Heaven East Gate, 7 Tiantan Neidongli, Dongcheng District, Beijing"
   address_local: 北京市东城区天坛内东里7号 天坛公园东门
   lat: 39.88225
   lng: 116.40662
@@ -148,7 +148,7 @@ blocks:
       - { label: "Combo ticket, winter (park + 3 halls)", local: 28, brl: 23.64 }
       - { label: "Instead: park only, winter", local: 10, brl: 8.44, optional: true, note: "Corridor and grounds, no halls" }
   - type: map
-    note: "Line 5 to **Tiantan Dongmen**, Exit A, puts you at the East Gate: start of the winter route. Leave by the South Gate after the Circular Mound. The pin is the Hall of Prayer."
+    note: "Line 5 to **Tiantan Dongmen**, Exit A, puts you at the East Gate: start of the winter route. Leave by the South Gate after the Circular Mound. The pin is the Hall of Prayer. The East Gate is on Tiantan East Road."
   - type: tips
     variant: insider
     items:

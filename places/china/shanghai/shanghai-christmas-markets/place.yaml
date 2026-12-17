@@ -35,8 +35,8 @@ hours:
   winter: "2026 dates aren't confirmed: the dates shown assume the 2025 pattern (Nov 26–Dec 28, Wed–Sun). SmartShanghai sells the tickets and lists the dates. In 2026 **Dec 24 is a Thursday and Dec 25 a Friday**, so both fall on market days if the pattern holds. Paulaner's North Bund market opened 13:00–22:00 on Dec 24–25, 2025. Christmas is a normal working day in China."
 
 location:
-  address: Yuanmingyuan Road at East Beijing Road (Rockbund), Huangpu, Shanghai
-  address_local: 上海市黄浦区圆明园路（近北京东路）洛克·外滩源
+  address: Rockbund, Yuanmingyuan Road, Huangpu District, Shanghai
+  address_local: 上海市黄浦区圆明园路 洛克·外滩源
   lat: 31.2440
   lng: 121.4835
   nearest_transit: "East Nanjing Road (Line 2/10), Exit 6, 8 min walk; Tiantong Rd (L12)"
@@ -147,7 +147,7 @@ blocks:
     note: "Only the glühwein price was published for 2025. Check the stall boards."
   - type: map
     zoom: 16
-    note: "Market streets are **Yuanmingyuan Road** and Huqiu Road behind the north end of the Bund. Paulaner is across Suzhou Creek at 500 Dongdaming Road."
+    note: "Market streets are **Yuanmingyuan Road** and Huqiu Road behind the north end of the Bund. Paulaner is across Suzhou Creek at 500 Dongdaming Road. Rockbund is at the East Beijing Road end of Yuanmingyuan Road."
   - type: tips
     variant: insider
     items:

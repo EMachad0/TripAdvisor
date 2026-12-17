@@ -108,7 +108,7 @@ blocks:
       - { name: Feng Qiu Huang, name_local: 凤求凰, note: "Signature at the Qionglai branch, made with local base liquor; not confirmed for Yulin", tag: signature }
     note: "凤求凰 from Qionglai News; the other three from search snippets of a 2026 report. No menu with prices found. Point at the Chinese name."
   - type: map
-    note: "Show the taxi driver the Chinese address. The tavern is on the ground floor."
+    note: "The tavern is on the ground floor."
   - type: tips
     variant: insider
     items:

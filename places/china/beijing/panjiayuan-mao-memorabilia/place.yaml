@@ -100,7 +100,7 @@ blocks:
       - { label: Entry, local: 0, brl: 0 }
       - { label: "A Mao badge or Little Red Book, after bargaining", local: 30, brl: 25.47, optional: true, estimate: true, note: "Estimate within Trip.com's ranges: souvenirs ¥10–50, books/prints ¥20–120" }
   - type: map
-    note: "Take Line 10 to **Panjiayuan**; the market is a 5–10 minute walk. Show the driver **潘家园旧货市场** if you take a taxi."
+    note: "Take Line 10 to **Panjiayuan**; the market is a 5–10 minute walk. For a taxi, set the DiDi destination to **潘家园旧货市场**."
   - type: tips
     variant: insider
     items:

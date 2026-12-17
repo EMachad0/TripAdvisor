@@ -117,7 +117,7 @@ dark, playwright-cli). Notes say where the behaviour differs on purpose.
 | [x] | Transfer card "See the plan · N steps" opens the plan sheet; Edit from there                                                                                          | same (`TransferPlan` in `TripSheet`); Edit hidden for the guest |                                                        |
 | [x] | "Next flight" with the countdown chip: "in N days", "tomorrow", "in H h MM min" (real instant via the airport offset), else "today"; a picked day always says "today" | same                                                            |                                                        |
 | [x] | "No flight ahead / Every flight in the itinerary has left."                                                                                                           | same                                                            |                                                        |
-| [x] | Leg cards: status chips, booking ref + Copy, address block (Google / Apple Maps, Uber, Copy address), links, offsets beside every time                                | same (B's `LegCard`)                                            |                                                        |
+| [x] | Leg cards: status chips, booking ref + Copy, address block (Google / Apple Maps, tap the address to copy), links, offsets beside every time                                | same (B's `LegCard`)                                            |                                                        |
 | [x] | ⋯ Edit on a leg opens the leg form                                                                                                                                    | same (B's `TripForm`); hidden for the guest                     | Old showed it to the guest and the server answered 403 |
 | [x] | "To do · N open of M": first 5 open tasks with the done box, "In progress" / "Suggested" chips, note, ⋯ edit                                                          | same (G's `CheckRow`, B's `TripForm`)                           |                                                        |
 | [x] | Ticking a task: open → done (doing → done)                                                                                                                            | same, through `write('trip.write')`                             |                                                        |
@@ -186,7 +186,7 @@ playwright-cli). Notes say where the behaviour differs on purpose.
 | [x] | Note card: date · time with offset, title, address, note, link | same | |
 | [x] | Status chips Booked / To book / Not fixed / On the day / Book later; planned Uber/taxi/metro transfer shows On the day | same | |
 | [x] | Not-fixed leg drawn dashed; the stay you are in outlined | same | |
-| [x] | Address block: Google Maps, Apple Maps, Uber here, Copy address | same | |
+| [x] | Address block: Google Maps, Apple Maps, Uber here, Copy address | the address is one tap-to-copy button; no Uber here (the traveler pastes it into Uber/DiDi) | |
 | [x] | Copy (ref, address): "Copied X" toast, or the text itself when the clipboard is blocked | same | |
 | [x] | Links in notes shortened and opened in a new tab (`linkify`) | same | |
 | [x] | Every clock time carries its UTC offset, free text included (notes, plans, check-in hours); flight notes get none | same | Done by the trip screens' `TzLine` (see "Shared-file problems") |

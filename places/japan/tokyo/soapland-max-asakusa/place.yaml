@@ -131,7 +131,7 @@ blocks:
       - { name: "80 min", price_local: 49000, price_brl: 1751.75, note: "A reviewer (Oct 2026) called 80 min plenty and the price reasonable" }
     note: "The page shows no nomination fee or foreigner surcharge, but doesn't rule them out. Ask for the total in the chat before you go."
   - type: map
-    note: "Tsukuba Express **Asakusa** station, Exit A1, is about 2 minutes away on the map; from Senso-ji it is a short walk west. Show the Japanese address to a taxi driver."
+    note: "Tsukuba Express **Asakusa** station, Exit A1, is about 2 minutes away on the map; from Senso-ji it is a short walk west."
   - type: tips
     variant: insider
     items:

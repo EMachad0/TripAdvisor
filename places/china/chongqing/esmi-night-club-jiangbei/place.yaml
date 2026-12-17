@@ -31,7 +31,7 @@ hours:
   winter: "No winter schedule, closures or New Year's Eve programme found. During the stay the weekend nights are Sat 26 Dec, Sun 27 Dec, Fri 1 Jan and Sat 2 Jan."
 
 location:
-  address: "Liyuchi 42 Art Park (commercial block), Guanyinqiao, Jiangbei District, Chongqing"
+  address: "Liyuchi 42 Art Park, Guanyinqiao, Jiangbei District, Chongqing"
   address_local: 重庆市江北区观音桥鲤鱼池42号艺术公园商业
   lat: 29.57925
   lng: 106.54094
@@ -123,7 +123,7 @@ blocks:
         tag: drink
     note: "No published price for a drink at ESMI's bar. Ask the price before you order."
   - type: map
-    note: "Show the Chinese address to the driver: 鲤鱼池42号艺术公园. The pin marks the Liyuchi neighbourhood, not the club door."
+    note: "In DiDi, set the destination to **鲤鱼池42号艺术公园**; the club is in the park's commercial block. The pin marks the Liyuchi neighbourhood, not the club door."
   - type: tips
     variant: insider
     items:

@@ -39,8 +39,8 @@ hours:
   winter: "Yamasa sails daily all year. Winter seas are the problem: no landing if wind is over 5 m/s or waves over 0.5 m, and Yamasa expects only about 100 days a year to meet that standard. Read roughly off Yamasa's own chart, about two-thirds of January 2025 sailings landed and about half in February 2025; the rest looped the island or did not sail. Concierge is in dock 4 Jan – 5 Feb 2027."
 
 location:
-  address: "Nagasaki Port Terminal Bldg 1F, window 7 (Yamasa Kaiun), 17-3 Motofunamachi, Nagasaki"
-  address_local: 長崎市元船町17-3 長崎港ターミナルビル1F 7番窓口
+  address: "Nagasaki Port Terminal Bldg 1F, 17-3 Motofunamachi, Nagasaki"
+  address_local: 長崎市元船町17-3 長崎港ターミナルビル1F
   lat: 32.74581
   lng: 129.86889
   nearest_transit: "Ohato tram stop, 3 min walk; JR Nagasaki Station, 10 min walk"
@@ -138,7 +138,7 @@ blocks:
       - { label: "Tram to Ohato and back", local: 300, brl: 10.55, optional: true }
     note: "Over the R$170 day budget, because it is the whole day's plan and Japan's best-known ruin. The early fare (¥3,800 + ¥650 = R$156.51) brings it under."
   - type: map
-    note: "Yamasa leaves from **Nagasaki Port Terminal** (pier 2), a 10-minute walk from JR Nagasaki Station."
+    note: "Yamasa leaves from **Nagasaki Port Terminal** (pier 2), a 10-minute walk from JR Nagasaki Station. Check in at window 7 (Yamasa Kaiun, 7番窓口) on the 1st floor."
   - type: tips
     variant: insider
     items:

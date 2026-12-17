@@ -30,7 +30,7 @@ hours:
   winter: "Visitor posts give the maple season as mid-November to early December, so 6–13 Dec may catch the last of it, or none. Otherwise it is quiet: the pond loses colour and the wet stepping stones get treacherous. Sunset is about 17:00 (UTC+8)."
 
 location:
-  address: Jiuxi Yanshu, Jiuxi Road, near Longjing Village, Xihu District, Hangzhou
+  address: Jiuxi Yanshu, Jiuxi Road, Xihu District, Hangzhou
   address_local: 杭州市西湖区九溪路 九溪烟树
   lat: 30.20462
   lng: 120.10854
@@ -107,7 +107,7 @@ blocks:
       - { label: Water near the pond, local: 8, brl: 6.69, optional: true }
     note: "For two: about ¥4 (R$3.34) in bus fares, or take a Didi back to the lake from the Jiuxi stop."
   - type: map
-    note: "Start at the top: bus 27 or 87 to **龙井茶室** (check Amap). Finish at **九溪** bus stop (buses 4, 39, 308), or Metro Line 4 Shuichengqiao by bus 308 or 314. The pin is the Misty Trees pond."
+    note: "Start at the top: bus 27 or 87 to **龙井茶室** (check Amap). Finish at **九溪** bus stop (buses 4, 39, 308), or Metro Line 4 Shuichengqiao by bus 308 or 314. The pin is the Misty Trees pond. It is near Longjing Village."
   - type: tips
     variant: insider
     items:

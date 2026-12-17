@@ -262,6 +262,23 @@ export function mapLinks(place) {
  */
 export const AMAP_ANDROID_SWAP = `<script>(function(){if(!/Android/i.test(navigator.userAgent))return;var l=document.querySelectorAll('a[data-amap-android]');for(var i=0;i<l.length;i++){var a=l[i];a.setAttribute('href',a.getAttribute('data-amap-android'));a.removeAttribute('target');a.removeAttribute('rel');}})();</script>`;
 
+/**
+ * Which apps each copy button's address is ready for, by country: the local-script line is what Amap and DiDi take
+ * in mainland China, and what Naver, Kakao, Google Maps, Uber and Grab find best elsewhere. The Latin line is for
+ * Google Maps and Uber (useless in mainland China, where neither works, so it is only labelled "In English" there).
+ */
+const LOCAL_APPS = { china: 'Amap · DiDi', korea: 'Naver · Kakao · Uber', japan: 'Google Maps · Uber', thailand: 'Grab · Google Maps', 'hong-kong': 'Google Maps · Uber' };
+const LATIN_APPS = { china: null, thailand: 'Grab · Google Maps' };
+const copyButton = (text, label, cls, lang) =>
+  `<button type="button" class="addr ${cls}" data-copy="${esc(text)}" aria-label="Copy address: ${esc(text)}"><span class="addr__label">${ICONS.copy}<span class="addr__hint">${esc(label)}</span><span class="addr__done" aria-live="polite"></span></span><span class="addr__text"${lang ? ` lang="${lang}"` : ''}>${esc(text)}</span></button>`;
+
+/**
+ * Tap an address button to copy its exact text: the Clipboard API, else a hidden textarea and execCommand (an
+ * iframe or an old WebView may refuse the first), else the text is selected for a long-press copy. The label says
+ * "Copied" for two seconds. Inline, like AMAP_ANDROID_SWAP, so it runs wherever the page HTML is served.
+ */
+export const ADDRESS_COPY = `<script>(function(){function legacy(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);return ok;}function done(b,ok){var s=b.querySelector('.addr__done');b.classList.add('addr--done');s.textContent=ok?'Copied':'Select and copy';if(!ok){var r=document.createRange();r.selectNodeContents(b.querySelector('.addr__text'));var g=getSelection();g.removeAllRanges();g.addRange(r);}clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('addr--done');s.textContent='';},2000);}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-copy]');if(!b)return;var t=b.getAttribute('data-copy');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(b,true);},function(){done(b,legacy(t));});}else done(b,legacy(t));});})();</script>`;
+
 const mapLink = (l) =>
   `<a${l.primary ? ' class="primary"' : ''} href="${esc(l.href)}" target="_blank" rel="noopener"${l.android ? ` data-amap-android="${esc(l.android)}"` : ''}>${ICONS.pin} ${esc(l.label)}</a>`;
 
@@ -275,16 +292,17 @@ export function map(b, ctx) {
     : typeof loc.lat === 'number' ? `<a class="map__frame" href="${esc(osm)}" target="_blank" rel="noopener"><div class="map__ph" aria-hidden="true">${ICONS.pin}<span>Open map</span></div><span class="map__coords">${loc.lat.toFixed(4)}, ${loc.lng.toFixed(4)}</span></a>` : '';
   const chinaNote = p.country === 'china' ? '<p class="map__fine">Google Maps is blocked and offset in mainland China: use Amap.</p>' : '';
   const links = mapLinks(p);
+  const latinApps = p.country in LATIN_APPS ? LATIN_APPS[p.country] : 'Google Maps · Uber';
   return `<section class="block wrap">${heading('Location', `Finding ${shortName(p)}`)}
 <div class="map"${frame ? '' : ' style="grid-template-columns:1fr"'}>
   <div class="map__card">
-    ${loc.address_local ? `<div class="taxi"><div class="taxi__label">${ICONS.car} Show this to your driver</div><p class="taxi__addr" lang="${ctx.lang}">${esc(loc.address_local)}</p></div>` : ''}
-    <p class="map__addr">${esc(loc.address)}</p>
+    ${loc.address_local ? copyButton(loc.address_local, LOCAL_APPS[p.country] ? `Copy for ${LOCAL_APPS[p.country]}` : 'Copy local address', 'addr--local', ctx.lang) : ''}
+    ${loc.address ? copyButton(loc.address, latinApps ? `Copy for ${latinApps}` : 'Copy in English', 'addr--latin') : ''}
     ${loc.nearest_transit ? `<p class="map__transit">${ICONS.train} ${esc(loc.nearest_transit)}</p>` : ''}
     ${loc.approximate ? `<p class="map__fine map__fine--approx">${ICONS.pin} The pin is approximate: it marks the block or complex, not the door. Use the address.</p>` : ''}
     ${b.note ? `<div class="map__note rich">${md(b.note)}</div>` : ''}
     ${chinaNote}
-    <div class="map__links">${links.map(mapLink).join('')}</div>${links.some((l) => l.android) ? AMAP_ANDROID_SWAP : ''}
+    <div class="map__links">${links.map(mapLink).join('')}</div>${links.some((l) => l.android) ? AMAP_ANDROID_SWAP : ''}${loc.address_local || loc.address ? ADDRESS_COPY : ''}
   </div>
   ${frame}
 </div></section>`;
