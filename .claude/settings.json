@@ -2,6 +2,11 @@
   "enabledMcpjsonServers": [
     "amap"
   ],
+  "permissions": {
+    "allow": [
+      "mcp__amap"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
