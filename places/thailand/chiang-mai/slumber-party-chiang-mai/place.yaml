@@ -1,0 +1,137 @@
+id: slumber-party-chiang-mai
+name: "Slumber Party Chiang Mai"
+short_name: Slumber Party CM
+country: thailand
+city: chiang-mai
+area: Old City · Phra Sing
+category: stay
+tags: [hostel, old-city, bar, adults-only, not-a-party-hostel]
+kind: Stay
+why: "Party name, quiet hostel: atmosphere 2.0/10, no event calendar, no beds on sale for 2 Jan. For a Yellow-style weekend, Mad Monkey is the pick."
+
+cost:
+  local: 0
+  currency: THB
+  brl: 0
+  note: "No price: no beds on sale for Sat 2 Jan 2027 on Booking.com, and gone from Hostelworld (checked 17 Dec 2026)"
+fx: { rate: 0.1693, date: 2026-12-16, source: "frankfurter.dev (ECB reference rate)" }
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Check-in 14:00–17:00 UTC+7, check-out 08:00–12:00 UTC+7 (Booking.com); other listings say a later check-in"
+  winter: "Booking.com showed no availability for any night checked (18 Dec, 26 Dec, 2, 3 and 9 Jan) on 17 Dec 2026, and the Hostelworld listing is gone, so beds for New Year weekend may only be sold another way or not at all."
+
+location:
+  address: "23 Ratchamanka Soi 3, Phra Sing, Mueang Chiang Mai, Chiang Mai 50200"
+  address_local: "23 ซอยราชมรรคา 3 ตำบลพระสิงห์ อำเภอเมืองเชียงใหม่ เชียงใหม่ 50200"
+  lat: 18.78378
+  lng: 98.9909
+  nearest_transit: "No metro: Chiang Mai Gate about 380 m, Tha Phae Gate about 650 m; Grab"
+
+sources:
+  - url: "https://www.booking.com/hotel/th/bodega-chiang-mai-party-hostel.en-gb.html?checkin=2027-01-02&checkout=2027-01-03&group_adults=1&no_rooms=1&selected_currency=THB"
+    title: "Booking.com, Sat 2 Jan 2027 search: no availability, 7.8 (93), Wi-Fi 5.5, house rules, distances; URL keeps the Bodega name"
+    checked: 2026-12-17
+  - url: https://www.kayak.com/Chiang-Mai-Hotels-Bodega-Chiang-Mai-Party-Hostel---Adults-Only.3632058.ksp
+    title: "KAYAK (listed under the old Bodega name): 8.0 from 313 ratings, Atmosphere 2.0, Service 6.0, review summary"
+    checked: 2026-12-17
+  - url: https://uk.trip.com/hotels/chiang-mai-hotel-detail-101029151/slumber-party-chiang-mai/review.html
+    title: "Trip.com reviews: 9.1 (336), address, 2026 reviews ('very quiet', no big events in low season, welcome drink)"
+    checked: 2026-12-17
+  - url: https://hostelmanagement.com/thailand/chiang-mai/bodega-chiang-mai-party-hostel-bar
+    title: "Hostel Management directory: Bodega Chiang Mai Party Hostel & Bar at 23 Ratchamanka 3 Alley, the same address"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/s?q=Chiang%20Mai,%20Thailand&country=Thailand&city=Chiang%20Mai&type=city&id=831&from=2027-01-02&to=2027-01-03&guests=1"
+    title: "Hostelworld, Chiang Mai search for Sat 2 Jan 2027: 136 properties, Slumber Party not among them (its old page 313092 returns 404)"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Chiang-Mai/Chiang-Mai/318111?from=2027-01-02&to=2027-01-04&guests=1&currency=THB"
+    title: "Mad Monkey Chiang Mai on Hostelworld, 2–4 Jan 2027: dorm prices, 9.8 (3,355), atmosphere 9.8, events list"
+    checked: 2026-12-17
+  - url: https://www.openstreetmap.org/?mlat=18.78378&mlon=98.9909#map=18/18.78378/98.9909
+    title: "OpenStreetMap: Slumber Party Chiang Mai Old Town, 23 Ratchamanka Road Soi 3"
+    checked: 2026-12-17
+  - url: https://en.wikipedia.org/wiki/Chiang_Mai
+    title: "Chiang Mai (Wikipedia): January climate normals 1991–2020"
+    checked: 2026-12-17
+confidence: medium
+confidence_note: "No bookable price exists right now: Booking.com sells nothing on any night checked and the Hostelworld page is 404, so the card shows ฿0. The 2026 reviews prove it was open in Nov 2026. Check-in end differs by site (17:00 on Booking.com; search snippets of other listings say 23:00; KAYAK lists a 24-hour desk). No source lists events or a pub crawl. Thai address is my own rendering."
+last_updated: 2026-12-17
+
+blocks:
+  - type: hero
+    image: common-room
+    caption: "The bar and common room, with its beer-pong table"
+    hook: "A loud pink bar under the party name, and 2026 reviewers who say they slept well. Not the place for a Yellow weekend."
+  - type: quick_facts
+    extra:
+      - { label: Vibe, value: Quiet, detail: "KAYAK Atmosphere 2.0/10; Trip.com reviews call it very quiet" }
+      - { label: Beds for 2 Jan, value: None on sale, detail: "Booking.com: no availability; Hostelworld listing removed" }
+      - { label: Check-in, value: "14:00–17:00 UTC+7", detail: "Booking.com; your flight lands 17:15 UTC+7" }
+  - type: stay
+    style: hostel
+    beds:
+      - label: "4-bed dorm (standard, mountain-view or female)"
+        local: 0
+        brl: 0
+        url: "https://www.booking.com/hotel/th/bodega-chiang-mai-party-hostel.en-gb.html?checkin=2027-01-02&checkout=2027-01-03&group_adults=1&no_rooms=1&selected_currency=THB"
+        note: "Not on sale for Sat 2 Jan 2027 (Booking.com, checked 17 Dec); no price anywhere"
+    rating:
+      score: 8.0
+      out_of: 10
+      source: KAYAK
+      reviews: 313
+      atmosphere: 2.0
+      checked: 2026-12-17
+    social:
+      - "A **bar and restaurant** with a cocktail hour (Booking.com); the common room has a beer-pong table."
+      - "**No event calendar or pub crawl** is listed on any page I could open."
+      - "Aug 2026 review (Trip.com): \"Depends from visitors if it's party hostel or more quiet place\"; it mentions a welcome drink."
+      - "Aug–Sep 2026 reviews (Trip.com): \"very quiet\"; no \"big events\" in low season. KAYAK's summary: atmosphere lacking for anyone expecting a party."
+    good_to_know:
+      - "Dorms are **4 beds** with curtains, a reading light and a bathroom in the room (Booking.com room list, Aug 2026 Trip.com review)."
+      - "**Cash only**, plus a **฿500 (R$84.65) cash damage deposit** on arrival, refunded at check-out (Booking.com)."
+      - "Adults only, **ages 18–40** at check-in (Booking.com)."
+      - "**Wi-Fi scores 5.5/10** on Booking.com; an Aug 2026 review says it is weak on the second floor. Bad news for night shifts."
+      - "A Booking.com reviewer says eating food bought outside in the common area or rooms is **fined heavily**."
+  - type: highlights
+    items:
+      - title: The location is the good part
+        text: "Inside the old city walls: about 380 m to Chiang Mai Gate and 650 m to Tha Phae Gate (Booking.com); guests rate location 8.8–9.5."
+      - title: Small rooms, sleep possible
+        text: "4-bed dorms with a bathroom inside. 2026 reviewers mention rest and quiet, which is the opposite of what you asked for."
+      - title: It used to be Bodega
+        text: "Booking.com and KAYAK still file it under **Bodega Chiang Mai Party Hostel**, and a hostel directory lists Bodega at the same address. The party name stayed; the parties, by the reviews, did not."
+  - type: prose
+    title: "Why this is not your Yellow"
+    text: |-
+      The Yellow worked because the hostel ran something every night and a big crowd showed up for it. That is what to check here, and the numbers say no: KAYAK's guests score the **atmosphere 2.0 out of 10**, Booking.com's 93 reviews average 7.8, and 2026 reviewers on Trip.com praise how quiet it is. No page lists a pub crawl or a nightly event.
+
+      **Mad Monkey Chiang Mai**, about 700 m east in a straight line, is the opposite: 9.8 from 3,355 reviews, atmosphere 9.8, and for your weekend Hostelworld lists a **pub crawl and the Meet Up on Sat 2 and Sun 3 Jan** (Music Trivia on the 2nd). A 12-bed mixed dorm there is **฿767.20 (R$129.89) on Sat 2 Jan** and ฿712.40 (R$120.61) on Sun 3 Jan, free cancellation until 29–30 Dec.
+  - type: gallery
+    images:
+      - { file: mountain-view, caption: "Doi Suthep from the old city, as shown on the hostel's Trip.com listing" }
+      - { file: bathroom, caption: "A dorm bathroom" }
+  - type: map
+    note: "Down **Soi 3 off Ratchamanka Road**, in the south-east quarter of the old city. Some apps may still show it under its old name, **Bodega Chiang Mai Party Hostel**."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**You land at 17:15 UTC+7** on Sat 2 Jan; Booking.com says check-in ends at 17:00 UTC+7. Ask the hostel first if you book here at all."
+      - "**Work nights**: from Mon 4 Jan you work 19:00–04:00 UTC+7. A quiet hostel helps the day sleep, but a 5.5 Wi-Fi score does not help the shift."
+      - "The listing is off Hostelworld and Booking.com sells nothing: a bed booked through some other site is hard to check. Don't pay for one before the hostel confirms it."
+  - type: tips
+    variant: insider
+    items:
+      - "For the **Sat 2 and Sun 3 Jan** party weekend, book **Mad Monkey Chiang Mai** (pub crawl + Meet Up both nights on Hostelworld's list). Move somewhere quieter for the work nights if the noise bothers your day sleep."
+  - type: weather
+    temp_low_c: 16
+    temp_high_c: 30
+    conditions: "Cool, dry season: fresh nights, warm afternoons"
+    note: "January normals (1991–2020): warm afternoons, cool nights; the walk home from the bars is jacket weather."
+    wear: "T-shirt by day, a light layer after dark"
+  - type: pairs_well
+    items:
+      - { id: mad-monkey-chiang-mai, note: "The party hostel this one is not: about 700 m east" }
+      - { id: skyline-jungle-luge, note: "Your Sun 3 Jan luge ride" }

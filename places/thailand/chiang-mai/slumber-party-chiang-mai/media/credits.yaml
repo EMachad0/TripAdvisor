@@ -1,0 +1,43 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: common-room
+  title: 426465184.jpg
+  author: Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.booking.com/hotel/th/bodega-chiang-mai-party-hostel.en-gb.html
+  original_url: https://cf.bstatic.com/xdata/images/hotel/max1920x1080/426465184.jpg?k=e40d793bee39708f635c7d7d497cc2282c1cac3f82e840a563914c7bdbed53ba&o=
+  width: 1440
+  height: 1080
+  widths:
+    - 640
+    - 1280
+    - 1440
+  fetched: 2026-12-17
+  origin: web
+- file: mountain-view
+  title: 1mc1m12000d78sx3rC8CF.jpg
+  author: Trip.com
+  license: All rights reserved (personal use)
+  source_url: https://uk.trip.com/hotels/chiang-mai-hotel-detail-101029151/slumber-party-chiang-mai/review.html
+  original_url: https://ak-d.tripcdn.com/images/1mc1m12000d78sx3rC8CF.jpg
+  width: 1920
+  height: 1280
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-17
+  origin: web
+- file: bathroom
+  title: 495544741.jpg
+  author: Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.booking.com/hotel/th/bodega-chiang-mai-party-hostel.en-gb.html
+  original_url: https://cf.bstatic.com/xdata/images/hotel/max1920x1080/495544741.jpg?k=6f7e12b843e162fed46491005ddfbff25a954a39ac36ddd5bb3a8c355dc460ad&o=
+  width: 1620
+  height: 1080
+  widths:
+    - 640
+    - 1280
+    - 1620
+  fetched: 2026-12-17
+  origin: web
