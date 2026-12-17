@@ -1,0 +1,147 @@
+id: baofeng-lake
+name: "Baofeng Lake"
+name_local: 宝峰湖
+name_romanized: Bǎofēng Hú
+country: china
+city: zhangjiajie
+area: Wulingyuan · Baofeng Rd
+category: nature
+fame: popular
+tags: [boat, lake, sandstone-pillars, waterfall, folk-song, rainy-day, separate-ticket]
+kind: See
+why: "A 30-minute boat loop on a green lake boxed in by sandstone towers, 15 min walk from Jijiehao. ¥110, not in the park ticket. Low enough to work on a grey day."
+
+cost:
+  local: 110
+  currency: CNY
+  brl: 94.29
+  note: "Gate price: ¥30 entry + ¥60 boat + ¥20 shuttle. Entry only (trail and waterfall, no boat) ¥30. Not in the forest-park ticket"
+fx: { rate: 0.8572, date: 2026-12-16, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 1.5–2 h (add 2–3 h for the cliff trail)
+best_time: "07:30 opening, or after 13:00; groups peak 09:00–11:00"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Nov–Apr daily 07:30–17:00 (one guide: last entry 17:00, close 17:30). May–Oct 07:00–17:40. Start the boat by 15:00"
+  winter: "December uses the Nov–Apr hours, 07:30–17:00, open every day. Boats run all winter but stop for safety when the lake ices, in strong wind or in thick fog; one guide says they may also stop in winter low water. On a cold-snap or very foggy morning, ask at the ticket window whether boats are running before you pay ¥110. No Christmas or New Year closure found."
+
+location:
+  address: "Baofeng Lake Scenic Area gate, Baofeng Road, Suoxi town, Wulingyuan District, Zhangjiajie, Hunan"
+  address_local: 张家界市武陵源区索溪镇宝峰路 宝峰湖风景区
+  lat: 29.33305
+  lng: 110.54462
+  amap_poiid: B02E800EDV
+  nearest_transit: "15 min walk (1.1 km) south from Jijiehao Hostel along Baofeng Rd; city bus 2"
+  approximate: true
+
+sources:
+  - url: https://travelchinawith.me/attractions/hunan/zhangjiajie/baofeng-lake/
+    title: "Baofeng Lake: boat ride, Yingwozhai hike — Travel China With Me (updated 2026-12-03; timed visit 2026-10-23, prices, hours, winter boats)"
+    checked: 2026-12-17
+  - url: https://www.zhangjiajieguide.com/attractions/zhangjiajie-niche-attraction/baofeng-lake.html
+    title: "Baofeng Lake visitor guide — Zhangjiajie Guide (hours by season, ¥30+¥60+¥20 ticket, folk songs, bus 2)"
+    checked: 2026-12-17
+  - url: https://chinafortravelers.com/guides/baofeng-lake-zhangjiajie/
+    title: "Baofeng Lake, Zhangjiajie (2026) — China for Travelers (updated 2026-12-05; not in the park pass, verdict)"
+    checked: 2026-12-17
+  - url: https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/baofeng-lake.htm
+    title: "Baofeng Lake — TravelChinaGuide (routes, waterfall flow times, winter low-water note)"
+    checked: 2026-12-17
+  - url: https://uri.amap.com/poidetail?poiid=B02E800EDV&src=atr&callnative=1
+    title: "宝峰湖风景区 — Amap listing (opening hours 1–4月, 11–12月 07:30–17:00; walking route from 集结号公馆 1,075 m)"
+    checked: 2026-12-17
+  - url: https://en.wikipedia.org/wiki/Zhangjiajie
+    title: Zhangjiajie — Wikipedia (CMA December climate normals)
+    checked: 2026-12-17
+confidence: medium
+confidence_note: "Price and Nov–Apr hours agree across two 2026 guides and the Amap listing; no official site opened. Trip.com price ¥102.8 from Travel China With Me, not checked on Trip.com. 'Yaqi Peak' from the brief turned up in no source, so it is left out. The lake-vs-cloud reasoning is mine: sources give the lake's height and say boats pause only in thick fog. Pin is the ticket office, converted from Amap."
+last_updated: 2026-12-17
+
+blocks:
+  - type: hero
+    image: boat-pillars
+    hook: Jade-green water, sandstone towers straight out of the lake, and a pagoda-roofed boat between them.
+    caption: A tour boat on Baofeng Lake
+  - type: quick_facts
+    time_needed: 1.5–2 h (add 2–3 h for the cliff trail)
+    best_time: "07:30 opening, or after 13:00"
+    extra:
+      - label: Park ticket
+        value: Not valid here
+        detail: Own gate, own ¥110 ticket
+      - label: Foggy day?
+        value: Yes, unless fog is thick
+        detail: Visit is at water level, ~400–500 m
+      - label: Effort
+        value: Almost none
+        detail: Shuttle up, boat, flat walk back
+  - type: highlights
+    items:
+      - title: The boat loop
+        text: "About **2.5 km** out and back on a narrow lake with quartz-sandstone pillars rising from the water on both banks. Roughly 30 minutes; the boats have roofs, so light rain does not matter. On a double-decker go to the top deck; on a single-decker sit at the bow."
+      - title: Tujia folk-song duets
+        text: "Two singing stages on the shore. A Tujia man sings to the boat on the way out, a woman on the way back, and the boat is expected to answer. The more your boat sings back, the longer it lingers."
+      - title: The waterfall at the gate
+        text: "**Baofeng Waterfall** (奇峰飞瀑) drops more than 60 m just inside the entrance, the Water Curtain Cave from the 1986 *Journey to the West* TV series. It flows all year and grows after rain."
+      - title: Yingwozhai, the empty trail
+        text: "Same ticket: a 4–6 km loop (guides differ), 2–3 h, just under 300 m of climb, through **Yixiantian**, a slot gorge one person wide, to an abandoned temple. Reopened May 2025. Steep, mossy and often deserted: go with someone, and skip it after days of rain."
+  - type: prose
+    title: How the visit runs from Jijiehao
+    dropcap: true
+    text: |-
+      Walk out of [Jijiehao Hostel](https://uri.amap.com/poidetail?poiid=B0FFF5UKWR&src=atr&callnative=1), head south and follow **Baofeng Road** (宝峰路) to its end: Amap routes it at 1,075 m, about 15 minutes. Buy the ticket at the [ticket office](https://uri.amap.com/poidetail?poiid=B02E801530&src=atr&callnative=1) by the gate; it takes Alipay, WeChat Pay and cash.
+
+      Inside, queue for the [shuttle bus stop](https://uri.amap.com/poidetail?poiid=B0FFHWQ3QH&src=atr&callnative=1). The bus climbs to the [lake-tail pier](https://uri.amap.com/poidetail?poiid=B0FFHXLIW5&src=atr&callnative=1) (湖尾上下客码头), the only pier where boats board; the other two wharves on the map are disused. Travel China With Me timed it on a Friday in October: 20 min gate to pier, 30 min on the boat, 16 min shuttle back down, then 28 min on foot for the [waterfall](https://uri.amap.com/poidetail?poiid=B0FFHWSN51&src=atr&callnative=1) and the [giant-salamander hall](https://uri.amap.com/poidetail?poiid=B0FFHWPOAB&src=atr&callnative=1). **94 minutes gate to gate**, at a brisk pace with short queues.
+
+      If you still have legs, the [Yingwozhai](https://uri.amap.com/poidetail?poiid=B0FFG6RLL4&src=atr&callnative=1) trailhead is a narrow path on the hillside to the right just past the gate, easy to miss. The short version is one hour up to [Yixiantian](https://uri.amap.com/poidetail?poiid=B0FFHWR4RQ&src=atr&callnative=1) and back down.
+  - type: prose
+    title: Is it worth ¥110 on a foggy day?
+    text: |-
+      This is the paid sight in Wulingyuan that suits a day when the plateaus are in cloud. Baofeng Lake lies in a gorge at roughly 400–500 m, and the whole visit happens at water level, looking up at towers close by on both banks, not across a valley from a cliff rim. Low cloud on the peaks gives the lake its misty look; it does not hide it. Travel China With Me describes mist rising off the water on cold winter mornings, and says light rain is no reason to cancel.
+
+      The limit is **thick fog on the lake itself**: then the boats stop. Ask at the window before you pay. And be honest about the scale: guests of Travel China With Me split on the price, and the most common complaint is that ¥110 buys a 30-minute ride. Do the waterfall walk (free with the ticket) and it feels fairer. If you get a clear day, spend it in the forest park instead and come here on the grey one.
+  - type: gallery
+    images:
+      - { file: misty-lake, caption: "The lake on a grey, misty day: what a December morning can look like" }
+      - { file: fog-pillar, caption: "A lone pillar above the water in low cloud" }
+      - { file: song-stage, caption: "One of the shore stages where the Tujia singers wait for the boats" }
+      - { file: waterfall, caption: "Baofeng Waterfall, just inside the gate", focus: top }
+  - type: quote
+    variant: vibe
+    text: Cold mist on green water, a singer calling from the bank, and a boat full of strangers trying to sing back.
+  - type: cost_breakdown
+    items:
+      - { label: Entry, local: 30, brl: 25.72 }
+      - { label: Boat loop (~30 min), local: 60, brl: 51.43 }
+      - { label: "Shuttle bus, gate to pier and back", local: 20, brl: 17.14 }
+      - { label: Optional insurance at the window, local: 3, brl: 2.57, optional: true }
+  - type: map
+    zoom: 15
+    note: "Pin is the ticket office at the end of **Baofeng Road**. From Jijiehao walk south about 15 minutes; tell a taxi **宝峰湖景区**."
+  - type: tips
+    variant: insider
+    items:
+      - "Be at the gate at **07:30**, or come after 13:00: tour groups fill the shuttle and boats from about 09:00 to 11:00."
+      - "Online prices can undercut the gate: Travel China With Me saw **¥102.8** on Trip.com, booked under your passport name."
+      - "Only want the trail and waterfall? The **¥30** entry-only ticket skips the boat and shuttle."
+      - "Waterfall flow peaks around **10:00 and 14:00**, according to one guide."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Your forest-park 4-day ticket does **not** work here. If someone near the gate sells a bundle that 'covers everything', ask which separately ticketed sites are really in it."
+      - "Boat commentary is in **Chinese only**, mostly naming rock shapes. The singing is the fun part."
+      - "Mossy steps on Yingwozhai are slippery when wet, and phone signal drops on parts of the trail. Don't go alone."
+  - type: weather
+    temp_low_c: 5
+    temp_high_c: 12
+    conditions: Cool, damp, often grey; mist on the water on cold mornings
+    note: "Zhangjiajie city averages 4.9–12.2 °C in December; no figures for the lake itself. The boat is roofed but open-sided, so it feels colder on the water. Boats stop if the lake ices or fog is thick."
+    wear: Warm jacket, hat, non-slip shoes for the waterfall path
+  - type: pairs_well
+    items:
+      - { id: zhangjiajie-jijiehao-hostel, note: "15 min walk north: your bed" }
+      - { id: zhangjiajie-national-forest-park, note: "Clear day in the park, grey day on the lake" }
+      - { id: zhangjiajie-christmas-wulingyuan, note: "Same town, same evening" }
