@@ -1,0 +1,194 @@
+id: bodega-bangkok
+name: "Bodega Bangkok"
+short_name: Bodega
+country: thailand
+city: bangkok
+area: Sukhumvit · Asok (Soi 23)
+category: stay
+tags: [hostel, social, party-hostel, bar, nightlife-base, sukhumvit]
+kind: Stay
+why: "Thailand's party-hostel chain, ฿407 for Sat 9 Jan, by Soi 11 and the airport train. Social, but not a party-every-night hostel: atmosphere 6.4/10."
+
+cost:
+  local: 406.56
+  currency: THB
+  brl: 68.83
+  note: "Hostelworld, 14-bed mixed dorm, Sat 9 Jan 2027, searched 17 Dec 2026; same price on Fri 8 Jan"
+fx: { rate: 0.1693, date: 2026-12-16, source: "frankfurter.dev (ECB reference rate)" }
+
+book_ahead:
+  required: recommended
+  lead_days: 7
+  lead_time: "Book now; Hostelworld's free cancellation runs to 6 Jan"
+  method: platform
+  links:
+    - label: Hostelworld (Sat 9 Jan search)
+      url: "https://www.hostelworld.com/pwa/hosteldetails.php/Bodega-Bangkok-Soi-23/Bangkok/313157?from=2027-01-09&to=2027-01-10&guests=1&currency=THB"
+      note: "Price per bed, tax included; change the dates for Fri 8 Jan too"
+  notes: "On 17 Dec Hostelworld sold the Sat 9 Jan bed at the same price with free cancellation until 6 Jan 23:59 (UTC+7), but the hostel's own terms on the listing say bookings are non-refundable. Screenshot the cancellation terms when you book."
+
+hours:
+  summary: "Reception 08:00–23:00 · check-in 14:00–23:00 · check-out by 12:00 (all UTC+7) · no curfew"
+  winter: "Your nights are after the New Year peak: on 17 Dec the Fri 8 and Sat 9 Jan beds were both ฿406.56, and the one-night searches showed no minimum stay. Hostelworld lists hostel events for Sat 9 Jan: Happy Hour (free), Social Hour and a Bangkok Half Day tour (฿1,400)."
+
+location:
+  address: "120/15 Sukhumvit Soi 23, Khlong Toei Nuea, Watthana, Bangkok 10110"
+  address_local: "120/15 ซอยสุขุมวิท 23 แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพมหานคร 10110"
+  lat: 13.739673
+  lng: 100.5651923
+  nearest_transit: "MRT Sukhumvit (exit 2) about 9 min on foot; BTS Asok about 11 min"
+
+sources:
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Bodega-Bangkok-Soi-23/Bangkok/313157?from=2027-01-09&to=2027-01-10&guests=1&currency=THB"
+    title: "Bodega Bangkok Soi 23, Hostelworld, Sat 9 Jan 2027: 14-bed ฿406.56, 8-bed ฿429.44, 4-bed ฿527.12; 7.5/10, atmosphere 6.4; rules"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Bodega-Bangkok-Soi-23/Bangkok/313157?from=2027-01-09&to=2027-01-10&guests=1&currency=THB#events"
+    title: "Same page, 'What's on' panel (render --click \"text=Happy Hour\"): Sat 9 Jan hostel events Happy Hour Free, Bangkok Half Day THB1400"
+    checked: 2026-12-17
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/313157/availability/?guests=1&num-nights=1&date-start=2027-01-09&currency=THB&application=web"
+    title: "Hostelworld availability feed, Sat 9 Jan 2027: freeCancellationAvailableUntil 2027-01-06T23:59:59+07:00"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Bodega-Bangkok-Soi-23/Bangkok/313157?from=2027-01-08&to=2027-01-09&guests=1&currency=THB"
+    title: "Bodega Bangkok Soi 23 on Hostelworld, Fri 8 Jan 2027 search: 14-bed mixed dorm ฿406.56"
+    checked: 2026-12-17
+  - url: https://www.hostelworld.com/hostels/p/313157/bodega-bangkok-soi-23/
+    title: "Bodega Bangkok Soi 23 on Hostelworld: the hostel's directions (airport train, MRT, taxi about ฿350) and its daily-events poster"
+    checked: 2026-12-17
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/313157/reviews/?sort=newest&allLanguages=false&page=1&per-page=20&application=web"
+    title: "Hostelworld review feed for Bodega Bangkok Soi 23, newest first: Apr–Dec 2026 reviews quoted on this page"
+    checked: 2026-12-17
+  - url: https://bodegahostels.com/bangkok-new/
+    title: "Bodega Hostels (official): Bangkok at Sukhumvit 23, activities every night, pub crawls, hidden bar, 4–14-bed dorms, RCA 15 min"
+    checked: 2026-12-17
+  - url: https://bodegahostels.com/
+    title: "Bodega Hostels (official): two destinations only, Bangkok City Center and Koh Phi Phi"
+    checked: 2026-12-17
+  - url: https://www.hotels.com/ho1017941088/bodega-bangkok-party-hostel-adults-only-bangkok-thailand/
+    title: "Hotels.com: \"Bodega Party City Center Bangkok\", adults-only, near Terminal 21; Sukhumvit Station 9 min and Asok BTS 11 min on foot"
+    checked: 2026-12-17
+  - url: https://www.openstreetmap.org/node/3725623063
+    title: "OpenStreetMap: Bodega Bangkok 23 (hostel node), Khlong Toei Nuea, Watthana 10110"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Mad-Monkey-Bangkok/Bangkok/278445?from=2027-01-09&to=2027-01-10&guests=1&currency=THB"
+    title: "Mad Monkey Bangkok on Hostelworld, Sat 9 Jan 2027: 4-bed female ฿1,561.80 (1 left), 4-bed mixed ฿1,644; 9.7/10, atmosphere 9.7"
+    checked: 2026-12-17
+  - url: "https://en.wikipedia.org/wiki/Airport_Rail_Link_(Bangkok)"
+    title: "Airport Rail Link (Wikipedia): 05:30–24:00, 27 min Phaya Thai–Suvarnabhumi, ฿15–45, weekends every 12–13 min, MRT Phetchaburi"
+    checked: 2026-12-17
+  - url: https://www.nationthailand.com/news/general/40069193
+    title: "Nation Thailand (2026-07-30): Airport Rail Link single-track fault, trains every 30 minutes that day"
+    checked: 2026-12-17
+  - url: "https://en.wikipedia.org/w/index.php?title=Bangkok&action=raw"
+    title: "Bangkok article source text (Wikipedia): Jan high 32.7 °C, low 23.4 °C, rain 23.6 mm"
+    checked: 2026-12-17
+confidence: medium
+confidence_note: "Prices, events from Hostelworld searches of 17 Dec 2026; event prices show only in the 'What's on' panel. No source gives event times or the pub-crawl night, price or route. bodegahostels.com opens only over HTTP/1.1 (curl). Hotels.com read once in Chrome, then bot-blocked. SQ 707 time and work hours: the traveler's trip page. Thai address: my rendering."
+last_updated: 2026-12-17
+
+blocks:
+  - type: hero
+    image: dancing-bear-bar
+    caption: "The Dancing Bear bar: pool table, big screen and the beer-pong table behind"
+    hook: "A cheap Sukhumvit bed with a bar and pool table downstairs; the night out happens on Soi 11 and at RCA."
+  - type: quick_facts
+    extra:
+      - { label: Vibe, value: "Social, not a rave", detail: "Atmosphere 6.4/10 on Hostelworld; Mad Monkey has 9.7" }
+      - { label: Your slot, value: "Sat 9 Jan night", detail: "Your one free night; work nights end Sat 04:00" }
+      - { label: Airport run, value: "MRT + airport train", detail: "Sukhumvit → Phetchaburi, then Makkasan to BKK" }
+  - type: stay
+    style: hostel
+    beds:
+      - label: "14-bed mixed dorm, ensuite · Sat 9 Jan"
+        local: 406.56
+        brl: 68.83
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Bodega-Bangkok-Soi-23/Bangkok/313157?from=2027-01-09&to=2027-01-10&guests=1&currency=THB"
+        note: "Searched 17 Dec; same ฿406.56 on Fri 8 Jan"
+      - label: "8-bed mixed dorm, ensuite · Sat 9 Jan"
+        local: 429.44
+        brl: 72.7
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Bodega-Bangkok-Soi-23/Bangkok/313157?from=2027-01-09&to=2027-01-10&guests=1&currency=THB"
+        note: "Searched 17 Dec"
+      - label: "4-bed mixed dorm, ensuite · Sat 9 Jan"
+        local: 527.12
+        brl: 89.24
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Bodega-Bangkok-Soi-23/Bangkok/313157?from=2027-01-09&to=2027-01-10&guests=1&currency=THB"
+        note: "Privacy curtains; \"Only 4 beds left!\" on 17 Dec"
+      - label: "Private double, shared bathroom · Sat 9 Jan"
+        local: 2420
+        brl: 409.71
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Bodega-Bangkok-Soi-23/Bangkok/313157?from=2027-01-09&to=2027-01-10&guests=1&currency=THB"
+        note: "Per room; \"Only 2 rooms left!\" on 17 Dec"
+    rating:
+      score: 7.5
+      out_of: 10
+      source: Hostelworld
+      reviews: 152
+      atmosphere: 6.4
+      checked: 2026-12-17
+    social:
+      - "**The Dancing Bear bar** downstairs: pool table, beer pong, live sports and games; the listing says the place turns into a nightlife spot after dusk."
+      - "The hostel says it runs **activities every night**, pub crawls and drinking games; its poster lists karaoke, game night, killer pool, music bingo."
+      - "**Sat 9 Jan** on Hostelworld: Happy Hour (free), Social Hour, and a Bangkok Half Day tour (฿1,400, R$237.02). No times are listed."
+      - "Reviews split: \"easy to meet people\" but \"less party vibe than Khao San\" (Jul 2026); \"not very social\" and \"no vibe at all\" (May 2026)."
+      - "Out the door: Soi 11 bars a few minutes away, RCA's clubs a 15-minute taxi ride, Soi Cowboy on the walk to the MRT."
+    good_to_know:
+      - "**Cashless**: you pay at the bar with an electronic wristband issued at check-in. Deposit: passport or ฿500."
+      - "Normally takes guests aged 18–35 only. Breakfast not included; there is a restaurant. Blankets cost ฿75."
+      - "The hostel warns dorms can have drunk, loud people. Sleeping here by day on work nights is a gamble."
+      - "Dorms have A/C, lockers, reading lights and sockets; the 4-bed has privacy curtains. A Dec 2026 review missed curtains in its dorm."
+      - "Two buildings side by side; a Jul 2026 review found the room numbering confusing."
+  - type: highlights
+    items:
+      - title: A quarter of Mad Monkey's price
+        text: "**฿406.56 (R$68.83)** for Sat 9 Jan, against ฿1,644 (R$278.33) for Mad Monkey's mixed dorm that night (both searched 17 Dec)."
+      - title: Sukhumvit nightlife on foot
+        text: "The hostel sells itself on **Soi 11**'s rooftop bars and speakeasies nearby, and **RCA**'s club strip a 15-minute taxi away."
+      - title: An easy airport Sunday
+        text: "One MRT stop to Phetchaburi, then the **Airport Rail Link** from Makkasan to Suvarnabhumi, which runs from 05:30 (UTC+7)."
+      - title: A bar to start the night
+        text: "Pool, beer pong and a free Happy Hour on the hostel's Hostelworld event list: a place to find people to go out with."
+  - type: prose
+    text: |-
+      **Is this The Yellow?** No. What you liked in Rome, you said, was a party every night; Bodega Bangkok scores **6.4/10 for atmosphere** on Hostelworld, and several 2026 reviews call it quiet or not very social. Bangkok's party hostel by the numbers is **Mad Monkey** near Khao San (atmosphere 9.7), but on 17 Dec its mixed dorm cost ฿1,644 (R$278.33) for Sat 9 Jan, four times this bed.
+
+      **Why this Bodega.** Bodega's own site lists one Bangkok hostel, at Sukhumvit Soi 23. Hostelworld calls it "Bodega Bangkok Soi 23" and Hotels.com "Bodega Party City Center": the same hostel near Terminal 21, not a Khao San branch. So the choice is this hostel or none.
+
+      **How it fits your week.** Your trip plan has you working 19:00–04:00 (UTC+7) through Fri 8 Jan, so the case is **Sat 9 Jan**: Happy Hour at the bar, then Soi 11 or RCA with whoever is going, and a short ride to the airport train on Sunday morning. On work nights you would sleep by day in a dorm the hostel itself warns can be loud.
+  - type: gallery
+    feature: false
+    images:
+      - { file: courtyard, caption: "The courtyard: bean bags and plants outside the hostel" }
+      - { file: beer-pong-bar, caption: "Beer pong and the bar under the Dancing Bear sign" }
+  - type: cost_breakdown
+    items:
+      - { label: "14-bed dorm bed, Sat 9 Jan", local: 406.56, brl: 68.83 }
+      - { label: "Taxi to Suvarnabhumi (hostel's estimate)", local: 350, brl: 59.26, estimate: true, optional: true }
+      - { label: "Airport Rail Link, Makkasan to Suvarnabhumi", local: 45, brl: 7.62, estimate: true, optional: true }
+  - type: map
+    note: "From **MRT Sukhumvit exit 2**, walk the length of Soi Cowboy to Soi 23, turn left, then right at CRAFT or Whisgars and follow the lane past NARZ; it's the second small private street on the left (hostel's directions)."
+  - type: tips
+    variant: insider
+    items:
+      - "**Sun 10 Jan, SQ 707 at 12:00 (UTC+7)** (your booking): MRT one stop to Phetchaburi, walk to Makkasan, Airport Rail Link to Suvarnabhumi (27 min from Phaya Thai, the far end). Leaving by about 09:00 gives slack."
+      - "Book **Sat 9 Jan**. Adding Fri 8 only gets you a bed for after your last shift ends at 04:00; check-in closes at 23:00 (UTC+7), so you would check in before work."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Don't expect a rave every night: recent reviews say the vibe depends on who is staying. Go to the free Happy Hour and leave with a group."
+      - "An Airport Rail Link fault on 30 Jul 2026 cut trains to one every 30 minutes; the hostel's taxi estimate to BKK is about ฿350 (R$59.26) as a backup."
+  - type: weather
+    temp_low_c: 23
+    temp_high_c: 33
+    conditions: Hot, dry and sunny; the cool season
+    note: "January averages 23 °C at night and 33 °C by day with about 24 mm of rain all month. Warm nights out; A/C dorms for the day."
+    wear: Light clothes and sandals
+  - type: pairs_well
+    items:
+      - id: soi-cowboy
+        note: "On the walk from MRT Sukhumvit to the hostel"
+      - id: terminal-21-asok
+        note: "The mall by Asok station, a short walk"
+      - id: onyx-rca-club
+        note: "RCA's club strip, about 15 minutes by taxi"
+      - id: mad-monkey-bangkok
+        note: "The livelier party hostel near Khao San, at four times the price"
