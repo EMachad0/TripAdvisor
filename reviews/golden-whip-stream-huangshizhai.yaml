@@ -1,0 +1,19 @@
+# Independent review of golden-whip-stream-huangshizhai. Written by `./atr review`; do not edit by hand.
+id: golden-whip-stream-huangshizhai
+type: place
+reviewed: 2026-12-17
+verdict: pass
+content_hash: c00fe00343cd6ed2cc42dfc94f6c17feaddbe035e0290cb8193ccae386d36585
+facts:
+  supported: 3
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: cost.note
+    problem: The new text says CfT's ¥236 comes before insurance. No listed source says this. CfT only says "¥236 park pass" and never mentions insurance, and the curator's own confidence_note says "likely".
+    evidence: "cost.note now reads \"(one guide: ¥236)\" and the insurance claim is gone from confidence_note too. https://chinafortravelers.com/guides/golden-whip-stream/ says \"It's in the ¥236 park pass (no separate ticket)\" and does not mention insurance."
+rereview_of: b70ae840880d4911b9a31ee555ea311a68946e4930f473df34e8d3ba3b924f91
+summary: 'The earlier finding is fixed: the CfT price is now ¥236 with no insurance claim, which matches the source. The new wording "a China tour operator" is supported by https://travelchinawith.me/about/, which names a Kunming-based inbound travel agency running tours across China, and the fog and grey-day claim still matches the TCWM stream page ("the stream turns a deeper green and mist hangs among the peaks"). As this was a follow-up, unchanged content was checked for blockers only, and none were found.'
+model: claude-opus-5-5
+cost_usd: 0.363
