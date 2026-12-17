@@ -26,7 +26,7 @@ playwright-cli). Notes say where the behaviour differs on purpose.
 | [x] | Note card: date · time with offset, title, address, note, link | same | |
 | [x] | Status chips Booked / To book / Not fixed / On the day / Book later; planned Uber/taxi/metro transfer shows On the day | same | |
 | [x] | Not-fixed leg drawn dashed; the stay you are in outlined | same | |
-| [x] | Address block: Google Maps, Apple Maps, Uber here, Copy address | same | |
+| [x] | Address block: Google Maps, Apple Maps, Uber here, Copy address | the address is one tap-to-copy button; no Uber here (the traveler pastes it into Uber/DiDi) | |
 | [x] | Copy (ref, address): "Copied X" toast, or the text itself when the clipboard is blocked | same | |
 | [x] | Links in notes shortened and opened in a new tab (`linkify`) | same | |
 | [x] | Every clock time carries its UTC offset, free text included (notes, plans, check-in hours); flight notes get none | same | Done by the trip screens' `TzLine` (see "Shared-file problems") |

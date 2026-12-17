@@ -24,7 +24,7 @@ hours:
 
 location:
   address: "No. 47 Qingxi Lane, Fenghuang Ancient Town, Fenghuang County, Hunan"
-  address_local: 湖南省湘西州凤凰县 凤凰古城 虹桥附近
+  address_local: 湖南省湘西州凤凰县 凤凰古城 虹桥
   lat: 27.9518
   lng: 109.60184
   nearest_transit: "Qifeng Square shuttle stop (Line 1 from the station, ¥7), then on foot"
@@ -108,7 +108,7 @@ blocks:
       - file: tuo-river-december
         caption: "The Tuo River through the old town on a quiet December day, a few minutes' walk away"
   - type: map
-    note: "No Chinese address found: show the driver **凤凰古城 虹桥** and walk from there. The pin is approximate."
+    note: "No Chinese address found: in DiDi, set the destination to **凤凰古城 虹桥** and walk from there to No. 47 Qingxi Lane. The pin is approximate."
   - type: tips
     variant: insider
     items:

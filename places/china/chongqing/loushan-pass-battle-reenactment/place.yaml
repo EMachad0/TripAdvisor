@@ -47,8 +47,8 @@ hours:
   winter: "Not confirmed for December. A ticket site lists the area as open all year, but the show ran 129 times in Jan–Jun 2026, fewer than one a day, so some days in the cold months may have had no show. I found no winter timetable or closure notice. Shows are outdoors; Zunyi averages 5–10 °C in December with rain on about 13 days."
 
 location:
-  address: "Opposite the Loushan Pass visitor centre, Banqiao Town, Huichuan District, Zunyi, Guizhou"
-  address_local: 贵州省遵义市汇川区板桥镇娄山关景区游客服务中心对面
+  address: "Loushan Pass Scenic Area Visitor Centre, Banqiao Town, Huichuan District, Zunyi, Guizhou"
+  address_local: 贵州省遵义市汇川区板桥镇 娄山关景区游客服务中心
   lat: 28.02631
   lng: 106.85358
   nearest_transit: "Loushanguan South (娄山关南) fast-train station; distance to show unknown"
@@ -164,7 +164,7 @@ blocks:
       - { label: "Fast train Zunyi → Chongqing West (2nd class)", local: 88, brl: 74.7 }
       - { label: "Sightseeing bus at the pass (if you also visit it)", local: 35, brl: 29.71, optional: true, note: "¥35–50 in Trip.com reviews" }
   - type: map
-    note: "Pin is the pass itself. The show ground is opposite the **visitor centre**; show the driver **娄山关大捷** if you take a taxi."
+    note: "Pin is the pass itself. The show ground is opposite the **visitor centre**; for a taxi, set the DiDi destination to **娄山关大捷**."
   - type: tips
     variant: insider
     items:

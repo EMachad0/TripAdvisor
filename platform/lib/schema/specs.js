@@ -81,7 +81,7 @@ export const placeSpec = t.object({
   }),
   location: t.object({
     address: t.string({ max: 160, example: '218 Anren St, Huangpu, Shanghai' }),
-    address_local: t.opt(t.string({ max: 120, desc: 'Address in local script — shown big for taxi drivers.', example: '上海市黄浦区安仁街218号' })),
+    address_local: t.opt(t.string({ max: 120, desc: 'Address in local script, exactly as it should be pasted into Amap/DiDi (China) or the local ride and map apps: one address, optionally followed by the place name; no notes or parentheses (they go in the map block note).', example: '上海市黄浦区安仁街218号' })),
     lat: t.number({ min: -90, max: 90, example: 31.2272 }),
     lng: t.number({ min: -180, max: 180, example: 121.4921 }),
     nearest_transit: t.opt(t.string({ max: 80, example: 'Yuyuan Garden (Line 10), Exit 1' })),

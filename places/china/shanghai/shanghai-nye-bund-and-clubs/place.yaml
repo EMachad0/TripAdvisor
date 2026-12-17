@@ -44,8 +44,8 @@ hours:
   winter: "On NYE 2025 police closed the Bund to cars 20:00–01:00 and shut East Nanjing Road (Lines 2/10) and Yuyuan Garden (Line 14) stations from 20:00. Lines 1, 7, 8, 9, 10 and 13 ran late. **No fireworks and no official countdown** in central Shanghai."
 
 location:
-  address: The Bund promenade at East Nanjing Road (opposite the Peace Hotel), Zhongshan East 1st Road, Huangpu, Shanghai
-  address_local: 上海市黄浦区中山东一路 外滩（南京东路口，和平饭店对面）
+  address: The Bund, Zhongshan East 1st Road, Huangpu District, Shanghai
+  address_local: 上海市黄浦区中山东一路 外滩
   lat: 31.2407
   lng: 121.4860
   amap_poiid: B00155FXB3
@@ -168,7 +168,7 @@ blocks:
     note: "2026 NYE prices aren't published yet. These are current regular prices to compare against."
   - type: map
     zoom: 16
-    note: "Pin is the Bund at East Nanjing Road. **INS Land** is at 109 Yandang Road (雁荡路109号), about 15 minutes by metro or taxi."
+    note: "Pin is the Bund at East Nanjing Road. **INS Land** is at 109 Yandang Road (雁荡路109号), about 15 minutes by metro or taxi. Meet on the promenade at East Nanjing Road, opposite the Peace Hotel (南京东路口，和平饭店对面)."
   - type: tips
     variant: insider
     items:

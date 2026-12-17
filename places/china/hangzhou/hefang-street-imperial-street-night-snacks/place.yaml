@@ -30,8 +30,8 @@ hours:
   winter: "No winter changes found for these shops. Grandma Sun's scallion-roll stall now opens only on weekends and public holidays (Hangzhou Daily, July 2026); Aunt Wu's stall next door works daily into the late evening. Sunset is about 17:00 (UTC+8) in mid-December, and the Hefang lanterns come on at about 18:00 in winter (China for Travelers, 2026)."
 
 location:
-  address: "Drum Tower (Gulou), Zhongshan Road by Hefang Street, Shangcheng District, Hangzhou"
-  address_local: 杭州市上城区中山中路 鼓楼（河坊街口）
+  address: "Drum Tower, Zhongshan Middle Road, Shangcheng District, Hangzhou"
+  address_local: 杭州市上城区中山中路 鼓楼
   lat: 30.24034
   lng: 120.16679
   amap_poiid: B023B015D8
@@ -165,7 +165,7 @@ blocks:
         note: "The house's richer bowl; price not found on a page I could open"
     note: "Snack stalls want a phone payment; a foreign card in Alipay usually works, but small stalls can refuse it. Carry ¥50 in cash."
   - type: map
-    note: "The pin is the Drum Tower, where the walk starts. Jiang Shunfa is west along Hefang Street, towards Wushan Square; Kuiyuan Guan is about 1.4 km north up Zhongshan Road at Jiefang Road."
+    note: "The pin is the Drum Tower, where the walk starts. Jiang Shunfa is west along Hefang Street, towards Wushan Square; Kuiyuan Guan is about 1.4 km north up Zhongshan Road at Jiefang Road. The Drum Tower stands where Zhongshan Road meets Hefang Street (河坊街口)."
   - type: tips
     variant: insider
     items:

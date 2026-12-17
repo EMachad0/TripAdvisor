@@ -40,7 +40,7 @@ hours:
   winter: "No winter hours listed. The open-air rooftop can close without notice when the weather turns (rain, strong wind), and there are no refunds once you're inside. The site reports the rooftop and the indoor floors separately, so the indoor deck may still be open. Your Japan dates are now 4–22 Jan 2027, after the 1 Jan closure."
 
 location:
-  address: "Shibuya Scramble Square, 2-24-12 Shibuya, Shibuya-ku, Tokyo (14F ticket desk, 45F–46F and rooftop)"
+  address: "Shibuya Scramble Square, 2-24-12 Shibuya, Shibuya-ku, Tokyo"
   address_local: 東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア
   lat: 35.65838
   lng: 139.70222
@@ -135,7 +135,7 @@ blocks:
     note: "A before-15:00 web ticket is ¥2,700 (R$94.77) if you'd rather see it by day."
   - type: map
     zoom: 16
-    note: "Shibuya Scramble Square sits directly on Shibuya Station. The crossing is right outside the **Hachikō exit**."
+    note: "Shibuya Scramble Square sits directly on Shibuya Station. The crossing is right outside the **Hachikō exit**. Shibuya Sky tickets are at the 14F desk; the deck is on 45F–46F and the rooftop."
   - type: tips
     variant: insider
     items:

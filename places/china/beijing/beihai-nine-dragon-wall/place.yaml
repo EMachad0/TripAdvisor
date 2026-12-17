@@ -33,8 +33,8 @@ hours:
   winter: "Low-season hours and prices apply Nov 1 – Mar 31, so every China date is covered. The boats stop for winter every year (the 2025 stop began 10 Nov). A park notice dated 12 Nov 2026 closes the nearby Chanfu Temple area 16–19 Nov 2026 only. No Christmas or New Year closure is listed."
 
 location:
-  address: "North shore of Beihai Park, Xicheng District, Beijing. Use the North Gate on Di'anmen West Street"
-  address_local: 北京市西城区文津街1号 北海公园（北门进）九龙壁
+  address: "Nine-Dragon Wall, Beihai Park, 1 Wenjin Street, Xicheng District, Beijing"
+  address_local: 北京市西城区文津街1号 北海公园 九龙壁
   lat: 39.93047
   lng: 116.38134
   amap_poiid: B000A80UL1
@@ -109,7 +109,7 @@ blocks:
       - { label: "Metro to Beihai North and back", local: 6, brl: 5.09, estimate: true, optional: true }
       - { label: "Forbidden City Treasure Gallery, for the second wall", local: 10, brl: 8.49, optional: true }
   - type: map
-    note: "Come in by the **North Gate** (Line 6, Beihai North, Exit B or D): the wall is on the north shore, a few minutes inside. From the Forbidden City, walk out the palace's north gate, past Jingshan, and west to Beihai."
+    note: "Come in by the **North Gate** (Line 6, Beihai North, Exit B or D): the wall is on the north shore, a few minutes inside. From the Forbidden City, walk out the palace's north gate, past Jingshan, and west to Beihai. The North Gate is on Di'anmen West Street."
   - type: tips
     variant: insider
     items:

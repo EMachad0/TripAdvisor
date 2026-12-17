@@ -30,7 +30,7 @@ hours:
   winter: "No winter hours or holiday closures found. You are in Beijing Dec 13–16; nothing special falls on those days. Luzhu is a cold-weather dish, so expect locals in the queue."
 
 location:
-  address: "82–84 Langfang Ertiao, Beijing Fun, Xicheng, Beijing (near Qianmen / Dashilar)"
+  address: "82–84 Langfang Ertiao, Xicheng District, Beijing"
   address_local: 北京市西城区廊房二条82号 陈记卤煮小肠
   lat: 39.89569
   lng: 116.3898
@@ -125,7 +125,7 @@ blocks:
         note: "For less offal and more meat; price not found"
     note: "Only 2021 prices found; Ctrip's ¥36 average is the safer budget."
   - type: map
-    note: "About 550 m from Qianmen station Exit C (SMZDM, 2021). The pin marks the alley, not the door: look for No. 82."
+    note: "About 550 m from Qianmen station Exit C (SMZDM, 2021). The pin marks the alley, not the door: look for No. 82. It is in the Beijing Fun block, near Dashilar."
   - type: tips
     variant: insider
     items:

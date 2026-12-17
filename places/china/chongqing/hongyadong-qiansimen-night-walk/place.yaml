@@ -30,8 +30,8 @@ hours:
   winter: "Winter lights from about 18:30 (chongqing.guide). The bridge and riverside viewpoints are open to rain and fog; the inside corridors are covered. No holiday schedule for 2026–27 found; New Year's Day crowds not confirmed."
 
 location:
-  address: "Cangbai Road (top floor, Gate 1) / Jiabin Road (riverside, Gate 7), Yuzhong District, Chongqing"
-  address_local: 重庆市渝中区沧白路 洪崖洞（11楼 1号门）
+  address: "Hongyadong Gate 1, 11F, Cangbai Road, Yuzhong District, Chongqing"
+  address_local: 重庆市渝中区沧白路 洪崖洞 11楼1号门
   lat: 29.56507
   lng: 106.57534
   amap_poiid: B0FFG8V7SH
@@ -103,7 +103,7 @@ blocks:
       - { label: Entry, local: 0, brl: 0 }
       - { label: "Hotpot at the top entrance", local: 100, brl: 82.67, estimate: true, optional: true }
   - type: map
-    note: "Set your map or DiDi to **沧白路** (Cangbai Road), not just 'Hongyadong': the upper and lower entrances look next to each other on a map but are dozens of metres apart in height."
+    note: "Set your map or DiDi to **沧白路** (Cangbai Road), not just 'Hongyadong': the upper and lower entrances look next to each other on a map but are dozens of metres apart in height. Gate 1 is the top floor (11F) off Cangbai Road; the riverside Gate 7 is on Jiabin Road."
   - type: tips
     variant: insider
     items:

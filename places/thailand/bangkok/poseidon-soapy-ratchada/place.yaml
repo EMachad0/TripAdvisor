@@ -29,7 +29,7 @@ hours:
   winter: "The official FAQ lists six closing days (royal birthdays and Buddhist holy days such as Makha Bucha); none falls between 2 and 10 Jan. Indoors, so the season doesn't matter."
 
 location:
-  address: "209 Ratchadaphisek Rd, Ratchadaphisek, Din Daeng, Bangkok 10400 (the venue writes 10320)"
+  address: "209 Ratchadaphisek Rd, Ratchadaphisek, Din Daeng, Bangkok 10400"
   address_local: "โพไซดอน 209 ถนนรัชดาภิเษก แขวงรัชดาภิเษก เขตดินแดง กรุงเทพฯ 10400"
   lat: 13.78537
   lng: 100.57355
@@ -117,7 +117,7 @@ blocks:
       - { name: "Tier X", price_local: 8800, price_brl: 1481.04, note: "Top of the list" }
     note: "SwanPass says the list comes from the venue and that tips are not included. The official site shows no prices: confirm at the desk before you go up."
   - type: map
-    note: "From **MRT Sutthisan** take the Thanachart Bank exit and walk a few minutes south on Ratchadaphisek Road. Show the Thai address to a taxi driver."
+    note: "From **MRT Sutthisan** take the Thanachart Bank exit and walk a few minutes south on Ratchadaphisek Road. The venue itself writes the postcode as 10320."
   - type: tips
     variant: insider
     items:

@@ -80,7 +80,9 @@ test.describe('owner @readonly', () => {
 		);
 		await expect(s.getByRole('link', { name: 'Google Maps' })).toHaveCount(0);
 		await expect(s.getByRole('link', { name: 'Apple Maps' })).toHaveCount(0);
-		await expect(s.getByRole('link', { name: 'Uber here' })).toBeVisible();
+		// No Uber button: the address itself is the button that copies it, to paste into a ride app.
+		await expect(s.getByRole('link', { name: 'Uber here' })).toHaveCount(0);
+		await expect(s.getByRole('button', { name: /^Copy address: 1 Central Street/ })).toBeVisible();
 		// A note that already carries its offset gets no second label.
 		await expect(s).toContainText('Check in 14:00 (UTC+8).');
 		await expect(s).not.toContainText('14:00 UTC+8 (UTC+8)');

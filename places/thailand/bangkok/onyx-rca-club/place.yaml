@@ -28,8 +28,8 @@ hours:
   winter: "No holiday closures found for early January. Both sources list it open daily; the Monday ladies' night falls on a work night for you. Indoors."
 
 location:
-  address: "Royal City Avenue (RCA), Soi Soonvijai, Rama 9 Rd, Bang Kapi, Huai Khwang, Bangkok 10310"
-  address_local: "โอนิกซ์ รอยัลซิตี้อเวนิว (อาร์ซีเอ) ถนนพระราม 9 แขวงบางกะปิ เขตห้วยขวาง กรุงเทพฯ 10310"
+  address: "Onyx, Royal City Avenue, Soi Soonvijai, Rama 9 Rd, Bang Kapi, Huai Khwang, Bangkok 10310"
+  address_local: "โอนิกซ์ รอยัลซิตี้อเวนิว ถนนพระราม 9 แขวงบางกะปิ เขตห้วยขวาง กรุงเทพฯ 10310"
   lat: 13.7523
   lng: 100.5748
   nearest_transit: "MRT Phetchaburi or Phra Ram 9, then a short taxi to the RCA entrance"
@@ -94,7 +94,7 @@ blocks:
     items:
       - { label: "Entry with one drink", local: 400, brl: 65.96 }
   - type: map
-    note: "Ask the driver to drop you at the **RCA entrance** on the Rama 9 side and walk in; driving down the strip can mean a toll."
+    note: "In Grab, set the drop-off to the **RCA entrance** on the Rama 9 side and walk in; driving down the strip can mean a toll."
   - type: tips
     variant: insider
     items:

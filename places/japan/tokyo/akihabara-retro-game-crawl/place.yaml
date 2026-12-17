@@ -29,8 +29,8 @@ hours:
   winter: "Both list themselves as open every day of the year (年中無休), and neither shows special winter or New Year hours on its official page. Your Japan dates (20 Jan – 4 Feb 2027) are after the New Year holidays, so normal hours should apply."
 
 location:
-  address: "Super Potato: Kitabayashi Bldg 3F–5F, 1-11-2 Sotokanda, Chiyoda-ku, Tokyo. HEY: 1-10-5 Sotokanda, 1F–4F"
-  address_local: 東京都千代田区外神田1-11-2 北林ビル3F〜5F（スーパーポテト秋葉原店）
+  address: "Super Potato, Kitabayashi Bldg 3F–5F, 1-11-2 Sotokanda, Chiyoda-ku, Tokyo"
+  address_local: 東京都千代田区外神田1-11-2 北林ビル3F〜5F スーパーポテト秋葉原店
   lat: 35.6993952
   lng: 139.7707154
   nearest_transit: "Akihabara (JR, Electric Town exit); HEY is a 2 min walk"
@@ -118,7 +118,7 @@ blocks:
     note: "Browsing is free. A boxed retro game is where the money really goes: set yourself a limit before the 3rd floor."
   - type: map
     zoom: 17
-    note: "The pin is Super Potato (Kitabayashi Bldg, 3F–5F). **HEY** is at 1-10-5 Sotokanda under the orange sign, two minutes from the Electric Town exit."
+    note: "The pin is Super Potato (Kitabayashi Bldg, 3F–5F). **HEY** is at 1-10-5 Sotokanda under the orange sign, two minutes from the Electric Town exit. HEY fills 1F–4F."
   - type: tips
     variant: insider
     items:

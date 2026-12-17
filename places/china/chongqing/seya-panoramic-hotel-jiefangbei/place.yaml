@@ -198,7 +198,7 @@ blocks:
       - { days_before: 0, text: "Check in from **14:00 (UTC+8)** and book your storm-spa slot right away. A Booking.com guest says to book it ahead." }
     passport_note: "Bring the passport you booked with. Trip.com says guests of all nationalities are welcome; it lists no deposit."
   - type: map
-    note: "The pin is **Jiaochangkou station**. The hotel is on the **58th floor of Yingli IFC**, 130 m away. A guest in Oct 2026 said the taxi driver did not know the hotel was in the financial tower: show the Chinese address."
+    note: "The pin is **Jiaochangkou station**. The hotel is on the **58th floor of Yingli IFC**, 130 m away. A guest in Oct 2026 said the taxi driver did not know the hotel was in the financial tower: in DiDi, set the destination to the full Chinese address, floor included."
   - type: tips
     variant: insider
     items:

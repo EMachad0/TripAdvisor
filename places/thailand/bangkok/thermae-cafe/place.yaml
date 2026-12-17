@@ -30,8 +30,8 @@ hours:
   winter: "No seasonal changes listed: Google Maps shows the same 20:00–02:00 every day of the week. Nothing found specific to 2–10 Jan 2027."
 
 location:
-  address: "Basement, Ruamchitt building, 199 Sukhumvit Rd (corner of Soi 15), Khlong Toei Nuea, Watthana, Bangkok 10110"
-  address_local: "ชั้นใต้ดิน อาคารร่วมจิตต์ 199 ถนนสุขุมวิท (ปากซอยสุขุมวิท 15) แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ 10110"
+  address: "Basement, Ruamchitt Building, 199 Sukhumvit Rd, Khlong Toei Nuea, Watthana, Bangkok 10110"
+  address_local: "ชั้นใต้ดิน อาคารร่วมจิตต์ 199 ถนนสุขุมวิท แขวงคลองเตยเหนือ เขตวัฒนา กรุงเทพฯ 10110"
   lat: 13.73897
   lng: 100.55799
   nearest_transit: "BTS Asok or BTS Nana, about 5 min walk"

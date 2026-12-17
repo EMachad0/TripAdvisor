@@ -28,8 +28,8 @@ hours:
   winter: "Nothing here is seasonal, and none of it closes for the season as far as the sources say. The mural's 2023–26 restoration finished at the end of June 2026, so it should be fully visible."
 
 location:
-  address: "Shibuya Mark City 2F connecting passage, from the JR/Ginza Line side to the Keio Inokashira Line gates, 1-12-1 Dōgenzaka, Shibuya"
-  address_local: 東京都渋谷区道玄坂1-12-1 渋谷マークシティ 連絡通路（岡本太郎『明日の神話』前）
+  address: "Shibuya Mark City 2F, 1-12-1 Dogenzaka, Shibuya-ku, Tokyo"
+  address_local: 東京都渋谷区道玄坂1-12-1 渋谷マークシティ 連絡通路
   lat: 35.65874
   lng: 139.7003
   nearest_transit: Shibuya Station, toward the Keio Inokashira Line gates
@@ -103,7 +103,7 @@ blocks:
     text: Commuters stream past a 30-metre skeleton on fire. Nobody looks up. You sit by the window and plan a heist.
   - type: map
     zoom: 17
-    note: "From the Hachikō exit, follow signs for the **Keio Inokashira Line**. The walkway is the long 2F glass corridor before its gates; the mural is on the inner wall. No ticket needed."
+    note: "From the Hachikō exit, follow signs for the **Keio Inokashira Line**. The walkway is the long 2F glass corridor before its gates; the mural is on the inner wall. No ticket needed. The mural is Tarō Okamoto's *Myth of Tomorrow* (明日の神話)."
   - type: tips
     variant: insider
     items:

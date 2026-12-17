@@ -29,7 +29,7 @@ hours:
   winter: "No seasonal hours or New Year closures found. Hongyadong is the city's busiest night spot, so expect the longest queues around New Year's Eve."
 
 location:
-  address: "11th Floor, Hongya Cave (Hongyadong), Cangbai Road, Jiefangbei, Yuzhong District, Chongqing"
+  address: "11th Floor, Hongyadong, Cangbai Road, Jiefangbei, Yuzhong District, Chongqing"
   address_local: 重庆市渝中区沧白路洪崖洞11楼 珮姐老火锅
   lat: 29.56507
   lng: 106.57534
@@ -129,7 +129,7 @@ blocks:
         tag: drink
     note: "Pei Jie's own prices weren't online; ranges are Cities Insider's Jan 2026 citywide figures."
   - type: map
-    note: "The address is the **11th floor** of Hongyadong on the Cangbai Road side. Show the driver 洪崖洞11楼 珮姐老火锅."
+    note: "The address is the **11th floor** of Hongyadong on the Cangbai Road side."
   - type: tips
     variant: insider
     items:

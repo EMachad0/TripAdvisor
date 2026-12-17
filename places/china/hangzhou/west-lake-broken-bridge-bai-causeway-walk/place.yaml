@@ -30,8 +30,8 @@ hours:
   winter: "No seasonal closures: West Lake's shore is free and open all day. In early–mid December sunset is 16:59–17:00 (UTC+8) and civil dusk 17:25. The music fountain off Hubin No. 3 Park plays daily at 19:30 until 14 Apr 2027, weather allowing."
 
 location:
-  address: Broken Bridge, east end of Bai Causeway, Beishan Road, Xihu District, Hangzhou
-  address_local: 杭州市西湖区北山街 断桥（白堤东端）
+  address: Broken Bridge, Bai Causeway, Beishan Road, Xihu District, Hangzhou
+  address_local: 杭州市西湖区北山街 断桥
   lat: 30.2609
   lng: 120.14703
   nearest_transit: "Longxiangqiao (Metro Line 1), about 1.6 km south along the lakeshore"
@@ -126,7 +126,7 @@ blocks:
       - { label: The walk, local: 0, brl: 0 }
     note: "Total for two: free. The only spend is whatever hot drink you pick up on the way."
   - type: map
-    note: "Start at the **Broken Bridge** end on Beishan Road (east) and walk west. From Gushan, Beishan Road back east past Baoshi Hill is the way home."
+    note: "Start at the **Broken Bridge** end on Beishan Road (east) and walk west. From Gushan, Beishan Road back east past Baoshi Hill is the way home. The bridge is at the east end of Bai Causeway (白堤东端)."
   - type: tips
     variant: insider
     items:

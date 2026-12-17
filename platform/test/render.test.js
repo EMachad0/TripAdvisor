@@ -50,6 +50,17 @@ test('fixture page: sources footer, credits, deep links, budget share', () => {
   assert.match(html, /prefers-color-scheme|atr-theme/);
 });
 
+test('the location card copies each address as is on a tap, with no "show the driver" box', () => {
+  const p = fixturePlace();
+  p.location = { ...p.location, address: '218 Anren St, Huangpu, Shanghai', address_local: '上海市黄浦区安仁街218号 豫园' };
+  const html = renderPlacePage(p, { credits: fixtureCredits() });
+  assert.doesNotMatch(html, /driver/i);
+  assert.match(html, /<button type="button" class="addr addr--local" data-copy="上海市黄浦区安仁街218号 豫园"/);
+  assert.match(html, /data-copy="218 Anren St, Huangpu, Shanghai"/);
+  assert.match(html, /Amap · DiDi/);
+  assert.match(html, /navigator\.clipboard/);
+});
+
 test('China gets one map link, Amap: the real listing with amap_poiid, else a name search around the GCJ-02 point', () => {
   const p = fixturePlace();
   assert.deepEqual(mapLinks(p).map((l) => l.label), ['Amap 高德']);

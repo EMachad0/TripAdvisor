@@ -30,8 +30,8 @@ hours:
   winter: "No winter schedule published. The Facebook page was posting events on 18 Nov 2026 and Kakao visitor data was updated the same day, so the bar is open now; the January 2027 line-up isn't out yet. Indoors, in a basement; the cold part is the uphill walk from Noksapyeong."
 
 location:
-  address: "B1, 37 Sinheung-ro, Yongsan-gu, Seoul (Haebangchon)"
-  address_local: "서울 용산구 신흥로 37 지하1층 (래빗홀)"
+  address: "B1, 37 Sinheung-ro, Yongsan-gu, Seoul"
+  address_local: "서울 용산구 신흥로 37 지하1층 래빗홀"
   lat: 37.54179
   lng: 126.98718
   nearest_transit: "Noksapyeong (Line 6), Exit 2, about 730 m uphill (12 min)"

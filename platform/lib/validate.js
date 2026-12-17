@@ -241,7 +241,14 @@ export function validatePlace(data, ctx = {}) {
       issues.push(issue('error', ['location'], `lat/lng ${loc.lat}, ${loc.lng} is outside ${country?.name}${loc.lat > 60 || loc.lng < 60 ? ' (lat and lng swapped?)' : ''}`, `coordinates inside ${country?.name}`, { lat: (box[0] + box[1]) / 2, lng: (box[2] + box[3]) / 2 }));
     }
   }
-  if (loc && !loc.address_local && !['hong-kong', 'singapore'].includes(data.country)) issues.push(issue('warning', ['location', 'address_local'], 'no local-script address; taxi drivers often cannot read romanised addresses', 'the address in local script', '上海市黄浦区安仁街218号'));
+  if (loc && !loc.address_local && !['hong-kong', 'singapore'].includes(data.country)) issues.push(issue('warning', ['location', 'address_local'], 'no local-script address; Amap, DiDi and drivers often cannot use romanised addresses', 'the address in local script', '上海市黄浦区安仁街218号'));
+  // Both addresses are tap-to-copy on the page and pasted into Amap/DiDi/Google Maps/Uber as is: no notes in them.
+  for (const key of ['address', 'address_local']) {
+    const v = loc?.[key];
+    if (typeof v === 'string' && /[()（）;；]|https?:|OpenStreetMap|对面|附近|拍摄地|\b(near|opposite|from exit|pin)\b|\.\s+\p{Lu}/iu.test(v)) {
+      issues.push(issue('warning', ['location', key], `location.${key} has a note in it ("${v}"); it is copied and pasted into ride and map apps as is`, 'one clean address, optionally with the place name; notes, gates and directions go in the map block note', key === 'address_local' ? '张家界市武陵源区环溪路41号 张家界集结号公馆' : 'Siam Paragon, 991/1 Rama I Rd, Pathum Wan, Bangkok 10330'));
+    }
+  }
 
   // Blocks
   const blocks = Array.isArray(data.blocks) ? data.blocks : [];

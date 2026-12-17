@@ -36,8 +36,8 @@ hours:
   winter: "No December schedule changes found. The ticket page says schedules may vary on public holidays and to check the booking page; none fall on your Shanghai dates. Indoors."
 
 location:
-  address: "2–3F, Lyceum Theatre, 57 South Maoming Road, near Changle Road, Shanghai"
-  address_local: "上海市茂名南路57号 兰心大戏院2-3楼（近长乐路）"
+  address: "2–3F, Lyceum Theatre, 57 South Maoming Road, Huangpu District, Shanghai"
+  address_local: "上海市黄浦区茂名南路57号 兰心大戏院2-3楼"
   lat: 31.22289
   lng: 121.45597
   nearest_transit: "South Shaanxi Road (Lines 1/10/12), about 5 min walk"

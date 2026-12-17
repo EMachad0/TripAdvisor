@@ -29,7 +29,7 @@ hours:
   winter: "No regular closing day is listed by Michelin or the 2026 reviews, and no January closure was found. There is no public holiday during the Seoul dates (Jan 11–20, 2027). About 100 bowls a day, so late in the day it can sell out."
 
 location:
-  address: 44-10 Yanghwa-ro 7-gil, Mapo-gu, Seoul 04035 (ground floor of a residential villa)
+  address: 44-10 Yanghwa-ro 7-gil, Mapo-gu, Seoul 04035
   address_local: 서울 마포구 양화로7길 44-10
   lat: 37.55265
   lng: 126.91449
@@ -130,7 +130,7 @@ blocks:
         tag: signature
     note: "Prices from Siksin (Jul 2026) and a Naver blog (Oct 2026). No English menu was mentioned in the sources; point at the Korean names."
   - type: map
-    note: "From Hapjeong Exit 2, walk into Yanghwa-ro 7-gil; the shop is about 300 m along, in a quiet residential lane."
+    note: "From Hapjeong Exit 2, walk into Yanghwa-ro 7-gil; the shop is about 300 m along, in a quiet residential lane. The shop is on the ground floor of a residential villa."
   - type: tips
     variant: insider
     items:

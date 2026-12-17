@@ -29,7 +29,7 @@ hours:
   winter: "No seasonal closures found. Ask for it hot (热); Trip.com notes the Da Hong Pao milk tea works hot or iced. Chagee is a chain open through Christmas and New Year; no holiday notice found for this branch."
 
 location:
-  address: "1F, unit 1054c, Global Harbor mall (by the north entrance, next to Starbucks), 3300 North Zhongshan Rd, Putuo, Shanghai"
+  address: "1F, Unit 1054c, Global Harbor, 3300 North Zhongshan Road, Putuo District, Shanghai"
   address_local: 上海市普陀区中山北路3300号 环球港1楼1054c 霸王茶姬
   lat: 31.23612
   lng: 121.40843
@@ -133,7 +133,7 @@ blocks:
         tag: drink
     note: "Most classic drinks run **¥15–22**. Say **热 (rè)** for hot, **少冰** for less ice, **三分糖** for 30% sugar or **半糖** for 50%."
   - type: map
-    note: "Use the **underground entrance from Jinshajiang Road station**. Two Chagee counters are in the mall: 1F 1054c by the north entrance, and B1 B1015–B1016."
+    note: "Use the **underground entrance from Jinshajiang Road station**. Two Chagee counters are in the mall: 1F 1054c by the north entrance, and B1 B1015–B1016. The 1F counter is next to Starbucks."
   - type: tips
     variant: insider
     items:

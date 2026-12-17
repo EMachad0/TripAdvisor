@@ -29,7 +29,7 @@ hours:
   winter: "No winter hours or holiday closures found. Sunset is about 16:52–17:00 through December (sunrise-sunset.org)."
 
 location:
-  address: "600 Moganshan Road, Putuo District, Shanghai (Suzhou Creek bank)"
+  address: "1000 Trees, 600 Moganshan Road, Putuo District, Shanghai"
   address_local: 上海市普陀区莫干山路600号 天安千树
   lat: 31.25087
   lng: 121.44089
@@ -99,7 +99,7 @@ blocks:
     items:
       - { label: "Walking the mall and the creek promenade", local: 0, brl: 0 }
   - type: map
-    note: "Give drivers **天安千树** or the address: Travel of China warns that \"Tianan\" alone can be heard as Tiananmen."
+    note: "In DiDi, set the destination to **天安千树** or the address: Travel of China warns that \"Tianan\" alone can be heard as Tiananmen. It sits on the Suzhou Creek bank."
   - type: tips
     variant: insider
     items:

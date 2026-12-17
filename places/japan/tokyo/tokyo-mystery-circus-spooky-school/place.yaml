@@ -37,7 +37,7 @@ hours:
   closed: Closing days vary by month
   winter: "English tickets are on sale up to 28 Feb 2027; no end date is announced beyond that. Every day of the traveler's Tokyo stay (21–29 Jan) is on sale."
 location:
-  address: APM Building B1–4F, 1-27-5 Kabukicho, Shinjuku-ku, Tokyo 160-0021 (game on 3F)
+  address: APM Building B1–4F, 1-27-5 Kabukicho, Shinjuku-ku, Tokyo 160-0021
   address_local: 東京都新宿区歌舞伎町1-27-5 APMビル 東京ミステリーサーカス
   lat: 35.69545
   lng: 139.70062
@@ -122,7 +122,7 @@ blocks:
       - { label: Commemorative sticker set, local: 500, brl: 17.38, optional: true }
     note: "One person: ¥4,000 (R$139.04). Two on a weekday: ¥8,000 (R$278.08)."
   - type: map
-    note: In Kabukicho, 2 minutes from Seibu-Shinjuku station and 7 from JR Shinjuku's East Exit.
+    note: In Kabukicho, 2 minutes from Seibu-Shinjuku station and 7 from JR Shinjuku's East Exit. The game is on 3F.
   - type: tips
     variant: insider
     items:

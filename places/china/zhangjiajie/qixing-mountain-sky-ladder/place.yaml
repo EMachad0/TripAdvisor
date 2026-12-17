@@ -152,7 +152,7 @@ blocks:
         optional: true
   - type: map
     zoom: 13
-    note: "The pin is the cableway, approximate. Show the driver **张家界七星山索道游客中心**. Ticket holders also get a free shuttle from the Huatian Hotel downtown, every 30 minutes from 09:00."
+    note: "The pin is the cableway, approximate. In DiDi, set the destination to **张家界七星山索道游客中心**. Ticket holders also get a free shuttle from the Huatian Hotel downtown, every 30 minutes from 09:00."
   - type: tips
     variant: insider
     items:

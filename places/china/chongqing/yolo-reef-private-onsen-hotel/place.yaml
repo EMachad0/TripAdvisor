@@ -39,7 +39,7 @@ hours:
   winter: "The package covers stays ending by 30 Dec 2026, so it cannot be used for New Year's Eve. On 27 Nov Ctrip showed no package price for 31 Dec ('所选日期不可约'), and single-night prices need a sign-in. Single-night bookings on 29 Dec could be cancelled free until 25 Dec 23:59 (UTC+8)."
 
 location:
-  address: "1/F, Binjiang No.1 (Binjiang Yihao), 229 Jiefang West Road, Nanjimen, Yuzhong District, Chongqing"
+  address: "1/F, Binjiang No.1, 229 Jiefang West Road, Nanjimen, Yuzhong District, Chongqing"
   address_local: 重庆市渝中区南纪门街道解放西路229号滨江壹号1层
   lat: 29.55205
   lng: 106.56996
@@ -146,7 +146,7 @@ blocks:
       - { days_before: 0, text: "Check in from **14:00 (UTC+8)** with your passport. Check-out is 12:00 (UTC+8)." }
     passport_note: "A reserved night cannot be cancelled or changed, and a no-show is charged in full. Only reserve once your Chongqing dates are fixed."
   - type: map
-    note: "The pin is the **West Jiefang Road** bus stop near the foot of Shibati; the hotel is in the **Binjiang No.1 (滨江壹号)** building on the same road. Show the taxi driver the Chinese address."
+    note: "The pin is the **West Jiefang Road** bus stop near the foot of Shibati; the hotel is in the **Binjiang No.1 (滨江壹号)** building on the same road."
   - type: tips
     variant: insider
     items:

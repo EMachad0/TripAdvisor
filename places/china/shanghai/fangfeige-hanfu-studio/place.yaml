@@ -44,7 +44,7 @@ hours:
   winter: "No December closures listed. Shoots are outdoors: Yu Garden itself is closed on Mondays (Dec 7) and closes 16:30 (UTC+8), so on a Monday or after dark pick City God Temple or the Bund. City God Temple lights go off at 22:00 (UTC+8), the Bund's at 23:00 (UTC+8)."
 
 location:
-  address: 3rd floor, Art Bookstore (Yishu Shufang), 424 Fuzhou Road, Huangpu, Shanghai
+  address: 3rd floor, Art Bookstore, 424 Fuzhou Road, Huangpu District, Shanghai
   address_local: 上海市黄浦区福州路424号 艺术书坊3楼
   lat: 31.2350
   lng: 121.4778
@@ -145,7 +145,7 @@ blocks:
         brl: 0
     note: "Two recent reviewers bought extras (\"I left with 18 pictures\"). ¥80 is the list price per retouched photo and the shop says bulk buys are discounted, so ¥1,300 (R$1,144) for 12 retouched is a ceiling."
   - type: map
-    note: "Taxi: ask for 艺术书坊 (合众公寓店) 福州路424号, then the spiral stairs on the right to the 3rd floor. KKday and GetYourGuide (Nov 2026) both give this address; a Feb 2025 customer post and a Sep 2026 guide put the studio at Yu Garden, so confirm it when you email."
+    note: "In DiDi, set the destination to **艺术书坊 合众公寓店 福州路424号**, then take the spiral stairs on the right to the 3rd floor. KKday and GetYourGuide (Nov 2026) both give this address; a Feb 2025 customer post and a Sep 2026 guide put the studio at Yu Garden, so confirm it when you email."
   - type: tips
     variant: insider
     items:

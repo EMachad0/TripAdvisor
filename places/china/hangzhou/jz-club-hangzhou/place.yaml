@@ -40,8 +40,8 @@ hours:
   winter: "Indoors, so December changes nothing. No Christmas or New Year closure found, and the December 2026 line-up was not yet posted on 30 Nov 2026: check the club's Weibo or WeChat 爵士黄楼 the week you go."
 
 location:
-  address: "6 Liuying Road, at Nanshan Road (next to 266 Nanshan Rd), Shangcheng, Hangzhou"
-  address_local: "杭州市上城区柳营路6号（南山路266号旁）爵士黄楼"
+  address: "JZ Club, 6 Liuying Road, Shangcheng District, Hangzhou"
+  address_local: "杭州市上城区柳营路6号 爵士黄楼"
   lat: 30.2512
   lng: 120.1568
   approximate: true
@@ -142,7 +142,7 @@ blocks:
       - { name: "Mojito / Moscow Mule", name_local: "莫吉托 / 莫斯科骡子", note: "House favourites per Ctrip; price not published" }
     note: "No drink prices are published online. A Sep 2026 guide puts a night at **¥100–200 a head**. Outside drinks are not allowed (May 2025 ticket listing)."
   - type: map
-    note: "The **yellow house on the corner** of Liuying Road and Nanshan Road, opposite 青藤茶楼 (Tuniu). The door is closed and unmarked from the street (Ctrip review)."
+    note: "The **yellow house on the corner** of Liuying Road and Nanshan Road, opposite 青藤茶楼 (Tuniu). The door is closed and unmarked from the street (Ctrip review). It is next to 266 Nanshan Road (南山路266号旁)."
   - type: tips
     variant: insider
     items:

@@ -38,7 +38,7 @@ hours:
   winter: "It runs through the winter. On Sun 21 Dec 2025, after morning rain, the Paris Review found it filling up by afternoon; City News found it busy on the cold last Saturday of 2025. Your China weekends: Sun Dec 6 (arrival day), Dec 12–13, 19–20, 26–27 and Sat Jan 2 (flight day). No source says how hard rain affects turnout."
 
 location:
-  address: "People's Park, 231 Nanjing West Road, Huangpu, Shanghai (the market fills the park's northwest corner)"
+  address: "People's Park, 231 Nanjing West Road, Huangpu District, Shanghai"
   address_local: 上海市黄浦区南京西路231号 人民公园 相亲角
   lat: 31.23418
   lng: 121.46817
@@ -125,7 +125,7 @@ blocks:
     text: "You have to make compromises if you yourself are not perfect. We used to stumble blindly into relationships, and it worked fine!"
     attribution: "A father at the market, Dec 2025, to Becky Zhang (The Paris Review)"
   - type: map
-    note: "Show the driver **人民公园 南京西路231号**. Inside, follow the umbrellas and folding stools; the Paris Review found the busiest square by the **north gate**, on the Nanjing Road side. Stephen Leng's guide enters by **Gate 5**, near the metro."
+    note: "The market fills the park's northwest corner. Inside, follow the umbrellas and folding stools; the Paris Review found the busiest square by the **north gate**, on the Nanjing Road side. Stephen Leng's guide enters by **Gate 5**, near the metro."
   - type: tips
     variant: insider
     items:

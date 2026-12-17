@@ -31,8 +31,8 @@ hours:
   winter: "Open all year. Winter ferry times for Jan 2027 are not published; the base timetable is 08:00–21:00. The speedboat crossing runs only April–November. A December Christmas program was posted in 2026; no winter light festival was announced. Snow is never guaranteed: Chuncheon averages −9 °C at night in January."
 
 location:
-  address: "Nami Island ferry wharf, 1024 Bukhangangbyeon-ro, Gapyeong-eup, Gapyeong-gun (island: 1 Namiseom-gil, Chuncheon)"
-  address_local: 경기도 가평군 가평읍 북한강변로 1024 (남이섬 선착장)
+  address: "Nami Island Ferry Wharf, 1024 Bukhangangbyeon-ro, Gapyeong-eup, Gapyeong-gun, Gyeonggi"
+  address_local: 경기도 가평군 가평읍 북한강변로 1024 남이섬 선착장
   lat: 37.80335
   lng: 127.52572
   nearest_transit: "Gapyeong station (ITX-Cheongchun / Gyeongchun line), 1.5 km"
@@ -118,7 +118,7 @@ blocks:
       - { label: "Dakgalbi in Chuncheon, 2 portions", local: 30000, brl: 124.68, estimate: true, optional: true }
     note: "Train to Gapyeong not included. Dakgalbi is a meal, so it doesn't come out of the daily budget."
   - type: map
-    note: "From **Gapyeong station** it's 1.5 km to the wharf: 20 minutes on foot, or 5 minutes by bus 10-4 or taxi. The Seoul shuttle bus leaves from Hongik Univ. station exit 4, Myeongdong (Namsan Yejang parking) and DDP station exit 9."
+    note: "From **Gapyeong station** it's 1.5 km to the wharf: 20 minutes on foot, or 5 minutes by bus 10-4 or taxi. The Seoul shuttle bus leaves from Hongik Univ. station exit 4, Myeongdong (Namsan Yejang parking) and DDP station exit 9. The island itself is at 1 Namiseom-gil, Chuncheon."
   - type: tips
     variant: insider
     items:

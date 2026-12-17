@@ -40,7 +40,7 @@ hours:
   winter: "No December closures listed. Dec 6 is a Sunday; Himo warns of waits at weekends and on holidays."
 
 location:
-  address: "Units L310–311, 3rd floor, CP Jing'an, 68 Yuyuan Road (near Changde Road), Jing'an, Shanghai"
+  address: "Units L310–311, 3F, CP Jing'an, 68 Yuyuan Road, Jing'an District, Shanghai"
   address_local: 上海市静安区愚园路68号CP静安3楼L310-311 海马体照相馆
   lat: 31.22758
   lng: 121.44192
@@ -153,7 +153,7 @@ blocks:
       - { label: "Instead: 12 retouched photos (12张精修)", local: 1769, brl: 1461.72, optional: true }
     note: "Totals for one look, from Himo's price data for this city, read 30 Nov 2026. You choose the photo count in the mini-program when you book; a bundle can't be split or partly refunded."
   - type: map
-    note: "Taxi: show 愚园路68号 CP静安, then go up to the 3rd floor, units L310–311. Himo's own store list gives this address."
+    note: "In DiDi, set the destination to **愚园路68号 CP静安** (near Changde Road), then go up to the 3rd floor, units L310–311. Himo's own store list gives this address."
   - type: tips
     variant: insider
     items:

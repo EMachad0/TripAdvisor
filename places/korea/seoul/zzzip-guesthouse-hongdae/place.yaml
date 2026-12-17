@@ -40,8 +40,8 @@ hours:
   winter: "On 15 Nov 2026 nothing was sold for the nights 10 Jan – 14 Feb 2027 on any channel (last night on sale Sat 9 Jan, first Mon 15 Feb). The hosts took breaks before: Hostelworld reviews stop 7 Jan – 11 Feb 2026 and 24 Jan – 11 Feb 2025, and July 2027 is blocked the same way. In open winters (Jan 2025, Feb 2026) reviews still describe group nights out."
 
 location:
-  address: "32-16 Seongji 1-gil, Mapo-gu, Seoul (lot address 366-37 Hapjeong-dong), ground floor"
-  address_local: 서울특별시 마포구 성지1길 32-16 1층 (합정동 366-37)
+  address: "Ground floor, 32-16 Seongji 1-gil, Mapo-gu, Seoul"
+  address_local: 서울특별시 마포구 성지1길 32-16 1층
   lat: 37.54758
   lng: 126.91489
   nearest_transit: "Hapjeong (Lines 2 and 6), Exit 7: 296 m, about 5 min on foot (Kakao Map)"
@@ -167,7 +167,7 @@ blocks:
       - days_before: 0
         text: "Landing 08:40 UTC+9? Drop bags free (office opens 08:00 UTC+9); check-in from 14:00 UTC+9. Email them about early or late arrival. Pay in cash."
   - type: map
-    note: "From Hapjeong Exit 7: left at Olive Young, left at the first corner, straight past GS25, right at the school, right again (hostel's directions)."
+    note: "From Hapjeong Exit 7: left at Olive Young, left at the first corner, straight past GS25, right at the school, right again (hostel's directions). The lot address is 366-37 Hapjeong-dong."
   - type: gallery
     images:
       - file: lounge

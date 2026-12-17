@@ -93,7 +93,7 @@ blocks:
       - { label: "Entry (grounds, Buddha and pagoda)", local: 0, brl: 0 }
       - { label: Motorbike taxi from MRT Bang Phai, local: 10, brl: 1.65, estimate: true, optional: true }
   - type: map
-    note: "From **MRT Bang Phai, Exit 1**, walk 10–15 min through residential lanes, or take a motorbike taxi. A Grab from central Bangkok is about ฿100–200; show the driver the map, the name doesn't always land."
+    note: "From **MRT Bang Phai, Exit 1**, walk 10–15 min through residential lanes, or take a motorbike taxi. A Grab from central Bangkok is about ฿100–200; in Grab, set the destination by the map pin: the name doesn't always land."
   - type: tips
     variant: insider
     items:

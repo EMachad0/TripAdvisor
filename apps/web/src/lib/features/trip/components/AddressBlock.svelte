@@ -1,12 +1,14 @@
 <!--
-	An address with the ways to get there (the old placeBlock): Uber here, the maps for its country (Amap alone in
-	mainland China, else Google Maps and Apple Maps), Copy address.
+	An address with the ways to get there (the old placeBlock): the address itself is one button that copies it as is,
+	ready to paste into Uber, DiDi, Grab or a map app, then the maps for its country (Amap alone in mainland China,
+	else Google Maps and Apple Maps).
 -->
 <script lang="ts">
+	import CopyIcon from '@lucide/svelte/icons/copy';
 	import MapPinIcon from '@lucide/svelte/icons/map-pin';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { copyText } from '../actions.ts';
-	import { addressMaps, uberTo } from '../format.ts';
+	import { addressMaps } from '../format.ts';
 	import Label from './Label.svelte';
 
 	interface Props {
@@ -21,30 +23,31 @@
 </script>
 
 <div class="flex flex-col gap-2.5">
-	<div class="flex items-start gap-3">
-		<span class="grid size-9 shrink-0 place-items-center rounded-xl bg-ok/12 text-ok">
+	<button
+		type="button"
+		class="group flex min-h-11 w-full items-start gap-3 rounded-xl border border-border bg-muted/40 p-2 text-left transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:bg-muted"
+		aria-label="Copy address: {address}"
+		onclick={() => {
+			void copyText(address);
+		}}
+	>
+		<span class="grid size-9 shrink-0 place-items-center rounded-lg bg-ok/12 text-ok">
 			<MapPinIcon class="size-4.5" aria-hidden="true" />
 		</span>
-		<div class="min-w-0 flex-1 text-sm leading-snug wrap-anywhere">
-			<Label>{label}</Label>
+		<span class="min-w-0 flex-1 text-sm leading-snug wrap-anywhere">
+			<Label>{label} · tap to copy</Label>
 			{address}
-		</div>
-	</div>
+		</span>
+		<CopyIcon
+			class="mt-0.5 size-4 shrink-0 text-ink-3 group-hover:text-primary"
+			aria-hidden="true"
+		/>
+	</button>
 	<div class="flex flex-wrap gap-1.5">
-		<Button size="sm" href={uberTo(address)} target="_blank" rel="noopener noreferrer"
-			>Uber here</Button
-		>
 		{#each maps as m (m.label)}
 			<Button variant="outline" size="sm" href={m.href} target="_blank" rel="noopener noreferrer"
 				>{m.label}</Button
 			>
 		{/each}
-		<Button
-			variant="ghost"
-			size="sm"
-			onclick={() => {
-				void copyText(address);
-			}}>Copy address</Button
-		>
 	</div>
 </div>

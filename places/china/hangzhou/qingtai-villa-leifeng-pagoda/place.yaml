@@ -34,8 +34,8 @@ hours:
   winter: "Bookable for both nights checked (8 and 11 Dec 2026). Booking.com lists heating (Facilities, General) and air conditioning. No winter closure or minimum stay was shown."
 
 location:
-  address: "18 Lianhuafeng Road, Xihu District, Hangzhou (West Lake Scenic Area, near the China National Silk Museum)"
-  address_local: 杭州市西湖区莲花峰路18号 杭州清台别院（西湖风景区雷峰塔店）
+  address: "18 Lianhuafeng Road, Xihu District, Hangzhou"
+  address_local: 杭州市西湖区莲花峰路18号 杭州清台别院西湖风景区雷峰塔店
   lat: 30.2240
   lng: 120.1444
   nearest_transit: "Bus stop at the door; Shuichengqiao metro station is 2.2 km"
@@ -139,7 +139,7 @@ blocks:
       - { days_before: 0, text: "Check in from 14:00 with your **passport**." }
     passport_note: "Bring the passport itself, not a photo: Chinese guesthouses register guests by ID."
   - type: map
-    note: "From Hangzhou East station a taxi is the simplest. On foot: down Lianhuafeng Road to the lake shore near Leifeng Pagoda, about 10 minutes."
+    note: "From Hangzhou East station a taxi is the simplest. On foot: down Lianhuafeng Road to the lake shore near Leifeng Pagoda, about 10 minutes. It is in the West Lake Scenic Area, near the China National Silk Museum."
   - type: tips
     variant: insider
     items:

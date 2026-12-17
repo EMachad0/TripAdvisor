@@ -39,8 +39,8 @@ hours:
   winter: "Your Bangkok nights (Tue 5 or Wed 6 to Sun 10 Jan) are after New Year. Cheapest room per Google Hotels on 26 Nov: Tue 5 Jan ฿1,650, Wed 6 ฿1,540, Thu 7 ฿1,596, Fri 8 ฿1,538, Sat 9 ฿1,614. No seasonal closures listed on the official site."
 
 location:
-  address: "4 Soi Nana Tai (Sukhumvit Soi 4), Sukhumvit Road, Khlong Toei, Bangkok 10110"
-  address_local: "โรงแรมนานา 4 ซอยสุขุมวิท 4 (นานาใต้) ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพฯ 10110"
+  address: "4 Soi Nana Tai, Sukhumvit Road, Khlong Toei, Bangkok 10110"
+  address_local: "โรงแรมนานา 4 ซอยสุขุมวิท 4 ถนนสุขุมวิท แขวงคลองเตย เขตคลองเตย กรุงเทพฯ 10110"
   lat: 13.74126
   lng: 100.55262
   nearest_transit: "BTS Nana, 300 m (about 5 min walk); BTS Phloen Chit 450 m"
@@ -196,7 +196,7 @@ blocks:
       - { label: "Breakfast, if your rate leaves it out", local: 250, brl: 42.3, optional: true }
       - { label: "Airport transfer (Agoda price; Trip.com says none, confirm)", local: 680, brl: 115.06, optional: true }
   - type: map
-    note: "From **BTS Nana**, walk west to Soi 4 and turn south: the hotel is on the right, opposite Nana Plaza (Agoda: 300 m, 5 min). For a taxi, show **โรงแรมนานา ซอยสุขุมวิท 4**."
+    note: "From **BTS Nana**, walk west to Soi 4 and turn south: the hotel is on the right, opposite Nana Plaza (Agoda: 300 m, 5 min). In Grab or Bolt, set the destination to **โรงแรมนานา ซอยสุขุมวิท 4**."
   - type: tips
     variant: insider
     items:

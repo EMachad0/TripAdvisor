@@ -125,7 +125,7 @@ blocks:
       - { label: "Cheapest: Dec early-bird matinee (Wed/Thu/Sun, 100 a show)", local: 380, brl: 325.2, optional: true }
       - { label: "Or the spring run's lowest tier, if offered", local: 499, brl: 427.04, optional: true }
   - type: map
-    note: "In the **annex of the Shanghai Hotel** (上海宾馆辅楼), just south of the Yan'an elevated road. Show the driver the Chinese address."
+    note: "In the **annex of the Shanghai Hotel** (上海宾馆辅楼), just south of the Yan'an elevated road."
   - type: tips
     variant: insider
     items:

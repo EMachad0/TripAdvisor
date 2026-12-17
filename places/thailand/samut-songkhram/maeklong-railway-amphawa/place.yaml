@@ -36,7 +36,7 @@ hours:
   winter: "No seasonal changes listed. Sat Jan 2 is your travel day from China, so it is out. Sat Jan 9, 2027 is Thai Children's Day (second Saturday of January), so expect more Thai families that day. Sun Jan 3 has no holiday. Firefly boats run year-round, but the display is strongest May–Oct."
 
 location:
-  address: "Maeklong Railway Market, Phet Samut Rd, Mueang Samut Songkhram (Amphawa canal is 10 min west by songthaew)"
+  address: "Maeklong Railway Market, Phet Samut Rd, Mueang Samut Songkhram, Samut Songkhram"
   address_local: "ตลาดร่มหุบ ถนนเพชรสมุทร อำเภอเมืองสมุทรสงคราม จังหวัดสมุทรสงคราม"
   lat: 13.40773
   lng: 100.0009
@@ -112,7 +112,7 @@ blocks:
       - { label: Shared canal boat ride (about 1 h), local: 50, brl: 8.25, optional: true }
       - { label: Shared firefly boat, local: 80, brl: 13.19, optional: true }
   - type: map
-    note: "The pin is the railway market. Amphawa Floating Market is about 5 km west; show the driver **ตลาดน้ำอัมพวา**."
+    note: "The pin is the railway market. Amphawa Floating Market is about 5 km west, 10 min by songthaew; in Grab, set the destination to **ตลาดน้ำอัมพวา**."
   - type: tips
     variant: insider
     items:

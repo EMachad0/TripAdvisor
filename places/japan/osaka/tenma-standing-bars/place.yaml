@@ -29,8 +29,8 @@ hours:
   winter: "Your Japan dates are now Jan 4–22, all ordinary working weeks in Tenma. No seasonal hours found for the district."
 
 location:
-  address: "Around JR Tenma Station (north side), Kita-ku, Osaka"
-  address_local: 大阪市北区 JR天満駅 北側
+  address: "JR Tenma Station, Kita-ku, Osaka"
+  address_local: 大阪府大阪市北区 JR天満駅
   lat: 34.70492
   lng: 135.51232
   nearest_transit: "JR Tenma (Osaka Loop Line) · Ogimachi / Tenjinbashisuji 6-chome (metro)"

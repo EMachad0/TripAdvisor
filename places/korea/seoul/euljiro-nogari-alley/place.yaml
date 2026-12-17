@@ -29,8 +29,8 @@ hours:
   winter: "The plastic tables on the street are the whole show from spring to autumn. **In January most drinking moves indoors**, so the alley looks emptier. The big hofs and upstairs bars run as normal."
 
 location:
-  address: 19 Eulji-ro 13-gil, Jung-gu, Seoul (Manseon Hof, the alley's anchor)
-  address_local: 서울특별시 중구 을지로13길 19 (만선호프, 을지로 노가리골목)
+  address: Manseon Hof, 19 Eulji-ro 13-gil, Jung-gu, Seoul
+  address_local: 서울특별시 중구 을지로13길 19 만선호프
   lat: 37.5667
   lng: 126.9906
   nearest_transit: Euljiro 3-ga (Line 2 / 3), Exit 3

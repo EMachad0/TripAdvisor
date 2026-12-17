@@ -30,8 +30,8 @@ hours:
   winter: "Schedule from 9 Nov 2026. Weekends and public holidays: Yellow Flag only. Saturday and holidays: from Nonthaburi 07:30–17:00, from Wat Rajsingkorn 08:40–17:45. Sunday (3 Jan): from Nonthaburi 08:40–17:00, from Wat Rajsingkorn 09:40–17:45. Oriental Pier (N1) is closed for renovation; Wat Khien Pier (N28) since June 2026."
 
 location:
-  address: "Sathorn (Central) Pier, under Taksin Bridge, by BTS Saphan Taksin, Bangkok"
-  address_local: "ท่าเรือสาทร (ท่าเรือกลาง) ใต้สะพานตากสิน กรุงเทพฯ"
+  address: "Sathorn Pier, Saphan Taksin, Bangkok"
+  address_local: "ท่าเรือสาทร สะพานตากสิน กรุงเทพฯ"
   lat: 13.71837
   lng: 100.51257
   nearest_transit: "Saphan Taksin (BTS Silom Line), next to the pier"
@@ -92,7 +92,7 @@ blocks:
       - { label: "Yellow Flag, Phra Arthit to Sathorn (long route)", local: 24, brl: 3.96 }
       - { label: "Yellow Flag, back up the river", local: 24, brl: 3.96 }
   - type: map
-    note: "The pin is **Sathorn (Central) Pier**, the hub, next to BTS Saphan Taksin. From Khao San, start at **Phra Arthit (N13)** instead."
+    note: "The pin is **Sathorn (Central) Pier**, the hub, next to BTS Saphan Taksin. From Khao San, start at **Phra Arthit (N13)** instead. The pier sits under Taksin Bridge."
   - type: tips
     variant: insider
     items:
