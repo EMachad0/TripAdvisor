@@ -1,0 +1,70 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: boat-pillars
+  title: 24222679_24222679_1375822831765.jpg
+  author: PConline 摄影部落
+  license: All rights reserved (personal use)
+  source_url: https://dp.pconline.com.cn/photo/list_2512742.html
+  original_url: https://img.pconline.com.cn/images/upload/upc/tx/photoblog/1308/07/c0/24222679_24222679_1375822831765.jpg
+  width: 1735
+  height: 1303
+  widths:
+    - 640
+    - 1280
+    - 1735
+  fetched: 2026-12-17
+  origin: web
+- file: misty-lake
+  title: File:Baofeng Lake.jpg
+  author: Yoo Chung
+  license: CC BY-SA 2.5
+  license_url: https://creativecommons.org/licenses/by-sa/2.5
+  source_url: https://commons.wikimedia.org/wiki/File:Baofeng_Lake.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/d/d6/Baofeng_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: Baofeng Lake at Zhangjiajie in China.
+  width: 2560
+  height: 1920
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-17
+  origin: commons
+- file: fog-pillar
+  title: 9cc562e0-8c51-471f-8690-e40138a40098-1024.webp
+  author: Travel China With Me
+  license: All rights reserved (personal use)
+  source_url: https://travelchinawith.me/attractions/hunan/zhangjiajie/baofeng-lake/
+  original_url: https://media.travelchinawith.me/_v/9cc562e0-8c51-471f-8690-e40138a40098-1024.webp
+  width: 1024
+  height: 646
+  widths:
+    - 640
+    - 1024
+  fetched: 2026-12-17
+  origin: web
+- file: song-stage
+  title: Song-Stage-on-Baofeng-Lake-1280.webp
+  author: Travel China With Me
+  license: All rights reserved (personal use)
+  source_url: https://travelchinawith.me/attractions/hunan/zhangjiajie/baofeng-lake/
+  original_url: https://media.travelchinawith.me/_w/76ca40e58c3c-5/Song-Stage-on-Baofeng-Lake-1280.webp
+  width: 1280
+  height: 774
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-17
+  origin: web
+- file: waterfall
+  title: Baofeng-Waterfall-1280.webp
+  author: Travel China With Me
+  license: All rights reserved (personal use)
+  source_url: https://travelchinawith.me/attractions/hunan/zhangjiajie/baofeng-lake/
+  original_url: https://media.travelchinawith.me/_w/1a727037881f-5/Baofeng-Waterfall-1280.webp
+  width: 1280
+  height: 1708
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-17
+  origin: web
