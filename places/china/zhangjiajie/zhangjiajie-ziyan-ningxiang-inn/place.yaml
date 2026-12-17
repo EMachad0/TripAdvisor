@@ -27,10 +27,10 @@ hours:
 location:
   address: "Group 7, Wujiayu Residents Committee, Jundiping, Wulingyuan District, Zhangjiajie, Hunan"
   address_local: 张家界市武陵源区军地坪吴家峪居委会七组 紫艳凝香客栈
-  lat: 29.35297
-  lng: 110.54604
+  lat: 29.354886
+  lng: 110.534905
+  amap_poiid: B0FFHVPMG4
   nearest_transit: "Wulingyuan bus station 720 m; park East Gate a few minutes on foot"
-  approximate: true
 
 sources:
   - url: "https://www.trip.com/hotels/zhangjiajie-hotel-detail-7923655/zhangjiajie-ziyan-ningxiang-chinese-inn/"
@@ -52,7 +52,7 @@ sources:
     title: Zhangjiajie — Wikipedia (CMA climate normals 1991–2020)
     checked: 2026-12-17
 confidence: medium
-confidence_note: "Only on Trip.com/Ctrip (no Booking, Agoda, Hostelworld page); Trip.com pages read by web fetch (they block link checks). Price is Trip.com's 'from' average for Dec 18–24, 2026, not a per-night quote: dated searches need sign-in. Pin: Wujiayu neighbourhood on OSM (the inn is not on OSM); no Amap POI id: ./atr amap needs AMAP_KEY, unset here, no web search found it. Taxi fares: guide estimates."
+confidence_note: "Only on Trip.com/Ctrip (no Booking, Agoda, Hostelworld page); Trip.com pages read by web fetch (they block link checks). Price is Trip.com's 'from' average for Dec 18–24, 2026, not a per-night quote: dated searches need sign-in. Pin: the inn's Amap listing B0FFHVPMG4 (张家界紫艳凝香客栈, 军邸路369号), converted from Amap's GCJ-02 to WGS84; the inn is not on OSM. Taxi fares: guide estimates."
 last_updated: 2026-12-17
 
 blocks:
@@ -113,7 +113,7 @@ blocks:
       - file: twin-room-mural
         caption: A twin room with an ink-painting mural
   - type: map
-    note: "Show the driver **紫艳凝香客栈, 武陵源区军地坪吴家峪**. The pin is the Wujiayu neighbourhood, not the door."
+    note: "Show the driver **紫艳凝香客栈, 武陵源区军地坪吴家峪**. Amap lists it at **军邸路369号**, about 500 m (9 min) on foot from the East Gate (标志门) ticket office."
   - type: tips
     variant: insider
     items:
