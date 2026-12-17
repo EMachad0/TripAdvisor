@@ -1,0 +1,203 @@
+id: the-mahjong-hostel
+name: "The Mahjong"
+name_local: 麻雀客棧
+country: hong-kong
+city: hong-kong
+area: Kowloon City · To Kwa Wan
+category: stay
+tags: [hostel, social, common-room, pod-beds, lunar-new-year]
+kind: Stay
+why: "Hong Kong's top-rated hostel (9.2 on Hostelworld) and the most social one still selling beds, but no Yellow: a lounge, not a bar. HK$403 on Fri 5 Feb."
+
+cost:
+  local: 402.5
+  currency: HKD
+  brl: 295.6
+  note: "Hostelworld, 10-bed mixed dorm, Fri 5 Feb 2027, 1 guest, before 3% city tax; searched 17 Dec 2026"
+fx: { rate: 0.7344, date: 2026-12-16, source: "frankfurter.dev (ECB reference rate)" }
+
+book_ahead:
+  required: true
+  lead_days: 45
+  lead_time: "Book now: on 17 Dec only a few Lunar New Year beds were left"
+  method: platform
+  links:
+    - label: Hostelworld (Fri 5 – Tue 9 Feb)
+      url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Mahjong/Hong-Kong/97759?from=2027-02-05&to=2027-02-09&guests=1&currency=HKD"
+      note: "HK$517.50 a night for all four nights (HK$2,070) on 17 Dec, before 3% city tax"
+    - label: Booking.com (Fri 5 Feb search)
+      url: "https://www.booking.com/hotel/hk/the-mahjong.en-gb.html?checkin=2027-02-05&checkout=2027-02-06&group_adults=1&no_rooms=1&selected_currency=HKD"
+      note: "HK$398 for Fri 5 Feb; all four nights HK$2,277, non-refundable (17 Dec, + 3% city tax)"
+  notes: "Lunar New Year is Sat 6 Feb 2027. On 17 Dec Hostelworld already said \"Selling out fast!\" for Fri 5 Feb, with 3 beds left in the cheapest 10-bed dorm and 1 in the female dorm. Hostelworld takes a 15% deposit, refunded if you cancel before 23:59 on 1 Feb (UTC+8)."
+
+hours:
+  summary: "Reception 08:00–23:00 · check-in 15:00–23:00 · check-out 08:00–11:00 (all UTC+8) · no curfew"
+  winter: "Lunar New Year is Sat 6 Feb 2027 (HKO calendar). Cheapest dorm bed per single night on Hostelworld (17 Dec): HK$402.50 Fri 5, HK$632.50 Sat 6, HK$600.88 Sun 7, HK$382.38 Mon 8 Feb, before 3% city tax. The hostel's own site lists pods from HK$270. Many restaurants close or cut hours over the holiday."
+
+location:
+  address: "1/F, 10-16 Pak Tai Street, To Kwa Wan, Kowloon, Hong Kong"
+  address_local: 九龍土瓜灣北帝街10-16號1樓 麻雀客棧
+  lat: 22.32013
+  lng: 114.18793
+  nearest_transit: "To Kwa Wan (Tuen Ma Line), Exit A, ~5 min walk; A22 airport bus stop outside"
+
+sources:
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Mahjong/Hong-Kong/97759?from=2027-02-05&to=2027-02-06&guests=1&currency=HKD"
+    title: "The Mahjong on Hostelworld, Fri 5 Feb 2027 search: HK$402.50 dorms, 3 beds left, house rules, rating 9.2 (737), atmosphere 8.3, 2026 reviews"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Mahjong/Hong-Kong/97759?from=2027-02-06&to=2027-02-07&guests=1&currency=HKD"
+    title: "The Mahjong on Hostelworld, Sat 6 Feb 2027 (Lunar New Year) search: dorm bed HK$632.50"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Mahjong/Hong-Kong/97759?from=2027-02-07&to=2027-02-08&guests=1&currency=HKD"
+    title: "The Mahjong on Hostelworld, Sun 7 Feb 2027 search: dorm bed HK$600.88"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Mahjong/Hong-Kong/97759?from=2027-02-08&to=2027-02-09&guests=1&currency=HKD"
+    title: "The Mahjong on Hostelworld, Mon 8 Feb 2027 search: dorm bed HK$382.38"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Mahjong/Hong-Kong/97759?from=2027-02-05&to=2027-02-09&guests=1&currency=HKD"
+    title: "The Mahjong on Hostelworld, 5–9 Feb 2027 (four nights): Standard 10-bed dorm HK$517.50 a night, taxes not included"
+    checked: 2026-12-17
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/97759/availability/?guests=1&num-nights=1&date-start=2027-02-05&currency=HKD&application=web"
+    title: "Hostelworld availability feed, 5 Feb 2027: 15% deposit, refunded if cancelled before 23:59 1 Feb (HKT), else first night charged"
+    checked: 2026-12-17
+  - url: "https://www.booking.com/hotel/hk/the-mahjong.en-gb.html?checkin=2027-02-05&checkout=2027-02-09&group_adults=1&no_rooms=1&selected_currency=HKD"
+    title: "The Mahjong on Booking.com, 5–9 Feb 2027: 10-bed dorm HK$2,277 for four nights, 10% service included, non-refundable"
+    checked: 2026-12-17
+  - url: https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2027e.txt
+    title: "Gregorian–Lunar calendar 2027 (Hong Kong Observatory): Feb 6 = first day of the first lunar month"
+    checked: 2026-12-17
+  - url: "https://www.booking.com/hotel/hk/the-mahjong.en-gb.html?checkin=2027-02-05&checkout=2027-02-06&group_adults=1&no_rooms=1&selected_currency=HKD"
+    title: "The Mahjong on Booking.com, Fri 5 Feb 2027 search: HK$398 dorm bed, rating 8.9 (660), check-in/out times, guest reviews"
+    checked: 2026-12-17
+  - url: https://themahjonghk.com/
+    title: "The Mahjong official site: address, front desk 08:00–23:00, large social common room, Hostelworld Best Hostel in Hong Kong awards"
+    checked: 2026-12-17
+  - url: https://themahjonghk.com/location/
+    title: "The Mahjong official site, location: A22 bus HK$40.8 ~50 min, Airport Express route HK$70, taxi HK$250–300, To Kwa Wan Exit A"
+    checked: 2026-12-17
+  - url: https://themahjonghk.com/location/?lang=zh-hant
+    title: "The Mahjong official site in Chinese (位置及交通指南): 北帝街, 馬坑涌道的士站, 土瓜灣站"
+    checked: 2026-12-17
+  - url: https://thebrokebackpacker.com/best-hostels-in-hong-kong
+    title: "The Broke Backpacker, best hostels in Hong Kong (updated 19 Nov 2026): Mahjong best party hostel, daily events, \"not strictly\" one"
+    checked: 2026-12-17
+  - url: https://hostelgeeks.com/best-hostels-hong-kong/
+    title: "Hostelgeeks, best hostels in Hong Kong (2026): Mahjong daily events, weekly family dinner; Mojo Nomad Aberdeen closed"
+    checked: 2026-12-17
+  - url: "https://www.booking.com/hotel/hk/urban-pack.en-gb.html?checkin=2027-02-05&checkout=2027-02-06&group_adults=1&no_rooms=1&selected_currency=HKD"
+    title: "Urban Pack on Booking.com: \"isn't taking reservations on our site right now\", rating 6.9 (707)"
+    checked: 2026-12-17
+  - url: https://hongkongcheapo.com/things-to-do/hong-kong-chinese-new-year/
+    title: "Lunar New Year in Hong Kong (HK Cheapo): many restaurants closed or on modified hours"
+    checked: 2026-12-17
+  - url: https://www.hko.gov.hk/en/cis/normal/1991_2020/normals.htm
+    title: "Climatological normals 1991–2020 (Hong Kong Observatory): February"
+    checked: 2026-12-17
+confidence: medium
+confidence_note: "Prices seen 17 Dec move fast before Lunar New Year; Booking.com adds 10% service to a similar base rate, Hostelworld does not say. Daily events, pub crawls and family dinners come from two guides (Broke Backpacker, Hostelgeeks), not from the hostel or its listings: ask on arrival. No bar is listed anywhere. The Chinese address is the official one in Chinese, built from the site's 北帝街."
+last_updated: 2026-12-17
+
+blocks:
+  - type: hero
+    image: lounge
+    caption: "The common room, with mahjong-tile pouffes and a window counter over the street"
+    hook: "Pod bunks in a 1960s tong lau neighbourhood, and a lounge where the night's plans get made."
+  - type: quick_facts
+    extra:
+      - { label: Check-in, value: "15:00–23:00 (UTC+8)", detail: "Arrivals until 01:00 free if you tell them; later costs extra" }
+      - { label: Vibe, value: "Social, not a party", detail: "Atmosphere 8.3/10 on Hostelworld, its lowest score" }
+      - { label: From the airport, value: "A22 bus, HK$40.8", detail: "About 50 min to the Tin Kwong Road stop" }
+  - type: stay
+    style: hostel
+    beds:
+      - label: "10-bed mixed dorm · Fri 5 Feb"
+        local: 402.5
+        brl: 295.6
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Mahjong/Hong-Kong/97759?from=2027-02-05&to=2027-02-06&guests=1&currency=HKD"
+        note: "Hostelworld, 17 Dec, 3 beds left; 3% city tax extra"
+      - label: "10-bed mixed dorm · Sat 6 Feb"
+        local: 632.5
+        brl: 464.51
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Mahjong/Hong-Kong/97759?from=2027-02-06&to=2027-02-07&guests=1&currency=HKD"
+        note: "Lunar New Year's Day, the dearest night. Sun 7: HK$600.88; Mon 8: HK$382.38"
+    rating:
+      score: 9.2
+      out_of: 10
+      source: Hostelworld
+      reviews: 737
+      atmosphere: 8.3
+      checked: 2026-12-17
+    social:
+      - "**A large social common room**, says the hostel; the photos show sofas and a window counter, and Hostelworld lists board games."
+      - "The Broke Backpacker (Nov 2026) calls it HK's best party hostel, with daily events from walking tours to pub crawls, yet \"not strictly a party hostel\"."
+      - "Hostelgeeks (2026) lists daily events and a weekly family dinner. Neither the hostel's site nor its listings show a schedule: ask at reception."
+      - "Nov 2026 review: \"the vibe is quite social… There's no Whatsapp group… but you do meet people easily.\""
+      - "Dec 2026 review: \"Not a very social hostel\". Booking.com reviewers speak of \"a party atmosphere on some days\" and \"not too socially intense\"."
+    good_to_know:
+      - "No bar and no on-site restaurant on any listing. The outdoor space is a small garden courtyard with a counter."
+      - "Pod bunks with a curtain, light, socket and a key-card safe; towels and linen included."
+      - "HK$100 cash key-card deposit at check-in; pay the balance on arrival in cash or Visa/Mastercard."
+      - "Late check-in: free 23:00–01:00, HK$100 01:00–02:00, HK$200 02:00–03:00, none 03:00–08:00 (UTC+8). Give them your flight number."
+      - "Luggage storage, so you can leave bags after the 11:00 checkout on Tue 9 Feb."
+      - "No children (18+ on Booking.com). The house rules ask for a passport that shows your entry into Hong Kong."
+  - type: prose
+    title: Why this one, and why it is not The Yellow
+    text: |-
+      Hong Kong has no big party hostel like The Yellow in Rome. Urban Pack in Tsim Sha Tsui, the one guides call a party hostel, is not taking reservations on Booking.com and Booking.com rates it 6.9. Hostelgeeks lists Mojo Nomad Aberdeen Harbour, the other big social option, as closed.
+
+      The Mahjong is what is left: the best-rated hostel in the city, with a lounge where solo travellers meet. Expect a sociable common room and the odd organised night, then head out to Lan Kwai Fong in Central, 15–20 minutes away by the hostel's count.
+  - type: highlights
+    items:
+      - title: The best scores in the city
+        text: "**9.2 from 737 Hostelworld reviews**, with 9.8 for staff and 9.6 for security, and Hostelworld's Best Hostel in Hong Kong award every year since 2019, says the hostel."
+      - title: Straight from the airport
+        text: "The **A22 bus** stops outside: HK$40.8 (R$29.96), about 50 minutes, every 20–30 minutes from 05:20 to 00:10 (UTC+8)."
+      - title: Real old Hong Kong
+        text: "To Kwa Wan is a neighbourhood of 1960s walk-up *tong lau* buildings, family restaurants and bakeries, and the hostel keeps a list of places to eat nearby."
+      - title: "Four nights: R$1,482–1,520"
+        text: "On 17 Dec, before 3% city tax: **HK$2,018.26 (R$1,482.21)** as four single nights on Hostelworld, HK$2,070 as one booking, HK$2,277 non-refundable on Booking.com."
+  - type: gallery
+    feature: false
+    images:
+      - { file: dorm-pods, caption: "A dorm: wooden pod bunks with reading lights and curtains" }
+      - { file: courtyard, caption: "The small garden courtyard, with its counter and plants" }
+      - { file: pod, caption: "A pod by the window, with its own light strip" }
+  - type: map
+    note: "From MTR To Kwa Wan take **Exit A** and walk about 5 minutes. The main door is next to the Dim Tea bubble-tea shop on the corner of Pak Tai Street and Ma Hang Chung Road. By taxi, ask for 馬坑涌道的士站: the side entrance is by the stand."
+  - type: tips
+    variant: insider
+    items:
+      - "You land at 17:15 (UTC+8) on Fri 5 Feb: take the A22, drop your bag, and you still have the whole of New Year's Eve for the Victoria Park flower fair."
+      - "Ask at reception on arrival what is on that week (walking tour, pub crawl, family dinner) and who is going out; that is where the social side happens."
+      - "On Tue 9 Feb, leave your bag after the 11:00 checkout and take the A22 back to the airport in the evening for the 23:55 flight."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "It is in Kowloon, not near the bars: Central and Lan Kwai Fong are a 15–30 minute trip, so a big night out ends with a ride back across the harbour."
+      - "Compare before you pay: for Fri 5 Feb alone Booking.com was HK$398 (R$292.29) with service included, a little under Hostelworld's HK$402.50. Cancelling the Fri night after 1 Feb costs that night."
+      - "Over Lunar New Year many local restaurants close or cut hours: the neighbourhood food scene may be thinner on 6–8 Feb."
+      - "Beds are budgeted apart from the R$120 daily budget, but for scale: each Lunar New Year bed costs 2.5–4 days of it, and the four nights about R$1,480–1,520."
+  - type: book_ahead
+    steps:
+      - days_before: 45
+        text: "Book now. Four single-night Hostelworld bookings were the cheapest way in on 17 Dec (**HK$2,018.26**, R$1,482.21), against HK$2,070 as one booking, which may keep you in one bed. Either way only a 15% deposit is paid up front."
+      - days_before: 4
+        text: "Last day to cancel for a refund of the deposit (until 23:59 on 1 Feb, UTC+8). Tell the hostel your flight number and arrival time (landing 17:15 UTC+8)."
+      - days_before: 0
+        text: "Check in between 15:00 and 23:00 (UTC+8) with your passport and HK$100 cash for the key-card deposit."
+  - type: weather
+    temp_low_c: 15
+    temp_high_c: 19
+    conditions: "Mild and humid; about 8 days with some rain in an average February"
+    note: "February averages 15.3–19.4 °C. After Japan it will feel warm. The rooms are air-conditioned."
+    wear: Light jacket for late nights
+  - type: pairs_well
+    items:
+      - id: hk-lny-eve-victoria-park-fair
+        note: "Your arrival night, Fri 5 Feb"
+      - id: hk-lny-night-parade
+        note: "Sat 6 Feb, in Tsim Sha Tsui"
+      - id: hk-lny-harbour-fireworks
+        note: "Sun 7 Feb, over Victoria Harbour"
+      - id: hk-lny-raceday-sha-tin
+        note: "Mon 8 Feb, the New Year raceday"
