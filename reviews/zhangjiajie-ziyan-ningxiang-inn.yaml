@@ -1,0 +1,24 @@
+# Independent review of zhangjiajie-ziyan-ningxiang-inn. Written by `./atr review`; do not edit by hand.
+id: zhangjiajie-ziyan-ningxiang-inn
+type: place
+reviewed: 2026-12-17
+verdict: fix
+content_hash: 0fabc85705378fb691d249cae91134341f2a75aba752dda9cff262366885bf83
+facts:
+  supported: 11
+  unsupported: 1
+  contradicted: 0
+issues:
+  - severity: should
+    field: location.amap_poiid
+    problem: This mainland-China stay still has no Amap POI id, and its pin is an approximate neighbourhood point, so the traveler gets no Amap link to the inn's own listing.
+    evidence: "place.yaml location.approximate: true; confidence_note: 'no Amap POI id: ./atr amap needs AMAP_KEY, unset here, no web search found it'"
+    fix: Run ./atr amap with AMAP_KEY set, or search 紫艳凝香客栈 in Amap and take the id from its Share link. Then add location.amap_poiid and move the pin to the inn's door.
+resolved:
+  - field: blocks[2].good_to_know[3]
+    problem: "`why` and the tags present ticket sales by staff as a plus. Trip.com's 19-review 'Guest Suggestion' summary reports false ticket information, staff misleading guests into buying park tickets, and hostile front-desk behaviour. The page reduces this to \"a few mention wrong ticket info\", and its budget angle has no warning about overpaying for tickets."
+    evidence: "The ticket-help tag and 'staff who sell park tickets' are gone from why. A new pitfall warns about front-desk tickets, and good_to_know[3] now mentions the false ticket info. Trip.com supports both: 'Guest Suggestion (19)', 'false information about tickets', 'unprofessional/hostile behavior'. hk.trip.com says '多次出現接待人員誤導推銷景區門票、態度不佳'. Discounted-ticket reviews (Dec 5, 2026: 'discounted price including the Grand Canyon and glass bridge') support the 'some reviews call them discounted' wording."
+rereview_of: cab1d75c0ed0f1fea90df3ba4b1af91aa38d2f5789d4930ebd75f96c305d9c70
+summary: "The ticket finding is resolved, and the new text checks out against its sources: the Trip.com review summary, the 24 h desk, and bus 4 at ¥2, 05:50–19:30, via the Central Bus Station with tourist buses on to Wulingyuan (Travel China Guide). The page still needs the inn's Amap POI id and an exact pin."
+model: claude-opus-5-5
+cost_usd: 0.723
