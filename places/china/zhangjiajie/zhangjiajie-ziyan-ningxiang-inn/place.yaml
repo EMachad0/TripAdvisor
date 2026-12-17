@@ -1,0 +1,140 @@
+id: zhangjiajie-ziyan-ningxiang-inn
+name: "Zhangjiajie Ziyan Ningxiang Chinese Inn"
+short_name: Ziyan Ningxiang Inn
+name_local: 张家界紫艳凝香客栈
+name_romanized: Zǐyàn Níngxiāng Kèzhàn
+country: china
+city: zhangjiajie
+area: Wulingyuan · Wujiayu
+category: stay
+tags: [guesthouse, private-room, chinese-style, tea]
+kind: Stay
+why: "Quiet wood-panelled inn by the park's East Gate: private rooms from ¥232, 9.3 on Trip.com, 24 h desk. No dorm, no bar: not a social hostel."
+cost:
+  local: 232
+  currency: CNY
+  brl: 198.87
+  note: "Cheapest room, per room: Trip.com's 'from' average for Dec 18–24, 2026 (read Dec 17); no dorm beds"
+fx: { rate: 0.8572, date: 2026-12-16, source: "frankfurter.dev (ECB reference rate)" }
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Front desk 24 h · check-in from 14:00 · check-out by 12:00 (Trip.com)"
+  winter: "No Christmas or New Year rules listed. Trip.com's ¥232 'from' price is its average for Dec 18–24, 2026; it gives no nightly rate for Dec 24–25, so check your exact nights."
+
+location:
+  address: "Group 7, Wujiayu Residents Committee, Jundiping, Wulingyuan District, Zhangjiajie, Hunan"
+  address_local: 张家界市武陵源区军地坪吴家峪居委会七组 紫艳凝香客栈
+  lat: 29.35297
+  lng: 110.54604
+  nearest_transit: "Wulingyuan bus station 720 m; park East Gate a few minutes on foot"
+  approximate: true
+
+sources:
+  - url: "https://www.trip.com/hotels/zhangjiajie-hotel-detail-7923655/zhangjiajie-ziyan-ningxiang-chinese-inn/"
+    title: "Ziyan Ningxiang Chinese Inn — Trip.com (address, 9.3/1,843, hours, rooms, distances, policies, reviews)"
+    checked: 2026-12-17
+  - url: "https://hk.trip.com/hotels/zhangjiajie-hotel-detail-7923655/zhangjiajie-ziyan-ningxiang-chinese-inn/?curr=CNY"
+    title: "張家界紫艳凝香客栈 — Trip.com Hong Kong (起始平均價格 CNY232, based on Dec 18–24 rates)"
+    checked: 2026-12-17
+  - url: "https://m.ctrip.com/html5/hotel/hoteldetail/7923655.html"
+    title: "张家界紫艳凝香客栈 — Ctrip (Chinese name, address 军地坪吴家峪居委会七组, 1,843 reviews, renovated 2019)"
+    checked: 2026-12-17
+  - url: "https://www.travelchinaguide.com/cityguides/hunan/zhangjiajie/airport.htm"
+    title: "Hehua Airport — Travel China Guide (Jun 2026: taxi to Forest Park East Gate 45 min, ¥90; shuttle, bus 4 downtown only)"
+    checked: 2026-12-17
+  - url: "https://www.travelchinaguide.com/china-trains/zhangjiajie-west-railway-station.htm"
+    title: "Zhangjiajie West station — Travel China Guide (Sep 2026: bus to Wulingyuan ¥13, ~1 h; taxi to the park ¥60–90)"
+    checked: 2026-12-17
+  - url: https://en.wikipedia.org/wiki/Zhangjiajie
+    title: Zhangjiajie — Wikipedia (CMA climate normals 1991–2020)
+    checked: 2026-12-17
+confidence: medium
+confidence_note: "Only on Trip.com/Ctrip (no Booking, Agoda, Hostelworld page); Trip.com pages read by web fetch (they block link checks). Price is Trip.com's 'from' average for Dec 18–24, 2026, not a per-night quote: dated searches need sign-in. Pin: Wujiayu neighbourhood on OSM (the inn is not on OSM); no Amap POI id: ./atr amap needs AMAP_KEY, unset here, no web search found it. Taxi fares: guide estimates."
+last_updated: 2026-12-17
+
+blocks:
+  - type: hero
+    image: balcony-twin
+    hook: Pine walls, lanterns and a little balcony, a few minutes' walk from where the sandstone pillars begin.
+    caption: "A mountain-view twin room with a balcony"
+  - type: quick_facts
+    extra:
+      - { label: Check-in, value: "From 14:00", detail: "Front desk 24 h; check-out by 12:00" }
+      - { label: Vibe, value: Quiet inn, detail: "Private rooms, tea corner; no dorm, no bar" }
+      - { label: From the airport, value: "≈45 min taxi", detail: "About ¥90 to the East Gate per a guide" }
+  - type: stay
+    style: guesthouse
+    beds:
+      - label: Cheapest room (per room)
+        local: 232
+        brl: 198.87
+        note: "Trip.com 'from' average, Dec 18–24, 2026; room type not shown; no breakfast"
+        url: "https://hk.trip.com/hotels/zhangjiajie-hotel-detail-7923655/zhangjiajie-ziyan-ningxiang-chinese-inn/?curr=CNY"
+    rating:
+      score: 9.3
+      out_of: 10
+      source: Trip.com
+      reviews: 1843
+      checked: 2026-12-17
+    social:
+      - "**Not a social hostel**: a 37-room, 2-star inn with private rooms only, no dorm, no bar or common room events"
+      - "A wooden tea corner at the entrance; Trip.com tags it for tea tasting"
+      - "Reviews mention a night market nearby"
+    good_to_know:
+      - "Room types on Trip.com: mountain-view double or twin (32 m²), a family room with two bunk beds (35 m²), deluxe double; all with private bathroom and air-con"
+      - "**No breakfast** and no restaurant; free wifi in public areas; luggage storage; lift"
+      - "Trip.com: 'Guests from all countries/regions are welcome'"
+      - "Staff sell park, Grand Canyon and glass bridge tickets. Some reviews call them discounted, but Trip.com's review summary reports false ticket information"
+      - "No airport transfer. Phone on Trip.com: +86 199 0744 0388"
+      - "One complaint in the reviews: very firm beds and only two pillows"
+  - type: highlights
+    items:
+      - title: The park is on the doorstep
+        text: "Trip.com puts the National Forest Park **420 m** away and the Wulingyuan landmark gate 620 m; a reviewer calls it a couple of minutes' walk to the East Gate."
+      - title: Rooms with character
+        text: "Wood ceilings, lanterns, ink-painting murals and Tujia-pattern bed runners. Some rooms have a small balcony with wicker chairs."
+      - title: Well liked
+        text: "**9.3/10** from 1,843 reviews on Trip.com, with 9.5 for location and 9.4 for service."
+      - title: Late arrival is fine
+        text: "The front desk is open **24 hours**, so a late-evening flight into Hehua airport still gets you a bed."
+  - type: gallery
+    feature: false
+    images:
+      - file: facade-night
+        caption: "The inn's lit-up façade with its 紫艳凝香客栈 sign"
+        focus: top
+      - file: tea-lounge
+        caption: The wooden tea corner by the entrance
+      - file: double-room
+        caption: A double room with a balcony
+      - file: twin-room-mural
+        caption: A twin room with an ink-painting mural
+  - type: map
+    note: "Show the driver **紫艳凝香客栈, 武陵源区军地坪吴家峪**. The pin is the Wujiayu neighbourhood, not the door."
+  - type: tips
+    variant: insider
+    items:
+      - "**From Hehua airport (DYG)**: by day, bus 4 (¥2, 05:50–19:30) goes to the Central Bus Station, where tourist buses leave for Wulingyuan. After an evening flight take a taxi or DiDi: about **45 min and ¥90** to the East Gate per Travel China Guide."
+      - "**From Zhangjiajie West station**: the direct bus to Wulingyuan bus station costs **¥13** and takes about an hour; the inn is 720 m from that station. A taxi to the park area is about ¥60–90, 35–40 min."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "No breakfast: plan to eat out in Wulingyuan town."
+      - "Trip.com's ¥232 is an average 'from' price, not a quote for your night: search your exact dates before you count on it."
+      - "**Tickets from the front desk**: Trip.com's summary of 19 critical reviews reports false information about tickets and unprofessional or hostile front-desk behaviour. Compare the price and what it covers with the Trip.com or official ticket before paying."
+  - type: weather
+    temp_low_c: 5
+    temp_high_c: 12
+    conditions: Cold, damp, little sun
+    note: "Zhangjiajie city averages 4.9–12.2 °C in December; no Wulingyuan figures found. Rooms list air-conditioning."
+    wear: Warm layers for the evenings
+  - type: pairs_well
+    items:
+      - { id: zhangjiajie-national-forest-park, note: "East Gate a few minutes on foot" }
+      - { id: zhangjiajie-christmas-wulingyuan, note: "Christmas in Wulingyuan town" }
+      - { id: zhangjiajie-jijiehao-hostel, note: "The social hostel in Wulingyuan, for meeting people" }
+      - { id: zhangjiajie-grand-canyon-glass-bridge, note: "Staff sell tickets; coach from Wulingyuan" }
+      - { id: tianmen-mountain, note: "At the city's edge, about an hour away" }

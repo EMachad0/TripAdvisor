@@ -1,0 +1,70 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: balcony-twin
+  title: 020691200081h2gzr3BF1.jpg
+  author: Trip.com
+  license: All rights reserved (personal use)
+  source_url: https://www.trip.com/hotels/zhangjiajie-hotel-detail-7923655/zhangjiajie-ziyan-ningxiang-chinese-inn/
+  original_url: https://dimg04.c-ctrip.com/images/020691200081h2gzr3BF1.jpg
+  width: 1920
+  height: 1281
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-17
+  origin: web
+- file: facade-night
+  title: 02021120007199yol56D0.jpg
+  author: Trip.com
+  license: All rights reserved (personal use)
+  source_url: https://www.trip.com/hotels/zhangjiajie-hotel-detail-7923655/zhangjiajie-ziyan-ningxiang-chinese-inn/
+  original_url: https://dimg04.c-ctrip.com/images/02021120007199yol56D0.jpg
+  width: 1224
+  height: 1919
+  widths:
+    - 640
+    - 1224
+  fetched: 2026-12-17
+  origin: web
+- file: tea-lounge
+  title: 02046120007174yve4ACA.jpg
+  author: Trip.com
+  license: All rights reserved (personal use)
+  source_url: https://www.trip.com/hotels/zhangjiajie-hotel-detail-7923655/zhangjiajie-ziyan-ningxiang-chinese-inn/
+  original_url: https://dimg04.c-ctrip.com/images/02046120007174yve4ACA.jpg
+  width: 1920
+  height: 1286
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-17
+  origin: web
+- file: double-room
+  title: 0200p120008a5j7tx12F8.jpg
+  author: Trip.com
+  license: All rights reserved (personal use)
+  source_url: https://www.trip.com/hotels/zhangjiajie-hotel-detail-7923655/zhangjiajie-ziyan-ningxiang-chinese-inn/
+  original_url: https://dimg04.c-ctrip.com/images/0200p120008a5j7tx12F8.jpg
+  width: 1617
+  height: 1080
+  widths:
+    - 640
+    - 1280
+    - 1617
+  fetched: 2026-12-17
+  origin: web
+- file: twin-room-mural
+  title: 020691200081h21ubE501.jpg
+  author: Trip.com
+  license: All rights reserved (personal use)
+  source_url: https://www.trip.com/hotels/zhangjiajie-hotel-detail-7923655/zhangjiajie-ziyan-ningxiang-chinese-inn/
+  original_url: https://dimg04.c-ctrip.com/images/020691200081h21ubE501.jpg
+  width: 1920
+  height: 1281
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-17
+  origin: web
