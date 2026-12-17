@@ -1,0 +1,189 @@
+id: golden-whip-stream-huangshizhai
+name: "Golden Whip Stream and Huangshizhai"
+short_name: Golden Whip Stream
+name_local: 金鞭溪 · 黄石寨
+name_romanized: Jīnbiānxī · Huángshízhài
+country: china
+city: zhangjiajie
+area: Forest Park · south side
+category: nature
+fame: popular
+tags: [cold-outdoors, hiking, sandstone-pillars, macaques, cable-car, fog-day-plan]
+kind: Do
+why: "The fog-day plan: a flat stone path on the valley floor, pillars straight overhead, wild macaques. If it clears, ride up Huangshizhai for the view."
+
+cost:
+  local: 304
+  currency: CNY
+  brl: 260.59
+  note: "¥239 4-day ticket (one guide: ¥236) + Huangshizhai cable car up ¥65; walk down free. Ticket already bought? Just ¥65"
+fx: { rate: 0.8572, date: 2026-12-16, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "Stream 2–3.5 h; + Huangshizhai: 1 day"
+best_time: "Grey or drizzly day; on the summit before 16:00"
+
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: "Book the entry slot as soon as you pick the day"
+  method: passport-registered
+  links:
+    - label: Trip.com (foreigner-friendly)
+      url: https://www.trip.com/travel-guide/attraction/zhangjiajie/zhangjiajie-national-forest-park-10559092/
+      note: "The Forest Park ticket; pick the date, slot and the gate you will enter by"
+  passport: true
+  notes: "No separate ticket: the stream and Huangshizhai are inside the Forest Park ticket. Every entry needs a timed slot **for one gate**, so pick the plan below first. You can leave by a different gate. The cable car is paid per ride, on top."
+
+hours:
+  summary: "Gates and Huangshizhai cable car 07:00–17:00 (17:00 is the safe end); eco-buses in the ticket. Off the summit by 16:00"
+  winter: "No separate winter timetable found for December 2026. Heavy rain or a flood warning can close stretches of the stream trail; the lower stretch to Shuirao Simen shut after the May 2026 storms; a guide walked that end on 20 Oct 2026. Ice can make the stone steps slippery. In falling snow or thick fog the summit view can be white."
+
+location:
+  address: "Golden Whip Stream trail, Zhangjiajie National Forest Park, Wulingyuan District, Zhangjiajie, Hunan (south gate end)"
+  address_local: 张家界市武陵源区 张家界国家森林公园 金鞭溪(大氧吧广场)
+  lat: 29.33387
+  lng: 110.4389
+  amap_poiid: B0FFF3O6X7
+  nearest_transit: "Eco-bus: Shuirao Simen (east end) or Laomowan (south-gate end)"
+  approximate: true
+
+sources:
+  - url: https://travelchinawith.me/attractions/hunan/zhangjiajie/golden-whip-stream/
+    title: "Golden Whip Stream: route, trails and tips — Travel China With Me (updated 2026-12-02; 5.7 km trail, times, direction, exit gates, monkeys)"
+    checked: 2026-12-17
+  - url: https://travelchinawith.me/attractions/hunan/zhangjiajie/huangshizhai/
+    title: "Huangshizhai guide: loops, cable car and timing — Travel China With Me (updated 2026-12-02; fares, hours, loops, stairs down, monkeys)"
+    checked: 2026-12-17
+  - url: https://chinafortravelers.com/guides/golden-whip-stream/
+    title: "Golden Whip Stream: the valley walk (2026) — China for Travelers (updated 2026-12-05; landmarks, closures, winter, macaques)"
+    checked: 2026-12-17
+  - url: https://travelchinawith.me/attractions/hunan/zhangjiajie/zhangjiajie-cable-cars-guide/
+    title: "Zhangjiajie cable cars guide — Travel China With Me (updated 2026-12-04; ¥65 Huangshizhai fare, ¥239 ticket, ¥8 coach, fog advice)"
+    checked: 2026-12-17
+  - url: https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-national-forest-park-map-route-planner/
+    title: "Forest Park map and route planner — Travel China With Me (updated 2026-11-25; gates, eco-bus network, gate booking)"
+    checked: 2026-12-17
+  - url: https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-national-forest-park-entrances/
+    title: "Forest Park entrances guide — Travel China With Me (2026; South Gate, exit by another gate, extra travel from Wulingyuan)"
+    checked: 2026-12-17
+  - url: https://en.wikipedia.org/wiki/Zhangjiajie
+    title: Zhangjiajie — Wikipedia (CMA December climate normals 1991–2020)
+    checked: 2026-12-17
+confidence: medium
+confidence_note: "Prices, hours and routes from two guides updated Dec 2026; no official page opened. Ticket: ¥239 (TCWM) vs ¥236 (CfT). South Gate 19 km/25 min from Wulingyuan: TCWM Huangshizhai guide. No December timetable found. Taxi fare not found. Trip.com URL is the one on the Forest Park card; bot-blocked, not checked. Amap ids from the amap MCP, 2026-12-17."
+last_updated: 2026-12-17
+
+blocks:
+  - type: hero
+    image: stream-marker
+    hook: Walk the floor of the pillar forest while the cloud sits on the viewpoints above.
+    caption: The 金鞭溪 stone and the weir at the start of the trail
+  - type: quick_facts
+    time_needed: "Stream 2–3.5 h; + Huangshizhai: 1 day"
+    best_time: "Grey or drizzly day; on the summit before 16:00"
+    extra:
+      - label: Trail
+        value: 5.7 km, flat stone
+        detail: "The stream is 7.5 km; the paved path 5.7 km"
+      - label: Good in fog
+        value: "Yes, the stream"
+        detail: "Huangshizhai summit: only if it clears"
+      - label: Watch out
+        value: Macaques
+        detail: They snatch bags and food
+  - type: highlights
+    items:
+      - title: Pillars from below
+        text: "On the plateau you look down at the towers. Here you look **up** at them through forest, beside clear water. [Golden Whip Rock](https://uri.amap.com/poidetail?poiid=B0FFG6RJGY&src=atr&callnative=1), the pillar the stream is named after, rises more than 350 m."
+      - title: The fog-day answer
+        text: "Travel China With Me, a China tour operator: if the plateau is in thick fog, the stream is the better use of the morning; on grey days it turns a deeper green and mist hangs between the peaks. China for Travelers adds that after heavy rain it runs muddy."
+      - title: Purple Grass Pond
+        text: "[Zicao Pool](https://uri.amap.com/poidetail?poiid=B0FFLIMD9A&src=atr&callnative=1) (紫草潭), about 2.5 km from the south end: the greenest water on the walk, room to sit, and a 1986 *Journey to the West* filming spot."
+      - title: Huangshizhai, if it clears
+        text: "A flat-topped mesa at about 1,100 m with a **2.48 km Grand Loop** of viewpoints over the same pillar forest, far quieter than Yuanjiajie. Cable car ¥65 each way, or 4,000–4,500 steps."
+  - type: prose
+    title: Two ways in from Wulingyuan
+    dropcap: true
+    text: |-
+      The hostel is by the **East Gate**, on the wrong side of the park for this walk. Every entry slot names one gate, but you may leave by another, so choose before you book.
+
+      **Plan A, enter at the East Gate (fog day, no taxi).** Taxi or walk to the [East Gate](https://uri.amap.com/poidetail?poiid=B0FFLH9521&src=atr&callnative=1). Ride the free eco-bus about 20 min to [Shuirao Simen](https://uri.amap.com/poidetail?poiid=BV09216376&src=atr&callnative=1) (水绕四门), where four streams meet. Walk **upstream**: 2.8 km and about 50 min to [Reunion from Afar](https://uri.amap.com/poidetail?poiid=B0FFHPBRYQ&src=atr&callnative=1) (千里相会), then 3 km and about 60 min past Zicao Pool and Golden Whip Rock to [Big Oxygen Bar Square](https://uri.amap.com/poidetail?poiid=B02E80MYSM&src=atr&callnative=1) (大氧吧广场). That is walking time; add an hour for photos. From there, either turn round, or carry on to Huangshizhai and leave by the South Gate (below). One guide's timing: start at 08:30, reach the square by 11:00–11:30.
+
+      **Plan B, go round to the South Gate (the better half first).** The [South Gate](https://uri.amap.com/poidetail?poiid=B02E80N0F9&src=atr&callnative=1) (森林公园门票站) is about 19 km and 25 min by car from Wulingyuan. Walk 300 m in to the square and go **downstream**, a gentle downhill, with the named rocks in the first half. At Shuirao Simen the eco-bus runs you 20 min back to the East Gate, a short hop from the hostel. Both guides rate the south end as the best part.
+
+      **Adding Huangshizhai.** From Laomowan station by the square, the eco-bus runs 1.5 km to the [cable car lower station](https://uri.amap.com/poidetail?poiid=BV09222269&src=atr&callnative=1); the ride up to the [upper station](https://uri.amap.com/poidetail?poiid=BV09222267&src=atr&callnative=1) took one guide 21 min from the square, bus included. Walk the [summit](https://uri.amap.com/poidetail?poiid=B02E800EAE&src=atr&callnative=1) Grand Loop **clockwise** from Zhang Liang Battle Formation (2–2.5 h, mostly flat or downhill). Come down by cable car, or take the 2.4 km front-mountain stairs (40–90 min, free), which end back at the square. The full set, Grand Loop plus stream plus stairs, is 6–7 h of walking: start before 08:00.
+  - type: gallery
+    images:
+      - { file: pillars-from-valley, caption: "Looking up at the pillars from the valley floor" }
+      - { file: purple-grass-pond, caption: "Rapids by Purple Grass Pond (紫草潭), October 2026" }
+      - { file: shuirao-simen-fog, caption: "Shuirao Simen, the east end of the trail, in low cloud" }
+      - { file: huangshizhai-cloud-sea, caption: "Huangshizhai on a cloud-sea morning: the clear-day prize" }
+      - { file: huangshizhai-grey-day, caption: "The same summit on a grey day, at Tianqiao Yidun" }
+  - type: quote
+    variant: vibe
+    text: Wet flagstones, running water, a monkey on the railing, and a 350 m tower disappearing into the cloud above you.
+  - type: book_ahead
+    steps:
+      - days_before: 1
+        text: "Check the forecast. Fog on the tops: book the stream day. Pick the **East Gate** for plan A or the **South Gate** for plan B. If your 4-day ticket is already bought, book a new entry slot for that gate."
+      - days_before: 0
+        text: "Scan your passport at the gate. Buy the Huangshizhai cable car at the lower station only if the summit is out of the cloud."
+    passport_note: "Bring the passport you booked with; entry is by passport scan."
+  - type: cost_breakdown
+    items:
+      - label: 4-day Forest Park ticket (eco-buses included)
+        local: 239
+        brl: 204.87
+        note: The same ticket covers your other park days
+      - label: Huangshizhai cable car, up
+        local: 65
+        brl: 55.72
+      - label: Huangshizhai cable car, down
+        local: 65
+        brl: 55.72
+        optional: true
+        note: Or 2.4 km of stairs down, free
+      - label: Coach South Gate → East Gate
+        local: 8
+        brl: 6.86
+        optional: true
+        note: Plan A with Huangshizhai only
+      - label: Shoe covers at the ticket check
+        local: 5
+        brl: 4.29
+        optional: true
+        note: Touts outside the gate ask ¥20
+    note: "Over the daily budget only because of the ticket. Spread over two park days it is about R$102 a day plus the lift; the stream alone needs no lift at all."
+  - type: map
+    zoom: 13
+    note: "The pin is the south end of the trail. Shuirao Simen, the east end, is about 6 km of trail away; plan your exit gate before you start."
+  - type: tips
+    variant: insider
+    items:
+      - "No midway exit on the stream: decide where you turn back before you set off. Zicao Pool or Reunion from Afar are the natural turnaround points."
+      - "Plan A without Huangshizhai? Turn back at Golden Whip Rock or Reunion from Afar and ride the bus home from Shuirao Simen. Walking the whole stream lands you at the South Gate, on the far side of the park from the hostel."
+      - "Huangshizhai: the queue for the ride down builds from **15:00**. Ride up early, or plan on the stairs."
+      - "Shops on the trail are few and dear (instant noodles ¥20, water ¥8 on the summit). Bring water and snacks from Wulingyuan."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Macaques**: no plastic bags, nothing clipped outside the pack, don't open your bag or eat in front of them, never put the bag down. A walking pole helps. If scratched, go to a first-aid station: the ticket's insurance covers the rabies shots."
+      - "On Huangshizhai, don't walk alone after **16:00**: visitors thin out and the monkeys get bolder."
+      - "The stone paving is damp and mossy all year and slick in the wet. Wear shoes with grip, not trainers with smooth soles."
+      - "If a rainstorm warning is out, check the park's notices: sections of the stream close when the water rises."
+  - type: weather
+    temp_low_c: 5
+    temp_high_c: 12
+    conditions: Cool, damp, often grey; low cloud on the tops
+    note: "Those are the city's December normals; the gorge sits at about 600 m and the summit at about 1,100 m, both colder. The valley walk works in drizzle and fog. Huangshizhai is worth the cable car only when you can see the next pillar."
+    wear: Warm layer, waterproof jacket, shoes with grip, gloves for the summit
+  - type: pairs_well
+    items:
+      - id: zhangjiajie-national-forest-park
+        note: "Same 4-day ticket: Yuanjiajie and Tianzi Mountain on the first clear morning"
+      - id: zhangjiajie-jijiehao-hostel
+        note: "Your base by the East Gate: plan A starts on its doorstep"
+      - id: tianmen-mountain
+        note: Save the other mountain for a clear day
+      - id: zhangjiajie-grand-canyon-glass-bridge
+        note: Another day out from the same base
