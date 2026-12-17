@@ -1,0 +1,203 @@
+id: yuanjiajie-bailong-elevator
+name: "Yuanjiajie and the Bailong Elevator"
+short_name: Yuanjiajie
+name_local: 袁家界 · 百龙天梯
+name_romanized: Yuánjiājiè · Bǎilóng Tiāntī
+country: china
+city: zhangjiajie
+area: Forest Park · Yuanjiajie
+category: views
+fame: iconic
+tags: [cold-outdoors, sandstone-pillars, avatar, viewpoint, elevator, unesco, real-name-ticket]
+kind: See
+why: "Ride a 326 m glass lift up a cliff, then walk the rim past the 'Avatar' pillar and a stone bridge 350+ m up. ¥65 lift; the 4-day park ticket covers the rest."
+cost:
+  local: 304
+  currency: CNY
+  brl: 260.59
+  note: "¥239 4-day park ticket (eco-buses included) + Bailong lift up ¥65. Walk up the stairs instead and it's the ticket only (R$205)"
+fx: { rate: 0.8572, date: 2026-12-16, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: Half a day; a full day with Tianzi
+best_time: "Clear: at opening. Foggy: on the rim 10:00–14:00"
+
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: Park ticket the day before; the lift is bought on the spot
+  method: passport-registered
+  links:
+    - label: Trip.com park ticket
+      url: https://www.trip.com/guide/attraction/zhangjiajie-national-forest-park.html
+      note: "4-day ticket with eco-bus, booked with your passport. Lift ticket is separate"
+    - label: Klook park ticket
+      url: https://www.klook.com/activity/101803-zhangjiajie-national-forest-park/
+      note: "The same 4-day ticket from another English-language seller"
+  passport: true
+  notes: "Entry needs the park's timed real-name slot (see the Forest Park card). The Bailong lift ticket is sold at the lower station; one 2026 guide says off-season weekdays have no queue at all."
+
+hours:
+  summary: "Park about 07:00–17:00 (one guide: 08:00–17:00 Dec–Feb). Bailong lift Dec–Feb about 08:00–17:00; guides differ"
+  closed: Open daily; ice or snow can stop the lift and cable cars
+  winter: "Guides disagree on winter hours: one gives the lift 08:00–17:00 from Dec 1 to Feb 28, Amap's listing says 08:30–18:00 in the off-season; plan on a last ride down near 17:00. Ice can briefly close the lift; cable cars stop in snowfall and some get maintenance in Dec–Jan. A guide updated June 2026 reports the Back Garden path closed after a collapse. Daylight Dec 19–22: sunrise 07:27, sunset 17:44."
+
+location:
+  address: "Mihuntai (Enchanting Terrace), Yuanjiajie, Zhangjiajie National Forest Park, Wulingyuan District"
+  address_local: 张家界国家森林公园 袁家界景区 迷魂台
+  lat: 29.34619
+  lng: 110.43902
+  amap_poiid: B02E80MZRA
+  nearest_transit: "Eco-bus East Gate → Bailong lift 25 min; plateau bus to Mihuntai 5 min"
+
+sources:
+  - url: https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/yuanjiajie.htm
+    title: "Yuanjiajie Scenic Area — TravelChinaGuide (updated 2026-06-08; route, times, eco-bus links, Back Garden closure, food, Luancuan stairs)"
+    checked: 2026-12-17
+  - url: https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/bailong-elevator.htm
+    title: "Bailong Elevator — TravelChinaGuide (updated 2026-06-08; ¥65 per ride, 326 m in 88 s, queues, VIP lane)"
+    checked: 2026-12-17
+  - url: https://chinafortravelers.com/guides/zhangjiajie-national-park/
+    title: "Zhangjiajie National Park guide — China for Travelers (updated 2026-12-05; lift ¥65/way, stairs, winter ice, KFC, Yangjiajie bus)"
+    checked: 2026-12-17
+  - url: https://www.chinadiscovery.com/hunan/zhangjiajie/yuanjiajie.html
+    title: "Yuanjiajie — China Discovery (Dec–Feb hours, Qiankun Column 150 m, Mihuntai, First Bridge, Back Garden, bus to Tianzi)"
+    checked: 2026-12-17
+  - url: https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-national-forest-park-map-route-planner/
+    title: "Forest Park map and route planner — Travel China With Me (updated 2026-11-25; eco-bus lines, lift up / cable car down)"
+    checked: 2026-12-17
+  - url: https://travelchinawith.me/china-destinations/zhangjiajie/snow-in-zhangjiajie/
+    title: "Snow in Zhangjiajie — Travel China With Me (updated 2026-12-15; winter fog until 10:00–11:00, Tianzi above the cloud, closures)"
+    checked: 2026-12-17
+  - url: https://www.zhangjiajieguide.com/attractions/Zhangjiajie-national-forest-park/tickets.html
+    title: "Forest Park tickets — Zhangjiajie Guide (2026: ¥239 ticket with shuttles and insurance, lift ¥65, Tianzi ¥72, Yangjiajie ¥76)"
+    checked: 2026-12-17
+  - url: https://www.eastchinatrip.com/bailong-elevator-travel-guide-zhangjiajie/
+    title: "Bailong Elevator guide — East China Trip (2026-01-02; Dec 1–Feb 28 hours 08:00–17:00)"
+    checked: 2026-12-17
+  - url: https://www.thechinajourney.com/zhangjiajie-national-forest-park-guide/
+    title: "Zhangjiajie National Forest Park guide — The China Journey (updated 2026-12-15; fog: switch days, day-1 order)"
+    checked: 2026-12-17
+confidence: medium
+confidence_note: "Prices agree across four 2026 guides (one undated page says ¥72 for the lift). Winter lift hours differ (08:00–17:00 vs Amap 08:30–18:00); no official Dec 2026 notice. Back Garden closure: one guide (June 2026). KFC hours/spend from Amap only. Trip.com/Klook ticket pages found by search; bot-blocked, not opened. The foggy-morning plan is my reading of the snow guide's fog timing."
+last_updated: 2026-12-17
+
+blocks:
+  - type: hero
+    image: hallelujah-pillars
+    hook: The Avatar pillars up close, from a cliff-edge path you reach in a glass lift.
+    caption: "Yuanjiajie's pillars with a dusting of snow (CGTN, February 2025)"
+  - type: quick_facts
+    time_needed: Half a day; a full day with Tianzi
+    best_time: "Clear: at opening. Foggy: on the rim 10:00–14:00"
+    extra:
+      - label: Lift ride
+        value: 326 m in 88 s
+        detail: ¥65 (R$56) each way, not in the park ticket
+      - label: Stairs instead
+        value: ~2,050 steps, ~2 h
+        detail: Luancuan Slope from the valley; free
+      - label: Plateau walk
+        value: 3.5 km, 2–3 h
+        detail: Boardwalk and steps; eco-bus hops between stops
+  - type: highlights
+    items:
+      - title: The Bailong Elevator
+        text: "A glass lift bolted to a sandstone cliff climbs **326 m in 88 seconds**. Summer queues run 1–2 hours; in December you should walk straight on."
+      - title: Mihuntai, the big panorama
+        text: "Mihuntai (迷魂台, the Enchanting Terrace) is Yuanjiajie's main lookout: a fan of pillars dropping into the valley, about 400 m east of the First Bridge."
+      - title: The Avatar pillar
+        text: "**Qiankun Column** (乾坤柱), also called the Southern Sky Column and renamed Avatar Hallelujah Mountain: a lone 150 m sandstone tower topped with pines, seen from a signposted platform."
+      - title: First Bridge Under Heaven
+        text: "A natural stone arch about 2–3 m wide joining two pillars, about 400 m above the valley floor."
+  - type: prose
+    title: The route, step by step
+    text: |-
+      1. **Jijiehao hostel → East Gate.** A 5-minute taxi or 15–30 minutes on foot to the [East Gate (Biaozhimen) ticket office](https://uri.amap.com/poidetail?poiid=B0FFLH9521&src=atr&callnative=1). Scan your passport at your booked slot.
+      2. **Eco-bus to the lift, ~25 min.** From [Biaozhimen eco-bus station](https://uri.amap.com/poidetail?poiid=B0JK6ZZPMH&src=atr&callnative=1) to the [Bailong lower station](https://uri.amap.com/poidetail?poiid=B0FFFTKZY8&src=atr&callnative=1). The bus is in your park ticket.
+      3. **Up: lift or stairs.** Buy the ¥65 ticket at the [Bailong Elevator](https://uri.amap.com/poidetail?poiid=B02E80MUK0&src=atr&callnative=1) and ride 88 seconds to the [upper station](https://uri.amap.com/poidetail?poiid=B0FFFTG9UD&src=atr&callnative=1). Or climb the **Luancuan Slope** (乱窜坡): about 2,050 steps over 2.5 km, nearly 2 hours.
+      4. **Plateau bus, ~5 min.** Walk 5 minutes from the upper station to the [Yuanjiajie bus stop](https://uri.amap.com/poidetail?poiid=B0FFFETQZX&src=atr&callnative=1) and ride to the [Mihuntai stop](https://uri.amap.com/poidetail?poiid=B0JKKSDXZO&src=atr&callnative=1).
+      5. **The rim walk, 2–3 h.** [Mihuntai](https://uri.amap.com/poidetail?poiid=B02E80MZRA&src=atr&callnative=1) → the [Qiankun Column / Avatar viewpoint](https://uri.amap.com/poidetail?poiid=B0FFF33RQB&src=atr&callnative=1) → the [First Bridge Under Heaven](https://uri.amap.com/poidetail?poiid=B0FFHB8WZU&src=atr&callnative=1). The [Back Garden](https://uri.amap.com/poidetail?poiid=B0FFFFB9C7&src=atr&callnative=1) (后花园) loop is reported closed by a guide updated June 2026 (collapsed path): ask at the Mihuntai stop.
+      6. **Lunch.** [KFC Yuanjiajie](https://uri.amap.com/poidetail?poiid=B0FFG7QA85&src=atr&callnative=1) by the tourist centre near the First Bridge parking area (Amap lists 10:00–16:00), [Dicos](https://uri.amap.com/poidetail?poiid=B0JD3P9WKS&src=atr&callnative=1) in the same centre, or the [KFC at the Bailong upper ticket hall](https://uri.amap.com/poidetail?poiid=B0KAMZ1NHU&src=atr&callnative=1).
+      7. **Onward by eco-bus** from the [First Bridge bus station](https://uri.amap.com/poidetail?poiid=B0FFFL3M7B&src=atr&callnative=1): [Yangjiajie](https://uri.amap.com/poidetail?poiid=B0FFFL3LPU&src=atr&callnative=1) in about 10 minutes, [Tianzi Mountain](https://uri.amap.com/poidetail?poiid=B0FFFF97RT&src=atr&callnative=1) in about 30.
+      8. **Down.** The [Tianzi cable car](https://uri.amap.com/poidetail?poiid=B0FFFRT7WH&src=atr&callnative=1) (¥72), or 1.5 hours of stone steps from Tianzi Pavilion down to Sansuo; or back down the Bailong lift (¥65) or the Luancuan Slope. Then the eco-bus to the East Gate.
+  - type: prose
+    title: Beating the fog
+    text: |-
+      In December the plateau is often in cloud. One 2026 winter guide says fog sometimes does not clear until **10:00–11:00**, and that the most reliable views are **10:00–14:00**. Look at the sky from the hostel before you leave.
+
+      **Clear at dawn:** be at the East Gate when it opens and take the lift first. One guide says the eco-buses and lift barely queue before 08:00 or after 14:00, and not at all on off-season weekdays. Do the rim walk in the morning, then take the bus to Tianzi in the afternoon and ride the cable car down.
+
+      **Foggy at dawn:** don't spend ¥65 to ride into a white wall. Take the eco-bus to the lower station and climb the Luancuan Slope instead; you reach the rim around 10:00–10:30, when the fog often starts to lift. If Yuanjiajie is still white, take the bus to Tianzi Mountain: at 1,262 m it sits above the cloud more often than any other viewpoint.
+
+      **Clouded in all day:** stay low. Your park ticket is good for four days, so walk Golden Whip Stream on the valley floor and come back up on the first clear morning.
+  - type: gallery
+    images:
+      - { file: bailong-lift, caption: "The Bailong Elevator's glass shaft on the cliff" }
+      - { file: plateau-cloud, caption: "Pillars from the top of the Bailong lift, with cloud drifting through", focus: center }
+      - { file: grey-day, caption: "The same rocks on a grey day: what December often looks like" }
+  - type: quote
+    variant: vibe
+    text: Ninety seconds of glass and rock, then a cold rim path where every turn opens onto another tower.
+  - type: book_ahead
+    steps:
+      - days_before: 1
+        text: "Buy the 4-day park ticket on **Trip.com** with your passport number; pick the **East Gate** and an early slot. Check the forecast first."
+      - days_before: 0
+        text: "Scan your passport at the gate. Buy the Bailong lift ticket at the lower station only if the rim is visible; otherwise take the stairs."
+    passport_note: "Entry is by **passport scan**. Carry the same passport you booked with."
+  - type: cost_breakdown
+    items:
+      - label: 4-day park ticket (eco-buses and insurance included)
+        local: 239
+        brl: 204.87
+      - label: Bailong Elevator, up
+        local: 65
+        brl: 55.72
+        note: Or about 2,050 steps up the Luancuan Slope, free
+      - label: Tianzi Mountain cable car, down
+        local: 72
+        brl: 61.72
+        optional: true
+        note: Or 1.5 h of steps down
+      - label: Bailong Elevator, down (if you don't go on to Tianzi)
+        local: 65
+        brl: 55.72
+        optional: true
+      - label: KFC lunch on the plateau
+        local: 46
+        brl: 39.43
+        optional: true
+        estimate: true
+        note: Amap's average spend per person
+  - type: map
+    zoom: 14
+    note: "The pin is **Mihuntai**. The Bailong lift is about 2.5 km east as the crow flies; the East Gate and Wulingyuan town are 25 min further by eco-bus."
+  - type: tips
+    variant: insider
+    items:
+      - "Ride the lift **one way only**: up by Bailong, down by the Tianzi cable car is the classic one-day line."
+      - "Ask at the Mihuntai stop whether the **Back Garden** (后花园) path has reopened before you walk to it."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Plan on the last lift and buses around **17:00** in winter and start back by mid-afternoon; the plateau is far from the gate."
+      - "Ice can briefly close the lift and cable cars. Crampons are rented at the park entrances on icy days."
+      - "Lift and cable-car tickets are extra to the park ticket, and the half-price cable-car fares are not sold to foreign visitors."
+  - type: weather
+    temp_low_c: -4
+    temp_high_c: 4
+    conditions: Cold, damp, often in cloud; frost on clear mornings
+    note: "The town runs 4–12 °C in December and the summits 8–10 °C colder, so plan on around freezing on the rim. Early December is more often cold rain and fog than snow; late December can bring the first snow, and active snowfall cuts visibility to 20–50 m and stops the cable cars."
+    wear: Down jacket, hat and gloves, non-slip shoes, a poncho
+  - type: pairs_well
+    items:
+      - id: zhangjiajie-national-forest-park
+        note: The umbrella card for the 4-day ticket, gates, booking and Golden Whip Stream
+      - id: zhangjiajie-jijiehao-hostel
+        note: Your base, 5 min by taxi from the East Gate
+      - id: tianmen-mountain
+        note: The other mountain, on the city side; save it for another clear day
+      - id: zhangjiajie-grand-canyon-glass-bridge
+        note: Another day out from Wulingyuan
+      - id: zhangjiajie-christmas-wulingyuan
+        note: Christmas evening in Wulingyuan town after a day on the plateau
