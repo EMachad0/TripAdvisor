@@ -1,0 +1,25 @@
+# Independent review of yuanjiajie-bailong-elevator. Written by `./atr review`; do not edit by hand.
+id: yuanjiajie-bailong-elevator
+type: place
+reviewed: 2026-12-17
+verdict: pass
+content_hash: cb4ec53d011156a213f6925ec64ce637c8c3182818ad0414070282d39c3b11ed
+facts:
+  supported: 9
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[4].text
+    problem: The fog plan says crowds are thinnest before 10:00 and after 16:00. The only listed source that gives crowd timing names earlier and later hours.
+    evidence: blocks[4].text now says 'barely queue before 08:00 or after 14:00'. https://chinafortravelers.com/guides/zhangjiajie-national-park/ says 'before 8am or after 2pm the eco-buses and elevator barely queue.'
+  - field: blocks[12].temp_low_c / temp_high_c
+    problem: The page gives 0–10 °C for the exposed rim, but no source says this. The snow guide gives city December temperatures of 4–12 °C and says the summits are 8–10 °C colder. That puts the rim at about −5 to 4 °C, so a 10 °C high is too warm.
+    evidence: The weather block is now −4 to 4 °C, and its note explains the source figures. https://travelchinawith.me/china-destinations/zhangjiajie/snow-in-zhangjiajie/ gives 'December temps (city) 4–12°C' and says summits are '8–10°C colder'.
+  - field: book_ahead.links[0].url
+    problem: The only booking link is a Trip.com travel-guide page, not a ticket product page. It returned a bot wall (whaleguard, HTTP 432) to both the curator and `./atr render`, so nobody has confirmed that it sells the 4-day timed passport ticket.
+    evidence: https://www.trip.com/guide/attraction/zhangjiajie-national-forest-park.html now loads (HTTP 200, no bot wall). It lists the product '4-day Ticket (Including Eco-bus) (Adult)' from US$26.70, which matches the link note. The Klook page returns 403 to WebFetch and ./atr render, but Klook's own search listing shows activity 101803 is 'Zhangjiajie National Forest Park Admission Ticket (Bailong Elevator optional)' (https://www.klook.com/en-US/activity/101803-zhangjiajie-national-forest-park/).
+rereview_of: d4ed3548612358f251d0ec12c8e5f3a01cf90a9c4b690cfb8157fbf0494df331
+summary: "All three earlier findings are fixed. The fog-plan queue hours, rim temperatures and booking links now match their sources. The new text checks out against listed sources: the First Bridge at about 400 m, the 1.5 h walk from Tianzi Pavilion down to Sansuo, the Back Garden closure in a guide updated June 2026, and cable cars stopping in snowfall. The page passes validate, and nothing is left to fix."
+model: claude-opus-5-5
+cost_usd: 0.64
