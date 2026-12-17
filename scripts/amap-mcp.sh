@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Launcher for the official Amap MCP server (@amap/amap-maps-mcp-server), used by .mcp.json.
-# Key: $AMAP_MAPS_API_KEY, else $AMAP_KEY (the same Web Service key ./atr amap uses), else the line AMAP_MAPS_API_KEY=... in .env.amap (gitignored) at the
+# Key: $AMAP_MAPS_API_KEY, else $AMAP_KEY (the same kind of Amap Web Service key), else the line AMAP_MAPS_API_KEY=... in .env.amap (gitignored) at the
 # root of the main checkout, found through the git common dir so worktrees share it.
 # Never prints the key: stdout is the MCP stdio channel.
 set -euo pipefail

@@ -741,35 +741,6 @@ cmd('geo', {
   },
 });
 
-// ───────────────────────── amap ─────────────────────────
-cmd('amap', {
-  summary: 'find the Amap (高德) listing of a place in mainland China: its POI id and the link that opens it in the app',
-  usage: './atr amap "<query>" [--city <西安|adcode>] [--fresh] [--json]\n       ./atr amap --place <place-id> [--city <西安>] [--fresh] [--json]',
-  details: 'Searches Amap\'s Web Service API (needs AMAP_KEY in the environment; never printed). Prints up to 5 listings with their amap_poiid, address and listing link (https://uri.amap.com/poidetail?poiid=…, which opens the Amap app on a phone). --place searches a card\'s name_local (else name) near its pin and shows each hit\'s distance from the pin; copy the right id into location.amap_poiid. Answers about China link every place they name to its listing. Results are cached in .cache/amap.json.',
-  options: { city: { type: 'string', desc: 'limit to a city: Chinese name (西安), citycode or adcode' }, place: { type: 'string', desc: 'search for this place card (id or path), near its pin' }, fresh: { type: 'boolean', desc: 'ignore the cache' } },
-  examples: ['./atr amap "背包十年青年旅舍" --city 西安', './atr amap --place desti-youth-park-hostel-xian', './atr amap "北京西站"'],
-  async run(o, pos) {
-    let q = pos.join(' ').trim();
-    let near;
-    if (o.place) {
-      const r = resolvePlace(o.place);
-      if (!r) return fail(`no place "${o.place}"; find ids with ./atr answers --ids`);
-      const { readYaml } = await import('../lib/yamlio.js');
-      const p = readYaml(r.file).data || {};
-      if (p.country && p.country !== 'china') return fail(`${r.id} is in ${p.country}; Amap is for mainland China`);
-      if (!q) q = String(p.name_local || p.name || '').trim();
-      const l = p.location || {};
-      if (typeof l.lat === 'number' && typeof l.lng === 'number') near = { lat: l.lat, lng: l.lng };
-      if (l.amap_poiid && !o.json) console.error(c.dim(`  ${r.id} already has amap_poiid: ${l.amap_poiid}`));
-    }
-    if (!q) return fail('give a name to search for, e.g. ./atr amap "背包十年青年旅舍" --city 西安, or --place <id>');
-    const { amapSearch, formatAmap } = await import('../lib/amap.js');
-    const r = await amapSearch(q, { city: o.city, near, fresh: o.fresh });
-    out(o, r, formatAmap(r, c));
-    if (r.nokey || r.errors.length) process.exitCode = 1;
-  },
-});
-
 // ───────────────────────── hostel-prices ─────────────────────────
 cmd('hostel-prices', {
   summary: 'Hostelworld prices per night: cheapest dorm bed and private room (local + R$), sold out / not on sale yet, dated page URL',
