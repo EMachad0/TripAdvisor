@@ -48,6 +48,7 @@ location:
   address_local: 上海市浦东新区申迪北路753号 上海迪士尼乐园
   lat: 31.14625
   lng: 121.65628
+  amap_poiid: B0KDJ78DYD
   nearest_transit: "Disney Resort station (Line 11 terminus), Exit 1 or 4, 5–10 min walk"
 
 sources:

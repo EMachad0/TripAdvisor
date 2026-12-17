@@ -33,6 +33,7 @@ location:
   address_local: 上海市长宁区定西路685号101室 沪西老弄堂面馆
   lat: 31.21419
   lng: 121.41856
+  amap_poiid: B0FFI91H6A
   approximate: true
   nearest_transit: "West Yan'an Road (Lines 3, 4), then a short walk"
 

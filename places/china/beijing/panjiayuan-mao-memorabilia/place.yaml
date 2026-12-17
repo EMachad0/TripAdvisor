@@ -34,6 +34,7 @@ location:
   address_local: 北京市朝阳区潘家园路华威里18号 潘家园旧货市场
   lat: 39.87392
   lng: 116.45219
+  amap_poiid: B0FFIPP0IM
   nearest_transit: "Panjiayuan (Line 10), 5–10 min walk"
 
 sources:

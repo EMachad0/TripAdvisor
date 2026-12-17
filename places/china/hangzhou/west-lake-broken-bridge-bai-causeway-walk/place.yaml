@@ -34,6 +34,7 @@ location:
   address_local: 杭州市西湖区北山街 断桥
   lat: 30.2609
   lng: 120.14703
+  amap_poiid: B023B01EE6
   nearest_transit: "Longxiangqiao (Metro Line 1), about 1.6 km south along the lakeshore"
 
 sources:

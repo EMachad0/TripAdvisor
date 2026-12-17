@@ -42,6 +42,7 @@ location:
   address_local: 重庆市渝中区新华路222号
   lat: 29.5599
   lng: 106.57635
+  amap_poiid: B001790EYW
   nearest_transit: "Xiaoshizi (Line 1) 320 m; Jiaochangkou (Lines 1/2) 730 m (Trip.com)"
 
 sources:

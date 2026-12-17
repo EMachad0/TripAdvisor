@@ -1,7 +1,7 @@
 ---
 question: "I have the yellow fever certificate. What is left for China?"
 asked: 2026-11-17
-updated: 2026-12-01
+updated: 2026-12-17
 about: china
 tldr: "Once the first Shanghai stay is booked, you are ready to enter China. Entry papers are all done (Nov 17): arrival card, signed yellow fever certificate, flights in and out with the e-ticket issued, 2 blank passport pages. Visa-free entry was extended to Dec 31, 2028 (announced Dec 1, 2026), so the whole stay to Jan 2 is covered."
 sources:
@@ -22,7 +22,7 @@ sources:
 
 - Online arrival card: receipt PDF with a QR code (Nov 15). Show the QR at immigration; fill it in again at the airport if it is not found.
 - Yellow fever certificate: the digital CIVP, valid for life, signed with the gov.br digital signature. Keep the PDF offline and one printout in the bag.
-- Flight in: TK280, lands at PVG on Dec 6, 05:10 UTC+8. Flight out: PN6595 from CKG on Jan 2, 15:25 UTC+8; the e-ticket is issued.
+- Flight in: TK280, lands at PVG ([Pudong Airport in Amap](https://uri.amap.com/poidetail?poiid=B00151CD61&src=atr&callnative=1)) on Dec 6, 05:10 UTC+8. Flight out: PN6595 from CKG ([Chongqing Jiangbei Airport in Amap](https://uri.amap.com/poidetail?poiid=B00170133B&src=atr&callnative=1)) on Jan 2, 15:25 UTC+8; the e-ticket is issued.
 - Passport valid to 2032, with 2 blank pages.
 - No power bank on the trip, so the 3C rule for flights inside China does not apply.
 

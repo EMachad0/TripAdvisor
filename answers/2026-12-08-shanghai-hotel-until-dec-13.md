@@ -1,6 +1,7 @@
 ---
 question: "I want to book a hotel in Shanghai from today (Dec 8) until Dec 13. I'm used to the metro, so location doesn't matter much."
 asked: 2026-12-08
+updated: 2026-12-17
 about: shanghai
 tldr: "Pick a chain hotel (HanTing for the cheapest, JI Hotel or Crystal Orange a step up) near a Metro Line 2 station west of People's Square, so the Dec 13 10:00 UTC+8 G12 from Hongqiao is one ride with no change. If Huangshan (Dec 9–11) is still on, book Dec 8–9 and Dec 11–13 and leave the big bag at the hotel."
 sources:
@@ -15,7 +16,7 @@ sources:
   - title: "Shanghai Provisions on Accommodation Registration by Hospitality Establishments (2025)"
     url: https://english.shanghai.gov.cn/en-LocalRules/20250918/b6af3367d5224af28bebb26a8ebdf84d.html
 ---
-**Where:** location matters little for sightseeing, but the G12 to Beijing leaves Shanghai Hongqiao at 10:00 UTC+8 on Sun Dec 13. Line 2 runs straight to Hongqiao Railway Station with no change. It also stops at People's Square, East Nanjing Road (for the Bund) and Lujiazui. Good stations: Jing'an Temple, West Nanjing Road, Jiangsu Road and Zhongshan Park. From there, leave about 08:30 UTC+8 on the 13th.
+**Where:** location matters little for sightseeing, but the G12 to Beijing leaves Shanghai Hongqiao at 10:00 UTC+8 on Sun Dec 13. Line 2 runs straight to Hongqiao Railway Station with no change. [Shanghai Hongqiao station in Amap](https://uri.amap.com/poidetail?poiid=B00155MPRL&src=atr&callnative=1). It also stops at People's Square, East Nanjing Road (for the Bund) and Lujiazui. Good stations: Jing'an Temple, West Nanjing Road, Jiangsu Road and Zhongshan Park. From there, leave about 08:30 UTC+8 on the 13th.
 
 **Which hotel:** Chinese chains on Trip.com that list guests from all countries as accepted.
 

@@ -34,6 +34,7 @@ location:
   address_local: 杭州市西湖区北山街 宝石山 保俶塔
   lat: 30.26334
   lng: 120.14337
+  amap_poiid: B023B14B8Q
   nearest_transit: "Geling bus stop (7, 27, 177), then about 300 m"
 
 sources:

@@ -51,6 +51,7 @@ location:
   address_local: 云南省大理市大理古城新民路6号 天主教堂
   lat: 25.69607
   lng: 100.16294
+  amap_poiid: B0368151KS
   nearest_transit: "No metro. Bus 8 from Dali station (Xiaguan), 45–90 min"
 
 sources:

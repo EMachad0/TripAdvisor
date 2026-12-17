@@ -18,7 +18,7 @@ sources:
     url: https://en.people.cn/n3/2023/0110/c90000-10194206.html
   - title: "Wikimedia Commons: a young man in hanfu walking in the snow, Changsha (2024)"
     url: https://commons.wikimedia.org/wiki/File:Snow_in_Changsha_2024012204.jpg
-updated: 2026-11-16
+updated: 2026-12-17
 ---
 There are two kinds, and both take men.
 
@@ -31,11 +31,11 @@ There are two kinds, and both take men.
 **A photographer who follows you.** No costume. You wear your own clothes and they shoot you around the sights for an hour or two. Nothing about this is aimed at women, and on a solo trip it's the easiest way to get good photos of yourself.
 
 - Chengdu, summer 2025: about ¥150 (≈ R$ 127) an hour at the IFS panda, or about ¥200 (≈ R$ 170) with retouching. Two hours at IFS and Chunxi Road cost ¥300–400 (≈ R$ 255–340). On Kuanzhai Alley, costume, makeup and shoot together cost ¥100–150 (≈ R$ 85–127). A full day ran about ¥1,000 (≈ R$ 849).
-- Chongqing's Liziba station has roadside photographers at about ¥20 (≈ R$ 17) a shot. For Hongyadong at night or the New Year's Eve crowd, a follow photographer does better.
+- Chongqing's [Liziba station in Amap](https://uri.amap.com/poidetail?poiid=B0FFLH5QFT&src=atr&callnative=1) has roadside photographers at about ¥20 (≈ R$ 17) a shot. For [Hongyadong in Amap](https://uri.amap.com/poidetail?poiid=B0FFG8V7SH&src=atr&callnative=1) at night or the New Year's Eve crowd, a follow photographer does better.
 
 **How to find one.** Search Xiaohongshu (RED) for the city plus 男生旅拍 (men's travel shoot) or 男士跟拍, for example 重庆 男生旅拍, and pick someone whose portfolio has men in it. Dianping lists studios with reviews. Trip.com and Klook sell English-language packages at higher prices. In a DM, send 可以拍男生吗？ (do you shoot men?) and 多少钱一小时，几张精修？ (how much an hour, how many edited photos?).
 
-**Where to see men's samples.** China Explorer Tour's Ming and "other dynasties" galleries show male customers at the Forbidden City, Zhongshan Park and Xi'an, with a fan or a sword in hand. On Xiaohongshu, search 男生旅拍, 男生汉服写真 or 氛围感男生 (atmospheric candid shots of men), with the city in front. Rian Neves, a Brazilian living in Xi'an, posts hanfu videos as An An.
+**Where to see men's samples.** China Explorer Tour's Ming and "other dynasties" galleries show male customers at the [Forbidden City in Amap](https://uri.amap.com/poidetail?poiid=B000A8UIN8&src=atr&callnative=1), Zhongshan Park and Xi'an, with a fan or a sword in hand. On Xiaohongshu, search 男生旅拍, 男生汉服写真 or 氛围感男生 (atmospheric candid shots of men), with the city in front. Rian Neves, a Brazilian living in Xi'an, posts hanfu videos as An An.
 
 **If you're shy and need a lot of direction.**
 

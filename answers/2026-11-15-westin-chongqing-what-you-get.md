@@ -1,6 +1,7 @@
 ---
 question: What does ¥1,250 at the Westin Chongqing buy me? Just a room with a nice view? A bathtub? An infinity pool? Won't the pool be cold?
 asked: 2026-11-15
+updated: 2026-12-17
 about: westin-chongqing-liberation-square
 tldr: "A 36–46 m² room with a city or skyline view and a bathtub, plus an indoor heated pool that Trip.com places on the 54th floor with a view, a hot tub and a gym (as of Nov 2026). The pool is indoors, so December weather does not matter; no source gives the water temperature."
 sources:
@@ -13,7 +14,7 @@ sources:
   - title: Trip.com list of Chongqing hotels with infinity pools
     url: https://us.trip.com/hotels/infinity-pools/city/cn/chongqing.html
 ---
-What the cheapest room, ¥1.250 (≈ R$ 1.061) on the night of 27 Dec 2026, includes (as of Nov 2026, rate 1 CNY = R$ 0,8489 of 13 Nov):
+What the cheapest room at the [Westin Chongqing in Amap](https://uri.amap.com/poidetail?poiid=B001790EYW&src=atr&callnative=1), ¥1.250 (≈ R$ 1.061) on the night of 27 Dec 2026, includes (as of Nov 2026, rate 1 CNY = R$ 0,8489 of 13 Nov):
 
 - **The room:** 36 to 46 m² depending on the type, soundproofed, with a city view on Booking.com and "skyline view" on the Marriott site. A river view costs ¥117 more.
 - **A bathtub:** yes. Booking.com lists a bath and a separate shower in every room type.
@@ -23,4 +24,4 @@ What the cheapest room, ¥1.250 (≈ R$ 1.061) on the night of 27 Dec 2026, incl
 
 Is the pool cold in December? It is indoors and listed as heated, so the weather outside (6–12 °C) does not reach it. No source gives the water temperature, and hotel pools in China are often kept cooler than a hot tub, so expect a swimming temperature, not a warm bath. Ask the hotel for the temperature before booking if the pool is the main reason to go.
 
-If an open-air infinity pool is what you want, Chongqing has some (the Conrad's is on the 55th floor, the InterContinental Raffles City has a 25 m one), but none of the sources say they are heated or open in winter.
+If an open-air infinity pool is what you want, Chongqing has some (the Conrad's is on the 55th floor, the InterContinental Raffles City has a 25 m one: [Conrad Chongqing in Amap](https://uri.amap.com/poidetail?poiid=B0J6YH0YNH&src=atr&callnative=1), [InterContinental Raffles City in Amap](https://uri.amap.com/poidetail?poiid=B0HU6O4KCR&src=atr&callnative=1)), but none of the sources say they are heated or open in winter.

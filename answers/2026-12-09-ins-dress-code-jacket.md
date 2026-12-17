@@ -1,6 +1,7 @@
 ---
 question: What is the dress code for INS? It's cold outside but warm inside, so is jeans, a button-up shirt and a jacket for the way OK, and can I store the jacket there?
 asked: 2026-12-09
+updated: 2026-12-17
 about: ins-land
 tldr: "Jeans, a button-up and a jacket you check at the door works. No official dress code is published; guides say avoid shorts, sandals and sportswear. Bag storage on 1F costs about ¥10 small / ¥30 large (≈ R$ 9 / R$ 26) (as of Dec 2026)."
 sources:
@@ -13,7 +14,7 @@ sources:
   - title: INS — SmartShanghai venue listing
     url: https://www.smartshanghai.com/venue/28727/ins
 ---
-**What to wear.** INS publishes no dress code, and none could be confirmed from INS itself (as of Dec 2026). The entry rules are 18+ and photo ID: bring the **physical passport**. Shanghai nightlife guides call it smart casual and say **shorts, sandals or flip-flops and very sporty clothes** are what get people turned away. Clean sneakers are fine.
+**What to wear.** INS publishes no dress code, and none could be confirmed from INS itself (as of Dec 2026). The entry rules are 18+ and photo ID: bring the **physical passport**. [INS Land in Amap](https://uri.amap.com/poidetail?poiid=B0H0SR7BST&src=atr&callnative=1). Shanghai nightlife guides call it smart casual and say **shorts, sandals or flip-flops and very sporty clothes** are what get people turned away. Clean sneakers are fine.
 
 - Jeans and a button-up are safely smart casual.
 - Comfortable shoes matter more: expect 4–6 hours on your feet across several floors.

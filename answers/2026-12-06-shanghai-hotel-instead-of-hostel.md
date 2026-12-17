@@ -1,6 +1,7 @@
 ---
 question: Which hotel near People's Square should I switch to from the hostel for Dec 7–9 (Crystal Orange vs JI Hotel / Quanji)?
 asked: 2026-12-06
+updated: 2026-12-17
 about: shanghai
 tldr: "Crystal Orange on Hankou Road (opened 2025, 9.6/10, 190 m from East Nanjing Road metro) is the best pick. JI Hotel People's Square is the cheaper choice closest to the hostel, but check-in is from 16:00 UTC+8. Book a room with a window, for 2 adults, with free cancellation (as of Dec 2026)."
 sources:
@@ -17,9 +18,9 @@ sources:
 ---
 All three take foreign guests, according to Trip.com (as of Dec 2026).
 
-- **Crystal Orange, Bund / Nanjing Road Pedestrian Street** (桔子水晶, 266 Hankou Road): 4-star, opened 2025, 9.6/10 from 6,445 reviews, 190 m from East Nanjing Road metro. Check-in from 14:00 UTC+8. AC is listed. It is the most expensive of the three.
-- **JI Hotel People's Square** (全季, 500 Xizang Middle Road): opened 2019, 9.5/10 from 9,551 reviews, about a 5-minute walk to the metro. Check-in is from **16:00 UTC+8**. AC is not clearly listed, and a few reviews mention temperature problems.
-- **JI Hotel People's Square Nanjing Road** (全季, 212 Chongqing North Road): renovated 2020, 9.4/10 from 6,446 reviews, about 730 m from West Nanjing Road metro. Check-in from 14:00 UTC+8. Every room type lists AC.
+- **Crystal Orange, Bund / Nanjing Road Pedestrian Street** (桔子水晶, 266 Hankou Road): 4-star, opened 2025, 9.6/10 from 6,445 reviews, 190 m from East Nanjing Road metro. Check-in from 14:00 UTC+8. AC is listed. It is the most expensive of the three. [Crystal Orange Hankou Road in Amap](https://uri.amap.com/poidetail?poiid=B0LG4A8SXK&src=atr&callnative=1).
+- **JI Hotel People's Square** (全季, 500 Xizang Middle Road): opened 2019, 9.5/10 from 9,551 reviews, about a 5-minute walk to the metro. Check-in is from **16:00 UTC+8**. AC is not clearly listed, and a few reviews mention temperature problems. [JI Hotel People's Square in Amap](https://uri.amap.com/poidetail?poiid=B0FFKGW7A6&src=atr&callnative=1).
+- **JI Hotel People's Square Nanjing Road** (全季, 212 Chongqing North Road): renovated 2020, 9.4/10 from 6,446 reviews, about 730 m from West Nanjing Road metro. Check-in from 14:00 UTC+8. Every room type lists AC. [JI Hotel People's Square Nanjing Road in Amap](https://uri.amap.com/poidetail?poiid=B0GRZC77WT&src=atr&callnative=1).
 
 **Before paying:**
 

@@ -42,6 +42,7 @@ location:
   address_local: "上海市静安区乌鲁木齐北路505号 上海宾馆辅楼"
   lat: 31.22008
   lng: 121.4398
+  amap_poiid: B0LKXBI25K
   approximate: true
   nearest_transit: "Jing'an Temple (Lines 2/7/14), about a 10-min walk by map"
 

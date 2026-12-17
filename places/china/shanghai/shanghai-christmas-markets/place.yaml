@@ -39,6 +39,7 @@ location:
   address_local: 上海市黄浦区圆明园路 洛克·外滩源
   lat: 31.2440
   lng: 121.4835
+  amap_poiid: B0FFF3LKUB
   nearest_transit: "East Nanjing Road (Line 2/10), Exit 6, 8 min walk; Tiantong Rd (L12)"
 
 sources:

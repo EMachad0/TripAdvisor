@@ -1,6 +1,7 @@
 ---
 question: How good is the food at SHUYANFU Shanghai? History I can learn on the internet, but a banquet of several eras of traditional food I can only taste in person.
 asked: 2026-11-16
+updated: 2026-12-17
 about: shuyanfu-shanghai
 tldr: "Good for a dinner show, but it is not a tasting of historical food: the menu is modern, toned-down Sichuan cooking with dynasty names, and the eras are in the dancing, not on the plate (as of Nov 2026). If tasting is the reason to go, skip it."
 sources:
@@ -32,4 +33,4 @@ sources:
 
 **How far to trust this.** The praise comes from undated posts on Trip.com, which sells the tickets, plus sponsored articles. I found no independent critic's review, no named chef and no award, and could not read Dianping reviews. Treat "good" as "good for a show".
 
-**Verdict.** The ticket is ¥498 (≈ R$ 423) for a standard lunch seat, at R$ 0.8489 per yuan (ECB rate, 13 Nov 2026), and you are paying mostly for the show. Go if you want the spectacle with a decent meal attached. If the point is tasting, the same money buys far better Sichuan food in Chengdu and Chongqing later on this trip, at full strength.
+**Verdict.** At [Shuyanfu in Amap](https://uri.amap.com/poidetail?poiid=B0L1KLUN5U&src=atr&callnative=1) the ticket is ¥498 (≈ R$ 423) for a standard lunch seat, at R$ 0.8489 per yuan (ECB rate, 13 Nov 2026), and you are paying mostly for the show. Go if you want the spectacle with a decent meal attached. If the point is tasting, the same money buys far better Sichuan food in Chengdu and Chongqing later on this trip, at full strength.

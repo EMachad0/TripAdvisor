@@ -50,6 +50,7 @@ location:
   address_local: 北京市东城区天安门广场 毛主席纪念堂
   lat: 39.90272
   lng: 116.39144
+  amap_poiid: B000A7I99C
   nearest_transit: "Qianmen (Line 2) for the south side; Tiananmen East/West (Line 1)"
 
 sources:

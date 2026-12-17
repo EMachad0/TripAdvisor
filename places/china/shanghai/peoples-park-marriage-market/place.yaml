@@ -42,6 +42,7 @@ location:
   address_local: 上海市黄浦区南京西路231号 人民公园 相亲角
   lat: 31.23418
   lng: 121.46817
+  amap_poiid: B00155MCE5
   nearest_transit: "People's Square (Lines 1, 2, 8); an older guide says Exit 9, then left"
 
 sources:
