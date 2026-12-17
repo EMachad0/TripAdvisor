@@ -27,6 +27,7 @@ location:
   address_local: 成都市锦江区东升街98号
   lat: 30.6529
   lng: 104.07561
+  amap_poiid: B001C8RR9I
   nearest_transit: "Chunxi Road (Lines 2 & 3), Exit E1, about 5 min walk"
 
 sources:

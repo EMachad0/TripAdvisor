@@ -34,6 +34,7 @@ location:
   address_local: 成都市锦江区一环路东五段108号附11号 吴记怪味面
   lat: 30.64762
   lng: 104.09185
+  amap_poiid: B001C8O6HX
   approximate: true
   nearest_transit: "Niuwangmiao (Line 2), Exit A, 187 m / 2 min walk (Ctrip)"
 

@@ -34,6 +34,7 @@ location:
   address_local: 杭州市西湖区九溪路 九溪烟树
   lat: 30.20462
   lng: 120.10854
+  amap_poiid: B0FFHMH4J8
   nearest_transit: "Jiuxi bus stop (4, 39, 308) at the bottom; Longjing Tea Room (27, 87) at top"
 
 sources:

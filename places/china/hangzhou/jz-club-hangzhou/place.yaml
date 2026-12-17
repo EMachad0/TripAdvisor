@@ -44,6 +44,7 @@ location:
   address_local: "杭州市上城区柳营路6号 爵士黄楼"
   lat: 30.2512
   lng: 120.1568
+  amap_poiid: B023B08T7N
   approximate: true
   nearest_transit: "Taxi or Didi to 柳营路6号; the lakeshore is a short walk away"
 

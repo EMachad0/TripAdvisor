@@ -38,6 +38,7 @@ location:
   address_local: 杭州市西湖区莲花峰路18号 杭州清台别院西湖风景区雷峰塔店
   lat: 30.2240
   lng: 120.1444
+  amap_poiid: B0FFHIFFZ5
   nearest_transit: "Bus stop at the door; Shuichengqiao metro station is 2.2 km"
   approximate: true
 

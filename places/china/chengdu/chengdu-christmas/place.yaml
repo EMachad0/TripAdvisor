@@ -39,6 +39,7 @@ location:
   address_local: 成都市锦江区中纱帽街8号 远洋太古里
   lat: 30.65477
   lng: 104.08321
+  amap_poiid: B0FFF6X49V
   nearest_transit: "Chunxi Road (Lines 2 / 3), a short walk"
 
 sources:

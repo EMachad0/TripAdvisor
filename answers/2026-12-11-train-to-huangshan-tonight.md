@@ -1,6 +1,7 @@
 ---
 question: Find me a train to Huangshan tonight (Fri Dec 11).
 asked: 2026-12-11
+updated: 2026-12-17
 about: huangshan
 tldr: "Best picks from Shanghai on Dec 11: G3757 Hongqiao 16:06 → Huangshan North 18:56 UTC+8 (¥248 (≈ R$ 212), the only one before the last Tangkou bus), G3295 Hongqiao 17:44 → 20:42 UTC+8 (¥205 (≈ R$ 176)) or G1519 Shanghai South 18:20 → 20:52 UTC+8 (¥231 (≈ R$ 198))."
 sources:
@@ -11,7 +12,7 @@ sources:
   - title: "Huangshan transportation, China Highlights (bus Huangshan North to the south gate ¥20, 50 min)"
     url: https://chinahighlights.com/huangshan/transportation.htm
 ---
-Evening trains from Shanghai to Huangshan on Fri Dec 11, 2026, 2nd class, from the Ctrip timetable for that day. Book on Trip.com with the passport; the passport is the ticket. Seat counts need a sign-in and could not be confirmed. R$ at 1 CNY = R$ 0.8561, ECB rate of Dec 10, 2026.
+Evening trains from Shanghai to Huangshan on Fri Dec 11, 2026, 2nd class, from the Ctrip timetable for that day. Book on Trip.com with the passport; the passport is the ticket. Seat counts need a sign-in and could not be confirmed. R$ at 1 CNY = R$ 0.8561, ECB rate of Dec 10, 2026. Stations: [Shanghai Hongqiao station in Amap](https://uri.amap.com/poidetail?poiid=B00155MPRL&src=atr&callnative=1), [Shanghai South station in Amap](https://uri.amap.com/poidetail?poiid=B00155DNI5&src=atr&callnative=1), [Shanghai station in Amap](https://uri.amap.com/poidetail?poiid=B00155KSDE&src=atr&callnative=1), [Huangshan North station in Amap](https://uri.amap.com/poidetail?poiid=B0FFFH8S1V&src=atr&callnative=1).
 
 1. **G3757**: Shanghai Hongqiao 16:06 → Huangshan North 18:56 UTC+8, ¥248 (≈ R$ 212). The only one that arrives before the last bus to Tangkou (about 19:30 UTC+8).
 2. **G3295**: Shanghai Hongqiao 17:44 → Huangshan North 20:42 UTC+8, ¥205 (≈ R$ 176). The cheapest fast one.

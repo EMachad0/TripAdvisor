@@ -29,6 +29,7 @@ location:
   address_local: 北京市西城区新街口南大街139号
   lat: 39.9353
   lng: 116.36667
+  amap_poiid: B0FFK5QGVW
   nearest_transit: "Beihai North metro, about 950 m; Ping'anli about 1.1 km"
   approximate: true
 

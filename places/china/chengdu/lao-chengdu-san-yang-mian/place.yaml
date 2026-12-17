@@ -35,6 +35,7 @@ location:
   address_local: 成都市青羊区过街楼街46号附6号 老成都逸城鲜三样面
   lat: 30.6725
   lng: 104.0561
+  amap_poiid: B0FFHF5FFL
   approximate: true
   nearest_transit: "Bus 4, Dongchenggen Xiajie North stop, 271 m (Ctrip)"
 

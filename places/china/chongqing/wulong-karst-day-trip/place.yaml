@@ -46,6 +46,7 @@ location:
   address_local: 重庆市武隆区仙女山街道银杏大道32号 天生三桥
   lat: 29.43993
   lng: 107.78633
+  amap_poiid: B00170I6E1
   nearest_transit: "Wulong South (武隆南) HSR, then tourist bus to Xiannüshan visitor centre"
 
 sources:

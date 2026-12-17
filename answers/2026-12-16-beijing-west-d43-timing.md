@@ -1,8 +1,9 @@
 ---
 question: What is the Amap address to catch the D43 night train to Xi'an, and when should I leave to arrive with an hour to spare?
 asked: 2026-12-16
+updated: 2026-12-17
 about: beijing
-tldr: "Search 北京西站 in Amap (北京市丰台区莲花池东路118号). D43 leaves Beijing West at 20:29 UTC+8. To be there an hour early, leave Xicheng (Ping'anli area) at about 18:20 UTC+8 (as of Dec 2026)."
+tldr: "[Beijing West station in Amap](https://uri.amap.com/poidetail?poiid=B000A83M61&src=atr&callnative=1) (北京市丰台区莲花池东路118号). D43 leaves Beijing West at 20:29 UTC+8. To be there an hour early, leave Xicheng (Ping'anli area) at about 18:20 UTC+8 (as of Dec 2026)."
 sources:
   - title: "Beijing West Railway Station: facts and map — China Travel"
     url: https://www.chinatravel.com/china-trains/beijing-west-railway-station
@@ -11,7 +12,7 @@ sources:
   - title: "北京西站地址 — 汽车之家"
     url: https://www.autohome.com.cn/ask/25597911.html
 ---
-**Station:** Beijing West Railway Station, 北京西站, 北京市丰台区莲花池东路118号 (118 Lianhuachi East Road, Fengtai). Type `北京西站` into Amap.
+**Station:** Beijing West Railway Station, 北京西站, 北京市丰台区莲花池东路118号 (118 Lianhuachi East Road, Fengtai). [Beijing West station in Amap](https://uri.amap.com/poidetail?poiid=B000A83M61&src=atr&callnative=1).
 
 **Train:** D43 night sleeper, Beijing West 20:29 UTC+8 → Xi'an 08:23 UTC+8 the next morning. The passport is the ticket. Trip.com gave **Gate 4 (检票口 4)** for the waiting room, but gates can change, so check the boards.
 

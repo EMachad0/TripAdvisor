@@ -1,6 +1,7 @@
 ---
 question: Are there hotels in Chongqing with a PS5 in the room, specifically to play GTA 6?
 asked: 2026-11-27
+updated: 2026-12-17
 about: chongqing
 tldr: "No Chongqing hotel could be confirmed with GTA 6 (as of 27 Nov 2026). One esports hotel lists a 90 m² suite with a PS5, game unknown. The realistic route is a PS5 lounge at about ¥50–60 (≈ R$ 41–50) an hour, booked ahead."
 sources:
@@ -27,8 +28,8 @@ BRL uses 1 CNY = R$ 0,8263 (ECB reference rate, 27 Nov 2026).
 
 **Hotels**
 
-- No listing found for SEYA, the YOLO hotels, or the central esports hotels names a PS5. The search could not read most Ctrip, Meituan, Dianping or Xiaohongshu pages, so a PS5 room may exist that was not found.
-- **Guangzhi Cloud View Riverfront E-sports Hotel** (Jiangbei) lists one 90 m² suite on the 23rd floor with an RTX 5090 PC and a PS5, per Ctrip. Not confirmed: whether GTA 6 is installed, the price of that exact suite, and whether the console is a mainland or Hong Kong model.
+- No listing found for SEYA ([SEYA Jiefangbei in Amap](https://uri.amap.com/poidetail?poiid=B0KRDUMJUF&src=atr&callnative=1)), the YOLO hotels, or the central esports hotels names a PS5. The search could not read most Ctrip, Meituan, Dianping or Xiaohongshu pages, so a PS5 room may exist that was not found.
+- **Guangzhi Cloud View Riverfront E-sports Hotel** (Jiangbei; [Guangzhi Cloud View in Amap](https://uri.amap.com/poidetail?poiid=B0JD692NPC&src=atr&callnative=1)) lists one 90 m² suite on the 23rd floor with an RTX 5090 PC and a PS5, per Ctrip. Not confirmed: whether GTA 6 is installed, the price of that exact suite, and whether the console is a mainland or Hong Kong model.
 - Logging in with your own account only works cleanly on a Hong Kong-model PS5. On a mainland model, adding a foreign account needs a workaround that wipes the console.
 
 **PS5 lounges (主机游戏馆)**

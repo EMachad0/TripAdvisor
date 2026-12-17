@@ -34,6 +34,7 @@ location:
   address_local: 北京市海淀区增光路11号 海碗居
   lat: 39.92663
   lng: 116.32468
+  amap_poiid: B0G395N4D3
   nearest_transit: "Erligou (Lines 6 and 16), Exit C, 898 m / 12 min walk (Ctrip)"
 
 sources:

@@ -1,7 +1,7 @@
 ---
 question: "First 3 nights in Shanghai in a hostel dorm: is Dayin well located for what I plan to do, should I book through Trip.com, and are there better options?"
 asked: 2026-11-23
-updated: 2026-11-24
+updated: 2026-12-17
 about: shanghai
 tldr: "Dayin East Nanjing Road is the best-placed social hostel for the plan: 320 m from People's Square metro, 1.5 km from the Bund. Book it on Trip.com: ¥319 (≈ R$ 284) for the 3 nights against ¥474 (≈ R$ 421) on Hostelworld (as of 24 Nov 2026)."
 sources:
@@ -16,13 +16,13 @@ sources:
   - title: "Hostelworld, Shanghai hostels for 6–9 Dec 2026"
     url: "https://www.hostelworld.com/hostels/asia/china/shanghai/?from=2026-12-06&to=2026-12-09&guests=1"
 ---
-**Is Dayin well located?** Yes. Straight-line distances from the hostel to the places on the Shanghai list:
+**Is Dayin well located?** Yes. Straight-line distances from [Dayin in Amap](https://uri.amap.com/poidetail?poiid=B0IB3K7D8K&src=atr&callnative=1) to the places on the Shanghai list:
 
-- Lai Lai Xiao Long 0.2 km, the marriage market 0.5 km, Gong De Lin and the Shanghai Museum 0.9 km: all on foot.
-- The Bund, Da Hu Chun and the Rockbund Christmas market about 1.5 km: a 20-minute walk down the Nanjing Road pedestrian street.
-- Yu Garden 2.0 km and INS Land 2.1 km: a short metro ride or a cheap DiDi home at night.
-- People's Square station (Lines 1, 2 and 8) is 320 m away. Line 2 runs to Pudong Airport, the Maglev at Longyang Road, Lujiazui and Hongqiao station for the Beijing train.
-- Not close from here, or from any central hostel: Disneyland (20 km, Line 11) and the Qiantan and Jinqiao restaurants (about 10 km). 1000 Trees (3.1 km) and Jingmei noodles (3.3 km) are nearer to Desti in Jing'an.
+- [Lai Lai Xiao Long in Amap](https://uri.amap.com/poidetail?poiid=B001557EGG&src=atr&callnative=1) 0.2 km, the [marriage market in Amap](https://uri.amap.com/poidetail?poiid=B00155MCE5&src=atr&callnative=1) 0.5 km, [Gong De Lin in Amap](https://uri.amap.com/poidetail?poiid=B00156GXC9&src=atr&callnative=1) and the [Shanghai Museum in Amap](https://uri.amap.com/poidetail?poiid=B001535BBC&src=atr&callnative=1) 0.9 km: all on foot.
+- [The Bund in Amap](https://uri.amap.com/poidetail?poiid=B00155FXB3&src=atr&callnative=1), [Da Hu Chun in Amap](https://uri.amap.com/poidetail?poiid=B0FFGJN697&src=atr&callnative=1) and the [Rockbund in Amap](https://uri.amap.com/poidetail?poiid=B00156R4JP&src=atr&callnative=1) Christmas market about 1.5 km: a 20-minute walk down the Nanjing Road pedestrian street.
+- [Yu Garden in Amap](https://uri.amap.com/poidetail?poiid=B00155MF55&src=atr&callnative=1) 2.0 km and [INS Land in Amap](https://uri.amap.com/poidetail?poiid=B0H0SR7BST&src=atr&callnative=1) 2.1 km: a short metro ride or a cheap DiDi home at night.
+- [People's Square station in Amap](https://uri.amap.com/poidetail?poiid=BV10024678&src=atr&callnative=1) (Lines 1, 2 and 8) is 320 m away. Line 2 runs to [Pudong Airport in Amap](https://uri.amap.com/poidetail?poiid=B00151CD61&src=atr&callnative=1), the Maglev at [Longyang Road in Amap](https://uri.amap.com/poidetail?poiid=BV10039851&src=atr&callnative=1), [Lujiazui in Amap](https://uri.amap.com/poidetail?poiid=BV10029743&src=atr&callnative=1) and [Hongqiao station in Amap](https://uri.amap.com/poidetail?poiid=B00155MPRL&src=atr&callnative=1) for the Beijing train.
+- Not close from here, or from any central hostel: [Disneyland in Amap](https://uri.amap.com/poidetail?poiid=B0KDJ78DYD&src=atr&callnative=1) (20 km, Line 11) and the Qiantan and Jinqiao restaurants (about 10 km). [1000 Trees in Amap](https://uri.amap.com/poidetail?poiid=B0FFMA0COY&src=atr&callnative=1) (3.1 km) and [Jingmei noodles in Amap](https://uri.amap.com/poidetail?poiid=B0HK1Z6YA4&src=atr&callnative=1) (3.3 km) are nearer to [Desti in Amap](https://uri.amap.com/poidetail?poiid=B0L1SHQDQW&src=atr&callnative=1) in Jing'an.
 
 **Trip.com or Hostelworld?** Prices for 6–9 Dec 2026, one bed, read 23 Nov 2026:
 
@@ -34,8 +34,8 @@ So Trip.com wins for Dayin: sign in, search the same dates and pick the single b
 
 **Other options checked (about 20 hostels):**
 
-- **Hi Cozy Hostel Shanghai Bund:** the only one that competes. ¥378 (≈ R$ 336) for the 3 nights on Booking.com with tax, pay at the hostel in cash, free cancellation until 18:00 UTC+8 on 6 Dec. Rated 9.6 on Hostelworld (79 reviews) against Dayin's 8.8, with curtained pod bunks, and it is 940 m from the Bund next to East Nanjing Road station. Reviews are split on how social it is, and it has no bar. Hostelworld has no bed there for 6 Dec, so book it on Booking.com.
-- **Jiting Hostel Nanjing West Road:** the cheap pick, from ¥225 (≈ R$ 200) for 3 nights on Trip.com, rated 9.3 from 2,798 reviews, 2 minutes from West Nanjing Road station. Mostly Chinese guests and no confirmed foreign reviewer.
+- **Hi Cozy Hostel Shanghai Bund** ([Hi Cozy in Amap](https://uri.amap.com/poidetail?poiid=B0KBPBV4CW&src=atr&callnative=1)): the only one that competes. ¥378 (≈ R$ 336) for the 3 nights on Booking.com with tax, pay at the hostel in cash, free cancellation until 18:00 UTC+8 on 6 Dec. Rated 9.6 on Hostelworld (79 reviews) against Dayin's 8.8, with curtained pod bunks, and it is 940 m from the Bund next to [East Nanjing Road station in Amap](https://uri.amap.com/poidetail?poiid=BV10039900&src=atr&callnative=1). Reviews are split on how social it is, and it has no bar. Hostelworld has no bed there for 6 Dec, so book it on Booking.com.
+- **Jiting Hostel Nanjing West Road** ([Jiting Hostel in Amap](https://uri.amap.com/poidetail?poiid=B0L26SF0NC&src=atr&callnative=1)): the cheap pick, from ¥225 (≈ R$ 200) for 3 nights on Trip.com, rated 9.3 from 2,798 reviews, 2 minutes from [West Nanjing Road station in Amap](https://uri.amap.com/poidetail?poiid=BV10039782&src=atr&callnative=1). Mostly Chinese guests and no confirmed foreign reviewer.
 - Rejected: Dayin Tianzifang (¥88 a night, but reviews describe older local residents), Hidden Garden Lujiazui (quiet, in Pudong), Dayin "People's Square & Old Town" (it is beside the railway station), WeFlow and Meego (low scores). No capsule hotel turned up in the central districts.
 
 **Pick:** Dayin if meeting people to go out with matters most: it has the lobby bar and the biggest crowd. Hi Cozy if a better bed and ¥96 saved matter more.

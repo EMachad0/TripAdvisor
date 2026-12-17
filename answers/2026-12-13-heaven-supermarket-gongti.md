@@ -1,6 +1,7 @@
 ---
 question: "What is this location: 天堂超市(世茂广场工三店), 北京市朝阳区工人体育场北路13号世茂工三广场南门B1层? A girl said there is a bar here."
 asked: 2026-12-13
+updated: 2026-12-17
 about: area:beijing
 tldr: "It's Heaven Supermarket (天堂超市), a long-running Beijing drinking spot: a beer-and-liquor supermarket that also works like a club, the cheap pre-drinks stop on the Gongti nightclub strip. It is on B1 of Shimao Gongsan (世茂工三), 13 Gongti North Road, Chaoyang, via the south square entrance. Hours and name vary by source, so check Dianping or Amap first (as of Dec 2026)."
 sources:
@@ -25,6 +26,6 @@ sources:
 
 - Apple Maps: open 16:00–08:00 UTC+8 daily.
 - Trip.com (Feb 2026): calls it CLUB HEAVEN (天堂超市 世茂工三店), open from 20:00 UTC+8 until late.
-- Check the current hours on Dianping or Amap before going: [search 天堂超市 世茂工三 in Amap](https://uri.amap.com/search?keyword=%E5%A4%A9%E5%A0%82%E8%B6%85%E5%B8%82%20%E4%B8%96%E8%8C%82%E5%B7%A5%E4%B8%89&src=atr&callnative=1).
+- Check the current hours on Dianping or Amap before going: [Heaven Supermarket in Amap](https://uri.amap.com/poidetail?poiid=B0FFIW9Y5X&src=atr&callnative=1).
 
 **Getting there.** From the hostel in Xicheng it's about 7 km east. Take DiDi or a taxi and show the driver **世茂工三 南门** (Shimao Gongsan, south gate). Travel time and fare were not checked.

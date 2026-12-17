@@ -41,6 +41,7 @@ location:
   address_local: 杭州市西湖区转塘象山路352号 中国美术学院象山校区
   lat: 30.15447
   lng: 120.07542
+  amap_poiid: B023B1A0E1
   nearest_transit: "Xiangshan Campus, CAA (Line 6), short walk"
 
 sources:

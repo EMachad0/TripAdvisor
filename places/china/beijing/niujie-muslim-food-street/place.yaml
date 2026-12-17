@@ -34,6 +34,7 @@ location:
   address_local: 北京市西城区牛街
   lat: 39.88419
   lng: 116.35735
+  amap_poiid: B000A864JA
   nearest_transit: "Niujie (Line 19), Exit D2, at the north end"
 
 sources:

@@ -1,7 +1,7 @@
 ---
 question: What time should I wake up for the Great Wall tour tomorrow?
 asked: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-17
 about: mutianyu-great-wall
 tldr: "For the Mon 14 Dec meet at 08:30 UTC+8 at Xuanwumen Exit G: wake at 07:00 UTC+8 and leave the hostel by 07:40 UTC+8. Metro Line 4 south from Ping'anli is 4 stops; aim to arrive 08:10–08:15 UTC+8. Times are estimates, not checked on Amap."
 sources:
@@ -19,9 +19,9 @@ The meeting time and place come from a message sent by the tour operator's staff
 **Morning plan (Mon 14 Dec)**
 
 1. **07:00 UTC+8** wake up. Pack breakfast and water: the bus ride is about 1.5 h and you spend about 5 h at the Wall.
-2. **07:40 UTC+8** leave Beijing Xingshe Youth Hostel and walk to **Ping'anli (平安里)** station on Line 4, about 5–15 min (the hostel card lists it at about 1.1 km).
+2. **07:40 UTC+8** leave Beijing Xingshe Youth Hostel and walk to **Ping'anli (平安里)** station on Line 4, about 5–15 min (the hostel card lists it at about 1.1 km). [Beijing Xingshe Youth Hostel in Amap](https://uri.amap.com/poidetail?poiid=B0FFK5QGVW&src=atr&callnative=1), [Ping'anli station in Amap](https://uri.amap.com/poidetail?poiid=BV10013413&src=atr&callnative=1).
 3. Take any **southbound Line 4** train (toward Tiangongyuan 天宫院 or Gongyi Xiqiao): Xisi, Lingjing Hutong, Xidan, then **Xuanwumen (宣武门)**, 4 stops, about 8–10 min.
-4. Allow about 5 min inside Xuanwumen to reach **Exit G (G口)**.
+4. Allow about 5 min inside Xuanwumen to reach **Exit G (G口)**. [Xuanwumen station in Amap](https://uri.amap.com/poidetail?poiid=BV10013415&src=atr&callnative=1).
 5. That is about 25–30 min door to door. Allow 35–40 min for Monday rush hour, so you arrive around **08:10–08:15 UTC+8** for the **08:30 UTC+8** meet.
 
 **At the meeting point**
@@ -33,7 +33,7 @@ The meeting time and place come from a message sent by the tour operator's staff
 **The day**
 
 - About 1.5 h drive without traffic, then about 5 h at the Great Wall. The return time is announced on arrival; a rough estimate is back in the city around 17:00–17:30 UTC+8, later in traffic.
-- The tour ends at the Bird's Nest (National Stadium, 鸟巢) in the Olympic Park. The nearest subway stations are Olympic Park (Lines 8 and 15) and Olympic Sports Center (Line 8).
+- The tour ends at the Bird's Nest (National Stadium, 鸟巢) in the Olympic Park. [Bird's Nest in Amap](https://uri.amap.com/poidetail?poiid=B000A7GWO5&src=atr&callnative=1). The nearest subway stations are Olympic Park (Lines 8 and 15) and Olympic Sports Center (Line 8).
 - Dress warmly: in mid-December it is below zero on the Wall, with wind on the ridges.
-- Bring the passport: Mutianyu entry is by real name.
+- Bring the passport: Mutianyu entry is by real name. [Mutianyu Great Wall in Amap](https://uri.amap.com/poidetail?poiid=B000A09F5A&src=atr&callnative=1).
 - If you ever have an evening flight or train on a tour day, tell the operator in advance.

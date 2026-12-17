@@ -28,6 +28,7 @@ location:
   address_local: 西安市北大街2号金钟大厦
   lat: 34.26285
   lng: 108.94298
+  amap_poiid: B0GRYDU9XN
   nearest_transit: "Bell Tower / Zhonglou (Lines 2 & 6), Exit D"
 
 sources:

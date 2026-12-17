@@ -1,6 +1,7 @@
 ---
 question: Take a look at the Huangshan weather. Should I go tomorrow (Dec 9)?
 asked: 2026-12-08
+updated: 2026-12-17
 about: huangshan
 tldr: "Yes: go up on Wed Dec 9, but hike on Fri Dec 11, the only dry day in the forecast (as of Dec 8, 2026). Dec 9–10 are freezing drizzle in the cloud on top, and Dec 12–14 are worse."
 sources:
@@ -24,9 +25,9 @@ No strong wind is forecast (gusts up to about 37 km/h). The park reopened on Dec
 
 The plan:
 
-1. Train up on Wed Dec 9: **G1509**, Shanghai Hongqiao 08:32 UTC+8 → Huangshan North 11:01 UTC+8, ¥209 (≈ R$ 178).
-2. Two nights at Kunlun Youth Hostel in **Tangkou**, Dec 9–11.
+1. Train up on Wed Dec 9: **G1509**, Shanghai Hongqiao 08:32 UTC+8 → Huangshan North 11:01 UTC+8, ¥209 (≈ R$ 178). [Shanghai Hongqiao station in Amap](https://uri.amap.com/poidetail?poiid=B00155MPRL&src=atr&callnative=1), [Huangshan North station in Amap](https://uri.amap.com/poidetail?poiid=B0FFFH8S1V&src=atr&callnative=1).
+2. Two nights at Kunlun Youth Hostel in **Tangkou**, Dec 9–11. [Kunlun International Youth Hostel in Amap](https://uri.amap.com/poidetail?poiid=B0FFHF7LZE&src=atr&callnative=1).
 3. Mountain ticket for **Fri Dec 11**, south gate, earliest slot, ¥190 (≈ R$ 162). It must be booked at least a day ahead, so book it on Dec 9 or 10 after checking the forecast again. If Dec 10 turns out clear, book the 10th instead.
-4. On Dec 11, ride the Yungu cable car up at 08:00 UTC+8 and start down by about 14:00 UTC+8. Then take **G902**, Huangshan North 17:09 UTC+8 → Hongqiao 19:43 UTC+8, ¥220 (≈ R$ 188). Allow about 1 h 15 min from Tangkou to the station.
+4. On Dec 11, ride the Yungu cable car ([Yungu cable car in Amap](https://uri.amap.com/poidetail?poiid=B022F0NCFS&src=atr&callnative=1)) up at 08:00 UTC+8 and start down by about 14:00 UTC+8. Then take **G902**, Huangshan North 17:09 UTC+8 → Hongqiao 19:43 UTC+8, ¥220 (≈ R$ 188). Allow about 1 h 15 min from Tangkou to the station.
 
 If you go up on a drizzly day, buy snow spikes from the vendors. Freezing drizzle turns the granite steps to ice.

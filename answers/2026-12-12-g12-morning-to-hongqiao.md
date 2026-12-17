@@ -1,6 +1,7 @@
 ---
 question: "Plan tomorrow morning for the G12: when do I wake up, take the metro and get to Shanghai Hongqiao for the train? Leave leg room, I don't know the station."
 asked: 2026-12-12
+updated: 2026-12-17
 about: fuxing-train-shanghai-beijing
 tldr: "For the G12 at 10:00 UTC+8 on Sun Dec 13: wake at 07:00, leave by 07:45, take Metro Line 2 from People's Square (about 35–45 min, 10 stops) and be in the departure hall by about 09:00 UTC+8. That leaves about 45 min of slack before the gate closes at about 09:55."
 sources:
@@ -11,10 +12,10 @@ sources:
   - title: "Wikipedia: Line 10 splits at Longxi Road (Hongqiao Railway Station or Hangzhong Road branch)"
     url: https://en.wikipedia.org/wiki/Hangzhong_Road_station
 ---
-Train G12, Shanghai Hongqiao 10:00 UTC+8 → Beijing South 14:24 UTC+8, car 10, seat 07F. The passport is the ticket. Times below are from travel guides, not from a live Amap route: check the metro leg in Amap the night before (search 虹桥火车站, choose 公交/地铁 and set the departure time to Sunday 07:50).
+Train G12, Shanghai Hongqiao 10:00 UTC+8 → Beijing South 14:24 UTC+8, car 10, seat 07F. The passport is the ticket. Times below are from travel guides, not from a live Amap route: check the metro leg in Amap the night before (open [Shanghai Hongqiao station in Amap](https://uri.amap.com/poidetail?poiid=B00155MPRL&src=atr&callnative=1), choose 公交/地铁 and set the departure time to Sunday 07:50).
 
 1. **07:00 UTC+8, wake up.** Bags packed the night before. Keep the passport in your pocket, not in the big bag.
-2. **07:45 UTC+8, leave.** From the People's Square area, walk to People's Square station and follow signs for **Line 2** (it is a big three-line station, give it 10 min). The metro costs ¥5 (≈ R$ 4,29). Pay with the Alipay or WeChat metro QR code or a single ticket from the machine.
+2. **07:45 UTC+8, leave.** From the People's Square area, walk to People's Square station and follow signs for **Line 2** (it is a big three-line station, give it 10 min). [People's Square station in Amap](https://uri.amap.com/poidetail?poiid=BV10024678&src=atr&callnative=1). The metro costs ¥5 (≈ R$ 4,29). Pay with the Alipay or WeChat metro QR code or a single ticket from the machine.
 3. **About 07:55 UTC+8, board Line 2 westbound**, towards **徐泾东 Xujing East**. Hongqiao Railway Station is 10 stops, about 35–45 min.
 4. **Get off at 虹桥火车站 Hongqiao Railway Station.** Not at Hongqiao Airport Terminal 2, the stop just before it (same "Hongqiao" name). If your train ends at an earlier station, get off and take the next one going on.
 5. **About 08:40 UTC+8, at the station.** Follow the signs from the metro level (B1) up to **出发 Departures**. It is a long walk. At the entrance there is a passport check and a bag scan: use the staffed lane at the side, because the automatic gates often fail with foreign passports (3–5 min off-peak).

@@ -1,6 +1,7 @@
 ---
 question: Are there any famous hot pot places in Chongqing? Do we have a card for that?
 asked: 2026-11-28
+updated: 2026-12-17
 about: chongqing
 tldr: "Yes. The best-known name is Pei Jie Old Hotpot (珮姐老火锅), about ¥100–120 (≈ R$ 83–99) a head, and it already has its own card on the site. Zhou Shixiong is the walk-in fallback two doors from Pei Jie's Jiaochangkou branch; Pipa Yuan and the air-raid-shelter Underground City are the spectacle picks (as of Nov 2026)."
 sources:
@@ -17,7 +18,7 @@ The site has one hotpot card: **Pei Jie Old Hotpot** at Hongyadong, with a solo 
 
 **Central, walkable from Jiefangbei**
 
-- **Pei Jie Old Hotpot (珮姐老火锅)**: the name every guide lists. Beef-tallow red pot, fresh tripe, gongcai meatballs. ~¥100–120 (≈ R$ 83–99) a head. Two central branches: Hongyadong 11th floor (洪崖洞11楼), and Jiaochangkou at 5 Minsheng Road, 1st floor (民生路5号). Long queues at both; take a remote queue number before walking over.
+- **Pei Jie Old Hotpot (珮姐老火锅)**: the name every guide lists. Beef-tallow red pot, fresh tripe, gongcai meatballs. ~¥100–120 (≈ R$ 83–99) a head. Two central branches: Hongyadong 11th floor (洪崖洞11楼, [Pei Jie Hongyadong in Amap](https://uri.amap.com/poidetail?poiid=B0FFI4W1C5&src=atr&callnative=1)), and Jiaochangkou at 5 Minsheng Road, 1st floor (民生路5号). Long queues at both; take a remote queue number before walking over.
 - **Zhou Shixiong (周师兄大刀腰片火锅)**, Jiefangbei main branch, 9 Minsheng Road (民生路9号). Famous for big-knife sliced pork kidney. ¥110–130 (≈ R$ 91–107). chongqing.guide's fallback when Pei Jie's line is too long; the two are on the same street.
 - **Liu Yishou (刘一手火锅), Hongyadong river-view branch**, 48 Cangbai Road (沧白路48号), at Hongyadong's top entrance. A big chain; you come for the river and stilt-house view. Price not found.
 - **Yuwei Xiaoyu (渝味晓宇火锅)**, 86 Pipashan Main Street, Yuzhong. Featured on the TV series *A Bite of China*; tripe and goose intestines. ¥70–110 (≈ R$ 58–91), the cheapest of the famous ones.

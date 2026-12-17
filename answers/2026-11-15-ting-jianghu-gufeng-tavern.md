@@ -1,6 +1,7 @@
 ---
 question: What is the Tingjianghu gufeng wine house in Chengdu, and are there alternatives in other cities?
 asked: 2026-11-15
+updated: 2026-12-17
 about: china
 tldr: "It is 听·江湖古风酒馆 on Yulin Middle Road in Chengdu, a wuxia-themed tavern with ancient-style dance and Chinese folk music, about ¥95 (≈ R$ 81) a head, unconfirmed. Only Xi'an has a verified lookalike, and it is a Tang-palace restaurant with dance shows; nothing confirmed open turned up in Beijing, Shanghai or Chongqing (as of Nov 2026)."
 sources:
@@ -19,15 +20,15 @@ sources:
   - title: 江湖酒吧 (Jianghu Bar) Beijing, 2026 event posts (Weibo)
     url: https://sina.cn/media/1793541361
 ---
-**Chengdu: 听·江湖古风酒馆（玉林店）.** "Listen · Jianghu, ancient-style tavern". Address to show a driver: 成都市武侯区玉林中路13号1楼 (the street number comes from search snippets only). Douyin posts also call it 民乐酒馆 and 民谣酒馆.
+**Chengdu: 听·江湖古风酒馆（玉林店）.** "Listen · Jianghu, ancient-style tavern": [Ting Jianghu, Yulin in Amap](https://uri.amap.com/poidetail?poiid=B0KKRAQKHE&src=atr&callnative=1). Address to show a driver: 成都市武侯区玉林中路13号1楼 (the street number comes from search snippets only). Douyin posts also call it 民乐酒馆 and 民谣酒馆.
 
 - The theme is the *jianghu*, the wandering-swordsman world of wuxia novels. A visitor's video shows ancient-style dance; a 2026 marketing report adds folk songs, classical dance and pipa every night (not confirmed).
 - Hours 19:00–02:00 UTC+8 and ¥93–97 (≈ R$ 79–82) a head, both unconfirmed. No cover charge found, no menu with prices found.
-- Open in 2026 per an October post and a January video, but no map listing could be opened. Check Dianping or its Douyin account before going. Nothing is known about Dec 23–26.
+- Open in 2026 per an October post and a January video, and it has an Amap listing (linked above). Check Dianping or its Douyin account before going. Nothing is known about Dec 23–26.
 - Local crowd, Mandarin songs, no English found. Good for an hour or two on a Yulin evening, weak for meeting people.
 - The only other branch is in Qionglai, a satellite city of Chengdu. No branch in any other city.
 
-**Xi'an: 我命由我·唐宫酒馆中国菜.** 西安市雁塔区雁翔路3369号曲江创意谷 L层, Metro Line 5 Huangqutou, Exit B, then about 730 m.
+**Xi'an: 我命由我·唐宫酒馆中国菜** ([Wo Ming You Wo in Amap](https://uri.amap.com/poidetail?poiid=B0G0F48D4A&src=atr&callnative=1)). 西安市雁塔区雁翔路3369号曲江创意谷 L层, Metro Line 5 Huangqutou, Exit B, then about 730 m.
 
 - A Tang-palace restaurant, not a bar: hanfu dancers on a stage at mealtimes, about every half hour at peak (reviews to Oct 2026). Whether any music is live is not confirmed.
 - About ¥66 (≈ R$ 56) a head, daily 10:00–22:00 UTC+8, no show fee mentioned. Ask for the main hall; the stage is not visible from the private rooms.

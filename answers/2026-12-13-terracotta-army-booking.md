@@ -1,7 +1,7 @@
 ---
 question: Does the Terracotta Army need booking, or can I just go there?
 asked: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-17
 about: terracotta-army
 tldr: "Book ahead: entry is real-name only, every visitor (foreigners too) must book and pay online with their passport number before coming, and sales stop at the 65,000-a-day cap (as of Nov 2026)."
 sources:
@@ -20,7 +20,7 @@ sources:
   - title: How to buy Terracotta Army tickets (TravelChinaGuide)
     url: https://www.travelchinaguide.com/terracotta-warriors-tickets-booking.htm
 ---
-Tickets cost ¥120 (≈ R$ 103) all year, at the 0.8588 CNY→BRL rate of 2026-12-11, and cover Pits 1–3, Lishan Garden and the free shuttle between them.
+Tickets cost ¥120 (≈ R$ 103) all year, at the 0.8588 CNY→BRL rate of 2026-12-11, and cover Pits 1–3, Lishan Garden and the free shuttle between them. [Terracotta Army in Amap](https://uri.amap.com/poidetail?poiid=B0FFGXMLTU&src=atr&callnative=1), [Lishan Garden in Amap](https://uri.amap.com/poidetail?poiid=B0FFFDCI0H&src=atr&callnative=1).
 
 1. Sales open **7 days ahead at 00:00 UTC+8**.
 2. **Official route (needs WeChat, ideally with a Chinese number):** in WeChat, search the official accounts **秦始皇帝陵博物院** or **兵马俑票务在线**, open ticket booking, choose the date, and register each visitor with **passport** as the ID type and the passport number exactly as printed. Pay with WeChat Pay or Alipay. Without WeChat, use the **Trip.com** page that the museum's English site links from its Ticket button.

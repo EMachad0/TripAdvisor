@@ -46,6 +46,7 @@ location:
   address_local: "杭州市上城区中山中路524号 烟囱Chimney"
   lat: 30.2589
   lng: 120.1652
+  amap_poiid: B0FFKVB30R
   approximate: true
   nearest_transit: "Fengqi Road (Lines 1/2), under 1 km; or a short taxi from the lake"
 

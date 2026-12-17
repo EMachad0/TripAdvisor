@@ -33,6 +33,7 @@ location:
   address_local: 上海市普陀区莫干山路600号 天安千树
   lat: 31.25087
   lng: 121.44089
+  amap_poiid: B0FFMA0COY
   nearest_transit: "Jiangning Road (Line 13), about 550 m south (straight line on OSM)"
 
 sources:

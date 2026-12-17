@@ -33,6 +33,7 @@ location:
   address_local: 上海市浦东新区龙阳路2100号 磁浮龙阳路站
   lat: 31.2053
   lng: 121.554
+  amap_poiid: BV10039851
   nearest_transit: "Longyang Road (Metro Lines 2, 7, 16, 18)"
   approximate: true
 

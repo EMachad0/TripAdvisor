@@ -1,6 +1,7 @@
 ---
 question: Should I climb or take the cable car at Mutianyu? I'd like to see both parts.
 asked: 2026-12-14
+updated: 2026-12-17
 about: mutianyu-great-wall
 tldr: "Take the cable car up to tower 14 (¥100 one way), walk the wall east to tower 6 (about 2 h), then toboggan down (¥100, dry weather only) or walk down free. Budget about 3–3.5 h. Skip the climb to tower 20 on a 5 h tour: guides give it about 1.5 h each way. The toboggan is a separate company's ticket: buy it at the bottom."
 sources:
@@ -30,7 +31,7 @@ sources:
 3. **Walk east along the wall from tower 14 to tower 6:** 1,250 m with steep steps up and down. TravelChinaGuide and Trip.com give about **2 h**, so don't plan on less than 1.5 h in the cold.
 4. **Down from tower 6:** the **toboggan** starts between towers 5 and 6 (about a 5 min ride), ¥100 (≈ R$ 86) one way. It runs in dry weather only and shuts in rain (even drizzle), snow or ice. Otherwise take the **chairlift** down (¥100 one way) or **walk down free** on the steps (the climb up takes 30–40 min; down is a little quicker).
 
-Total ¥100–200 (≈ R$ 86–172) on top of the tour, which already includes entry and the valley shuttle.
+Total ¥100–200 (≈ R$ 86–172) on top of the tour, which already includes entry and the valley shuttle. [Mutianyu Great Wall in Amap](https://uri.amap.com/poidetail?poiid=B000A09F5A&src=atr&callnative=1), [Mutianyu cable car in Amap](https://uri.amap.com/poidetail?poiid=B0FFIL0D7X&src=atr&callnative=1), [Mutianyu toboggan in Amap](https://uri.amap.com/poidetail?poiid=B0FFFZA5YO&src=atr&callnative=1).
 
 **The toboggan ticket.** The cable car and the chairlift/toboggan are run by **two separate companies**, so a cable car ticket never covers the toboggan: cable car up plus toboggan down is two one-way tickets, ¥200. No source found says the toboggan ticket can be bought at the top by tower 6. Travellers report buying it at the **chairlift/slide ticket window at the bottom**, just before the cable car station. If the weather is dry, buy it there before you go up and ask whether it is also sold at the top; if you don't buy it, you can still walk down free.
 
