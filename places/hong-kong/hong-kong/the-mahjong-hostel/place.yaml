@@ -67,7 +67,7 @@ sources:
     title: "Gregorian–Lunar calendar 2027 (Hong Kong Observatory): Feb 6 = first day of the first lunar month"
     checked: 2026-12-17
   - url: "https://www.booking.com/hotel/hk/the-mahjong.en-gb.html?checkin=2027-02-05&checkout=2027-02-06&group_adults=1&no_rooms=1&selected_currency=HKD"
-    title: "The Mahjong on Booking.com, Fri 5 Feb 2027 search: HK$398 dorm bed, rating 8.9 (660), check-in/out times, guest reviews"
+    title: "The Mahjong on Booking.com, Fri 5 Feb 2027 search: HK$398 dorm bed, non-refundable, rating 8.9 (660), check-in/out times, guest reviews"
     checked: 2026-12-17
   - url: https://themahjonghk.com/
     title: "The Mahjong official site: address, front desk 08:00–23:00, large social common room, Hostelworld Best Hostel in Hong Kong awards"
@@ -174,9 +174,9 @@ blocks:
     variant: pitfalls
     items:
       - "It is in Kowloon, not near the bars: Central and Lan Kwai Fong are a 15–30 minute trip, so a big night out ends with a ride back across the harbour."
-      - "Compare before you pay: for Fri 5 Feb alone Booking.com was HK$398 (R$292.29) with service included, a little under Hostelworld's HK$402.50. Cancelling the Fri night after 1 Feb costs that night."
+      - "Compare before you pay: for Fri 5 Feb alone Booking.com was HK$398 (R$292.29) with service included, a little under Hostelworld's HK$402.50, but that rate is non-refundable and paid in full. The 1 Feb free-cancellation deadline applies only to the Hostelworld booking."
       - "Over Lunar New Year many local restaurants close or cut hours: the neighbourhood food scene may be thinner on 6–8 Feb."
-      - "Beds are budgeted apart from the R$120 daily budget, but for scale: each Lunar New Year bed costs 2.5–4 days of it, and the four nights about R$1,480–1,520."
+      - "Beds are budgeted apart from the R$120 daily budget, but for scale: each Lunar New Year bed costs about 2.3–4 days of it, and the four nights about R$1,480–1,520."
   - type: book_ahead
     steps:
       - days_before: 45
