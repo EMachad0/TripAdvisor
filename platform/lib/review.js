@@ -9,7 +9,7 @@ import { t, check } from './schema/dsl.js';
 import { toYaml } from './yamlio.js';
 import { loadPlaces, loadAreas, resolvePlace, resolveArea } from './load.js';
 
-export const REVIEW_TOOLS = ['Read', 'Glob', 'Grep', 'Bash', 'WebSearch', 'WebFetch', 'Agent', 'ToolSearch'];
+export const REVIEW_TOOLS = ['Read', 'Glob', 'Grep', 'Bash', 'WebSearch', 'WebFetch', 'Agent', 'ToolSearch', 'mcp__amap'];
 // No file edits anywhere, and no `atr` command that writes content or starts other sessions.
 export const REVIEW_DENIED = ['Write', 'Edit', 'MultiEdit', 'NotebookEdit', ...['new', 'media', 'run', 'review', 'schema'].flatMap((c) => [`Bash(./atr ${c}:*)`, `Bash(npm run atr -- ${c}:*)`, `Bash(node platform/cli/atr.js ${c}:*)`])];
 

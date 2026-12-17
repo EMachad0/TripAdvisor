@@ -41,6 +41,7 @@ cloud session (no laptop, no VPS access):
 - read the live trip data: ./atr trip pull$(have ATR_EXPORT_TOKEN || echo '  [NOT AVAILABLE: ATR_EXPORT_TOKEN is not set]')
 - check a published card as the guest: ./atr site get$( { have ATR_GUEST_USERNAME && have ATR_GUEST_PASSWORD; } || echo '  [NOT AVAILABLE: guest login not set]')
 - publish answer cards with ./atr answers publish: gh is $( [[ $gh_ok == yes ]] && echo 'reachable (gh api)' || echo 'NOT reachable, so publish cannot open or merge the PR; say so instead of retrying')
+- Amap POI search (the amap MCP, for amap_poiid): $(have AMAP_MAPS_API_KEY && echo 'key set' || echo '[NOT AVAILABLE: AMAP_MAPS_API_KEY is not set, optional]')
 - NOT available here, by design: ./atr trip set|update|delete|book, scripts/convex-prod.sh, anything on the VPS.
   Tell the user it needs the laptop instead of trying.
 MSG

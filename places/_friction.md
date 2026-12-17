@@ -489,6 +489,7 @@
 - Ctrip dimg04 originals: `media grab` and `curl` got different images for the same URL (grab saved a 1827×2436 collage, curl a 548×730 photo). Cropping had to start from the saved WebP. Worth recording the actual fetched image dimensions/hash in credits.
 - Cropped local files get no `original_url` in credits.yaml; the reviewer flagged the hero as untraceable until I added it by hand. `media grab <local file>` could take an `--original <url>` flag.
 - Dianping (m.dianping.com with ?msource=applemaps) worked once, then hit the Meituan slider; Amap search always shows a slider. No way to confirm a branch is open in 2026 from here.
+- (2026-12-17) For Amap the slider no longer blocks: the `amap` MCP server (`.mcp.json`, official `@amap/amap-maps-mcp-server`) searches POIs over the API and returns the POI id (`amap_poiid`) and listing detail. Its coordinates are GCJ-02.
 
 ## 2026-11-30 · hangzhou date batch, finishing pass (same four pages)
 - `./atr geo` with a Chinese POI name and `--country china` returns matches in the wrong city: "中国美术学院象山校区" gave a bank in Hefei, "莲花峰路" Suzhou and Fuzhou, "龙翔桥站" a Kunming flyover. A `--city hangzhou` (or near lat,lng) filter would help.

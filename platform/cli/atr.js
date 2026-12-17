@@ -582,7 +582,7 @@ cmd('feedback', {
 cmd('run', {
   summary: 'run a headless curator (claude -p) on a task, looping validate → fix until clean',
   usage: './atr run "<task>" [--max-rounds 3] [--dry-run] [--model <m>] [--effort low|medium|high] [--max-budget-usd N] [--fixtures]\n       ./atr run --auto [N] [--country <id>] [--dry-run] …   (top N tasks from ./atr next, default 1)',
-  details: 'Appends docs/CURATOR-GUIDE.md to the system prompt; allows Read, Write, Edit, Bash, WebSearch, WebFetch, Glob, Grep, Agent (subagents) and ToolSearch; denies edits to platform/, docs/, config/, feedback/ and the app code. After a clean validate it checks the links of the pages the session changed (dead links go back to the session) and runs one independent reviewer session per changed place (./atr review); findings go back to the session once (--review-rounds), then those places are reviewed again. Logs everything to runs/<timestamp>/ (summary.json lists the place/area ids created or changed). Files outside places/ and areas/ that the session itself wrote are reported as violations; files that changed meanwhile for another reason are listed apart.\n--auto runs the top N tasks of ./atr next one after another, each in its own session and runs/ folder, recomputing the list between tasks.',
+  details: 'Appends docs/CURATOR-GUIDE.md to the system prompt; allows Read, Write, Edit, Bash, WebSearch, WebFetch, Glob, Grep, Agent (subagents), ToolSearch and the amap MCP tools (mcp__amap, .mcp.json); denies edits to platform/, docs/, config/, feedback/ and the app code. After a clean validate it checks the links of the pages the session changed (dead links go back to the session) and runs one independent reviewer session per changed place (./atr review); findings go back to the session once (--review-rounds), then those places are reviewed again. Logs everything to runs/<timestamp>/ (summary.json lists the place/area ids created or changed). Files outside places/ and areas/ that the session itself wrote are reported as violations; files that changed meanwhile for another reason are listed apart.\n--auto runs the top N tasks of ./atr next one after another, each in its own session and runs/ folder, recomputing the list between tasks.',
   options: { 'no-links': { type: 'boolean', desc: 'skip the link check of changed pages' }, 'no-review': { type: 'boolean', desc: 'skip the independent review of changed places' }, 'review-rounds': { type: 'string', desc: 'times review findings go back to the curator (default 1)' }, auto: { type: 'boolean', desc: 'take the task(s) from ./atr next; optional count as the positional: --auto 3' }, country: { type: 'string', desc: '--auto: only tasks for this country' }, 'max-rounds': { type: 'string', desc: 'max claude rounds (default 3)' }, 'dry-run': { type: 'boolean', desc: 'print the command, run nothing' }, model: { type: 'string', desc: 'claude model alias (e.g. sonnet, opus)' }, effort: { type: 'string', desc: 'effort level (default medium)' }, 'max-budget-usd': { type: 'string', desc: 'per-round spend cap' }, 'timeout-min': { type: 'string', desc: 'per-round timeout in minutes (default 60)' } },
   examples: ['./atr run "add 5 nightlife places in Seoul" --dry-run', './atr run --auto 3 --dry-run', './atr run --auto', './atr run "process new feedback: read ./atr feedback and add 3 places matching the taste"'],
   async run(o, pos) {
@@ -738,35 +738,6 @@ cmd('geo', {
     const { geoSearch, formatGeo } = await import('../lib/geo.js');
     const r = await geoSearch(q, { country: o.country, fresh: o.fresh });
     out(o, r, formatGeo(r, c));
-  },
-});
-
-// ───────────────────────── amap ─────────────────────────
-cmd('amap', {
-  summary: 'find the Amap (高德) listing of a place in mainland China: its POI id and the link that opens it in the app',
-  usage: './atr amap "<query>" [--city <西安|adcode>] [--fresh] [--json]\n       ./atr amap --place <place-id> [--city <西安>] [--fresh] [--json]',
-  details: 'Searches Amap\'s Web Service API (needs AMAP_KEY in the environment; never printed). Prints up to 5 listings with their amap_poiid, address and listing link (https://uri.amap.com/poidetail?poiid=…, which opens the Amap app on a phone). --place searches a card\'s name_local (else name) near its pin and shows each hit\'s distance from the pin; copy the right id into location.amap_poiid. Answers about China link every place they name to its listing. Results are cached in .cache/amap.json.',
-  options: { city: { type: 'string', desc: 'limit to a city: Chinese name (西安), citycode or adcode' }, place: { type: 'string', desc: 'search for this place card (id or path), near its pin' }, fresh: { type: 'boolean', desc: 'ignore the cache' } },
-  examples: ['./atr amap "背包十年青年旅舍" --city 西安', './atr amap --place desti-youth-park-hostel-xian', './atr amap "北京西站"'],
-  async run(o, pos) {
-    let q = pos.join(' ').trim();
-    let near;
-    if (o.place) {
-      const r = resolvePlace(o.place);
-      if (!r) return fail(`no place "${o.place}"; find ids with ./atr answers --ids`);
-      const { readYaml } = await import('../lib/yamlio.js');
-      const p = readYaml(r.file).data || {};
-      if (p.country && p.country !== 'china') return fail(`${r.id} is in ${p.country}; Amap is for mainland China`);
-      if (!q) q = String(p.name_local || p.name || '').trim();
-      const l = p.location || {};
-      if (typeof l.lat === 'number' && typeof l.lng === 'number') near = { lat: l.lat, lng: l.lng };
-      if (l.amap_poiid && !o.json) console.error(c.dim(`  ${r.id} already has amap_poiid: ${l.amap_poiid}`));
-    }
-    if (!q) return fail('give a name to search for, e.g. ./atr amap "背包十年青年旅舍" --city 西安, or --place <id>');
-    const { amapSearch, formatAmap } = await import('../lib/amap.js');
-    const r = await amapSearch(q, { city: o.city, near, fresh: o.fresh });
-    out(o, r, formatAmap(r, c));
-    if (r.nokey || r.errors.length) process.exitCode = 1;
   },
 });
 
