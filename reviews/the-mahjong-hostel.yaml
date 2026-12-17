@@ -2,42 +2,18 @@
 id: the-mahjong-hostel
 type: place
 reviewed: 2026-12-17
-verdict: fix
-content_hash: fc838e86f9fc12ccb0a2e524dc8fc0082e29b8e4d8476520ba23144921cc5072
+verdict: pass
+content_hash: c3f5ea1b0d58eb0e7dfb4a2cd78e467ea1868a466ae4ca9876d700da9f08ad8b
 facts:
-  supported: 14
+  supported: 5
   unsupported: 0
-  contradicted: 1
-issues:
-  - severity: should
-    field: cost
-    problem: There is no budget angle for a traveler on R$120/day who wants 'no crazy spending on a single thing'. One bed is R$296–465 a night, 2.5–4× the daily budget, and the page never flags this or names a cheaper way in. Booking.com shows HK$362/night for the same night, below the Hostelworld price the page leads with.
-    evidence: 'config/trip.yaml hong-kong budget_brl_per_day: 120; Booking.com render 5 Feb: "HK$ 362 per night … HK$ 398"'
-    fix: Say plainly that Lunar New Year beds cost several days' budget, compare Booking.com and Hostelworld totals, and name the cheapest bookable option.
-  - severity: should
-    field: blocks[8].steps[0].text
-    problem: The page says one four-night Hostelworld booking (HK$2,070) was the cheapest way in on 17 Dec. Four single-night Hostelworld bookings at the page's own cited prices (402.50 + 632.50 + 600.88 + 382.38) come to HK$2,018.26, which is cheaper. Their refund deadlines are also later (the Sun 7 search shows freeCancellationAvailableUntil 2027-02-03, the Mon 8 search 2027-02-04).
-    evidence: https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/97759/availability/?guests=1&num-nights=4&date-start=2027-02-05&currency=HKD&application=web shows "totalPrice":"2070.00" with breakdown 402.50/632.50/632.50/402.50. The single-night feeds show "600.88" (7 Feb) and "382.38" (8 Feb).
-    fix: Say that four separate single-night bookings were about HK$52 cheaper (HK$2,018) but may put you in a different bed each night, and drop the 'cheapest way in' claim for the one booking.
-  - severity: should
-    field: blocks[7].items[2]
-    problem: The budget warning compares Lunar New Year prices with the hostel's HK$270 floor, not with the traveler's R$120/day Hong Kong budget. The page still never says that one bed costs 2.5–4 days of that budget.
-    evidence: "config/trip.yaml hong-kong budget_brl_per_day: 120; page stay.beds: R$295.60 and R$464.51 per night"
-    fix: "Add one plain line: each Lunar New Year bed costs about 2.5–4 days of the R$120 daily budget, and the four nights cost about R$1,480–1,520 in total."
+  contradicted: 0
+issues: []
 resolved:
-  - field: blocks[4].items[3]
-    problem: The four-night total of HK$2,018.26 (R$1,482.21) adds up four single-night searches that mix room types. The listed 5–9 Feb Hostelworld search, which is how the page tells the traveler to book, shows only the Standard 10-bed dorm at HK$517.50 per night (about HK$2,070). The cheaper 'Basic' dorm is not offered for the four-night stay.
-    evidence: The Hostelworld feed for a 4-night search from 5 Feb lists "Standard 10 Bed Mixed Dorm" with averagePricePerNight 517.50 and totalPrice "2070.00" HKD. The page now quotes HK$2,070 (R$1,520.21) for one booking (https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/97759/availability/?guests=1&num-nights=4&date-start=2027-02-05&currency=HKD&application=web).
-  - field: hours.winter
-    problem: The Sun 7 Feb (HK$600.88) and Mon 8 Feb (HK$382.38) prices, and the claim that 'single nights were bookable', come from no listed source. Only the Fri 5 and Sat 6 single-night searches are cited.
-    evidence: The Sun 7 and Mon 8 single-night Hostelworld searches are now in sources. The feed confirms 600.88 for 2027-02-07 and 382.38 for 2027-02-08, both bookable, and the winter text now says "per single night".
-  - field: book_ahead.notes
-    problem: No listed source I could open supports 'free cancellation up to 3 days before arrival', 'cancelling in the last 3 days costs the first night' or 'a deposit online'. The rendered Hostelworld pages only show a 'Free Cancellation' label, and the House Rules modal did not render. The traveler times a cancellation on this (the book_ahead step at days_before 3).
-    evidence: The new feed source shows "depositPercentage":15 and "If you cancel your booking before 23:59 1st Feb 2027 (HKT) your deposit will be refunded … after … the total of the first night's accommodation will be charged". This matches book_ahead.notes, the pitfall and the days_before 4 step.
-  - field: hours.winter
-    problem: The date 'Lunar New Year is Sat 6 Feb 2027' drives the pricing and the tips, but no listed source gives 2027 dates. The HK Cheapo article is dated 22 Jan 2025 and only gives 2025 dates. The date itself is correct.
-    evidence: 'https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2027e.txt: "2027/2/6  1st Lunar Month  Saturday". This source is now listed and the winter text cites it.'
-rereview_of: cb6526f4e8a8839fe0e99d9c30adee81f47cfe6dbff1f10208454ecefc09d86c
-summary: "Four of the five earlier findings are fixed and verified: the four-night price, the Sun and Mon sources, the deposit and 1 Feb cancellation deadline from Hostelworld's feed, and the HKO date for Lunar New Year. The budget finding is still open: the advice to book all four nights at once is not the cheapest option (single nights add up to HK$2,018 against HK$2,070), and the page still does not compare bed prices with the R$120/day budget."
+  - field: blocks[7].items[1]
+    problem: The line points the traveler to Booking.com's HK$398 Fri 5 Feb rate as slightly cheaper, but that rate is non-refundable. The next sentence, "Cancelling the Fri night after 1 Feb costs that night", makes it read as if the Booking.com bed can also be cancelled until 1 Feb. The HK$4.50 saving costs the free cancellation and the 15%-deposit terms.
+    evidence: 'blocks[7].items[1] now says the Booking.com HK$398 rate is "non-refundable and paid in full" and that the 1 Feb deadline applies only to Hostelworld. Booking.com Fri 5 Feb page (./atr render) still shows "HK$ 398 … Included: 10 % Service charge … Non-refundable … Pay online". The Hostelworld availability feed (prod.apigee…/97759/availability, 5 Feb) shows "freeCancellationAvailableUntil": "2027-02-01T23:59:59+08:00", 15% deposit.'
+rereview_of: fa70a4a1d2145e8fd012af3377cc8a8cfb5de9fedf6f145723ab9272825e27db
+summary: The earlier finding is fixed. The pitfall now says the Booking.com HK$398 Fri rate is non-refundable and paid online, and that the 1 Feb free-cancellation deadline applies only to Hostelworld. Both sources still confirm this, and the new "about 2.3–4 days" figure matches the bed prices (R$280.82–464.51 against the R$120 daily budget). Nothing new needs fixing.
 model: claude-opus-5-5
-cost_usd: 0.623
+cost_usd: 0.303
