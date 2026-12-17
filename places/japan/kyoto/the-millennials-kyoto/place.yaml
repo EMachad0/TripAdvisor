@@ -1,0 +1,196 @@
+id: the-millennials-kyoto
+name: "The Millennials Kyoto"
+short_name: The Millennials
+name_local: ザ・ミレニアルズ京都
+country: japan
+city: kyoto
+area: Nakagyo · Kawaramachi-Sanjo
+category: stay
+tags: [hostel, social, free-beer, smart-pod, capsule, nightlife-base]
+kind: Stay
+why: "Kyoto's best shot at hostel friends: an 8th-floor lounge where solo guests meet over the daily free beer, with private pods instead of bunks."
+
+cost:
+  local: 3963
+  currency: JPY
+  brl: 140.73
+  note: "Hostelworld, smart pod (mixed), Tue 2 Feb 2027, non-refundable rate, 1 guest, searched 17 Dec 2026. Plus ¥200 city tax."
+fx: { rate: 0.03551, date: 2026-12-16, source: "frankfurter.dev (ECB reference rate)" }
+
+book_ahead:
+  required: recommended
+  lead_days: 3
+  lead_time: "Book by Sat 30 Jan to keep free cancellation on the flexible rate"
+  method: platform
+  links:
+    - label: Hostelworld (Tue 2 – Fri 5 Feb)
+      url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Millennials-Kyoto/Kyoto/280003?from=2027-02-02&to=2027-02-05&guests=1&currency=JPY"
+      note: "Price per pod per night; the cheapest rate is non-refundable"
+  notes: "Recommended, not required: on 17 Dec Hostelworld's feed listed 2 pods available per pod type each night. The ¥3,963 rate is a 26%-off non-refundable promo; the flexible rate (¥5,950) cancels free until Sun 31 Jan 23:59 UTC+9."
+
+hours:
+  summary: "Check-in 15:00–23:00 UTC+9 · check-out by 10:00 UTC+9 · front desk 07:00–01:00 UTC+9, staff on call by doorbell overnight"
+  winter: "No seasonal notes on Hostelworld or the official site. All floors are centrally air-conditioned (heated in winter) and you cannot set your pod's temperature yourself. Setsubun is Wed 3 Feb; on 17 Dec that night's pod price was ¥3,730."
+
+location:
+  address: "235 Yamazakicho, Nakagyo-ku, Kyoto 604-8032"
+  address_local: 京都府京都市中京区山崎町235
+  lat: 35.00747
+  lng: 135.76891
+  nearest_transit: "Kyoto Shiyakusho-mae (Tozai Line) 4 min; Kawaramachi (Hankyu) 5 min"
+
+sources:
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Millennials-Kyoto/Kyoto/280003?from=2027-02-02&to=2027-02-03&guests=1&currency=JPY"
+    title: "Hostelworld, Tue 2 Feb 2027 search: mixed and female pods ¥3,963 non-refundable, ¥5,950 flexible, ¥6,750 with breakfast"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Millennials-Kyoto/Kyoto/280003?from=2027-02-03&to=2027-02-04&guests=1&currency=JPY"
+    title: "The Millennials Kyoto on Hostelworld, Wed 3 Feb 2027 search: pods ¥3,730 non-refundable (same on Thu 4 Feb)"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/hostels/p/280003/the-millennials-kyoto/"
+    title: "Hostelworld page: 9.7 (1,102), atmosphere 9.0, 300 m² common areas, rules; Kyoto Station ~13 min by taxi, ~20 by bus"
+    checked: 2026-12-17
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/280003/reviews/?sort=newest&allLanguages=false&page=1&monthCount=36&application=web&per-page=50"
+    title: "Hostelworld review feed, newest reviews (2026): free beer 17:30–18:30, meeting people, coworking crowd"
+    checked: 2026-12-17
+  - url: "https://www.livelyhotels.com/en/themillennialskyoto"
+    title: "Official site (Lively Hotels): free beer every evening by the front desk, 3 m² pods, 120 cm beds, breakfast 07:30–09:30"
+    checked: 2026-12-17
+  - url: "https://www.livelyhotels.com/en/themillennialskyoto/faq/"
+    title: "Official FAQ: free beer 8F 17:30–18:30, desk closed 01:00–07:00, luggage 07:00–23:00, card or ¥10,000 deposit, central air-con"
+    checked: 2026-12-17
+  - url: "https://www.livelyhotels.com/en/en-posts/mlkautumn251002en"
+    title: "Lively Hotels notice (archived, Oct 2025): free beer 17:30–18:30 every evening in the 8th-floor lounge"
+    checked: 2026-12-17
+  - url: "https://www.livelyhotels.com/en/en-posts/mlk8th250626en/"
+    title: "Lively Hotels notice (archived): 8th-anniversary traveler mixer, Jul 2025, with bingo and a trivia quiz in the lounge"
+    checked: 2026-12-17
+  - url: "https://www.livelyhotels.com/ja/themillennialskyoto/access/"
+    title: "The Millennials Kyoto official access page: address and walking times from Sanjo, Kawaramachi and Kyoto Shiyakusho-mae"
+    checked: 2026-12-17
+  - url: "https://insidekyoto.com/the-millennials-kyoto"
+    title: "Inside Kyoto review: communal concept, free beer 17:30–18:30, thin walls and quiet sleeping floors"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/hostels/p/93521/len-kyoto/"
+    title: "Len Kyoto on Hostelworld (runner-up): rating 9.5 (1,902 reviews), atmosphere 8.8, café-bar on the ground floor"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Len-Kyoto/Kyoto/93521?from=2027-02-02&to=2027-02-03&guests=1&currency=JPY"
+    title: "Len Kyoto on Hostelworld, Tue 2 Feb 2027 search: 8-bed mixed dorm ¥3,200"
+    checked: 2026-12-17
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/93521/reviews/?sort=newest&allLanguages=false&page=1&monthCount=36&application=web&per-page=50"
+    title: "Hostelworld review feed for Len Kyoto, newest 50: bar crowd often locals, several reviews say not very social"
+    checked: 2026-12-17
+  - url: "https://www.hostelworld.com/hostels/p/5536/backpackers-hostel-k-s-house-kyoto/"
+    title: "K's House Kyoto on Hostelworld: rating 9.2 (11,703 reviews), atmosphere 8.7, near Kyoto Station"
+    checked: 2026-12-17
+  - url: "https://www.openstreetmap.org/?mlat=35.00747&mlon=135.76891#map=18/35.00747/135.76891"
+    title: "OpenStreetMap: The Millennials (hostel), 235 Kawaramachi Street, Yamazakicho: coordinates"
+    checked: 2026-12-17
+  - url: "https://ekitan.com/en/article/haruka-jikoku-ryoukin"
+    title: "Ekitan (Aug 2026): Haruka about 80 min Kyoto–Kansai Airport, ¥3,060 unreserved (April 2026 fares)"
+    checked: 2026-12-17
+  - url: "https://kyoto.travel/en/travel-inspiration/setsubun-festival/"
+    title: "Kyoto City official travel guide: Setsubun, Yoshida-jinja's oni-yarai ritual"
+    checked: 2026-12-17
+  - url: https://en.wikipedia.org/wiki/Kyoto
+    title: "Kyoto (Wikipedia): climate table, February normals 1991–2020"
+    checked: 2026-12-17
+confidence: medium
+confidence_note: "Prices are Hostelworld per-pod prices for the linked one-night searches on 17 Dec; they move. Pod count, lift speed and heating policy are not on the official pages. No hostel-run pub crawl or nightly party in Kyoto was found."
+last_updated: 2026-12-17
+
+blocks:
+  - type: hero
+    image: lounge-bar
+    caption: "The lounge: long tables and the counter, open to guests 24 hours"
+    hook: "One free beer hour a day, a lounge full of solo travelers, then a night out from the centre of Kyoto."
+  - type: quick_facts
+    extra:
+      - { label: Free beer, value: "17:30–18:30 UTC+9", detail: "Every evening, for guests" }
+      - { label: Vibe, value: "Social hour, quiet pods", detail: "Atmosphere 9.0/10 on Hostelworld" }
+      - { label: Check-out, value: "10:00 UTC+9", detail: "Bags kept from 07:00 on arrival day to 23:00 on departure day" }
+  - type: stay
+    style: capsule
+    beds:
+      - label: "Smart pod, mixed · Tue 2 Feb"
+        local: 3963
+        brl: 140.73
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Millennials-Kyoto/Kyoto/280003?from=2027-02-02&to=2027-02-03&guests=1&currency=JPY"
+        note: "Non-refundable promo rate; female-only pod same price. Searched 17 Dec"
+      - label: "Smart pod, flexible · Tue 2 Feb"
+        local: 5950
+        brl: 211.28
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Millennials-Kyoto/Kyoto/280003?from=2027-02-02&to=2027-02-03&guests=1&currency=JPY"
+        note: "Free cancellation until Sun 31 Jan 23:59 UTC+9"
+      - label: "Smart pod with breakfast · Tue 2 Feb"
+        local: 6750
+        brl: 239.69
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Millennials-Kyoto/Kyoto/280003?from=2027-02-02&to=2027-02-03&guests=1&currency=JPY"
+        note: "Breakfast in the lounge 07:30–09:30 UTC+9"
+    rating:
+      score: 9.7
+      out_of: 10
+      source: Hostelworld
+      reviews: 1102
+      atmosphere: 9.0
+      checked: 2026-12-17
+    social:
+      - "**Free beer every evening, 17:30–18:30 UTC+9.** A Sep 2026 review: \"The free beer brings everyone together which makes it easy to meet other travellers.\""
+      - "About 300 m² of common space (a fifth of the building, says the hostel): lounge, kitchen, dining tables, play zone and the bar, open 24 hours."
+      - "The hostel has run its own mixers: a free traveler night in July 2025 with passport bingo and a trivia quiz. Nothing like that is announced for February."
+      - "The honest limit: no nightly party or daily activities like The Yellow. 2026 reviews say outside beer hour it is quiet, with remote workers in the lounge."
+      - "**Runner-up Len Kyoto** (9.5, atmosphere 8.8, ¥3,200) has a café-bar, but recent reviews say its crowd is mostly locals and it is \"not super social\"."
+    good_to_know:
+      - "Each pod is a 3 m² box with a 120 cm bed you recline and light from an iPod; Inside Kyoto notes thin walls: you have to keep quiet in the sleeping area."
+      - "Hostelworld sells mixed and female-only pods at the same price."
+      - "A credit card is registered at check-in (without one, a ¥10,000 cash deposit). Kyoto city tax ¥200 a night under ¥6,000, ¥400 on the breakfast rate."
+      - "Free lockers; fresh towels daily at the desk. For a pod clean on night 2 or 3, ask at check-in. Free coffee and tea in the lounge 24 h."
+  - type: highlights
+    items:
+      - title: A daily icebreaker
+        text: "The **free beer hour** is the one fixed social moment in the day: be in the 8th-floor lounge when it starts and the evening's plans form there."
+      - title: In the middle of town
+        text: "On Kawaramachi Street, which Inside Kyoto calls very central, right by the **Sanjo and Teramachi** arcades; Hankyu Kawaramachi is 5 min on foot."
+      - title: Top marks for a big hostel
+        text: "**9.7 overall from 1,102 Hostelworld reviews** and 9.0 for atmosphere, ahead of Len Kyoto (9.5, 8.8) and K's House (9.2, 8.7)."
+      - title: Hostel price, hotel bed
+        text: "A 120 cm reclining bed in your own pod for **¥3,730–3,963** a night on your dates, towels included."
+  - type: gallery
+    images:
+      - { file: free-beer, caption: "The hostel's own free-beer poster: 17:30–18:30 UTC+9 every day" }
+      - { file: lounge-sofas, caption: "The sofa corner of the lounge" }
+      - { file: pods, caption: "A row of smart pods, each with its own bed and shelf" }
+      - { file: front-desk, caption: "The front desk and lounge seating" }
+  - type: map
+    note: "From Kyoto Station: about 20 minutes by bus or 13 by taxi. On the rail map: Kyoto Shiyakusho-mae (Tozai Line, 4 min), Keihan Sanjo or Hankyu Kawaramachi (5 min)."
+  - type: tips
+    variant: insider
+    items:
+      - "Arrive from Osaka early: drop your bag from 07:00 UTC+9, check in from 15:00, and be on the 8th floor for the free beer."
+      - "Wed 3 Feb is Setsubun. Kyoto's official guide names Yoshida-jinja's **oni-yarai**, where a golden four-eyed mask drives off the demons; ask the beer-hour crowd who wants to go. 2027 times are not out yet."
+      - "Fri 5 Feb flight at 13:30 UTC+9 from KIX: check out by 10:00 anyway, so leave around 09:00, bus to Kyoto Station, then the Haruka (about 80 min, ¥3,060 unreserved)."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "The ¥3,963 and ¥3,730 rates are **non-refundable**. If your Osaka day might change, pay ¥5,950 for the flexible one."
+      - "Don't expect Yellow-style parties: Japanese noise rules apply. Miss the beer hour and you may find a lounge of people on laptops."
+      - "Check-in ends at 23:00 UTC+9."
+  - type: book_ahead
+    steps:
+      - days_before: 3
+        text: "Book on Hostelworld by Sat 30 Jan; choose the flexible rate if plans may move (free cancellation until Sun 31 Jan 23:59 UTC+9 for the Tue night)."
+      - days_before: 0
+        text: "Check in from 15:00 UTC+9 with your passport and a credit card, then go up to the 8th-floor lounge for the free beer."
+  - type: weather
+    temp_low_c: 2
+    temp_high_c: 10
+    conditions: Cold, dry days, chilly nights
+    note: "February in Kyoto averages 1.6 °C at night and 10.0 °C by day, with about 9 wet days. Inside, every floor is centrally heated."
+    wear: Warm jacket for late walks back; light layers inside
+  - type: pairs_well
+    items:
+      - id: kyogoku-kaneyo-unagi
+        note: "Eel rice in the Shinkyogoku arcade, also in Nakagyo"
+      - id: honke-tankuma-takashimaya-kyoto
+        note: "Kaiseki for one at Takashimaya, Shijo-Kawaramachi"
+      - id: kiyomizu-dera
+        note: "Kiyomizu-dera, across the river in Higashiyama"
