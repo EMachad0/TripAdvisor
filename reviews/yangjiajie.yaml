@@ -1,0 +1,24 @@
+# Independent review of yangjiajie. Written by `./atr review`; do not edit by hand.
+id: yangjiajie
+type: place
+reviewed: 2026-12-17
+verdict: pass
+content_hash: 6cb5f92e3808e01dc3d4d7d9e6762df1bfad4cd91f40b1be0e215f08c6383c59
+facts:
+  supported: 2
+  unsupported: 2
+  contradicted: 0
+issues:
+  - severity: nit
+    field: book_ahead.links[1]
+    problem: The Trip.com link is still a travel-guide page that sends visitors to verify.trip.com, a bot check. Its edited note, 'The 4-day park ticket, with your passport number', is unchecked.
+    evidence: https://www.trip.com/travel-guide/attraction/zhangjiajie/zhangjiajie-national-forest-park-10559092/ returns HTTP 302 to https://verify.trip.com/static/tripVerify.html
+    fix: Replace it with a Trip.com ticket product URL, or drop it and keep Klook as the only booking link.
+resolved:
+  - field: book_ahead.links[0].url
+    problem: The only booking link is still a Trip.com travel-guide page that hits a bot wall, not a ticket product. Nothing confirms that it sells the timed 4-day ticket with a passport and a gate slot.
+    evidence: The new first link is a Klook ticket listing, not a guide page. Klook is bot-blocked (HTTP 403), but search snippets of https://www.klook.com/activity/101803-zhangjiajie-national-forest-park/ show an 'Admission Ticket' package and a '4-day eco-bus and cableways' bundle, and say 'your passport serves as your ticket'. A third-party listing (aaa.com tripcanvas) mentions a 4-day ticket limit and 'strict time-slot reservation'. The confidence_note says the Klook terms come from a search snippet.
+rereview_of: 6558cb71329d312697ed6f9d7b842777a17edf73a1957fa8694f6e60337f3216
+summary: "Finding 1 is resolved: the new Klook link is a real ticket listing for park admission, and search snippets of it say the passport is the ticket and mention 4-day validity and timed slots. Klook itself is bot-blocked and could not be opened. The only issue left is a nit: the Trip.com link still points to a guide page."
+model: claude-opus-5-5
+cost_usd: 0.553
