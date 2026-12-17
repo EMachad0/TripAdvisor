@@ -1,0 +1,22 @@
+# Independent review of tianzi-mountain. Written by `./atr review`; do not edit by hand.
+id: tianzi-mountain
+type: place
+reviewed: 2026-12-17
+verdict: pass
+content_hash: 2e36e71c1739c3c959ede261b4210516834def4384948463212e54cccbc1cf0c
+facts:
+  supported: 5
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: book_ahead.links[0].url
+    problem: This is the page's only booking link and nobody could open it. Trip.com answered with a whaleguard bot check (HTTP 432 from ./atr render, a 302 to verify.trip.com from WebFetch), and a web search for the id 10559092 finds no page. The curator says in confidence_note that they did not check it either. The Forest Park card cites a different Trip.com URL as its source, and that one is indexed.
+    evidence: "https://sg.trip.com/guide/attraction/zhangjiajie-national-forest-park.html now opens with HTTP 200 and no bot check. It is Trip.com's Forest Park guide (\"Zhangjiajie National Forest Park: Tickets, Itineraries & Tips\"), and its \"Book Tickets Now\" buttons go to the park's ticket listing (…/zhangjiajie-national-forest-park-10559092/). The link's note says it is the forest-park ticket, which matches."
+  - field: blocks[11].note
+    problem: The weather note says the first snow fell on Dec 31 in both 2024 and 2025. The snow guide mentions only 2024, and it names the Tianzishan Scenic Area. No listed source gives a 2025 date, but the page uses both years to tell the traveler that snow on Dec 19–23 is unlikely.
+    evidence: 'The note now gives only the 2024–25 date, matching https://travelchinawith.me/china-destinations/zhangjiajie/snow-in-zhangjiajie/: "the first snowfall of the 2024–25 season hit Tianzishan Scenic Area on December 31". The 2025 claim is gone.'
+rereview_of: d06a77756e9b628f01f966251d28acc5351a84adbda61fb814c0789ffcab1002
+summary: "Both earlier findings are fixed. The Trip.com link opens and leads to ticket booking, and the snow note now gives only the sourced 2024 date. The new facts check out: winter gate hours of 07:00–17:00 are on zhangjiajieguide.com and Trip.com (chinafortravelers gives about 07:30 off-season, which doesn't change the plan), and timeanddate.com gives sunrise 07:26 and sunset 17:44 on Dec 20, 2026. No blockers or shoulds are open."
+model: claude-opus-5-5
+cost_usd: 0.584
