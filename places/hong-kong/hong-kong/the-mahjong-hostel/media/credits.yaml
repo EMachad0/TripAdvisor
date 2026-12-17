@@ -1,0 +1,54 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: lounge
+  title: 61663912.jpg
+  author: The Mahjong on Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.booking.com/hotel/hk/the-mahjong.html
+  original_url: https://cf.bstatic.com/xdata/images/hotel/max1920x1080/61663912.jpg?k=115e9eaae6143d49bedb1b48344a564298409d547a4cbac6ada780eebeee7649&o=
+  width: 1765
+  height: 1080
+  widths:
+    - 640
+    - 1280
+    - 1765
+  fetched: 2026-12-17
+  origin: web
+- file: courtyard
+  title: 147.jpg
+  author: The Mahjong on Hostelworld
+  license: All rights reserved (personal use)
+  source_url: https://www.hostelworld.com/pwa/hosteldetails.php/The-Mahjong/Hong-Kong/97759
+  original_url: https://a.hwstatic.com/propertyimages/9/97759/147.jpg
+  width: 800
+  height: 470
+  widths:
+    - 640
+    - 800
+  fetched: 2026-12-17
+  origin: web
+- file: dorm-pods
+  title: Mahjong_Jan2016_MP021-2.jpg
+  author: The Mahjong
+  license: All rights reserved (personal use)
+  source_url: https://themahjonghk.com/facilities/
+  original_url: https://themahjonghk.com/wp-content/uploads/2016/01/Mahjong_Jan2016_MP021-2.jpg
+  width: 1000
+  height: 644
+  widths:
+    - 640
+    - 1000
+  fetched: 2026-12-17
+  origin: web
+- file: pod
+  title: Mahjong_Nov2014_MP250-Edit-Edit.jpg
+  author: The Mahjong
+  license: All rights reserved (personal use)
+  source_url: https://themahjonghk.com/facilities/
+  original_url: https://themahjonghk.com/wp-content/uploads/2015/05/Mahjong_Nov2014_MP250-Edit-Edit.jpg
+  width: 1024
+  height: 691
+  widths:
+    - 640
+    - 1024
+  fetched: 2026-12-17
+  origin: web
