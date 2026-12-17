@@ -1,0 +1,19 @@
+# Independent review of bodega-bangkok. Written by `./atr review`; do not edit by hand.
+id: bodega-bangkok
+type: place
+reviewed: 2026-12-17
+verdict: pass
+content_hash: b3f63ce8386981101f484e8f5174f257b0959d93d5197c1a3711725c30945914
+facts:
+  supported: 1
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: book_ahead.lead_time
+    problem: "The new lead_time gives 6 Jan as the end of Hostelworld's free cancellation. The rendered Sat 9 Jan listing shows a 'Free Cancellation' rate but no deadline, and its house rules say \"Cancellation policy: Non - refundable after booking made a reservation\". No listed source gives the 6 Jan date."
+    evidence: https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/313157/availability/?guests=1&num-nights=1&date-start=2027-01-09&currency=THB&application=web (fetched 2026-12-17) returns "freeCancellationAvailable":true and "freeCancellationAvailableUntil":"2027-01-06T23:59:59+07:00". This is now a listed source and supports lead_time ('free cancellation runs to 6 Jan'). book_ahead.notes already flags that the hostel's own house rules say non-refundable and tells the traveler to screenshot the terms.
+rereview_of: 98122847881ad6b0964a09345dc7c2068843ecd698acfa052ccb7c3436e072e1
+summary: Fixed. The new Hostelworld availability-feed source gives the 6 Jan 23:59 (UTC+7) free-cancellation deadline for the Sat 9 Jan night, and the notes still warn about the hostel's conflicting non-refundable rule. Nothing else changed, and I raised no new blockers on the unchanged text.
+model: claude-opus-5-5
+cost_usd: 0.18

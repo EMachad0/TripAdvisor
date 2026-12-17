@@ -1,0 +1,43 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: dancing-bear-bar
+  title: v5qytnfrepapowzneyl3.jpg
+  author: Bodega Bangkok on Hostelworld
+  license: All rights reserved (personal use)
+  source_url: https://www.hostelworld.com/hostels/p/313157/bodega-bangkok-soi-23/
+  original_url: https://a.hwstatic.com/propertyimages/3/313157/v5qytnfrepapowzneyl3.jpg
+  width: 6192
+  height: 4128
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-17
+  origin: web
+- file: courtyard
+  title: exax145xsch88psq583n.jpg
+  author: Bodega Bangkok on Hostelworld
+  license: All rights reserved (personal use)
+  source_url: https://www.hostelworld.com/hostels/p/313157/bodega-bangkok-soi-23/
+  original_url: https://a.hwstatic.com/propertyimages/3/313157/exax145xsch88psq583n.jpg
+  width: 4032
+  height: 3024
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-17
+  origin: web
+- file: beer-pong-bar
+  title: s0awaxuseirncm6uu7mk.jpg
+  author: Bodega Bangkok on Hostelworld
+  license: All rights reserved (personal use)
+  source_url: https://www.hostelworld.com/hostels/p/313157/bodega-bangkok-soi-23/
+  original_url: https://a.hwstatic.com/propertyimages/3/313157/s0awaxuseirncm6uu7mk.jpg
+  width: 1926
+  height: 1286
+  widths:
+    - 640
+    - 1280
+    - 1926
+  fetched: 2026-12-17
+  origin: web
