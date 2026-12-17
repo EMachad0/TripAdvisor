@@ -1,0 +1,22 @@
+# Independent review of yellow-dragon-cave. Written by `./atr review`; do not edit by hand.
+id: yellow-dragon-cave
+type: place
+reviewed: 2026-12-17
+verdict: pass
+content_hash: 1d0992df511021026a60727fc1a93a1b326d6ec42cc680bbf3b3f717875f1094
+facts:
+  supported: 2
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[4].images[0]
+    problem: The gallery photo 'main-hall' shows Zhijin Cave in Guizhou, not Yellow Dragon Cave. On the source page it sits under the heading '2. Zhijin Cave, Bijie, Guizhou', and its alt text and caption both read 'Zhijin Cave'.
+    evidence: main-hall is gone from blocks[4].images, from media/credits.yaml and from media/. grep finds no main-hall references. The three gallery photos left are Dimain69 'YD cave' Commons frames or the TIMEtoMOSEY Yellow Dragon Cave post.
+  - field: location.lat
+    problem: Converted to GCJ-02, the page's pin (29.36803, 110.61467) lands about 570 m north-east of Amap's 黄龙洞景区 entrance and about 640 m from the ticket office. It is not on the entrance where the map note sends the traveler.
+    evidence: The new pin (29.3648, 110.6102) converts to GCJ-02 110.61495, 29.36187. That is about 3 m from Amap B02E800EFT 黄龙洞景区 at 110.614919,29.361874 and about 83 m from ticket office B0FFFDBOOY at 110.614625,29.361175 (maps_search_detail).
+rereview_of: 80a48b7b07908b0fbba4e88caa7fe5dcaefdd6242f45f876405b88134a575b40
+summary: Both earlier findings are resolved. The map pin now sits on the Amap entrance, and the Zhijin Cave photo has been removed from the gallery and from the credits. The diff adds only a caveat to confidence_note and no new facts. The page validates cleanly, and no blocker turned up in the text that did not change.
+model: claude-opus-5-5
+cost_usd: 0.465

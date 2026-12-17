@@ -1,0 +1,61 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: lit-columns
+  title: File:20120410 YD cave 0001 08.jpg
+  author: Dimain69
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  source_url: https://commons.wikimedia.org/wiki/File:20120410_YD_cave_0001_08.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/2/2d/20120410_YD_cave_0001_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: This is a serie of the colorful pictures of the Yellow Dragon Cave located near Zhangjiajie city, China.
+  width: 1400
+  height: 1077
+  widths:
+    - 640
+    - 1280
+    - 1400
+  fetched: 2026-12-17
+  origin: commons
+- file: dinghai-shenzhen
+  title: File:20120410 YD cave 0001 15.jpg
+  author: Dimain69
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  source_url: https://commons.wikimedia.org/wiki/File:20120410_YD_cave_0001_15.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/f/f7/20120410_YD_cave_0001_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: This is a serie of the colorful pictures of the Yellow Dragon Cave located near Zhangjiajie city, China.
+  width: 1340
+  height: 640
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-17
+  origin: commons
+- file: cave-wall
+  title: File:20120410 YD cave 0001 07.jpg
+  author: Dimain69
+  license: CC BY-SA 3.0
+  license_url: https://creativecommons.org/licenses/by-sa/3.0
+  source_url: https://commons.wikimedia.org/wiki/File:20120410_YD_cave_0001_07.jpg
+  original_url: https://upload.wikimedia.org/wikipedia/commons/a/ae/20120410_YD_cave_0001_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  description: This is a serie of the colorful pictures of the Yellow Dragon Cave located near Zhangjiajie city, China.
+  width: 1400
+  height: 1225
+  widths:
+    - 640
+    - 1280
+    - 1400
+  fetched: 2026-12-17
+  origin: commons
+- file: stalagmite-forest
+  title: yellow-dragon-cave-17.jpg
+  author: TIMEtoMOSEY
+  license: All rights reserved (personal use)
+  source_url: https://timetomosey.com/yellow-dragon-cave-zhangjiajie/
+  original_url: https://timetomosey.com/wp-content/uploads/2020/jan-01-china-18-day-tour/2020-01-jan-07-tue-zhangjiajie/yellow-dragon-cave/yellow-dragon-cave-17.jpg
+  width: 1200
+  height: 900
+  widths:
+    - 640
+    - 1200
+  fetched: 2026-12-17
+  origin: web

@@ -1,0 +1,147 @@
+id: yellow-dragon-cave
+name: "Yellow Dragon Cave"
+name_local: 黄龙洞
+name_romanized: Huánglóng Dòng
+country: china
+city: zhangjiajie
+area: Wulingyuan · Suoxiyu
+category: nature
+fame: popular
+tags: [cave, karst, underground-river, boat, rainy-day, indoor, real-name-ticket]
+kind: See
+why: "A karst cave with an underground boat ride and a 19 m stalagmite insured for ¥100 million. 16–18 °C all year: the plan when fog or rain hides the pillars."
+cost:
+  local: 121
+  currency: CNY
+  brl: 103.72
+  note: "¥118 ticket (boat included) + ¥3 insurance; not in the Forest Park ticket. Maze cave and transport extra"
+fx: { rate: 0.8572, date: 2026-12-16, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 2–3 h
+best_time: A foggy or rainy day, at 08:30 opening
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Dec–Feb 08:30–17:30; ticket sales stop at 16:00, so arrive by 15:00. Mar–Nov opens earlier and closes 18:00"
+  winter: "Winter hours (08:30–17:30) apply for the whole trip. Inside it stays about 16–18 °C, warmer than the valley outside in December. No December 2026 closure notice found. Amap's ticket-office listing says 08:00–17:30, so the gate may open a little earlier."
+
+location:
+  address: "Huanglong Cave Scenic Area, Hekou Village, Suoxiyu, Wulingyuan District, Zhangjiajie"
+  address_local: 张家界市武陵源区索溪峪河口村 黄龙洞景区
+  lat: 29.3648
+  lng: 110.6102
+  amap_poiid: B02E800EFT
+  nearest_transit: "Wulingyuan bus Line 1 to 黄龙洞 stop (¥2), ~30 min from town"
+
+sources:
+  - url: https://travelchinawith.me/china-destinations/zhangjiajie/zhangjiajie-tickets/
+    title: "Zhangjiajie tickets — Travel China With Me (2026-12-07: ¥118 + ¥3, boat incl., Dec–Feb 08:30–17:30, sales stop 16:00)"
+    checked: 2026-12-17
+  - url: https://www.travelchinaguide.com/attraction/hunan/zhangjiajie/yellow-dragon-cave.htm
+    title: "Yellow Dragon Cave — Travel China Guide (2026-09-29: ¥118 with boat, Maze ¥15–20, 16–18 °C, Line 1 ¥2, taxi ¥20–25)"
+    checked: 2026-12-17
+  - url: https://wildgreatwall.com/yellow-dragon-cave/
+    title: "Yellow Dragon Cave — Wild Great Wall (2026-11-06: ¥121 with boat, ¥100 million insurance in 1998, quieter in winter)"
+    checked: 2026-12-17
+  - url: https://www.zhangjiajieguide.com/attractions/zhangjiajie-niche-attraction/yellow-dragon-cave.html
+    title: "Yellow Dragon Cave — Zhangjiajie Guide (undated: 19.2 m stalagmite, 3.2 km route, Line 1 every 40 min, summer queues)"
+    checked: 2026-12-17
+  - url: https://www.chinadiscovery.com/hunan/zhangjiajie/yellow-dragon-cave.html
+    title: "Yellow Dragon Cave — China Discovery (undated: 2–3 h visit, route sections, Maze ¥15)"
+    checked: 2026-12-17
+  - url: https://en.wikipedia.org/wiki/Huanglong_Cave
+    title: "Huanglong Cave — Wikipedia (15 km system, four levels, two-hour guided tour with a boat ride)"
+    checked: 2026-12-17
+  - url: "https://uri.amap.com/poidetail?poiid=B02E800EFT&src=atr&callnative=1"
+    title: "黄龙洞景区 — Amap listing (AAAA, 4.7) plus Amap bus and driving routes from the Jijiehao hostel: Line 1 ~30 min, taxi 7.9 km ~14 min"
+    checked: 2026-12-17
+  - url: https://en.wikipedia.org/wiki/Zhangjiajie
+    title: "Zhangjiajie — Wikipedia (CMA December normals 4.9–12.2 °C)"
+    checked: 2026-12-17
+confidence: medium
+confidence_note: "2026 guides agree on ¥118 + ¥3 with the boat; older pages say ¥96 or ¥60 + ¥36 boat. Hours are from guides (Sep, Dec 2026), not an official notice; the 16:00 sales cutoff is from one guide only. Line 1 frequency differs by source; bus times are from Amap's planner. wildgreatwall.com opened in a web fetch on 2026-12-17 but times out from this machine. No December 2026 notice found."
+last_updated: 2026-12-17
+
+blocks:
+  - type: hero
+    image: lit-columns
+    hook: Take a boat down an underground river, past stalagmite towers lit pink, green and gold.
+    caption: "Stalagmite columns under the cave's coloured floodlights"
+  - type: quick_facts
+    time_needed: 2–3 h
+    best_time: Foggy/rainy day, 08:30
+    extra:
+      - { label: Inside, value: "16–18 °C", detail: Same all year; warmer than outside in Dec }
+      - { label: Last tickets, value: "16:00", detail: Arrive by 15:00 }
+      - { label: Forest Park ticket, value: Not valid here, detail: Separate ¥121 ticket }
+  - type: highlights
+    items:
+      - title: The underground river boat
+        text: "An **800 m** ride on the Xiangshui River (响水河), about 8–10 minutes, included in the ¥118 ticket. Summer queues for it get long; December is quieter."
+      - title: Dinghai Shenzhen, the insured stalagmite
+        text: "A **19.2 m** stalagmite only about 10 cm thick at its thinnest point, insured for **¥100 million** in 1998 so nobody would knock it over."
+      - title: The rain and fog plan
+        text: "At 16–18 °C all year, the cave is the day to use when cloud hides the pillars in the Forest Park or Tianmen, which happens a lot in December."
+      - title: Short trip from the hostel
+        text: "About 8 km from Jijiehao: a ¥2 local bus or a ¥20–25 taxi. Go in the morning and you are back in town by early afternoon."
+  - type: prose
+    dropcap: true
+    text: |-
+      Yellow Dragon Cave is part of a 15 km karst system with four levels, two underground rivers and three waterfalls. Visitors walk a route of about 3.2 km, roughly 2.4 km on paths and 800 m by boat. Expect **2–3 hours**.
+
+      **It is very lit up.** Floodlights turn the formations pink, green, purple and gold, and the paths are paved, railed and stepped. Visitors are let in in batches, often with tour groups and a guide's commentary. If you want a wild cave, this is not it. If you want a big, dry, warm day out while the mountains are fogged in, it does that job.
+
+      **Route:** buy at the ticket office by the visitor centre and follow the one-way route: lit halls on foot, the boat on the Xiangshui River, Dinghai Shenzhen and the Celestial Bridge (天仙桥). The Maze (迷宫) is a side section with its own ¥15–20 ticket.
+  - type: gallery
+    images:
+      - { file: dinghai-shenzhen, caption: "Dinghai Shenzhen (left), the 19.2 m stalagmite insured for ¥100 million" }
+      - { file: stalagmite-forest, caption: A stalagmite forest under rainbow floodlights }
+      - { file: cave-wall, caption: Flowstone walls lit violet }
+  - type: quote
+    variant: vibe
+    text: A kitsch light show in a real wonder of a cave, and dry when everything outside is grey.
+  - type: cost_breakdown
+    items:
+      - { label: "Ticket (cave + underground-river boat)", local: 118, brl: 101.15 }
+      - { label: Insurance charged with the ticket, local: 3, brl: 2.57 }
+      - { label: "Maze (迷宫) side section", local: 15, brl: 12.86, optional: true, estimate: true }
+      - { label: "Line 1 bus there and back (¥2 each way)", local: 4, brl: 3.43, optional: true }
+      - { label: "Or taxi there and back (¥20–25 each way)", local: 45, brl: 38.57, optional: true, estimate: true }
+  - type: map
+    note: "Taxi drivers know **黄龙洞景区**. The bus stop, ticket office and visitor centre are side by side at the entrance; the stop-by-stop route from the hostel is in the tips below."
+  - type: tips
+    variant: insider
+    title: Getting there from Jijiehao, step by step
+    items:
+      - "Walk ~15 min north from the hostel to the [菜场路口](https://uri.amap.com/poidetail?poiid=BV10773466&src=atr&callnative=1) stop (or the town [汽车站 stop](https://uri.amap.com/poidetail?poiid=BV10773458&src=atr&callnative=1))."
+      - "Take **武陵源1路** (Line 1, ¥2) ~30 min east to the [黄龙洞 stop](https://uri.amap.com/poidetail?poiid=BV11285958&src=atr&callnative=1). Or a taxi: 7.9 km, ~15 min, ¥20–25."
+      - "Buy at the [ticket office](https://uri.amap.com/poidetail?poiid=B0FFFDBOOY&src=atr&callnative=1) beside the [visitor centre](https://uri.amap.com/poidetail?poiid=B0FFI4JDQL&src=atr&callnative=1), passport in hand."
+      - "Inside: the [响水河 boat](https://uri.amap.com/poidetail?poiid=B0FFH8MZS4&src=atr&callnative=1), [定海神针](https://uri.amap.com/poidetail?poiid=B0FFFF3U3N&src=atr&callnative=1) and [天仙桥](https://uri.amap.com/poidetail?poiid=B0FFFFK4FJ&src=atr&callnative=1)."
+      - "The [迷宫 Maze](https://uri.amap.com/poidetail?poiid=B0FFFFLSFM&src=atr&callnative=1) side section needs its own ¥15–20 ticket."
+  - type: tips
+    variant: insider
+    items:
+      - "Check the morning sky first: if the Forest Park is fogged in, do the cave that morning and save the pillars for a clear day. The park's 4-day ticket gives you that slack."
+      - "Line 1 runs every 30–60 min (sources differ). If one has just left, a taxi costs about ¥20–25 and takes about 15 minutes."
+      - "Bring your **passport**: staff check it at the gate."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Ticket sales stop at **16:00**. An afternoon after a park day is too tight; go in the morning."
+      - "Your Forest Park ticket does **not** get you in here."
+      - "Wet, slippery steps and dim light: wear shoes with grip. One guide says there are no toilets inside, so go before you enter."
+      - "Some older pages and touts quote ¥60 or ¥96. The 2026 price at the gate is ¥118 + ¥3 with the boat."
+  - type: weather
+    temp_low_c: 5
+    temp_high_c: 12
+    conditions: "Outside: cool, damp, often foggy. Inside: 16–18 °C"
+    note: "December normals for the town are 4.9–12.2 °C. The cave stays at 16–18 °C, so it feels warm after the bus ride. It is humid and drips in places."
+    wear: Light layers you can take off, shoes with grip
+  - type: pairs_well
+    items:
+      - { id: zhangjiajie-jijiehao-hostel, note: "Your base: ~8 km, Line 1 bus or a ¥20–25 taxi" }
+      - { id: zhangjiajie-national-forest-park, note: "Swap days with it: the cave on fog, the pillars on a clear day" }
+      - { id: zhangjiajie-christmas-wulingyuan, note: Back in Wulingyuan town for the evening }
+      - { id: zhangjiajie-grand-canyon-glass-bridge, note: Another paid sight to pick on a clear day }
