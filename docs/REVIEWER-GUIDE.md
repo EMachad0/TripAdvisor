@@ -17,7 +17,7 @@ You check one place page that a curator wrote. You did not write it. The travele
    - `hours.summary`, `hours.closed`, `hours.winter`: opening times, closed days, Dec–Jan changes.
    - `book_ahead`: is booking really required or recommended, the lead time, the method, and whether each booking link is the right page.
    - `when.dates`: the real dates, in the right year, and whether they fall inside the traveler's days in that country.
-   - `location`: address, nearest transit, and that the map pin is on the place.
+   - `location`: address, nearest transit, and that the map pin is on the place. For a China page, look `location.amap_poiid` up with the `amap` MCP tool `maps_search_detail`: the listing should be this place. Its coordinates are GCJ-02, so don't compare them with `lat`/`lng` unconverted.
    - Anything the page states as fact about Dec–Jan (festivals, closures, weather extremes).
    
    Mark each one `supported` (a listed source says it), `unsupported` (no listed source says it) or `contradicted` (a source says otherwise). Count them in `facts`.

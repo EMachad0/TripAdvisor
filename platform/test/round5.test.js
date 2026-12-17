@@ -492,7 +492,7 @@ test('cli: atr next prints a numbered list with the why underneath; --json has r
 
 // ───────────────────────── runner ─────────────────────────
 test('runner: the allow-list matches what sessions use; protected paths stay denied', () => {
-  for (const t of ['Read', 'Write', 'Edit', 'Bash', 'WebSearch', 'WebFetch', 'Agent', 'ToolSearch']) assert.ok(ALLOWED_TOOLS.includes(t), t);
+  for (const t of ['Read', 'Write', 'Edit', 'Bash', 'WebSearch', 'WebFetch', 'Agent', 'ToolSearch', 'mcp__amap']) assert.ok(ALLOWED_TOOLS.includes(t), t);
   for (const p of ['platform', 'docs', 'config', 'feedback', 'apps', 'packages', 'tooling', 'deploy', 'scripts']) for (const t of ['Edit', 'Write']) assert.ok(DISALLOWED_TOOLS.includes(`${t}(./${p}/**)`), `${t} ${p}`);
   for (const f of ['pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json']) assert.ok(DISALLOWED_TOOLS.includes(`Write(./${f})`), f);
   assert.ok(!DISALLOWED_TOOLS.some((d) => /places|areas/.test(d)));
@@ -606,7 +606,7 @@ test('cli: run --auto --dry-run prints the tasks and commands; fx puts the conve
   assert.match(r.stdout, /would run 2 task\(s\)/);
   assert.match(r.stdout, /^1\. \[must-do · china\] Research the traveler's must-do/m);
   assert.equal((r.stdout.match(/claude -p/g) || []).length, 2);
-  assert.match(r.stdout, /Agent,ToolSearch/);
+  assert.match(r.stdout, /Agent,ToolSearch,mcp__amap/);
   assert.match(atr(['run', '--auto', 'x']).stderr, /optional count/);
   const fx = atr(['fx', 'BRL', '--amount', '40']);
   assert.equal(fx.status, 0, fx.stderr);

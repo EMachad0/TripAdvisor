@@ -13,6 +13,7 @@ is off. `scripts/cloud-session.sh` runs at session start (a `SessionStart` hook 
 | Live trip data: `./atr trip pull` (bookings, legs, tasks, budget) | `ATR_EXPORT_TOKEN` |
 | Publishing a card: `./atr answers publish` | nothing: it uses `gh api` (REST), which the cloud's GitHub proxy signs |
 | Checking the card on the site as the guest: `./atr site get` | `ATR_GUEST_USERNAME`, `ATR_GUEST_PASSWORD` |
+| Amap POI search with the `amap` MCP tools (`.mcp.json`) | `AMAP_MAPS_API_KEY` as an environment secret; without it the server just fails to start |
 
 Not available, on purpose: `./atr trip set|update|delete|book` and `scripts/convex-prod.sh` (the Convex admin key
 stays off the cloud), and anything on the VPS. Do those from the laptop.

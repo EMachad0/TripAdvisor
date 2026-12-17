@@ -320,7 +320,7 @@ test('review: the answer is parsed robustly (structured output, fenced block, ba
 
 test('review: the reviewer session is read-only and gets its own guide', () => {
   const a = reviewArgs({ prompt: 'x', model: 'sonnet', maxBudgetUsd: 2 });
-  assert.equal(a[a.indexOf('--allowedTools') + 1], 'Read,Glob,Grep,Bash,WebSearch,WebFetch,Agent,ToolSearch');
+  assert.equal(a[a.indexOf('--allowedTools') + 1], 'Read,Glob,Grep,Bash,WebSearch,WebFetch,Agent,ToolSearch,mcp__amap');
   for (const t of ['Write', 'Edit', 'NotebookEdit', 'Bash(./atr new:*)', 'Bash(./atr media:*)', 'Bash(./atr run:*)']) assert.ok(REVIEW_DENIED.includes(t), t);
   assert.ok(!REVIEW_TOOLS.includes('Write') && !REVIEW_TOOLS.includes('Edit'));
   assert.equal(a[a.indexOf('--permission-mode') + 1], 'dontAsk');
@@ -464,7 +464,7 @@ test('cli: review --dry-run prints the reviewer command; --changed picks unrevie
   assert.match(r.stdout, /would review 7 page\(s\)/); // 3 places + 4 areas without a current review
   assert.doesNotMatch(r.stdout, /▶ review yu-garden/);
   assert.match(r.stdout, /--json-schema/);
-  assert.match(r.stdout, /--allowedTools Read,Glob,Grep,Bash,WebSearch,WebFetch,Agent,ToolSearch/);
+  assert.match(r.stdout, /--allowedTools Read,Glob,Grep,Bash,WebSearch,WebFetch,Agent,ToolSearch,mcp__amap/);
   assert.match(atr(['review']).stderr, /which place/);
   assert.match(atr(['review', 'harbin', '--dry-run', '--fixtures']).stdout, /Review the AREA page `harbin`/);
   assert.match(atr(['review', 'nope', '--dry-run', '--fixtures']).stderr, /no place or area "nope"/);

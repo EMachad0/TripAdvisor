@@ -8,7 +8,7 @@ import { claudeArgs, DISALLOWED_TOOLS } from '../lib/runner.js';
 test('claude args include guide, tools, guards and resume', () => {
   const a = claudeArgs({ prompt: 'x', resume: 'abc', model: 'sonnet' });
   assert.ok(a.includes('--append-system-prompt'));
-  assert.equal(a[a.indexOf('--allowedTools') + 1], 'Read,Write,Edit,Bash,WebSearch,WebFetch,Glob,Grep,Agent,ToolSearch');
+  assert.equal(a[a.indexOf('--allowedTools') + 1], 'Read,Write,Edit,Bash,WebSearch,WebFetch,Glob,Grep,Agent,ToolSearch,mcp__amap');
   assert.ok(DISALLOWED_TOOLS.includes('Edit(./platform/**)'));
   assert.equal(a[a.indexOf('--resume') + 1], 'abc');
 });
