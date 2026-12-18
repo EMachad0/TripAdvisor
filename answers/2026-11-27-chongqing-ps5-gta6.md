@@ -1,7 +1,7 @@
 ---
 question: Are there hotels in Chongqing with a PS5 in the room, specifically to play GTA 6?
 asked: 2026-11-27
-updated: 2026-12-17
+updated: 2026-12-18
 about: chongqing
 tldr: "No Chongqing hotel could be confirmed with GTA 6 (as of 27 Nov 2026). One esports hotel lists a 90 m² suite with a PS5, game unknown. The realistic route is a PS5 lounge at about ¥50–60 (≈ R$ 41–50) an hour, booked ahead."
 sources:
@@ -35,7 +35,7 @@ BRL uses 1 CNY = R$ 0,8263 (ECB reference rate, 27 Nov 2026).
 **PS5 lounges (主机游戏馆)**
 
 - National reports from Nov 2026 put them at ¥50–60 (≈ R$ 41–50) an hour, with a 2-hour minimum for private rooms, and often full since launch. Book ahead.
-- Chongqing candidates, all at Longhu Times Paradise Walk (龙湖时代天街) by Daping metro, Lines 1 and 2: 白金玩家·PS5·Switch, 耀咖主机游戏, 先知电玩·PS5. GTA 6 and prices there are not confirmed; check Dianping first.
+- Chongqing candidates, all at Longhu Times Paradise Walk (龙湖时代天街, [Longhu Times Paradise Walk in Amap](https://uri.amap.com/poidetail?poiid=B001797N7H&src=atr&callnative=1)) by Daping metro, Lines 1 and 2: 白金玩家·PS5·Switch ([Baijin Wanjia in Amap](https://uri.amap.com/poidetail?poiid=B0I0KR2MTC&src=atr&callnative=1)), 耀咖主机游戏, 先知电玩·PS5. GTA 6 and prices there are not confirmed; check Dianping first.
 
 **Message to send a hotel**
 
