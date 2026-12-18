@@ -1,7 +1,7 @@
 ---
 question: What is the Tingjianghu gufeng wine house in Chengdu, and are there alternatives in other cities?
 asked: 2026-11-15
-updated: 2026-12-17
+updated: 2026-12-18
 about: china
 tldr: "It is 听·江湖古风酒馆 on Yulin Middle Road in Chengdu, a wuxia-themed tavern with ancient-style dance and Chinese folk music, about ¥95 (≈ R$ 81) a head, unconfirmed. Only Xi'an has a verified lookalike, and it is a Tang-palace restaurant with dance shows; nothing confirmed open turned up in Beijing, Shanghai or Chongqing (as of Nov 2026)."
 sources:
@@ -36,8 +36,8 @@ sources:
 
 **No verified match in the other cities.** Dianping, Xiaohongshu and Amap could not be read, so a small place may exist that this search missed. Closest finds:
 
-- Chongqing: 道藏·天枢·国风酒馆, 大坪时代天街A馆2号楼1002室, 19:30–00:30 UTC+8, open in 2026. A quiet guofeng tea-and-liquor bar, no music or hanfu.
-- Beijing: 江湖酒吧, 东棉花胡同7号. Open in 2026, a hutong courtyard live-music bar. Jazz and folk, the jianghu is only in the name.
+- Chongqing: 道藏·天枢·国风酒馆 ([Daozang Tianshu in Amap](https://uri.amap.com/poidetail?poiid=B0JR1SRLI1&src=atr&callnative=1)), 大坪时代天街A馆2号楼1002室, 19:30–00:30 UTC+8, open in 2026. A quiet guofeng tea-and-liquor bar, no music or hanfu.
+- Beijing: 江湖酒吧 ([Jianghu Bar in Amap](https://uri.amap.com/poidetail?poiid=B000A7Z3S6&src=atr&callnative=1)), 东棉花胡同7号. Open in 2026, a hutong courtyard live-music bar. Jazz and folk, the jianghu is only in the name.
 - Shanghai: nothing open that fits. 1945中国酒馆 on the Rockbund looks closed.
 
 Rate used: 1 CNY = R$ 0.8489 (ECB reference rate, 13 Nov 2026).

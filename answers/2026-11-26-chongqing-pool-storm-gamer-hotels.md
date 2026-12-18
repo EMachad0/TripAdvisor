@@ -1,7 +1,7 @@
 ---
 question: Which Chongqing hotels have private pools or bathtubs in the room, which one has the giant shower that simulates storms, and are there gamer hotels?
 asked: 2026-11-26
-updated: 2026-12-17
+updated: 2026-12-18
 about: chongqing
 tldr: "The storm one is SEYA Panoramic Hotel at Jiefangbei: a shared 'Storm Spa' room (one session included per stay), plus a pool-style tub by the window in every room, from ¥1,738 (≈ R$ 1.504) on 28 Dec 2026. For gaming, Guangzhi GLETOH and YEP are esports hotels 5 minutes from Jiefangbei that take foreign guests; skip WanYoo, which is mainland-ID only."
 sources:
@@ -26,7 +26,7 @@ All prices were read on 26 Nov 2026 for one adult, taxes included, and will move
 
 **The storm shower: SEYA Panoramic Hotel, Jiefangbei Flagship (世野SEYA酒店 解放碑店)**
 
-- [SEYA Jiefangbei in Amap](https://uri.amap.com/poidetail?poiid=B0KRDUMJUF&src=atr&callnative=1): 58F Yingli IFC, 28 Minquan Road, Yuzhong, 130 m from Jiaochangkou metro (Lines 1 and 2).
+- [SEYA Jiefangbei in Amap](https://uri.amap.com/poidetail?poiid=B0KRDUMJUF&src=atr&callnative=1): 58F Yingli IFC, 28 Minquan Road, Yuzhong, 130 m from Jiaochangkou metro (Lines 1 and 2; [Jiaochangkou station in Amap](https://uri.amap.com/poidetail?poiid=BV10045314&src=atr&callnative=1)).
 - The "Storm Spa" (暴风雨SPA) is a shared hydrotherapy room in the hotel, not a shower inside the bedroom: heavy overhead rain, water jets, thunder and lightning effects. Every room rate on Trip.com includes one session per stay.
 - Every room has a pool-style soaking tub by the window with the skyline behind it.
 - Trip.com, night of 28 Dec 2026: Twilight Tower River View King ¥1,738 (≈ R$ 1.504), Dawn Tower King with 3 m hot tub ¥1,798 (≈ R$ 1.556). Free cancellation until 18:00 UTC+8 on the day.
@@ -38,10 +38,10 @@ All prices were read on 26 Nov 2026 for one adult, taxes included, and will move
 **Other rooms with a private pool or tub**
 
 - **YOLO REEF Private Onsen Hotel** (YOLO礁屿私汤酒店, [YOLO REEF in Amap](https://uri.amap.com/poidetail?poiid=B0MRVRDZUF&src=atr&callnative=1)), 229 Jiefang West Road, about 1.5 km from Jiefangbei: a private hot-spring pool by the window facing the river, floors 22–40. Opened 2026, takes foreign guests. No price found, Trip.com shows it only after login.
-- **Yolo Private Hot Spring Designer Hotel, Nanbin Road** (Nan'an, by Houbao metro): river-view rooms with private pool and projector. No price found.
+- **Yolo Private Hot Spring Designer Hotel, Nanbin Road** ([Yolo Nanbin Road in Amap](https://uri.amap.com/poidetail?poiid=B0J0TO0949&src=atr&callnative=1); Nan'an, by Houbao metro, [Houbao station in Amap](https://uri.amap.com/poidetail?poiid=BV11620669&src=atr&callnative=1)): river-view rooms with private pool and projector. No price found.
 - **Conrad Chongqing** (Nan'an, about 15 minutes by taxi; [Conrad Chongqing in Amap](https://uri.amap.com/poidetail?poiid=B0J6YH0YNH&src=atr&callnative=1)): river-view room with bathtub ¥1,585 (≈ R$ 1.372) non-refundable or ¥1,864 (≈ R$ 1.613) refundable on 29 Dec. A bathtub, not a pool.
 - **Vista High-Rise River View Hotel** (45F, 328 Xinhua Road): every room has a bath; Superior Queen ¥985 (≈ R$ 853), Deluxe Suite ¥1,644 (≈ R$ 1.423) on 29 Dec.
-- **Hot-spring resorts in Beibei**, about 1 hour by car: Bolian Resorts (every room has an outdoor spring) and Banyan Tree Beibei (every villa has a pool). No seller price found for either, and Banyan Tree's own pages were down in Nov 2026.
+- **Hot-spring resorts in Beibei**, about 1 hour by car: Bolian Resorts (every room has an outdoor spring; [Bolian Resorts in Amap](https://uri.amap.com/poidetail?poiid=B001786LBQ&src=atr&callnative=1)) and Banyan Tree Beibei (every villa has a pool). No seller price found for either, and Banyan Tree's own pages were down in Nov 2026.
 
 **Gamer hotels (电竞酒店)**
 
