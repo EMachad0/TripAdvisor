@@ -53,8 +53,9 @@ Booking references, passport numbers and card details are never written here or 
 |---|---|---|---|---|---|---|
 | Sun Dec 13 | G12 (Fuxing), Shanghai Hongqiao → Beijing South, 4 h 24 min, stops at Nanjing South and Jinan West | 10:00 UTC+8 → 14:24 UTC+8 | 2nd class, car 10, seat 07F (window) | **Trip.com** (My Bookings), Nov 30 | ¥740, including a ¥48 booking fee (≈ R$ 618 at 1 CNY = R$ 0.8357, ECB rate of 2026-11-30) | Ticket issued. The passport is the ticket. Gate 1A/1B per Trip.com; it may change, check the boards. |
 | Wed Dec 16 | D43 (night sleeper), Beijing West → Xi'an, 11 h 54 min | 20:29 UTC+8 → 08:23 UTC+8 Thu Dec 17 | 2nd class sleeper (coach and berth in the confirmation email) | **Trip.com** (My Bookings), Dec 13 | ¥388, including a ¥38 booking fee | Ticket issued (Dec 13). The passport is the ticket. Gate 4 waiting room per Trip.com; it may change, check the boards. |
+| Thu Dec 24 | G3376, Fenghuang Gucheng → Chongqing East, 3 h 47 min | 16:38 UTC+8 → 20:25 UTC+8 | 2nd class, window seat F requested (not guaranteed) | **Trip.com** (My Bookings), Dec 19 | ¥349, including a ¥35 booking fee (≈ R$ 295 at 1 CNY = R$ 0.8466, ECB rate of 2026-12-18) | Paid Dec 19; the ticket was still issuing right after payment, check the Trip.com email/app. The passport is the ticket. Gate 1F per Trip.com; it may change, check the boards. Christmas Eve. |
 
-On the site this is the leg `g12-shanghai-beijing`, between `cn-shanghai-2` (the Dayin extension, Dec 9–13) and `cn-beijing`, tied to the card `fuxing-train-shanghai-beijing`. D43 is the leg `d43-beijing-xian`.
+On the site this is the leg `g12-shanghai-beijing`, between `cn-shanghai-2` (the Dayin extension, Dec 9–13) and `cn-beijing`, tied to the card `fuxing-train-shanghai-beijing`. D43 is the leg `d43-beijing-xian`. G3376 is the leg `g3376-fenghuang-chongqing`.
 
 ## China order (agreed 2026-11-14)
 
