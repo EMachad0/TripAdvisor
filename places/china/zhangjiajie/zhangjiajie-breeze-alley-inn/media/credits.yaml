@@ -1,0 +1,43 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: facade-night
+  title: 915319705.jpg
+  author: Breeze Alley Inn on Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.booking.com/hotel/cn/xiao-wu-ding-inn.html
+  original_url: https://cf.bstatic.com/xdata/images/hotel/max1920x1080/915319705.jpg?k=8d3d4e937e5df8f25a2f766310a615588ab319a20d5a9a4db9f9091403fad69b&o=
+  width: 1920
+  height: 1028
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-19
+  origin: web
+- file: room
+  title: 880754485.jpg
+  author: Breeze Alley Inn on Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.booking.com/hotel/cn/xiao-wu-ding-inn.html
+  original_url: https://cf.bstatic.com/xdata/images/hotel/max1920x1080/880754485.jpg?k=de97a848bf1ca99bfd288bb0ef7e8a6d3224415fecf6bc4938e33dc3b0bd8064&o=
+  width: 1920
+  height: 1056
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-19
+  origin: web
+- file: breakfast
+  title: 854495335.jpg
+  author: Breeze Alley Inn on Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.booking.com/hotel/cn/xiao-wu-ding-inn.html
+  original_url: https://cf.bstatic.com/xdata/images/hotel/max1920x1080/854495335.jpg?k=df70826562c9ce26c2ccba5b62436b35ff777dd47ff982af59719a94c4ee3c3e&o=
+  width: 1920
+  height: 868
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-19
+  origin: web
