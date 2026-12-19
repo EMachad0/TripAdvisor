@@ -1,0 +1,71 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: dorm
+  title: 1mc4m12000eqpj693BED2.jpg
+  author: Trip.com
+  license: All rights reserved (personal use)
+  source_url: https://uk.trip.com/hotels/zhangjiajie-hotel-detail-117624763/zhangjiajie-yuanzhoulv-youth-hostel/
+  original_url: https://ak-d.tripcdn.com/images/1mc4m12000eqpj693BED2.jpg
+  width: 1920
+  height: 1440
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-19
+  origin: web
+- file: reception
+  title: 1mc4f12000fe74awc811F.jpg
+  author: Trip.com
+  license: All rights reserved (personal use)
+  source_url: https://uk.trip.com/hotels/zhangjiajie-hotel-detail-117624763/zhangjiajie-yuanzhoulv-youth-hostel/
+  original_url: https://ak-d.tripcdn.com/images/1mc4f12000fe74awc811F.jpg
+  width: 1920
+  height: 1440
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-19
+  origin: web
+- file: building
+  title: 1mc5612000e9oq1xlE324.jpg
+  author: Trip.com
+  license: All rights reserved (personal use)
+  source_url: https://uk.trip.com/hotels/zhangjiajie-hotel-detail-117624763/zhangjiajie-yuanzhoulv-youth-hostel/
+  original_url: https://ak-d.tripcdn.com/images/1mc5612000e9oq1xlE324.jpg
+  width: 1440
+  height: 1920
+  widths:
+    - 640
+    - 1280
+    - 1440
+  fetched: 2026-12-19
+  origin: web
+- file: sign
+  title: 1mc4d12000f5hz4sz5937.jpg
+  author: Trip.com
+  license: All rights reserved (personal use)
+  source_url: https://uk.trip.com/hotels/zhangjiajie-hotel-detail-117624763/zhangjiajie-yuanzhoulv-youth-hostel/
+  original_url: https://ak-d.tripcdn.com/images/1mc4d12000f5hz4sz5937.jpg
+  width: 1579
+  height: 1920
+  widths:
+    - 640
+    - 1280
+    - 1579
+  fetched: 2026-12-19
+  origin: web
+- file: rooftop-view
+  title: 0206x12000dhdenl39226.jpg
+  author: Trip.com
+  license: All rights reserved (personal use)
+  source_url: https://uk.trip.com/hotels/zhangjiajie-hotel-detail-117624763/zhangjiajie-yuanzhoulv-youth-hostel/
+  original_url: https://ak-d.tripcdn.com/images/0206x12000dhdenl39226.jpg
+  width: 1920
+  height: 1440
+  widths:
+    - 640
+    - 1280
+    - 1920
+  fetched: 2026-12-19
+  origin: web

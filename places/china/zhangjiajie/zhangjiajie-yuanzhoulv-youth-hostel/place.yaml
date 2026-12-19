@@ -1,0 +1,148 @@
+id: zhangjiajie-yuanzhoulv-youth-hostel
+name: "Zhangjiajie Yuanzhoulv Youth Hostel"
+short_name: Yuanzhoulv Hostel
+name_local: 张家界圆周率青年旅舍
+name_romanized: Yuánzhōulǜ Qīngnián Lǚshè
+country: china
+city: zhangjiajie
+area: Yongding · Huangjinta
+category: stay
+tags: [hostel, downtown, dorm, tianmen-base, quiet]
+kind: Stay
+why: "Downtown's best-rated dorm hostel (9.4 on Trip.com, 240 reviews): ¥49 bunks, 20 min walk to the Tianmen cableway. Clean and calm, not a party place."
+cost:
+  local: 49
+  currency: CNY
+  brl: 41.48
+  note: "4-bed female dorm, nights of Dec 20 and 21, 2026, Trip.com incl. taxes, searched Dec 19; male dorm price only after sign-in"
+fx: { rate: 0.8466, date: 2026-12-18, source: "frankfurter.dev (ECB reference rate)" }
+
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: "Book the night before: Trip.com showed only 3–4 beds left"
+  method: platform
+  links:
+    - label: Trip.com (Dec 20 search)
+      url: "https://us.trip.com/hotels/list?city=27&checkin=2026/12/20&checkout=2026/12/21&adult=1&crn=1&curr=CNY&optionId=117624763&optionType=Hotel&display=ZHANGJIAJIE%20YUANZHOULV%20Youth%20Hostel"
+      note: "Change the dates to Dec 20–22 in the app; pick the male or female 4-bed room"
+    - label: Trip.com hotel page
+      url: "https://uk.trip.com/hotels/zhangjiajie-hotel-detail-117624763/zhangjiajie-yuanzhoulv-youth-hostel/"
+      note: "Rooms, policies and reviews"
+  notes: "Not found on Hostelworld or Booking.com: book on Trip.com (or Ctrip). The Trip.com page lists cash payment at the desk."
+
+hours:
+  summary: "Check-in 14:00–02:00, check-out by 14:00; front desk 24 h. Call ahead if arriving after 23:00. Quiet hours 23:00–07:00"
+  winter: "No Christmas rules or minimum stay shown: the Dec 20 and Dec 21, 2026 searches both showed beds at ¥49. No review mentions heating; the rooms list air-con."
+
+location:
+  address: "No. 12, Lane 4 North, Huangjinta Resettlement Area, Yongding District, Zhangjiajie"
+  address_local: 张家界市永定区黄金塔安置区 张家界圆周率青年旅舍
+  lat: 29.10726
+  lng: 110.47176
+  amap_poiid: B0JKF51LDF
+  nearest_transit: "Central Bus Station ~660 m; Tianmen cableway 1.6 km on foot"
+  approximate: true
+
+sources:
+  - url: "https://uk.trip.com/hotels/zhangjiajie-hotel-detail-117624763/zhangjiajie-yuanzhoulv-youth-hostel/"
+    title: "Yuanzhoulv Youth Hostel — Trip.com (rooms, 'guests from all countries/regions are welcome', check-in, quiet hours)"
+    checked: 2026-12-19
+  - url: "https://my.trip.com/hotels/zhangjiajie-hotel-detail-117624763/zhangjiajie-yuanzhoulv-youth-hostel/review.html"
+    title: "Trip.com reviews: 9.4/240; male-dorm guests from Italy, Australia, Malaysia and the UK, Aug–Dec 2026"
+    checked: 2026-12-19
+  - url: "https://us.trip.com/hotels/list?city=27&checkin=2026/12/20&checkout=2026/12/21&adult=1&crn=1&curr=CNY&optionId=117624763&optionType=Hotel&display=ZHANGJIAJIE%20YUANZHOULV%20Youth%20Hostel"
+    title: "Trip.com search, night of Dec 20, 2026: 4-bed female room ¥46, ¥49 with taxes, 4 beds left"
+    checked: 2026-12-19
+  - url: "https://us.trip.com/hotels/list?city=27&checkin=2026/12/21&checkout=2026/12/22&adult=1&crn=1&curr=CNY&optionId=117624763&optionType=Hotel&display=ZHANGJIAJIE%20YUANZHOULV%20Youth%20Hostel"
+    title: "Trip.com search, night of Dec 21, 2026: same room ¥46, ¥49 with taxes, 3 beds left"
+    checked: 2026-12-19
+  - url: https://en.wikipedia.org/wiki/Zhangjiajie
+    title: Zhangjiajie — Wikipedia (CMA climate normals 1991–2020)
+    checked: 2026-12-19
+confidence: medium
+confidence_note: "Prices: dated Trip.com searches (Dec 20, 21); it shows only the cheapest room, the female 4-bed, without sign-in, so the male 4-bed price is unverified. Foreigners: Trip.com policy line plus male-dorm reviews from Italy, Australia, Malaysia, UK (Aug–Dec 2026). Trip.com pages read via WebFetch (blocked for atr links). Times: Amap routes. Pin converted from Amap's Huangjinta point, approximate."
+last_updated: 2026-12-19
+
+blocks:
+  - type: hero
+    image: dorm
+    hook: "Clean bunks, a host full of tips and a 20-minute walk to the Tianmen cable car."
+    caption: "A 4-bed dorm: two bunks, air-con and a window"
+  - type: quick_facts
+    time_needed: 2 nights
+    best_time: Base for Tianmen and Qixing days
+    extra:
+      - { label: To the cableway, value: "21 min walk", detail: "1.6 km to the Tianmen cableway station (Amap)" }
+      - { label: To ZJJ West, value: "≈19 min by car", detail: "About 10 km to Zhangjiajie West station (Amap)" }
+      - { label: To Qixing, value: "≈17 min by car", detail: "About 13 km to the Qixing cableway (Amap)" }
+  - type: stay
+    style: hostel
+    beds:
+      - label: Bed in 4-bed female dorm, private bathroom
+        local: 49
+        brl: 41.48
+        note: "Nights of Dec 20 and 21, 2026, Trip.com: ¥46 + taxes; 3–4 beds left"
+        url: "https://us.trip.com/hotels/list?city=27&checkin=2026/12/20&checkout=2026/12/21&adult=1&crn=1&curr=CNY&optionId=117624763&optionType=Hotel&display=ZHANGJIAJIE%20YUANZHOULV%20Youth%20Hostel"
+    rating:
+      score: 9.4
+      out_of: 10
+      source: Trip.com
+      reviews: 240
+      checked: 2026-12-19
+    social:
+      - "Small and calm: 10 rooms, quiet hours 23:00–07:00 and no parties, so not a party hostel"
+      - "A UK guest (Aug 2026) wrote that they \"met awesome people there\""
+      - "Guests from Italy, Australia, Malaysia and the UK in the dorms in Oct–Dec 2026, so you will not be the only foreigner"
+      - "For a bar and pool table you need the Jijiehao Hostel in Wulingyuan, an hour away"
+    good_to_know:
+      - "**Foreigners welcome**: Trip.com says guests from all countries/regions are welcome; foreign guests reviewed it in Nov and Dec 2026"
+      - "The host does not speak English but \"gives so many good and helpful notes\" (Dec 2026); have a translation app ready"
+      - "Male and female 4-bed rooms, each with its own bathroom and air-con; ages 18–55 only"
+      - "Free luggage storage, lockers, laundry room and Wi-Fi; no breakfast"
+      - "Reviews: very clean and new, but some bunks squeak and some beds are hard; toilet paper sometimes runs out"
+  - type: highlights
+    items:
+      - title: Walk to Tianmen
+        text: "Amap puts the **Tianmen cableway station** 1.6 km away, about 21 minutes on foot; reviewers call it walking distance."
+      - title: Cheap for downtown
+        text: "**¥49 a night** with taxes for Dec 20 and 21, 2026 (R$ 41), a few minutes from downtown's bus station."
+      - title: Spotless for a dorm
+        text: "Cleanliness scores **9.5** on Trip.com; an Australian guest called the bathrooms \"the best I've seen in China\"."
+      - title: Easy on the last day
+        text: "About 19 minutes by car to **Zhangjiajie West** station, and the city bus station is about 660 m away."
+  - type: gallery
+    images:
+      - file: reception
+        caption: "Reception, with the house notes on the chalkboard"
+      - file: building
+        caption: "The hostel's green building from the street"
+        focus: center
+      - file: sign
+        caption: "The 圆周率 (\"pi\") sign at the door"
+        focus: center
+      - file: rooftop-view
+        caption: "Tianmen's cliffs over the neighbourhood roofs"
+  - type: map
+    note: "In DiDi or Amap, search **张家界圆周率青年旅舍**. The pin is the Huangjinta block, so approximate. Call ahead if you arrive after 23:00."
+  - type: tips
+    variant: insider
+    items:
+      - "On Tianmen day, walk the 21 minutes to the cableway or take a DiDi; a reviewer says both work."
+      - "Ask the host for tips on the Qixing and glass-bridge days: reviews praise her notes, even without English."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "The cheapest bed Trip.com shows is the **female** room; men should check the male 4-bed price in the app before paying."
+      - "It is a quiet place: for a night out you will have to go into town."
+  - type: weather
+    temp_low_c: 5
+    temp_high_c: 12
+    conditions: Cold, damp, little sun
+    note: "Zhangjiajie city averages 4.9–12.2 °C in December. No review mentions heating; the rooms list air-con."
+    wear: Warm layers for the evenings
+  - type: pairs_well
+    items:
+      - { id: tianmen-mountain, note: "Cableway station 21 min on foot" }
+      - { id: qixing-mountain-sky-ladder, note: "About 17 min by car to the Qixing cableway" }
+      - { id: zhangjiajie-grand-canyon-glass-bridge, note: "Day trip from the city" }
