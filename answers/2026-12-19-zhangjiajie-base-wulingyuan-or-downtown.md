@@ -1,6 +1,7 @@
 ---
 question: "After the Forest Park, with Tianmen, the glass bridge and the Qixing via ferrata left: stay in Wulingyuan or move downtown?"
 asked: 2026-12-19
+updated: 2026-12-19
 about: zhangjiajie
 tldr: "Move downtown once the park is done. Tianmen is a walk away, the via ferrata 20 min and Zhangjiajie West 16 min; only the glass bridge is closer to Wulingyuan. Jijiehao Hostel sits in the same area as other Wulingyuan bases, so it saves no driving."
 sources:
@@ -42,6 +43,6 @@ Driving distances by car (Amap, read 19 Dec 2026):
 
 **Evenings downtown:** bars and restaurants are around [Dayong Fucheng in Amap](https://uri.amap.com/poidetail?poiid=B02E8016LG&src=atr&callnative=1) (大庸府城).
 
-**Before moving:** if your Wulingyuan nights are prepaid, check whether they can be cancelled or refunded.
+Moving on the 20th costs nothing if your Wulingyuan booking ends on the 19th; most inns let you leave a bag at the desk after check-out.
 
 Prices converted at R$ 0,8466 per yuan (ECB reference rate via frankfurter.dev, 18 Dec 2026).
