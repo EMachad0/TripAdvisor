@@ -1,6 +1,7 @@
 ---
 question: "At the First Bridge Under Heaven at 15:00 after seeing the Avatar peaks: go further or go back? What's left worth seeing?"
 asked: 2026-12-19
+updated: 2026-12-19
 about: zhangjiajie
 tldr: "Go on to Tianzi Mountain and take its cable car down: it is also the way back to Wulingyuan and saves the ¥65 Bailong ride. Do the Helong Park loop (Yunqingyan, Imperial Brush Peak, Tianzi Pavilion) and be at the cable car by 16:30 UTC+8. Not at Helong Park by 15:50 UTC+8? Go back down the Bailong lift instead."
 sources:
@@ -28,6 +29,12 @@ sources:
     url: https://www.eastchinatrip.com/bailong-elevator-travel-guide-zhangjiajie/
   - title: "Yuanjiajie — China Discovery (Dec–Feb hours, Mihuntai, First Bridge, bus to Tianzi)"
     url: https://www.chinadiscovery.com/hunan/zhangjiajie/yuanjiajie.html
+  - title: "Wulingyuan News — Tianzi cable car annual maintenance, 12 days (Jan 2026 notice, service line, Chinese)"
+    url: https://www.wlynews.cn/content/646045/96/15592550.html
+  - title: "Tencent News — Zhangjiajie in snow: lifts ran, some paths closed (2024-12-10, Chinese)"
+    url: https://news.qq.com/rain/a/20241210A04HS500
+  - title: "Sohu — icing stops the eco-buses before the lifts (Chinese)"
+    url: https://m.sohu.com/a/960312956_122383293
 ---
 **Go on to Tianzi.** The Tianzi cable car is a way out of the park as well as a sight: it drops you on the Wulingyuan side, so you skip the ¥65 (≈ R$ 55) Bailong ride down and see the best of the plateau on the way.
 
@@ -37,6 +44,8 @@ sources:
 4. **Down by cable car.** Eco-bus 3 min to the [cable car upper station](https://uri.amap.com/poidetail?poiid=B0FFFRO94F&src=atr&callnative=1), then the [Tianzi cable car](https://uri.amap.com/poidetail?poiid=B0FFFRT7WH&src=atr&callnative=1), ¥72 (≈ R$ 61), 7–10 min, to the [lower station](https://uri.amap.com/poidetail?poiid=B0FFFV1TB3&src=atr&callnative=1). The Route A eco-bus runs from there to the [East Gate stop](https://uri.amap.com/poidetail?poiid=BV09216368&src=atr&callnative=1).
 
 **Timing.** The last car down is around 17:00–17:30 UTC+8 (Amap and one guide; no official December notice found). Sunset is about 17:44 UTC+8. Be at the cable car by about 16:30 UTC+8. Don't walk the stone steps down after snow: they are very slippery.
+
+**Snow day? Check first.** No closure notice was found for 19 Dec 2026. In past snow the park stayed open and the cable cars ran while some icy paths closed, but icing can stop the eco-buses first. Ask staff at the Yuanjiajie eco-bus stop whether the Tianzi cable car and the bus to Helong Park are running, or call the Tianzi cable car service line 0744-5616720 (from a Jan 2026 notice). If either is closed, go down by the Bailong lift, ¥65 (≈ R$ 55), not the steps.
 
 **Bail-out.** If you are not at Helong Park by about 15:50 UTC+8, go back the way you came: the [Bailong lift upper station](https://uri.amap.com/poidetail?poiid=B0FFFTG9UD&src=atr&callnative=1), down for ¥65 (≈ R$ 55), last ride around 17:00 UTC+8 in winter, then the eco-bus to the East Gate.
 
