@@ -1,0 +1,29 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: facade
+  title: 593923843.jpg
+  author: Just Waiting For You on Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.booking.com/hotel/cn/waiting-for-you-zhi-wei-deng-ni.html
+  original_url: https://cf.bstatic.com/xdata/images/hotel/max1920x1080/593923843.jpg?k=986b7f795968f6914d896fc296ca8b406a43fb1780a7b542442556acb274f42b&o=
+  width: 1435
+  height: 1080
+  widths:
+    - 640
+    - 1280
+    - 1435
+  fetched: 2026-12-19
+  origin: web
+- file: twin-room
+  title: 850217657.jpg
+  author: Just Waiting For You on Booking.com
+  license: All rights reserved (personal use)
+  source_url: https://www.booking.com/hotel/cn/waiting-for-you-zhi-wei-deng-ni.html
+  original_url: https://cf.bstatic.com/xdata/images/hotel/max1920x1080/850217657.jpg?k=b9c2fb1570b5b4abf27682818e99a852d052635a74ce6ea501a5ef2b7e2e8a6a&o=
+  width: 1440
+  height: 1080
+  widths:
+    - 640
+    - 1280
+    - 1440
+  fetched: 2026-12-19
+  origin: web

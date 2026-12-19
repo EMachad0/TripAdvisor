@@ -1,0 +1,138 @@
+id: zhangjiajie-just-waiting-for-you-inn
+name: "Just Waiting For You Inn"
+short_name: Just Waiting For You
+name_local: 只为等你客栈
+name_romanized: Zhǐ Wèi Děng Nǐ Kèzhàn
+country: china
+city: zhangjiajie
+area: Yongding · Tianmen cableway
+category: stay
+tags: [guesthouse, private-room, english-speaking, budget]
+kind: Stay
+why: "Family inn by the Tianmen cableway whose host Rainbow plans your days in English: private twin ¥135.50 a night for Dec 20–22, 9.5 on Trip.com. Not social."
+cost:
+  local: 135.5
+  currency: CNY
+  brl: 114.71
+  note: "Standard twin, per room, no breakfast: Booking.com, Dec 20–22, 2026 (read Dec 19), plus 6% VAT"
+fx: { rate: 0.8466, date: 2026-12-18, source: "frankfurter.dev (ECB reference rate)" }
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Front desk 09:00–23:00 (Trip.com) · check-in from 14:00 · check-out by 12:00"
+  winter: "No Christmas or New Year rules listed. Prices are Booking.com's for Sun Dec 20 – Tue Dec 22, 2026 (2 nights, 1 adult), read Dec 19; Booking showed 4 rooms left of each type."
+
+location:
+  address: "No. 28, Zhaojia 2nd Lane, Guanliping, Yongding District, Zhangjiajie, Hunan"
+  address_local: 张家界市永定区官黎坪居委会7组赵家院2巷28号 只为等你客栈
+  lat: 29.112978
+  lng: 110.478165
+  amap_poiid: B0FFGQDLFX
+  nearest_transit: "Tianmen cableway lower station 460 m (6 min walk); bus station 660 m"
+
+sources:
+  - url: "https://www.booking.com/hotel/cn/waiting-for-you-zhi-wei-deng-ni.html?checkin=2026-12-20&checkout=2026-12-22&group_adults=1&no_rooms=1&selected_currency=CNY"
+    title: "Just waiting for you — Booking.com (Dec 20–22, 2026 search: prices, 9.2/398, house rules, fine print, host Rainbow)"
+    checked: 2026-12-19
+  - url: "https://www.trip.com/hotels/zhangjiajie-hotel-detail-4960201/zhiwei-dengni-inn-zhangjiajie-tianmenshan-scenic-area/?curr=CNY"
+    title: "只为等你客栈 — Trip.com (Chinese name, address, 9.5/579, front desk hours, foreign-guest policy, rooms, distances)"
+    checked: 2026-12-19
+  - url: "https://us.trip.com/hotels/zhangjiajie-tianmen-mountain-cableway/hotels-c27m4343343/"
+    title: "Hotels near Tianmen Mountain Cableway — Trip.com guide (cableway paused since Oct 13; Route C only; free shuttle from the lower station)"
+    checked: 2026-12-19
+  - url: https://www.amap.com/
+    title: "Amap API: listing B0FFGQDLFX; walk to the cableway; drives to Zhangjiajie West, Qixing, Grand Canyon (read Dec 19, 2026)"
+    checked: 2026-12-19
+  - url: https://en.wikipedia.org/wiki/Zhangjiajie
+    title: Zhangjiajie — Wikipedia (CMA climate normals 1991–2020)
+    checked: 2026-12-19
+confidence: medium
+confidence_note: "Prices from a Booking.com search for Dec 20–22, 2026 read without signing in (members see ¥122 a night); Booking adds 6% VAT. Booking says pay at the property and cash only, but its fine print asks for a bank transfer before arrival: ask the host. Trip.com read by web fetch. Pin: Amap listing, GCJ-02 converted to WGS84. Walk/drive times are Amap routes."
+last_updated: 2026-12-19
+
+blocks:
+  - type: hero
+    image: facade
+    hook: A wooden inn under paper lanterns, a short walk from the Tianmen cableway, with a host who plans your days.
+    caption: "The 只为等你客栈 entrance at night"
+  - type: quick_facts
+    extra:
+      - { label: To Tianmen, value: "6 min walk", detail: "460 m to the cableway lower station (Amap)" }
+      - { label: To ZJJ West, value: "≈20 min drive", detail: "9.6 km by Amap for the train on Dec 22" }
+      - { label: Vibe, value: Quiet family inn, detail: "20 private rooms; quiet hours 23:00–06:00" }
+  - type: stay
+    style: guesthouse
+    beds:
+      - label: Standard twin (per room)
+        local: 135.5
+        brl: 114.71
+        note: "Booking.com, Dec 20–22, 2026; +6% VAT; no breakfast"
+        url: "https://www.booking.com/hotel/cn/waiting-for-you-zhi-wei-deng-ni.html?checkin=2026-12-20&checkout=2026-12-22&group_adults=1&no_rooms=1&selected_currency=CNY"
+      - label: One-bedroom apartment (queen bed)
+        local: 135.5
+        brl: 114.71
+        note: "Booking.com, Dec 20–22, 2026; +6% VAT"
+        url: "https://www.booking.com/hotel/cn/waiting-for-you-zhi-wei-deng-ni.html?checkin=2026-12-20&checkout=2026-12-22&group_adults=1&no_rooms=1&selected_currency=CNY"
+      - label: Double room (queen bed)
+        local: 167.5
+        brl: 141.81
+        note: "Booking.com, Dec 20–22, 2026; +6% VAT"
+        url: "https://www.booking.com/hotel/cn/waiting-for-you-zhi-wei-deng-ni.html?checkin=2026-12-20&checkout=2026-12-22&group_adults=1&no_rooms=1&selected_currency=CNY"
+    rating:
+      score: 9.5
+      out_of: 10
+      source: Trip.com
+      reviews: 579
+      checked: 2026-12-19
+    social:
+      - "**Not a social hostel**: a 20-room family inn with private rooms only, no dorm, no bar"
+      - "Host Rainbow speaks English and helps book park tickets and plan routes (Booking.com review summary)"
+      - "Booking.com solo travellers rate the location 9.8"
+    good_to_know:
+      - "**Foreigners**: Trip.com says 'Guests from all countries/regions are welcome'; Booking.com reviewers come from Denmark, Canada, the UK, France and more"
+      - "**No lift** (a Trip.com review); some reviewers call the rooms small and the building a bit older"
+      - "Booking.com house rules: **cash only**, photo ID and a credit card at check-in, tell them your arrival time"
+      - "Free luggage storage and free laundry (Trip.com); Chinese set breakfast 07:00–09:00"
+      - "Some Trip.com reviews mention noise from air-con units and planes"
+      - "Phone on Trip.com: +86 181 7447 0991"
+  - type: highlights
+    items:
+      - title: Tianmen on foot
+        text: "Amap routes it **460 m, about 6 minutes** to the cableway lower station, where the free shuttle to the mountain gate (Route C) leaves while the cableway is paused."
+      - title: A host who plans
+        text: "Booking.com's summary of 63 reviews: Rainbow **speaks fluent English** and gives detailed itineraries and help with park tickets."
+      - title: Well liked
+        text: "**9.5 from 579 reviews** on Trip.com and 9.2 from 398 on Booking.com, with 9.6 for value."
+      - title: Good for all three trips
+        text: "By car (Amap): Qixing via ferrata ≈19 min; Zhangjiajie West 9.6 km, ≈20 min; the Grand Canyon ≈1 h 15."
+  - type: gallery
+    feature: false
+    images:
+      - file: twin-room
+        caption: A standard twin room
+  - type: map
+    note: "Show the driver **只为等你客栈, 赵家院2巷28号**. It is in the lane across Dayong Road from the cableway building; Amap's walk is 460 m."
+  - type: tips
+    variant: insider
+    items:
+      - "**Book on Booking.com**: no card needed to reserve, and signing in to a free account shows ¥122 a night instead of ¥135.50."
+      - "Ask Rainbow about the Qixing via ferrata and the Grand Canyon day: one Booking.com guest says the inn is a good base for the via ferrata."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Bring cash** (Booking.com: cash only), and message the host after booking: the fine print also mentions a bank transfer before arrival."
+      - "Booking.com prices exclude **6% VAT**: about ¥144 a night all-in for the twin."
+  - type: weather
+    temp_low_c: 5
+    temp_high_c: 12
+    conditions: Cold, damp, often grey
+    note: "Zhangjiajie city averages 4.9–12.2 °C in December. Rooms have air-conditioning (Booking.com)."
+    wear: Warm layers for the evenings
+  - type: pairs_well
+    items:
+      - { id: tianmen-mountain, note: "The cableway lower station, 6 min on foot" }
+      - { id: qixing-mountain-sky-ladder, note: "Via ferrata, ≈19 min by car" }
+      - { id: zhangjiajie-grand-canyon-glass-bridge, note: "≈1 h 15 by car" }
+      - { id: zhangjiajie-breeze-alley-inn, note: "Same lane, a cheaper inn" }
