@@ -10,13 +10,13 @@ category: nature
 fame: popular
 tags: [cold-outdoors, via-ferrata, heights, adventure, cable-car, viral]
 kind: Do
-why: "The viral sky ladder: 168 m of iron rungs up a cliff, clipped to a steel cable, 3–4 h with coaches. ¥780. Shut on snow days; last start 13:00."
+why: "The viral sky ladder: 168 m of iron rungs up a cliff, clipped to a steel cable, 3–4 h with coaches. ¥780. Shut on snow days; admission until 13:00."
 cost:
   local: 780
   currency: CNY
-  brl: 644.83
-  note: "Big Rock Wall route ticket: park entry, cable car, shuttle, gear, briefing, coaches (China Daily, June 2026)"
-fx: { rate: 0.8267, date: 2026-11-09, source: "frankfurter.dev (ECB reference rate)" }
+  brl: 660.35
+  note: "Big Wall Route 1, park entry included (Trip.com, 19 Dec 2026); cable car, shuttle, gear, briefing, coaches (China Daily)"
+fx: { rate: 0.8466, date: 2026-12-18, source: "frankfurter.dev (ECB reference rate)" }
 
 time_needed: Full day (climb 3–4 h)
 best_time: A dry, clear morning; at the cable car by 10:00
@@ -27,17 +27,17 @@ book_ahead:
   lead_time: Daily slots are limited; book a few days ahead
   method: passport-registered
   links:
-    - label: Trip.com via ferrata ticket
-      url: https://www.trip.com/things-to-do/detail/104969780
-      note: "Found by search; bot-blocked from here, so price and dates not checked"
+    - label: Trip.com via ferrata tickets
+      url: https://www.trip.com/travel-guide/attraction/zhangjiajie/qixing-mountain-via-ferrata-149679950/
+      note: "Route 1, park entry incl.: ¥780 on 19 Dec 2026. Age 14–64, 140 cm+, under 120 kg. Cancel if unused"
     - label: Guided day tour with pickup
       url: https://www.clicatour.com/en/excursion/china/zhangjiajie/zhangjiajie-qixing-mountain-via-ferrata-ultimate-adventure-1769299928
       note: "Hotel pickup in Zhangjiajie; ages 12–60, under 100 kg; free cancellation up to 24 h before"
   passport: true
-  notes: "A guide says English support is limited at the mountain and recommends booking through an agent. Passport needed for entry. Have Alipay or WeChat Pay: foreign cards are not taken at activity counters."
+  notes: "A guide says English support is limited at the mountain and recommends booking through an agent. Entry by passport or e-ticket. Have Alipay or WeChat Pay: foreign cards are not taken at activity counters."
 
 hours:
-  summary: "Scenic area 08:30–18:00 (last entry 16:00); via ferrata last start 13:00"
+  summary: "Via ferrata admission 07:30–13:00 at the Qixing Mountain visitor centre (Trip.com, Dec 2026); scenic area 08:30–18:00 per a guide"
   winter: "On 31 Dec 2025, in heavy snow, the scenic area stayed open but closed the via ferrata, the glass walkway and the 1520 Sky Eye until the weather allowed. Rain, wind or fog can also stop the climb or the cable car. A ski slope opens in winter (planned for 8 Jan in 2026). No December 2026 notice found."
 
 location:
@@ -50,6 +50,9 @@ location:
   approximate: true
 
 sources:
+  - url: https://www.trip.com/travel-guide/attraction/zhangjiajie/qixing-mountain-via-ferrata-149679950/
+    title: "Qixing Mountain via ferrata — Trip.com (Route 1 ¥780, admission 07:30–13:00, limits, cancellation; as booked 19 Dec 2026)"
+    checked: 2026-12-19
   - url: https://chinadailyglobal.com/a/202606/04/WS6a1fd692a310d6866eb4c3ed.html
     title: "Adventurers scramble to experience sky ladder in Hunan — China Daily (2026-06-04; ¥780, access, safety, foreign visitors)"
     checked: 2026-11-11
@@ -74,9 +77,9 @@ sources:
   - url: https://en.wikipedia.org/wiki/Zhangjiajie
     title: Zhangjiajie — Wikipedia (CMA climate normals 1991–2020)
     checked: 2026-11-11
-confidence: low
-confidence_note: "¥780 from China Daily (June 2026) and one guide; CNN put it at ¥580 in Nov 2024. Winter running rests on one snow-day report from Dec 2025; no December 2026 notice. Trip.com listing found only by search (bot-blocked). No official site found. Pin is the cableway, not the climb. Age limit: 12–55 per the guide, 12–60 per the tour seller."
-last_updated: 2026-11-11
+confidence: medium
+confidence_note: "Route 1 at ¥780, the limits (age 14–64, 140 cm+, under 120 kg) and admission 07:30–13:00 are from the Trip.com listing as booked by the traveler on 19 Dec 2026; bot-blocked from here, so not re-read. Other sellers differ: the tour seller says 12–60 and under 100 kg, a guide 12–55. Winter running rests on one snow-day report from Dec 2025. No official site found. Pin is the cableway, not the climb."
+last_updated: 2026-12-19
 
 blocks:
   - type: hero
@@ -91,11 +94,11 @@ blocks:
         value: 168 m of iron rungs
         detail: Part of the Big Rock Wall route, Route 1
       - label: Limits
-        value: Age 12–55, under 100 kg
-        detail: Height 1.4 m+; not for heart trouble or vertigo
-      - label: Last start
+        value: Age 14–64, under 120 kg
+        detail: Height 140 cm+ (Trip.com); not for heart trouble or vertigo
+      - label: Admission until
         value: "13:00"
-        detail: Arrive by 10:00 for the cable car and briefing
+        detail: "07:30–13:00 at the visitor centre; cable car + shuttle take 30–60 min"
   - type: faq
     items:
       - q: "Is this the sky ladder from the videos, or is that Tianmen's 999 steps?"
@@ -117,7 +120,7 @@ blocks:
     text: |-
       Qixing Mountain is a separate scenic area about 13 km from downtown Zhangjiajie. You go to the cable car tourist centre, ride the cable car up to the plateau and take the shuttle bus to the gear station. After a safety briefing the climb takes three to four hours; a Ukrainian climber China Daily followed set off around 08:00 and finished before noon.
 
-      **Is it worth R$645?** That is almost four days of the "everything else" budget. You pay it because nothing else in the region does this: a real via ferrata with nearly 1,000 m of air below, coached, with gear included, open to beginners. If the price hurts, Tianmen's 999 steps give you a stairway to the sky for the price of the Tianmen ticket.
+      **Is it worth R$660?** That is almost four days of the "everything else" budget. You pay it because nothing else in the region does this: a real via ferrata with nearly 1,000 m of air below, coached, with gear included, open to beginners. If the price hurts, Tianmen's 999 steps give you a stairway to the sky for the price of the Tianmen ticket.
 
       **In December** it is a gamble on the weather. A guide puts the plateau well below freezing in winter and says the climb closes in rain or wind; on the snowy 31 December 2025 it was shut. Pick a dry, clear day, and keep a spare day.
   - type: gallery
@@ -131,24 +134,24 @@ blocks:
       - days_before: 3
         text: "Watch the forecast. You need a **dry day** with little wind."
       - days_before: 2
-        text: "Book the Big Rock Wall route (Route 1, the sky ladder) with your **passport** on Trip.com, or a guided tour with pickup."
+        text: "Book Big Wall Route 1 (the Sky Ladder) with your **passport** on Trip.com, or a guided tour with pickup."
       - days_before: 0
-        text: "Be at the cable car tourist centre by **10:00** at the latest: last start on the wall is 13:00."
-    passport_note: "Bring your **passport**; a guide says it is required for entry."
+        text: "Be at the visitor centre by **10:00** if you can: admission there ends at **13:00**, and the cable car and shuttle to the wall take 30–60 min."
+    passport_note: "Bring your **passport**: entry is by passport or e-ticket."
   - type: cost_breakdown
     items:
-      - label: Big Rock Wall via ferrata, all included
+      - label: Big Wall Route 1 via ferrata, park entry included
         local: 780
-        brl: 644.83
+        brl: 660.35
       - label: Taxi or DiDi from downtown, one way
         local: 40
-        brl: 33.07
+        brl: 33.86
         optional: true
         estimate: true
         note: Guide range ¥30–45
       - label: Bus 9 from Zhangjiajie West instead
         local: 9
-        brl: 7.44
+        brl: 7.62
         optional: true
   - type: map
     zoom: 13
@@ -161,7 +164,7 @@ blocks:
   - type: tips
     variant: pitfalls
     items:
-      - "The guide says there is generally **no refund** once you are on the mountain if weather stops the climb."
+      - "The Trip.com ticket can be cancelled anytime while unused, so cancel the evening before if snow or wind is forecast. The guide says there is generally **no refund** once you are on the mountain if weather stops the climb."
       - "Older articles quote ¥580; the 2026 price is ¥780."
       - "Do not confuse it with Tianmen's 999 steps, also called a sky ladder (上天梯)."
   - type: weather
