@@ -1,0 +1,53 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: mh-archery
+  title: FEATUREIMGITEM6425_1.jpg
+  author: Yokohama Official Visitors' Guide
+  license: All rights reserved (personal use)
+  source_url: https://www.welcome.city.yokohama.jp/blog/detail.php?blog_id=425
+  original_url: https://ycvb.yokohama/img_data/FEATUREIMGITEM6425_1.jpg
+  width: 1280
+  height: 851
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-20
+  origin: web
+- file: crazy-banet
+  title: FEATUREIMGITEM6424_1.jpg
+  author: Yokohama Official Visitors' Guide
+  license: All rights reserved (personal use)
+  source_url: https://www.welcome.city.yokohama.jp/blog/detail.php?blog_id=425
+  original_url: https://ycvb.yokohama/img_data/FEATUREIMGITEM6424_1.jpg
+  width: 1280
+  height: 851
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-20
+  origin: web
+- file: capcom-store
+  title: FEATUREIMGITEM6432_1.jpg
+  author: Yokohama Official Visitors' Guide
+  license: All rights reserved (personal use)
+  source_url: https://www.welcome.city.yokohama.jp/blog/detail.php?blog_id=425
+  original_url: https://ycvb.yokohama/img_data/FEATUREIMGITEM6432_1.jpg
+  width: 1280
+  height: 851
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-20
+  origin: web
+- file: shoryuken-jump
+  title: FEATUREIMGITEM6425_2.jpg
+  author: Yokohama Official Visitors' Guide
+  license: All rights reserved (personal use)
+  source_url: https://www.welcome.city.yokohama.jp/blog/detail.php?blog_id=425
+  original_url: https://ycvb.yokohama/img_data/FEATUREIMGITEM6425_2.jpg
+  width: 1280
+  height: 851
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-20
+  origin: web

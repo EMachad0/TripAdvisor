@@ -1,0 +1,146 @@
+id: capcomix-minatomirai
+name: "CAPCOMIX Minatomirai: Capcom's game playground"
+short_name: CAPCOMIX Minatomirai
+name_local: CAPCOMIX みなとみらい店
+name_romanized: Kapukomikusu Minatomirai-ten
+country: japan
+city: yokohama
+area: Minato Mirai · MARK IS 4F
+category: odd-local
+fame: hidden
+tags: [gaming, monster-hunter, capcom, arcade, vr]
+kind: Do
+why: "Shoot a Rathalos with a bow in Monster Hunter Archery, 17 more body games (most Capcom-themed), Capcom VR and a Capcom Store with a giant Palico."
+
+cost:
+  local: 2500
+  currency: JPY
+  brl: 87.85
+  note: "Crazy BANeT, 90 min, adult, weekday (¥2,700 weekends). Capcom says prices vary by season; app members pay ¥200 less"
+fx: { rate: 0.03514, date: 2026-12-18, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 2–3 h
+best_time: "Weekday from 10:00, before school's out"
+
+book_ahead:
+  required: false
+  notes: "No booking: pay at the counter. Last entry to Crazy BANeT is 19:20."
+
+hours:
+  summary: "Daily 10:00–23:00. Crazy BANeT 10:00–21:00 (last entry 19:20), VR-X to 21:00. Capcom Store Mon–Thu 10:00–20:00, Fri–Sun 10:00–21:00"
+  winter: "No winter changes listed on Capcom's page. A day trip from Tokyo; your Japan days (20 Jan – 4 Feb) have no public holidays, so weekday prices apply Mon–Fri. A weekday-evening ¥300 discount ran 14–25 Dec 2026 only."
+
+location:
+  address: "MARK IS Minatomirai 4F, 3-5-1 Minatomirai, Nishi-ku, Yokohama, Kanagawa"
+  address_local: 神奈川県横浜市西区みなとみらい3-5-1 MARK IS みなとみらい 4階
+  lat: 35.45775
+  lng: 139.63171
+  nearest_transit: "Minatomirai Station (Minatomirai Line), direct connection"
+
+sources:
+  - url: https://www.capcom.co.jp/amusement/game/other/11572/
+    title: "Capcom (10 Jul 2026): CAPCOMIX Minatomirai opens 17 Jul; hours, Crazy BANeT prices, Monster Hunter Archery, VR-X prices, DIVE! CAPCOM"
+    checked: 2026-12-20
+  - url: https://www.capcom.co.jp/amusement/game/shop/minatomirai
+    title: "Capcom: CAPCOMIX Minatomirai shop page, 10:00–23:00, direct from Minatomirai Station, 8 min from Sakuragicho"
+    checked: 2026-12-20
+  - url: https://www.capcom.co.jp/amusement/brands/crazybanet/
+    title: "Capcom: Crazy BANeT store list, Minatomirai 10:00–21:00 (last entry 19:20)"
+    checked: 2026-12-20
+  - url: https://www.capcom.co.jp/amusement/brands/capcomstore/minatomirai/
+    title: "Capcom: CAPCOM STORE MINATOMIRAI, MARK IS 4F"
+    checked: 2026-12-20
+  - url: https://www.capcom.co.jp/amusement/game/event/11973/
+    title: "Capcom: winter weekday ¥300 discount, 14–25 Dec 2026"
+    checked: 2026-12-20
+  - url: https://www.welcome.city.yokohama.jp/blog/detail.php?blog_id=425
+    title: "Yokohama Official Visitors' Guide (17 Jul 2026): 18 games incl. Monster Hunter Archery, Capcom Store with a big Palico, 170+ crane games"
+    checked: 2026-12-20
+  - url: https://game.watch.impress.co.jp/docs/preview/2126058.html
+    title: "GAME Watch (17 Jul 2026): hands-on, archery vs a Rathalos, from ¥2,300 for 90 min, store exclusives"
+    checked: 2026-12-20
+  - url: https://www.ryutsuu.biz/store/s071080.html
+    title: "Ryutsuu News (10 Jul 2026): Capcom Store Minatomirai hours Mon–Thu 10–20, Fri–Sun and holidays 10–21"
+    checked: 2026-12-20
+  - url: https://www.tokyu.co.jp/area/minatomirai-sen/
+    title: "Tokyu: Toyoko Line runs through onto the Minatomirai Line, no change"
+    checked: 2026-12-20
+  - url: https://www.tokyu.co.jp/railway/ticket/value-ticket/minatomirai/
+    title: "Tokyu: 東急線みなとみらいパス (round trip to Yokohama + Minatomirai Line day pass)"
+    checked: 2026-12-20
+  - url: https://www.tokyu.co.jp/railway/ticket/value-ticket/pdf/minatomirai_ticket_pricelist.pdf
+    title: "Tokyu fare list: Minatomirai Pass from Shibuya ¥920"
+    checked: 2026-12-20
+  - url: "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=46&block_no=47670"
+    title: "JMA 1991–2020 normals, Yokohama: January mean high 10.2 °C, low 2.7 °C"
+    checked: 2026-12-20
+confidence: medium
+confidence_note: "Prices are from Capcom's opening release (Jul 2026), which says they vary by season; the current winter price was not on the site on 20 Dec 2026. Store hours come from Ryutsuu's pre-opening article. Monster Hunter content is one game (the archery) plus goods; whether DIVE! CAPCOM demos a Monster Hunter title in late Jan 2027 is unknown."
+last_updated: 2026-12-20
+
+blocks:
+  - type: hero
+    image: mh-archery
+    hook: "Draw the bow, the Rathalos dives off the screen, and the clock runs down."
+    caption: "The Monster Hunter Archery booth"
+  - type: quick_facts
+    time_needed: 2–3 h
+    best_time: "Weekday morning"
+    extra:
+      - { label: Monster Hunter, value: "Archery + store goods", detail: "One game in Crazy BANeT; a big Palico in the store" }
+      - { label: From Shibuya, value: "No change of train", detail: "Tokyu Toyoko Line runs through to Minatomirai" }
+  - type: highlights
+    items:
+      - title: Monster Hunter Archery
+        text: "You're the hunter: shoot monsters on a wall screen with a small bow before time runs out. GAME Watch's tester lost to a Rathalos on normal."
+      - title: 90 minutes, 18 games
+        text: "One ticket covers all 18 games in **Crazy BANeT**: Street Fighter Shoryuken Jump, Onimusha sword game, pose and puzzle games, football, basketball."
+      - title: Capcom VR
+        text: "**VR-X** next door: Resident Evil Valiant Raid (¥1,200), Street Fighter VR (¥1,200), Onimusha VR (¥1,000)."
+      - title: A store with exclusives
+        text: "**Capcom Store Minatomirai** sells Monster Hunter goods and Minatomirai-only items, with a big Palico and life-size Street Fighter figures."
+  - type: prose
+    title: Why come out to Yokohama
+    dropcap: true
+    text: |-
+      Opened on 17 July 2026, this is the first CAPCOMIX in eastern Japan, after one in Osaka's Abeno. Capcom put its body-game park, VR, a play-test corner (**DIVE! CAPCOM**), 170+ crane games and a Capcom Store together on one floor of the MARK IS mall.
+
+      It is the only place around Tokyo where Monster Hunter is something you *play* rather than buy or eat. Be honest with yourself: that's one game, and the rest is Capcom generally and plenty of children. It's worth it if you like Capcom games; skip it if Monster Hunter is the only thing you're after.
+  - type: gallery
+    images:
+      - { file: crazy-banet, caption: "Crazy BANeT with CAPCOM ALL STARS" }
+      - { file: capcom-store, caption: Capcom Store Minatomirai }
+      - { file: shoryuken-jump, caption: "Street Fighter Shoryuken Jump" }
+  - type: cost_breakdown
+    items:
+      - { label: "Crazy BANeT, 90 min (adult, weekday)", local: 2500, brl: 87.85 }
+      - { label: "Weekend surcharge", local: 200, brl: 7.03, optional: true }
+      - { label: "VR-X: Resident Evil Valiant Raid", local: 1200, brl: 42.17, optional: true }
+      - { label: "Tokyu Minatomirai Pass from Shibuya", local: 920, brl: 32.33, optional: true, note: "Round trip + Minatomirai Line day pass" }
+  - type: map
+    note: "From **Minatomirai Station** the station connects straight to MARK IS; CAPCOMIX is on **4F**. From JR Sakuragicho it is 8 min on the moving walkway."
+  - type: tips
+    variant: insider
+    items:
+      - "From Shibuya, buy the **Tokyu Minatomirai Pass** (東急線みなとみらいパス, ¥920): the round trip plus a day pass on the Minatomirai Line for the rest of the waterfront."
+      - "Get the **Capcom Amusement app** first: members pay ¥200 less for Crazy BANeT."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Crazy BANeT's **last entry is 19:20** even though the building stays open to 23:00."
+      - "Crazy BANeT, Kids BANeT and VR-X are each paid separately."
+  - type: tips
+    variant: locals
+    items:
+      - "Skipping the ¥2,500 ticket? The **Capcom Store** and its big Palico are free to browse, and Capcom lists no fee for **DIVE! CAPCOM** (crane games and photo booths are paid per play)."
+  - type: weather
+    temp_low_c: 3
+    temp_high_c: 10
+    conditions: Cold and dry, on the bay
+    note: "Yokohama's January averages 3 °C at night and 10 °C by day (JMA normals). Everything is indoors and the station connects to the mall."
+    wear: Light layers; you'll sweat in Crazy BANeT
+  - type: pairs_well
+    items:
+      - { id: hunters-bar-akihabara, note: "Eat Monster Hunter food back in Tokyo" }
+      - { id: shibuya-parco-game-floor, note: "Capcom Store Tokyo, on the Toyoko Line's Shibuya end" }
+      - { id: daikoku-pa-car-meet, note: "Also in Yokohama, for a night out" }
