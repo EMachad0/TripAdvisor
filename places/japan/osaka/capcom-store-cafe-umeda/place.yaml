@@ -1,0 +1,148 @@
+id: capcom-store-cafe-umeda
+name: "Capcom Store & Cafe Umeda"
+name_local: カプコンストア＆カフェ ウメダ
+name_romanized: Kapukon Sutoa ando Kafe Umeda
+country: japan
+city: osaka
+area: Umeda · Osaka Station
+category: shopping
+fame: hidden
+tags: [monster-hunter, capcom, gaming, nintendo, pokemon, free]
+kind: Shop
+why: "Monster Hunter goods in Capcom's home city: its only store with a café attached, on one floor with Nintendo OSAKA and Pokémon Center. Free to walk in."
+
+cost:
+  local: 0
+  currency: JPY
+  brl: 0
+  note: "Free to enter and browse. Café collab mains were ¥1,980 and drinks ¥880 in the Dec 2026 collab; goods are extra"
+fx: { rate: 0.03514, date: 2026-12-18, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 1–2 h
+best_time: "Weekday at 10:00, when the floor opens"
+
+book_ahead:
+  required: false
+  notes: "No booking for the store. On busy days LUCUA hands out free same-day entry tickets for the 10–13F character floors on the web from 08:00 (Airウェイト); check its calendar the night before. In the Dec–Jan collab a café booking also got you onto the floor on ticket days."
+  links:
+    - { label: Capcom Cafe Umeda seats, url: "https://booking.resty.jp/webrsv/vacant/s014341101/28574?isfixshop=true", note: "Live booking screen + photo ID (Japanese IDs listed, passport not named); 15 min late cancels" }
+  rules_changed:
+    date: 2026-12-08
+    note: "From 8 Dec 2026 the store dropped its own LivePocket entry tickets and follows LUCUA SOUTH's entry rules for the character floors."
+
+hours:
+  summary: "LUCUA Characters World (10–13F) 10:00–20:00; Capcom does not publish separate store or café hours"
+  closed: "LUCUA SOUTH closed 1–2 Jan"
+  winter: "LUCUA SOUTH closes 1–2 Jan and the building closes at 18:00 on 31 Dec, all before your Osaka days (29 Jan – 2 Feb 2027). The café's current collab (an unrelated singer trio) ends 14 Jan 2027; what runs from mid-January is not announced yet."
+
+location:
+  address: "LUCUA SOUTH 13F, 3-1-1 Umeda, Kita-ku, Osaka"
+  address_local: 大阪府大阪市北区梅田3-1-1 ルクアサウス13F
+  lat: 34.70191
+  lng: 135.49645
+  nearest_transit: "JR Osaka Station, South Gate building (Daimaru Umeda), lifts to 13F"
+
+sources:
+  - url: https://www.capcom.co.jp/amusement/brands/capcomstore/umeda/
+    title: "Capcom official: CAPCOM STORE & CAFE UMEDA, LUCUA SOUTH 13F, 3-1-1 Umeda, tel 06-4256-8248"
+    checked: 2026-12-20
+  - url: https://www.capcom.co.jp/amusement/brands/capcomstore/shop-news/2026/12/8671/
+    title: "Capcom official notice (2 Dec 2026): from 8 Dec entry follows LUCUA SOUTH's rules instead of LivePocket tickets"
+    checked: 2026-12-20
+  - url: https://www.capcom.co.jp/amusement/brands/capcomstore/
+    title: "Capcom Store official: store list (Osaka: Shinsaibashi PARCO 6F and Umeda), Monster Hunter Wilds goods and prices"
+    checked: 2026-12-20
+  - url: https://www.capcom.co.jp/amusement/brands/capcomcafe-umeda/
+    title: "Capcom Cafe Umeda official: current collab 18 Dec 2026 – 14 Jan 2027"
+    checked: 2026-12-20
+  - url: https://www.gamespark.jp/release/prtimes/20261127/331823.html
+    title: "Game*Spark / PR TIMES (27 Nov 2026): café collab at LUCUA SOUTH 13F, mains ¥1,980, drinks ¥880, online seat booking"
+    checked: 2026-12-20
+  - url: https://booking.resty.jp/webrsv/vacant/s014341101/28574?isfixshop=true
+    title: "Capcom Cafe Umeda booking page: live booking screen plus ID, no screenshots, 15+ min late is cancelled"
+    checked: 2026-12-20
+  - url: https://www.lucua.jp/information/
+    title: "LUCUA osaka: hours (Characters World 10–13F 10:00–20:00), New Year closures"
+    checked: 2026-12-20
+  - url: https://www.lucua.jp/south-entry/
+    title: "LUCUA osaka: Characters World entry tickets (web, from 08:00 on the day) and calendar"
+    checked: 2026-12-20
+  - url: https://www.japan-guide.com/blog/matt/260407.html
+    title: "japan-guide.com (7 Apr 2026): Characters World on 13F with Pokémon, Nintendo, Capcom, One Piece, Tomica"
+    checked: 2026-12-20
+  - url: https://www.inside-games.jp/article/2026/02/20/177602.html
+    title: "Inside Games (20 Feb 2026): Monster Hunter Wilds × hololive collab at Capcom Cafe Ikebukuro and Umeda, 20 Feb – 9 Apr 2026"
+    checked: 2026-12-20
+  - url: https://game.watch.impress.co.jp/docs/news/2096018.html
+    title: "Game Watch (25 Mar 2026): CAPCOMIX Abeno Hoop 3F, hours, Crazy BANeT prices, Monster Hunter Archery"
+    checked: 2026-12-20
+  - url: https://happyell.co.jp/capcomix-activity
+    title: "Happyell: CAPCOMIX Abeno Hoop review, Monster Hunter Archery among the Crazy BANeT activities"
+    checked: 2026-12-20
+  - url: https://happyell.co.jp/spot/lucua
+    title: "Happyell (as of 6 Nov 2026): LUCUA SOUTH 13F shop list incl. Capcom Store & Cafe Umeda, Nintendo OSAKA, Pokémon Center OSAKA"
+    checked: 2026-12-20
+confidence: medium
+confidence_note: "Store address, floor and entry rules are from Capcom's own pages (Dec 2026). Capcom lists no hours for the store or café, so the 10:00–20:00 is LUCUA's floor-wide time. The café theme for 20 Jan – 4 Feb is not announced; it may not be Monster Hunter. Photos are from japan-guide's April 2026 visit; no larger photo of this shop could be found."
+last_updated: 2026-12-20
+
+blocks:
+  - type: hero
+    image: capcom-store-inside
+    hook: Rathalos keychains and hunter jackets in Capcom's home city, two lifts above Osaka Station.
+    caption: Inside the Capcom store on LUCUA SOUTH 13F
+  - type: quick_facts
+    time_needed: 1–2 h
+    best_time: Weekday at 10:00
+    extra:
+      - { label: Monster Hunter, value: Goods all year, detail: "Café theme changes every few weeks" }
+      - { label: Same floor, value: Nintendo · Pokémon, detail: "Plus One Piece and Tomica" }
+  - type: highlights
+    items:
+      - title: Capcom's only store with a café
+        text: "Capcom lists eight stores; Umeda is the one billed as **Store & Cafe**, with a themed Capcom Cafe next to the shop."
+      - title: Monster Hunter Wilds goods
+        text: "Capcom's December 2026 lines include **Wilds Artian weapon keychains** (¥2,200, 14 kinds) and **metallic monster keychains** (¥1,980, 6 kinds)."
+      - title: A whole character floor
+        text: "13F also holds **Nintendo OSAKA** and **Pokémon Center OSAKA**; the new 10–12F floors added JUMP SHOP, LEGO and more in Nov–Dec 2026."
+      - title: Right on your route
+        text: "It sits on top of **JR Osaka Station**, so it fits in on any Osaka day or on the way to or from Kyoto."
+  - type: prose
+    text: |-
+      Capcom is an Osaka company, and this is its showcase in the city's busiest station. The shop began in the Daimaru Umeda store; on 5 Apr 2026 the upper floors of the South Gate building reopened as **LUCUA SOUTH**, and its floor became the "LUCUA Characters World".
+
+      The café runs one theme at a time. Monster Hunter has had its turns (*Monster Hunter Wilds* × hololive ran here 20 Feb – 9 Apr 2026), but the January 2027 theme is not out yet. Check the café page or its X account before you go if the food matters to you.
+  - type: gallery
+    feature: false
+    images:
+      - { file: south-gate-sign, caption: "The South Gate building sign: Capcom Store & Cafe next to Nintendo OSAKA" }
+      - { file: nintendo-osaka, caption: "Nintendo OSAKA on the same floor" }
+  - type: cost_breakdown
+    items:
+      - { label: Entry, local: 0, brl: 0 }
+      - { label: "Wilds weapon keychain", local: 2200, brl: 77.31, optional: true }
+      - { label: "Café main (Dec 2026 collab price)", local: 1980, brl: 69.58, optional: true }
+      - { label: "Café drink (Dec 2026 collab price)", local: 880, brl: 30.92, optional: true }
+  - type: map
+    note: "Use the **South Gate building** (Daimaru Umeda) lifts from JR Osaka Station to 13F. On ticket days, numbers 1–300 meet at the east side of the South Gate building 1F south plaza at 09:30–10:00; 301+ go to LUCUA SOUTH 14F when called."
+  - type: tips
+    variant: insider
+    items:
+      - "Capcom's other Osaka shop, **CAPCOM STORE OSAKA**, is on **Shinsaibashi PARCO 6F**, close to Dotonbori: worth a look if a Monster Hunter item is sold out here."
+      - "Osaka's third Capcom stop: **CAPCOMIX Abeno Hoop** (Hoop 3F, by Tennoji/Abenobashi) lists a *Monster Hunter Archery* game among its Crazy BANeT play-zone activities: adults ¥2,500–2,700 for 90 min, 11:00–21:00 (22:45 Fri, Sat, pre-holidays)."
+      - "Want a Monster Hunter café menu? Check the [Capcom Cafe Umeda page](https://www.capcom.co.jp/amusement/brands/capcomcafe-umeda/) around 14 Jan, when the next collab should be announced."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "On ticket days you **cannot enter the floor without a ticket**, and re-entry is not allowed. The tickets are free and web-only (no paper)."
+      - "Busy days for the character floors are set by LUCUA, not Capcom: a Pokémon or Nintendo release can mean tickets even on a weekday, so check the [calendar](https://www.lucua.jp/south-entry/)."
+  - type: weather
+    temp_low_c: 2
+    temp_high_c: 9
+    conditions: Cold, mostly dry and clear
+    note: Indoors and reached from the station, so winter does not matter here.
+    wear: Whatever you wear for the day; coats go in a locker or on your arm
+  - type: pairs_well
+    items:
+      - { id: den-den-town-retro-games, note: "Osaka's game district, for retro games and arcades" }
+      - { id: chikatsu-asuka-museum-monster-hunter, note: "The life-size twin Rathalos sculpture, a half-day trip south (until 19 Feb 2027)" }

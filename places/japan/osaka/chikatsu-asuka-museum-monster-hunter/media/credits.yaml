@@ -1,0 +1,43 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: ando-building
+  title: about-scaled.jpg
+  author: Chikatsu Asuka Museum
+  license: All rights reserved (personal use)
+  source_url: https://chikatsu-asuka.jp/
+  original_url: https://chikatsu-asuka.jp/asuka_hakubutukan/wp-content/uploads/2023/03/about-scaled.jpg
+  width: 2560
+  height: 1294
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-20
+  origin: web
+- file: exhibition-hall
+  title: e5f918ba708c402cc4a3f556f8ea82f8.png
+  author: Chikatsu Asuka Museum
+  license: All rights reserved (personal use)
+  source_url: https://chikatsu-asuka.jp/
+  original_url: https://chikatsu-asuka.jp/asuka_hakubutukan/wp-content/uploads/2024/03/e5f918ba708c402cc4a3f556f8ea82f8.png
+  width: 2560
+  height: 1418
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-20
+  origin: web
+- file: twin-rathalos-figure
+  title: 41f80f3a-a100-4302-aaf1-df6dc2ea63fe.jpeg
+  author: Have a Good Holiday / Capcom
+  license: All rights reserved (personal use)
+  source_url: https://www.haveagood-holiday.com/en/articles/monster-hunter-stories-3-osaka-culture-corridor-2026
+  original_url: https://assets.hldycdn.com/41f80f3a-a100-4302-aaf1-df6dc2ea63fe.jpeg
+  width: 2027
+  height: 2700
+  widths:
+    - 640
+    - 1280
+    - 2027
+  fetched: 2026-12-20
+  origin: web

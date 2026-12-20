@@ -1,0 +1,21 @@
+# Independent review of capcom-store-cafe-umeda. Written by `./atr review`; do not edit by hand.
+id: capcom-store-cafe-umeda
+type: place
+reviewed: 2026-12-20
+verdict: pass
+content_hash: 3ef603814cf794c88c1eb0270c3c2d5cd0fe090f66275a9a7a2890cbb3229b9b
+facts:
+  supported: 4
+  unsupported: 0
+  contradicted: 0
+issues:
+  - severity: nit
+    field: book_ahead.links[0].note
+    problem: The note says "photo ID", but the booking page asks for 身分証 and lists a health insurance card (健康保険証), which has no photo, so the ID does not have to carry a photo.
+    evidence: https://booking.resty.jp/webrsv/vacant/s014341101/28574?isfixshop=true — 「ご予約画面とご予約者様ご本人の身分証 （運転免許証/健康保険証/学生証）の２点を確認」
+    fix: Change "photo ID" to "ID of the booker (licence, health card or student ID listed; passport not named)".
+resolved: []
+rereview_of: cd3dad204cc800505dea0dea3cdf4d43ed9610db4d9b41e014c3533b1d4845fa
+summary: "The changed booking note matches the new source: the booking screen must be shown live (no screenshots or printouts), the booker must show ID (only Japanese licence, health insurance or student cards are listed and passports are not mentioned), and arriving 15 min or more late cancels the booking. The only issue is a wording nit: the page does not require a photo ID. There were no earlier findings and I found no new blockers in the unchanged text. The Capcom café page returned 403."
+model: claude-opus-5-5
+cost_usd: 0.242

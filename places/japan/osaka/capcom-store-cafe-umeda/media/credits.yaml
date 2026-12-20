@@ -1,0 +1,40 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: capcom-store-inside
+  title: 260407_lucuasouth_11.jpg
+  author: japan-guide.com
+  license: All rights reserved (personal use)
+  source_url: https://www.japan-guide.com/blog/matt/260407.html
+  original_url: https://www.japan-guide.com/blog/matt/g/260407_lucuasouth_11.jpg
+  width: 840
+  height: 560
+  widths:
+    - 640
+    - 840
+  fetched: 2026-12-20
+  origin: web
+- file: south-gate-sign
+  title: 260407_lucuasouth_17.jpg
+  author: japan-guide.com
+  license: All rights reserved (personal use)
+  source_url: https://www.japan-guide.com/blog/matt/260407.html
+  original_url: https://www.japan-guide.com/blog/matt/g/260407_lucuasouth_17.jpg
+  width: 840
+  height: 560
+  widths:
+    - 640
+    - 840
+  fetched: 2026-12-20
+  origin: web
+- file: nintendo-osaka
+  title: 260407_lucuasouth_03.jpg
+  author: japan-guide.com
+  license: All rights reserved (personal use)
+  source_url: https://www.japan-guide.com/blog/matt/260407.html
+  original_url: https://www.japan-guide.com/blog/matt/g/260407_lucuasouth_03.jpg
+  width: 840
+  height: 560
+  widths:
+    - 640
+    - 840
+  fetched: 2026-12-20
+  origin: web
