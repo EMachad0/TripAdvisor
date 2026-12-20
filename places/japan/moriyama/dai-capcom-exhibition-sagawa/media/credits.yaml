@@ -1,0 +1,54 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: museum-exterior
+  title: ____________________________2022-03-08_16.10.12.png
+  author: Tokyo Art Beat
+  license: All rights reserved (personal use)
+  source_url: https://www.tokyoartbeat.com/venues/-/sagawa-art-museum
+  original_url: https://cdn.prod.tabdev.net/asset_files/transferred/images.ctfassets.net/j05yk38inose/2isV9PJ8yIybvpbGNtFyTw/f678b64654cc0a34c04375513e6b5766/____________________________2022-03-08_16.10.12.png?w=2904&q=80&fm=jpg
+  width: 2904
+  height: 1929
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-20
+  origin: web
+- file: key-visual
+  title: daicapcomten-shiga-sagawa-art-museum-announcement-03.jpg
+  author: Saiganak / Capcom
+  license: All rights reserved (personal use)
+  source_url: https://saiganak.com/ja/event/daicapcomten-shiga-sagawa-artmuseum-held-announcement/
+  original_url: https://i0.wp.com/uploads.saigacdn.com/2026/10/daicapcomten-shiga-sagawa-art-museum-announcement-03.jpg
+  width: 1200
+  height: 683
+  widths:
+    - 640
+    - 1200
+  fetched: 2026-12-20
+  origin: web
+- file: rough-sketches
+  title: daicapcomten-shiga-sagawa-art-museum-announcement-05.jpg
+  author: Saiganak
+  license: All rights reserved (personal use)
+  source_url: https://saiganak.com/ja/event/daicapcomten-shiga-sagawa-artmuseum-held-announcement/
+  original_url: https://i0.wp.com/uploads.saigacdn.com/2026/10/daicapcomten-shiga-sagawa-art-museum-announcement-05.jpg
+  width: 1200
+  height: 807
+  widths:
+    - 640
+    - 1200
+  fetched: 2026-12-20
+  origin: web
+- file: chun-li-oil
+  title: daicapcomten-shiga-sagawa-art-museum-announcement-07.jpg
+  author: Saiganak / Capcom
+  license: All rights reserved (personal use)
+  source_url: https://saiganak.com/ja/event/daicapcomten-shiga-sagawa-artmuseum-held-announcement/
+  original_url: https://i0.wp.com/uploads.saigacdn.com/2026/10/daicapcomten-shiga-sagawa-art-museum-announcement-07.jpg
+  width: 1200
+  height: 868
+  widths:
+    - 640
+    - 1200
+  fetched: 2026-12-20
+  origin: web
