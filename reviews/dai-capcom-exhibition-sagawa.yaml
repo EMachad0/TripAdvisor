@@ -1,0 +1,22 @@
+# Independent review of dai-capcom-exhibition-sagawa. Written by `./atr review`; do not edit by hand.
+id: dai-capcom-exhibition-sagawa
+type: place
+reviewed: 2026-12-20
+verdict: pass
+content_hash: 862d2014dd43ce877abe3ecc9bf5b0ff31b5ba43dbd130d4dc2bf394c5666bed
+facts:
+  supported: 5
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[5]
+    problem: The page pitches a half day from Kyoto but leaves out the JR fare to Katata and the bus fares, which are a large share of the real cost next to a ¥1,500 ticket. The budget angle covers only the ¥100 web discount.
+    evidence: 'blocks[5] cost_breakdown now has the JR Kyoto ⇄ Katata round trip at ¥820 (sourced to https://ekitan.com/transit/fare/sf-5198/st-5073, ¥410 one way) and the Kojaku bus round trip at ¥900 (https://ekitan.com/transit/bus-fare/sf-5073/st-1006367: "片道 450円 / 往復 900円").'
+  - field: blocks[8].items
+    problem: The half-day cost from Kyoto still leaves out the Kojaku bus fare Katata ⇄ 佐川美術館, which every visitor pays both ways. The budget angle stays incomplete next to a ¥1,500 ticket.
+    evidence: The Kojaku bus line 'Katata ⇄ museum, round trip' is ¥900. https://ekitan.com/transit/bus-fare/sf-5073/st-1006367 shows 江若交通バス 80（琵琶湖大橋線）系統, 堅田駅 → 佐川美術館, 15分, "現金450円", "往復 900円".
+rereview_of: fc0ff66f44f835e1c6ef442ed31354c5faab58bd13c359f04b5cb414a8d8e4fb
+summary: "Both earlier budget findings are closed. Ekitan confirms the new bus fare for Kojaku route 80 from Katata to 佐川美術館: ¥450 one way, ¥900 round trip, about 15 min. The BRL figure (¥900 × 0.03514 = R$31.63) is correct. I found no new blockers in the unchanged content."
+model: claude-opus-5-5
+cost_usd: 0.224

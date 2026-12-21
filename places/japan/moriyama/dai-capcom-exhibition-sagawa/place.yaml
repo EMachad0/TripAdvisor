@@ -1,0 +1,158 @@
+id: dai-capcom-exhibition-sagawa
+name: "Dai Capcom Exhibition, Sagawa Art Museum"
+short_name: Dai Capcom Exhibition
+name_local: 大カプコン展 佐川美術館
+name_romanized: Dai Kapukon-ten
+country: japan
+city: moriyama
+area: Lake Biwa
+category: culture
+fame: hidden
+tags: [gaming, capcom, monster-hunter, exhibition]
+kind: See
+why: "Capcom's touring art-and-tech show (Street Fighter, Resident Evil, a small Monster Hunter corner) in a water-garden museum by Lake Biwa, near Kyoto."
+
+cost:
+  local: 1500
+  currency: JPY
+  brl: 52.71
+  note: "Web ticket with a date and 30-min slot; ¥1,600 at the counter on the day"
+fx: { rate: 0.03514, date: 2026-12-18, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 2 h inside, half a day from Kyoto
+best_time: Weekday morning, first slot 09:30
+
+when:
+  dates:
+    - { from: 2026-12-08, to: 2027-02-28 }
+  kind: season
+  label: "8 Dec – 28 Feb, closed Mondays"
+
+book_ahead:
+  required: recommended
+  lead_days: 2
+  lead_time: "Book a day or two ahead to be safe; walk-ins wait if web slots are full"
+  method: website
+  links:
+    - label: e-tix (Sagawa Art Museum)
+      url: "https://www.e-tix.jp/sagawa_artmuseum/"
+      note: Japanese-only site; Visa, Mastercard, JCB or AMEX with 3D Secure
+    - label: Official exhibition tickets page
+      url: "https://daicapcomten.jp/tickets.html"
+      note: Shiga tab has prices and the counter-sale rules
+  notes: "Counter tickets are sold on the day, but entry can be limited when the web slots are full. Enter within your slot (not more than 30 min early); there is no limit on how long you stay. QR ticket on your phone, no printing needed."
+
+hours:
+  summary: "09:30–17:00, last entry 16:30"
+  closed: "Mondays, and Tue 12 Jan 2027"
+  winter: "Closed 30 Dec – 4 Jan for New Year and on Tue 12 Jan; open Mon 28 Dec and Mon 11 Jan. Inside your Japan dates (20 Jan – 5 Feb) it is open every day except Mondays: 25 Jan and 1 Feb are out."
+
+location:
+  address: 2891 Mizuho-cho Kitagawa, Moriyama, Shiga 524-0102
+  address_local: 滋賀県守山市水保町北川2891 佐川美術館
+  lat: 35.10914
+  lng: 135.9459
+  nearest_transit: "Bus stop 佐川美術館, by bus from JR Katata (~15 min) or JR Moriyama (~35 min)"
+
+sources:
+  - url: https://daicapcomten.jp/highlight.html
+    title: "大カプコン展 official site — highlights and per-venue exhibit table"
+    checked: 2026-12-20
+  - url: https://daicapcomten.jp/tickets.html
+    title: "大カプコン展 official site — tickets (Shiga venue)"
+    checked: 2026-12-20
+  - url: https://www.e-tix.jp/sagawa_artmuseum/
+    title: "Sagawa Art Museum official online tickets (e-tix): slots, closed days, payment"
+    checked: 2026-12-20
+  - url: https://www.gamespark.jp/release/prtimes/20261108/326861.html
+    title: "Game*Spark / PR TIMES — Sagawa Art Museum press release: web tickets on sale (8 Nov 2026)"
+    checked: 2026-12-20
+  - url: https://saiganak.com/ja/event/daicapcomten-shiga-sagawa-artmuseum-held-announcement/
+    title: "Saiganak — Shiga venue announced: dates, prices, Shiga-only Street Fighter oil paintings"
+    checked: 2026-12-20
+  - url: https://www.inside-games.jp/release/prtimes/20261001/310420.html
+    title: "Inside / PR TIMES — MH Stories 3 × Osaka Bunka Kairo: 14 Oct 2026 – 19 Feb 2027, twin Rathalos at Chikatsu Asuka only"
+    checked: 2026-12-20
+  - url: https://ekitan.com/transit/fare/sf-5198/st-5073
+    title: "Ekitan — JR Kyoto to Katata: 23 min, ¥410 one way"
+    checked: 2026-12-20
+  - url: https://ekitan.com/transit/bus-fare/sf-5073/st-1006367
+    title: "Ekitan — Kojaku bus 80 Katata to Sagawa Bijutsukan: 15 min, ¥450"
+    checked: 2026-12-20
+  - url: https://happyell.co.jp/spot/sagawa-museum
+    title: "Happyell — Sagawa Art Museum: bus access, water garden, Raku tea room"
+    checked: 2026-12-20
+confidence: medium
+confidence_note: "Dates, hours, prices and the per-venue exhibit table from the official site and e-tix; the museum site blocks this machine. MH content in Shiga is one undescribed corner (超顕微鏡). Bus fare from Ekitan; Moriyama bus fare not found. 'Weekends sell out' is not claimed: sources only say walk-ins wait when web slots are full."
+last_updated: 2026-12-20
+
+blocks:
+  - type: hero
+    image: museum-exterior
+    caption: Sagawa Art Museum, set in a shallow water garden
+    hook: Capcom's archive of planning documents, sketches, posters and tech demos, on tour in a lakeside museum.
+  - type: quick_facts
+    time_needed: 2 h inside
+    best_time: Weekday, 09:30 slot
+    extra:
+      - { label: Monster Hunter content, value: Small, detail: "One MH corner in Shiga; the big MH diorama is not here" }
+      - { label: From Kyoto, value: JR + bus, detail: "JR Kosei Line to Katata, then a ~15 min bus" }
+  - type: highlights
+    items:
+      - title: A Capcom show, not a Monster Hunter one
+        text: "For pure Monster Hunter on your dates, the **Monster Hunter Stories 3** twin-Rathalos display at Chikatsu Asuka Museum in southern Osaka is the stronger pick (the event runs until 19 Feb; check the museum's closed days). Come here for Capcom as a whole."
+      - title: "What's here for a hunter"
+        text: "The official per-venue table lists a **Monster Hunter 超顕微鏡 (\"Super Microscope\")** corner in Shiga, plus the Capcom-wide character, poster and history rooms. The **超立体図鑑** projection-mapped field model (the MH highlight of Osaka and Tokyo) is **not** shown in Shiga."
+      - title: Capcom's hands-on tech
+        text: "Draw pixel art of Capcom characters on a tablet (Capcom Pixel Lab), make a character copy your face live (Facial Tracking Mirror), and see how sound effects are recorded."
+      - title: Shiga-only Street Fighter oils
+        text: "Four oil paintings of Street Fighter characters are new for this venue, next to about 200 rough sketches from the Tokyo show."
+  - type: prose
+    text: |-
+      **Be honest with yourself about the Monster Hunter part.** This is a Capcom exhibition, not a Monster Hunter one. Rathalos is on the poster, but in Shiga the series gets a single corner, and its showpiece (a field diorama with projection mapping and AR) stayed behind at the bigger venues.
+
+      Go if you like Capcom in general (Street Fighter, Resident Evil, Mega Man, Ace Attorney) or want a half day out of Kyoto that ends at a striking museum: the low buildings sit on a shallow water garden on the shore of Lake Biwa, and the same ticket covers the museum's permanent galleries (the museum is also known for its Raku Kichizaemon wing with a tea room on the water).
+  - type: gallery
+    feature: false
+    images:
+      - file: key-visual
+        caption: "The Shiga key visual: Rathalos looms behind Ryu, Dante, Phoenix Wright and Mega Man"
+      - file: rough-sketches
+        caption: "A wall of rough sketches (photographed at an earlier venue; Shiga shows the same set)"
+      - file: chun-li-oil
+        caption: One of the four Street Fighter oil paintings new for Shiga
+  - type: cost_breakdown
+    items:
+      - label: Web ticket (dated slot)
+        local: 1500
+        brl: 52.71
+      - label: JR Kyoto ⇄ Katata round trip
+        local: 820
+        brl: 28.81
+        optional: true
+      - label: Kojaku bus Katata ⇄ museum, round trip
+        local: 900
+        brl: 31.63
+        optional: true
+      - label: Counter ticket instead (+¥100)
+        local: 100
+        brl: 3.51
+        optional: true
+  - type: map
+    note: "From Kyoto take the JR Kosei Line to **Katata** (23 min, ¥410), then Kojaku bus 80 to the 佐川美術館 stop (about 15 min, ¥450). From **Moriyama** on the JR Biwako Line the Omi Tetsu bus takes about 35 min. Check bus times before you go."
+  - type: tips
+    variant: insider
+    items:
+      - "Book a weekday slot on e-tix: the ticket also covers the museum's permanent galleries, and there is no time limit inside."
+      - "Combine it with a Kyoto day: it is closer to Kyoto than to Osaka."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Mondays are closed (25 Jan and 1 Feb in your window)."
+      - "If Monster Hunter is the only reason to go, skip it: the MH content here is one small corner."
+  - type: weather
+    temp_low_c: 0
+    temp_high_c: 8
+    conditions: Cold and grey by the lake, wind off the water, occasional flurries
+    note: Everything is indoors; only the bus stop and the walk along the water garden are outside.
+    wear: Warm jacket for the bus wait
