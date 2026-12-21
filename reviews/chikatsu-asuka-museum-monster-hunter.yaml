@@ -1,0 +1,26 @@
+# Independent review of chikatsu-asuka-museum-monster-hunter. Written by `./atr review`; do not edit by hand.
+id: chikatsu-asuka-museum-monster-hunter
+type: place
+reviewed: 2026-12-20
+verdict: fix
+content_hash: 014adabb20e5897a7cd7b05a32fc63ec196ec9447f3abee49d52049f112fc44a
+facts:
+  supported: 2
+  unsupported: 1
+  contradicted: 0
+issues:
+  - severity: should
+    field: blocks[7].items
+    problem: The Kishi ↔ 近つ飛鳥博物館前 bus is still the only way in, but its fare is still missing, so the ¥310 headline and the cost breakdown understate the day. The operator is Kintetsu Bus, not 'no operator since Kongo Bus quit'.
+    evidence: "https://trafficnews.jp/post/128850 (search result, page did not open via curl): 阪南線 喜志駅～近つ飛鳥博物館 kept as a priority route, operator 近鉄バス, fares carried over from 金剛バス; https://chikatsu-asuka.jp/guide/ gives no fare"
+    fix: Look up the 喜志駅前 → 近つ飛鳥博物館前 fare in Kintetsu Bus's fare search or on Jorudan, add it both ways to cost_breakdown, and name Kintetsu Bus in the map note and confidence_note.
+  - severity: should
+    field: blocks[6].items
+    problem: The only way in is the Kintetsu Bus from Kishi, and its fare is still not in cost_breakdown. The pitfall says the fare 'is not published anywhere I could find', but Kintetsu Bus runs a fare search (JavaScript-rendered) and publishes fare tables as PDFs.
+    evidence: https://kintetsu-bus.jorudan.biz/route (search form, JS-rendered); https://www.kintetsu-bus.co.jp/company/office ("運賃表は…「運賃一覧表」をご覧ください"); https://trafficnews.jp/post/128850 gives no amount
+    fix: Run ./atr render on the Kintetsu Bus fare search for 喜志駅前 → 近つ飛鳥博物館前, cite the result, add the fare both ways to cost_breakdown, and replace the 'not published' line with the amount.
+resolved: []
+rereview_of: 4f49df8cfd404a8ed89bb75e8901a231234e1e1ac8c98240df670057e7323a1c
+summary: "The Kintetsu Bus correction is supported by Norimono News: Kintetsu Bus runs the line and kept Kongo Bus's fares. The page still needs the fare: the Kishi bus fare is missing from cost_breakdown, and Kintetsu's own JavaScript fare search was not tried."
+model: claude-opus-5-5
+cost_usd: 0.307

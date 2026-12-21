@@ -1,0 +1,147 @@
+id: chikatsu-asuka-museum-monster-hunter
+name: "Chikatsu Asuka Museum: Monster Hunter Stories 3"
+short_name: Chikatsu Asuka Museum
+name_local: 大阪府立近つ飛鳥博物館
+name_romanized: Chikatsu Asuka Hakubutsukan
+country: japan
+city: osaka
+area: Kanan · southern Osaka
+category: culture
+fame: hidden
+tags: [monster-hunter, capcom, gaming, museum, architecture, kofun]
+kind: See
+why: "The twin Rathalos hatching figure from Monster Hunter Stories 3, shown only here, in a Tadao Ando museum among 200 burial mounds. Until 19 Feb 2027."
+
+when:
+  dates:
+    - { from: 2026-10-14, to: 2027-02-19 }
+  kind: season
+  label: "Monster Hunter display until 19 Feb 2027"
+
+cost:
+  local: 310
+  currency: JPY
+  brl: 10.89
+  note: "Adult entry when no special exhibition runs; it costs more during one. Train and bus from Osaka extra"
+fx: { rate: 0.03514, date: 2026-12-18, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "Half a day from Osaka"
+best_time: "Weekday, on the 10:05 bus from Kishi"
+
+book_ahead:
+  required: false
+  notes: "No booking. The 10th-anniversary card goes to the first 1,500 paying visitors and stops when it runs out."
+
+hours:
+  summary: "Tue–Sun, doors 09:45, galleries 10:00–17:00 (last entry 16:30)"
+  closed: "Mondays (Tuesday if Monday is a holiday): 25 Jan and 1 Feb in your window"
+  winter: "Closed 26 Dec – 4 Jan; open again from 5 Jan, so every day of your Japan dates except the Mondays works, including your Osaka days (29 Jan – 2 Feb, but 1 Feb is a Monday). The tie-in runs until 19 Feb 2027. No winter special exhibition is listed yet; if one opens the ticket price rises."
+
+location:
+  address: "299 Higashiyama, Kanan-cho, Minamikawachi-gun, Osaka"
+  address_local: 大阪府南河内郡河南町東山299
+  lat: 34.50311
+  lng: 135.64361
+  nearest_transit: "Bus to 近つ飛鳥博物館前 from Kintetsu Kishi, then 600 m walk"
+
+sources:
+  - url: https://chikatsu-asuka.jp/news/8115/
+    title: "Chikatsu Asuka Museum (18 Nov 2026): MH Stories 3 tie-in, 3D sculpture 「双竜の誕生」, eggs, panels, Poogies, card"
+    checked: 2026-12-20
+  - url: https://stories-osaka-mhst3.jp/
+    title: "Official tie-in site: three museums; life-size twin Rathalos birth sculpture shown only at Chikatsu Asuka"
+    checked: 2026-12-20
+  - url: https://www.pref.osaka.lg.jp/moyo/o180150/000036.html
+    title: "Osaka Prefecture: STORIES OSAKA 2026, 14 Oct 2026 – 19 Feb 2027, first 1,500 per museum get the card"
+    checked: 2026-12-20
+  - url: https://chikatsu-asuka.jp/guide/
+    title: "Chikatsu Asuka Museum: hours 09:45 / 10:00–17:00, closed Mondays and 28 Dec – 4 Jan, adults ¥310"
+    checked: 2026-12-20
+  - url: https://chikatsu-asuka.jp/news/8309/
+    title: "Chikatsu Asuka Museum (19 Dec 2026): closed 26 Dec – 4 Jan, open from 5 Jan 2027"
+    checked: 2026-12-20
+  - url: https://chikatsu-asuka.jp/guide/?tab=4
+    title: "Chikatsu Asuka Museum: access by bus from Kintetsu Kishi or Tondabayashi, 600 m from the stop"
+    checked: 2026-12-20
+  - url: https://chikatsu-asuka.jp/asuka_hakubutukan/wp-content/uploads/2024/02/hannanjikoku.pdf
+    title: "Museum's Hannan line bus timetable (Kishi Station stop 3 ↔ 近つ飛鳥博物館前)"
+    checked: 2026-12-20
+  - url: https://chikatsu-asuka.jp/exhibition/
+    title: "Chikatsu Asuka Museum: exhibition list (autumn show ended 6 Dec 2026; nothing listed for Jan 2027)"
+    checked: 2026-12-20
+  - url: https://en.wikipedia.org/wiki/Chikatsu_Asuka_Museum
+    title: "Wikipedia: designed by Tadao Ando, opened 1994; Fudoki-no-Oka park with over 200 burial mounds"
+    checked: 2026-12-20
+  - url: https://www.haveagood-holiday.com/en/articles/monster-hunter-stories-3-osaka-culture-corridor-2026
+    title: "Have a Good Holiday (1 Oct 2026): twin Rathalos sculpture only at Chikatsu-Asuka"
+    checked: 2026-12-20
+  - url: https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=62&block_no=47772
+    title: "JMA: Osaka climate normals (Jan 3.0/9.7 °C, Feb 3.2/10.5 °C)"
+    checked: 2026-12-20
+  - url: https://trafficnews.jp/post/128850
+    title: "Norimono News: Kintetsu Bus runs the Hannan line Kishi – Chikatsu Asuka Museum after Kongo Bus, fares carried over"
+    checked: 2026-12-20
+  - url: https://ekitan.com/transit/fare/sf-5007/st-5149
+    title: "Ekitan: Kintetsu Osaka-Abenobashi → Kishi ¥490, about 40 min"
+    checked: 2026-12-20
+confidence: medium
+confidence_note: "Dates, hours and the figure: museum, prefecture and tie-in site (Dec 2026); no size given; only photo is from TGS 2025. The bus timetable is the museum's Feb 2024 PDF (weekends not stated); Kintetsu Bus took the line over from Kongo Bus at the old fares, but I found no amount. Weather from JMA Osaka normals. Entry assumes no winter special exhibition."
+last_updated: 2026-12-20
+
+blocks:
+  - type: hero
+    image: ando-building
+    hook: A Rathalos nest in concrete, reached by an hourly bus and a 600 m walk through a forest of tombs.
+    caption: Tadao Ando's museum building
+  - type: quick_facts
+    time_needed: Half a day
+    best_time: Weekday, 10:05 bus from Kishi
+    extra:
+      - { label: Monster Hunter, value: Until 19 Feb 2027, detail: "Twin Rathalos figure only here" }
+      - { label: Free gift, value: "First 1,500 visitors", detail: "While supplies last; no stock update" }
+  - type: highlights
+    items:
+      - title: The twin Rathalos hatching
+        text: "A 3D figure of the twin Rathalos being born, the key moment of *Monster Hunter Stories 3*. Of the three museums in the tie-in, only this one has it."
+      - title: Monster eggs, panels and Poogies
+        text: "A monster egg you can pose with, life-size character panels, backdrop art of the game's kingdom (アズラル国), and **14 Poogies hidden** around the three museums."
+      - title: Tadao Ando, ¥310
+        text: "Ando designed the building (1994). Entry is **¥310** when no special exhibition is on."
+      - title: A forest of tombs
+        text: "The museum stands in **Chikatsu Asuka Fudoki-no-Oka**, a park with over 200 burial mounds, so the walk in from the bus is part of the day."
+  - type: prose
+    text: |-
+      Capcom's spin-off *Monster Hunter Stories 3* teamed up with Osaka Prefecture's "Osaka Bunka Kairo" heritage campaign. The prefecture runs the tie-in through three of its museums from 14 Oct 2026 to 19 Feb 2027, which covers all your Japan days.
+
+      The big piece is here: a sculpture the museum calls 「双竜の誕生」, *Birth of the Twin Dragons*. The rest of the museum is about Japan's tomb-building Kofun era. Your museum bar is high, and the Kofun collection alone would not clear it. This card exists for the one-off Monster Hunter piece, on show only until February, plus the Ando building and the tomb park around it, all for ¥310.
+  - type: gallery
+    feature: false
+    images:
+      - { file: twin-rathalos-figure, caption: "The twin Rathalos figure, photographed at Tokyo Game Show 2025", focus: center }
+      - { file: exhibition-hall, caption: "The main exhibition hall" }
+  - type: cost_breakdown
+    items:
+      - { label: Museum entry (adult), local: 310, brl: 10.89 }
+      - { label: "Kintetsu Abenobashi ↔ Kishi, both ways", local: 980, brl: 34.44, optional: true }
+  - type: map
+    note: "Kintetsu from **Osaka-Abenobashi** to **Kishi** (喜志, ¥490, ~40 min, often direct, else change at Furuichi). Kintetsu Bus from Kishi **stop 3**: 09:05, 10:05, 11:40, 12:40, 14:10 (~19 min). Back: 12:04, 13:04, 14:34, 15:34, 16:34, 17:00. Then 600 m through the park."
+  - type: tips
+    variant: insider
+    items:
+      - "Collect the **three-museum stamp rally** for a sticker: the other two venues are Yayoi Bunka Museum (Izumi) and Japan Minka Village Museum (Toyonaka). There is also a location-based digital stamp rally at 35 spots."
+      - "You start and end at **Abenobashi**, so this pairs with Tennoji or Shinsekai for the evening."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Buses run **about once an hour or less**, with a gap from 10:05 to 11:40: miss one and you wait. Have coins or an IC card ready; the Kintetsu Bus fare is not published anywhere I could find."
+      - "**Mondays are closed** (25 Jan and 1 Feb in your window)."
+  - type: weather
+    temp_low_c: 3
+    temp_high_c: 10
+    conditions: Cold and mostly dry
+    note: The sculpture and exhibits are indoors; the 600 m walk through the tomb park and the bus stop wait are outside.
+    wear: Warm coat, gloves for the bus stop
+  - type: pairs_well
+    items:
+      - { id: capcom-store-cafe-umeda, note: "Capcom's store and café above Osaka Station, for the goods" }
+      - { id: shinsekai-kushikatsu, note: "Kushikatsu near Tennoji after you get back to Abenobashi" }
