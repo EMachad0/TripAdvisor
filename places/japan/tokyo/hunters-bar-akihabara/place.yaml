@@ -1,0 +1,164 @@
+id: hunters-bar-akihabara
+name: "HUNTERS BAR: Monster Hunter Bar Akihabara"
+short_name: Monster Hunter Bar
+name_local: モンハン酒場 東京秋葉原
+name_romanized: Monhan Sakaba Tōkyō Akihabara
+country: japan
+city: tokyo
+area: Akihabara · Sotokanda
+category: food
+fame: hidden
+tags: [gaming, monster-hunter, capcom, themed-cafe, bar]
+kind: Eat
+why: "Capcom's official Monster Hunter tavern: Well-done Steak on the bone, Mega Potion in a jar, a Palico robot waiter, life-size armour. ¥700 weekday table charge."
+
+cost:
+  local: 2790
+  currency: JPY
+  brl: 98.04
+  note: "Weekday table charge, Well-done Steak and a Mega Potion. Table charge is ¥900 on weekends; prices in zenny, 1z = ¥1, tax included"
+fx: { rate: 0.03514, date: 2026-12-18, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 1.5–2 h
+best_time: "Weekday afternoon: no time limit, ¥700 table charge"
+
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: "Online booking opens 1 month ahead; same-day online or at the door"
+  method: website
+  links:
+    - label: TableCheck (official booking)
+      url: "https://www.tablecheck.com/shops/mhsb/reserve"
+      note: "English booking page; pick the Seliena set here if you want it"
+  notes: "Weekdays have no time limit (120-minute cap only when busy), so walking in usually works. Weekends run in 90-minute slots: book those."
+
+hours:
+  summary: "Mon–Fri 12:00–23:00; Sat, Sun and holidays 10:45–23:00 in 90-minute slots. Last order 50 min after your booked time"
+  winter: "New Year hours (all days 10:45–23:00) end on 11 Jan 2027, so your Tokyo days (20–29 Jan) are normal hours. The **Hunting-season New Year fair** runs 22 Dec – 1 Feb (Kushala Daora and Poogie drinks, a free ema plaque per diner while stocks last), and the **Seliena chef's set** 15 Dec – 14 Feb."
+
+location:
+  address: "Pasela Resorts AKIBA Multi Entertainment 3F, 1-1-10 Sotokanda, Chiyoda-ku, Tokyo"
+  address_local: 東京都千代田区外神田1-1-10 パセラリゾーツAKIBAマルチエンターテインメント3F
+  lat: 35.69787
+  lng: 139.77039
+  approximate: true
+  nearest_transit: "JR Akihabara, Electric Town Exit, 3 min walk"
+
+sources:
+  - url: https://paselabo.pasela.co.jp/hunters-bar/
+    title: "HUNTERS BAR official: Akihabara address, hours, ¥700/¥900 table charge, booking rules, pin-badge novelty"
+    checked: 2026-12-20
+  - url: https://paselabo.pasela.co.jp/hunters-bar/topics/topic/2612/
+    title: "Official: 狩り納め・狩り初めフェア, 22 Dec 2026 – 1 Feb 2027, Kushala Daora and Poogie drinks, ema gift"
+    checked: 2026-12-20
+  - url: https://paselabo.pasela.co.jp/hunters-bar/topics/topic/seliena/
+    title: "Official: Seliena chef's recommended set, 15 Dec 2026 – 14 Feb 2027, ¥11,200 for 2 portions, solo allowed, pre-book only"
+    checked: 2026-12-20
+  - url: https://paselabo.pasela.co.jp/hunters-bar/topics/topic/news/
+    title: "Official: New Year opening hours 24 Dec 2026 – 11 Jan 2027"
+    checked: 2026-12-20
+  - url: https://paselabo.pasela.co.jp/hunters-bar/menu/gm_food.html
+    title: "Official food menu (image): Well-done Steak 1,210z, Ballista Fries 660z, Bonfire Cooking 1,100z"
+    checked: 2026-12-20
+  - url: https://paselabo.pasela.co.jp/hunters-bar/menu/gm_drink.html
+    title: "Official drink menu (image): Mega Potion 880z, Zinogre lychee soda 990z, Velkhana Milk 880z"
+    checked: 2026-12-20
+  - url: https://www.famitsu.com/article/202511/58805
+    title: "Famitsu (25 Nov 2025): Palico-style serving robot added, only at the Akihabara bar"
+    checked: 2026-12-20
+  - url: https://r.gnavi.co.jp/27dfs5k90000/
+    title: "Gurunavi listing: モンハン酒場 東京秋葉原, interior photos"
+    checked: 2026-12-20
+  - url: https://www.capcom.co.jp/amusement/brands/capcomstore/ikebukuro/
+    title: "Capcom official: CAPCOM STORE IKEBUKURO, Ikebukuro PARCO main building B2F"
+    checked: 2026-12-20
+  - url: https://www.capcom.co.jp/amusement/brands/capcomcafe-ikebukuro/
+    title: "Capcom official: Capcom Cafe Ikebukuro, current collab 18 Dec 2026 – 14 Jan 2027 (not Monster Hunter)"
+    checked: 2026-12-20
+  - url: "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662"
+    title: "JMA 1991–2020 normals, Tokyo: January mean high 9.8 °C, low 1.2 °C"
+    checked: 2026-12-20
+confidence: high
+confidence_note: "Hours, prices, fair and set dates are from the official site and menus, read 20 Dec 2026. Interior photos are Gurunavi's from 2020; the decor may have changed since. The pin is block-level from the street address. A Yahoo! Maps listing showed '営業終了' wording, but the official site lists events into Feb 2027, so it is open."
+last_updated: 2026-12-20
+
+blocks:
+  - type: hero
+    image: main-hall
+    focus: center
+    hook: "Grab a mug, tear into meat on the bone, and let a robot Palico bring the next round."
+    caption: "The main hall with full sets of hunter armour"
+  - type: quick_facts
+    time_needed: 1.5–2 h
+    best_time: "Weekday afternoon, no time limit"
+    extra:
+      - { label: Currency, value: "Zenny (1z = ¥1)", detail: "Prices tax included" }
+      - { label: Free gift, value: Random pin badge, detail: "One of 25 canvas badges, with the table charge" }
+  - type: highlights
+    items:
+      - title: The game's food, served
+        text: "**So Tasty! Well-done Steak** (1,210z) on the bone with garlic tomato sauce, **Ballista Fries** in a bucket, Bonfire Cooking in a skillet."
+      - title: Potions and monster drinks
+        text: "The **Mega Potion** (880z) comes in a mason jar; there are Zinogre, Magnamalo and Velkhana drinks, plus a full bar."
+      - title: A Palico robot waiter
+        text: "Since Nov 2025 a Palico-styled serving robot brings food to the tables, with its own voice lines. Akihabara only."
+      - title: Fair dates on your trip
+        text: "Until **1 Feb** the New Year fair adds a Kushala Daora drink and a free ema plaque (while stocks last) to write a wish on and hang inside."
+  - type: prose
+    title: The tavern
+    dropcap: true
+    text: |-
+      This is the official Monster Hunter collaboration bar, run by the karaoke chain Pasela, on the third floor of Pasela's Akihabara building. Inside: dark wood, chandeliers, life-size weapons on the walls, full sets of hunter armour, and screens running the games.
+
+      It works for one person. Weekdays have no time limit (¥700 table charge), so you can come in, order a steak and a potion and stay. The **Seliena chef's set** (from *Iceborne*) is a feast for two at 11,200z, but the bar says one person can order it too; it comes with four postcards and must be booked ahead.
+  - type: gallery
+    images:
+      - { file: entrance-armor, caption: "Hunter armour by the bar's sign" }
+      - { file: palico, caption: A Palico guards the wall, focus: top }
+      - { file: screens, caption: "The screen wall" }
+      - { file: great-sword, caption: "Life-size great swords on the walls" }
+  - type: cost_breakdown
+    items:
+      - { label: "Table charge (Mon–Fri)", local: 700, brl: 24.60 }
+      - { label: "So Tasty! Well-done Steak", local: 1210, brl: 42.52 }
+      - { label: Mega Potion, local: 880, brl: 30.92 }
+      - { label: "Weekend table charge surcharge", local: 200, brl: 7.03, optional: true }
+      - { label: "Seliena chef's set (2 portions, pre-book)", local: 11200, brl: 393.57, optional: true }
+  - type: menu
+    items:
+      - { name: "So Tasty! Well-done Steak", name_local: 上手に焼けました♪こんがり肉, price_local: 1210, price_brl: 42.52, note: "Meat on the bone, garlic tomato sauce, mustard", tag: must-try }
+      - { name: Mega Potion, name_local: 回復薬グレート, price_local: 880, price_brl: 30.92, note: "Blue curaçao, melon soda, mint, honey; no alcohol", tag: must-try }
+      - { name: Ballista French Fries, name_local: バリスタポテト, price_local: 660, price_brl: 23.19, note: Fries in a bucket }
+      - { name: "Investigators' Bonfire Cooking (meat)", name_local: 調査隊の焚き火料理【肉】, price_local: 1100, price_brl: 38.65, note: "Thick bacon, potatoes, cheese, BBQ sauce" }
+      - { name: "Zinogre's Charged Blue Lychee Soda", name_local: ジンオウガの帯電ブルーライチソーダ, price_local: 990, price_brl: 34.79, note: "Glowing ice; no alcohol" }
+      - { name: Velkhana Milk, name_local: イヴェルミルク, price_local: 880, price_brl: 30.92, note: "Ramune syrup and milk; no alcohol" }
+    note: "Menus are in Japanese and English. Card, Suica and QR payment accepted."
+  - type: book_ahead
+    steps:
+      - { days_before: 30, text: "Online booking opens on **TableCheck** a month ahead. Book a weekend slot early." }
+      - { days_before: 3, text: "Last chance to add the **Seliena chef's set**: by 16:00, three days before." }
+      - { days_before: 0, text: "Weekdays: walk in, or book online the same day." }
+  - type: map
+    note: "3 min from JR Akihabara's **Electric Town Exit**; the bar is on the **3rd floor** of the Pasela Resorts building."
+  - type: tips
+    variant: insider
+    items:
+      - "Go on a **weekday**: ¥700 instead of ¥900, and no time limit (a 120-minute cap only when busy)."
+      - "More Monster Hunter goods: **CAPCOM STORE IKEBUKURO** (Ikebukuro PARCO main building B2F) and Capcom Store Tokyo on the Shibuya PARCO game floor (see below)."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Capcom Cafe Ikebukuro** is not a Monster Hunter café: its theme changes every few weeks. Until 14 Jan it is a singer collab, and what follows was not announced yet."
+      - "Weekend slots are **90 minutes** and last orders come 50 minutes after your booked time: order everything early."
+  - type: weather
+    temp_low_c: 1
+    temp_high_c: 10
+    conditions: Cold, dry and mostly sunny
+    note: "Tokyo's January averages 1 °C at night and 10 °C by day. Fully indoors, 3 minutes from the station: good for a cold evening."
+    wear: Anything; it's warm inside
+  - type: pairs_well
+    items:
+      - { id: akihabara-retro-game-crawl, note: "Same neighbourhood: retro games before dinner" }
+      - { id: shibuya-parco-game-floor, note: "Capcom Store Tokyo for Monster Hunter goods" }
+      - { id: capcomix-minatomirai, note: "Capcom's Monster Hunter archery game in Yokohama" }

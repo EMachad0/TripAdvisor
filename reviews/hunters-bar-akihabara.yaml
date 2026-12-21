@@ -1,0 +1,19 @@
+# Independent review of hunters-bar-akihabara. Written by `./atr review`; do not edit by hand.
+id: hunters-bar-akihabara
+type: place
+reviewed: 2026-12-20
+verdict: pass
+content_hash: 746f6990919258c261de1039ffe1b83dcf95fd7f466889a0b5120ca51139e580
+facts:
+  supported: 8
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: best_time
+    problem: "The page says 'Weekday afternoon: free entry', and quick_facts.best_time shortens this to 'Weekday afternoon, free entry'. On the official site, フリー入場制 means there is no time limit on weekdays. Entry still costs ¥700. A traveler reading the quick-facts card will think weekdays cost nothing to get in."
+    evidence: https://paselabo.pasela.co.jp/hunters-bar/ — "【月～金】テーブルチャージ:700円(税込) 12:00～23:00 ※フリー入場制(混雑時は最大120分制)". best_time now reads 'no time limit, ¥700 table charge'. quick_facts.best_time, book_ahead.notes, the prose and the insider tip all say 'no time limit' now, and 'free entry' no longer appears anywhere on the page.
+rereview_of: 7bcd4a991567ce98451c7de1a60ff4fa111f7df924b4277bf7f088a1d97bcac4
+summary: "The earlier finding is resolved: weekdays are now described as having no time limit with a ¥700 charge, which matches the official site. The changed facts check out against their sources: the ema plaque is one per diner while stocks last (なくなり次第終了), the fair runs 22 Dec – 1 Feb, JMA's January normals are 9.8/1.2 °C, and the Tokyo dates 20–29 Jan match config/trip.yaml. Nothing is left to fix."
+model: claude-opus-5-5
+cost_usd: 0.295
