@@ -36,6 +36,13 @@ const search = (page: Page): Locator => page.getByRole('searchbox', { name: 'Sea
 const count = (page: Page): Locator => page.locator('[data-places-count]');
 const groups = (page: Page): Locator => page.locator('[data-places-group]');
 
+// The first visit starts in the city of today's stay, so on a real date inside a stay of the e2e trip set (Harbin
+// 20 → 24 Dec 2026, Kansai 10 → 15 Jan 2027) the list opens on that one city. Every test runs on a fixed day before
+// departure, when no stay is current and the list shows every card; the today's-stay test pins its own day.
+test.beforeEach(async ({ page }) => {
+	await page.clock.setFixedTime(new Date('2026-11-15T12:00:00Z'));
+});
+
 test.describe('owner', () => {
 	test.use({ storageState: STORAGE.owner });
 

@@ -18,7 +18,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # lint, test and e2e skip PRs that only touch content (answer cards, curator work); a job skipped by `if:` reports
+  # lint, test and e2e skip PRs that only touch content (answer cards, curator work, and the reviewer's
+  # reviews/<id>.yaml that ship with a card); a job skipped by `if:` reports
   # "skipped", which satisfies a required check.
   changes:
     runs-on: ubuntu-24.04
@@ -45,6 +46,7 @@ jobs:
               - '!answers/**'
               - '!places/**'
               - '!areas/**'
+              - '!reviews/**'
               - '!config/**'
 
   lint:
