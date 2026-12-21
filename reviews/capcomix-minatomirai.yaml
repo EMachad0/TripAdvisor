@@ -1,0 +1,19 @@
+# Independent review of capcomix-minatomirai. Written by `./atr review`; do not edit by hand.
+id: capcomix-minatomirai
+type: place
+reviewed: 2026-12-20
+verdict: pass
+content_hash: 37ff563297e8266f6005dd36098f39de58ad7291f8591d47bc9d3c2f6f5fd366
+facts:
+  supported: 5
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[9].items[0]
+    problem: The new locals tip says DIVE! CAPCOM is free to walk through, and that only Crazy BANeT, Kids BANeT and VR-X charge. No listed source says DIVE! CAPCOM is free. The same release also lists a pay-per-play crane-game zone of 170+ machines and a Puri Mart sticker-photo shop, so "only" those three cost money is overstated.
+    evidence: The tip now reads "Capcom lists no fee for DIVE! CAPCOM (crane games and photo booths are paid per play)". It no longer says "only" and no longer claims DIVE! CAPCOM is free. https://www.capcom.co.jp/amusement/game/other/11572/ (read with ./atr render) gives 【利用料金】 only for Crazy BANeT (大人 2,500円), Kids BANeT and VR-X. Its ■「DIVE! CAPCOM」 section (試遊台, 等身大フィギュア) gives no fee. The same release lists Puri Mart (プリントシール機) and the アミューズメントゾーン (クレーンゲーム), which the new parenthesis covers.
+rereview_of: d671cd69e1024ae42bb9cb7f403f0ec8c559087b36a777f6b29b9bb27ca1bb64
+summary: The reworded tip in blocks[9].items[0] fixes earlier finding 1 and every claim in it is backed by a listed source. The ¥2,500 ticket and the fee lines are in Capcom's release. The big Palico in the store (大きなアイルー) is on the Yokohama visitors' guide. The release shows that the crane games and photo booths cost money. No new blockers or shoulds.
+model: claude-opus-5-5
+cost_usd: 0.245

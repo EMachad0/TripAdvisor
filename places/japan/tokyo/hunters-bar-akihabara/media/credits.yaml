@@ -1,0 +1,65 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: main-hall
+  title: hero-crop.jpg
+  author: Gurunavi (モンハン酒場 東京秋葉原)
+  license: All rights reserved (personal use)
+  source_url: https://r.gnavi.co.jp/27dfs5k90000/photo/interior/
+  width: 1280
+  height: 853
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-20
+  origin: web
+- file: screens
+  title: s_0na3.jpg
+  author: Gurunavi (モンハン酒場 東京秋葉原)
+  license: All rights reserved (personal use)
+  source_url: https://r.gnavi.co.jp/27dfs5k90000/photo/interior/
+  original_url: https://rimage.gnst.jp/rest/img/27dfs5k90000/s_0na3.jpg
+  width: 1280
+  height: 853
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-20
+  origin: web
+- file: entrance-armor
+  title: s_0nab.jpg
+  author: Gurunavi (モンハン酒場 東京秋葉原)
+  license: All rights reserved (personal use)
+  source_url: https://r.gnavi.co.jp/27dfs5k90000/photo/interior/
+  original_url: https://rimage.gnst.jp/rest/img/27dfs5k90000/s_0nab.jpg
+  width: 1280
+  height: 1280
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-20
+  origin: web
+- file: palico
+  title: s_0naa.jpg
+  author: Gurunavi (モンハン酒場 東京秋葉原)
+  license: All rights reserved (personal use)
+  source_url: https://r.gnavi.co.jp/27dfs5k90000/photo/interior/
+  original_url: https://rimage.gnst.jp/rest/img/27dfs5k90000/s_0naa.jpg
+  width: 900
+  height: 1200
+  widths:
+    - 640
+    - 900
+  fetched: 2026-12-20
+  origin: web
+- file: great-sword
+  title: s_0nag.jpg
+  author: Gurunavi (モンハン酒場 東京秋葉原)
+  license: All rights reserved (personal use)
+  source_url: https://r.gnavi.co.jp/27dfs5k90000/photo/interior/
+  original_url: https://rimage.gnst.jp/rest/img/27dfs5k90000/s_0nag.jpg
+  width: 1280
+  height: 1280
+  widths:
+    - 640
+    - 1280
+  fetched: 2026-12-20
+  origin: web
