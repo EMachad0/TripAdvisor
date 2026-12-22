@@ -26,7 +26,7 @@ All times UTC+8. Train times and seats are from the bookings on the trip page.
 
 **Weather:** cloudy, 6 °C by day and 2 °C at night in Yongshun (Amap forecast, read 21 Dec 2026). Bring layers for the evening at the waterfall.
 
-**The big bag:** no left-luggage point showed up in Amap near the Furong ticket office. Ask at the ticket office or visitor centre, or at a guesthouse on 河畔街; otherwise carry it.
+**The big bag:** Furongzhen station has left luggage at the [Tujia Youxuan supermarket (永顺县芙蓉镇土家优选特产超市) in Amap](https://uri.amap.com/poidetail?poiid=B0HKOUMQ0A&src=atr&callnative=1), the convenience store on the station forecourt beside the entrance (red 行李寄存 Luggage Storage sign; seen by the traveler on 22 Dec 2026). Amap lists no opening hours, so ask when it closes when you drop the bag: `请问你们几点关门？我晚上7点15分回来取行李`. If you leave a bag there, order the DiDi back at 18:45 instead of 18:55, so there is time to pick it up before G6433.
 
 **Later dinner instead:** the Fenghuang old-town riverfront stays open late, so a snack in Furong at 17:30 and dinner in Fenghuang after 21:00 also works.
 
@@ -34,7 +34,7 @@ All times UTC+8. Train times and seats are from the bookings on the trip page.
 
 - 11:40 from the inn: `张家界西站` (Zhangjiajie West station).
 - 13:10 from Furongzhen station: `芙蓉镇景区游客中心售票处` (Furong ticket office), or `芙蓉镇景区` if it is not found.
-- 18:55 from `芙蓉镇景区-观瀑台` (the viewing platform): `芙蓉镇站` (Furongzhen station). Order early; to the driver: `芙蓉镇站，19:45的火车`.
+- 18:55 from `芙蓉镇景区-观瀑台` (the viewing platform): `芙蓉镇站` (Furongzhen station), or `永顺县芙蓉镇土家优选特产超市` if the bag is in the station's left luggage (order at 18:45 then). Order early; to the driver: `芙蓉镇站，19:45的火车`.
 - 20:30 from Fenghuang Gucheng station: Hemu House, or `凤凰古城虹桥` (Hong Bridge) and walk the last bit with the hostel's WeChat directions.
 
 Prices converted at ¥1 = R$ 0,8466 (ECB reference rate, 18 Dec 2026).
