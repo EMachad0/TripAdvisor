@@ -1,6 +1,7 @@
 ---
 question: "Plan tomorrow (Tue 22 Dec): what time to check out and take the train, go sightseeing, dinner, go back to the station"
 asked: 2026-12-21
+updated: 2026-12-22
 about: fenghuang
 tldr: "Check out of Breeze Alley Inn at 11:40 UTC+8, train G6117 Zhangjiajie West 12:40 → Furongzhen 13:03, rice-tofu lunch and the old town all afternoon, dinner 17:00–18:10, waterfall lights at 18:30, leave by 19:00 for G6433 Furongzhen 19:45 → Fenghuang Gucheng 20:25 UTC+8 (the last train)."
 sources:
@@ -28,5 +29,12 @@ All times UTC+8. Train times and seats are from the bookings on the trip page.
 **The big bag:** no left-luggage point showed up in Amap near the Furong ticket office. Ask at the ticket office or visitor centre, or at a guesthouse on 河畔街; otherwise carry it.
 
 **Later dinner instead:** the Fenghuang old-town riverfront stays open late, so a snack in Furong at 17:30 and dinner in Fenghuang after 21:00 also works.
+
+**What to type in DiDi** (the Amap names; tap the result that matches):
+
+- 11:40 from the inn: `张家界西站` (Zhangjiajie West station).
+- 13:10 from Furongzhen station: `芙蓉镇景区游客中心售票处` (Furong ticket office), or `芙蓉镇景区` if it is not found.
+- 18:55 from `芙蓉镇景区-观瀑台` (the viewing platform): `芙蓉镇站` (Furongzhen station). Order early; to the driver: `芙蓉镇站，19:45的火车`.
+- 20:30 from Fenghuang Gucheng station: Hemu House, or `凤凰古城虹桥` (Hong Bridge) and walk the last bit with the hostel's WeChat directions.
 
 Prices converted at ¥1 = R$ 0,8466 (ECB reference rate, 18 Dec 2026).
