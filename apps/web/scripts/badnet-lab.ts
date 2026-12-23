@@ -26,6 +26,11 @@ const { values: args } = parseArgs({
 	},
 });
 const LIMIT = Number(args.limit);
+const say = (...parts: unknown[]): void => {
+	process.stdout.write(
+		`${parts.map((p) => (typeof p === 'string' ? p : JSON.stringify(p))).join(' ')}\n`,
+	);
+};
 const S = slot();
 const ORIGIN = `http://localhost:${String(S.appPort)}`;
 const APP_PROXY = S.appPort + 1000;
@@ -60,7 +65,9 @@ const rows: Row[] = [];
 const shot = async (page: Page, name: string): Promise<void> => {
 	if (args.shots === undefined) return;
 	fs.mkdirSync(args.shots, { recursive: true });
-	await page.screenshot({ path: path.join(args.shots, `${name}.png`), timeout: 5000 }).catch(() => undefined);
+	await page
+		.screenshot({ path: path.join(args.shots, `${name}.png`), timeout: 5000 })
+		.catch(() => undefined);
 };
 
 /** Time until `done` resolves, or null after LIMIT. */
@@ -71,7 +78,11 @@ async function timed(done: () => Promise<unknown>): Promise<number | null> {
 			() => true,
 			() => false,
 		),
-		new Promise<false>((r) => setTimeout(() => r(false), LIMIT)),
+		new Promise<false>((r) => {
+			setTimeout(() => {
+				r(false);
+			}, LIMIT);
+		}),
 	]);
 	return ok ? Math.round(performance.now() - t) : null;
 }
@@ -91,7 +102,13 @@ let ctx = await launch();
 	await page.getByRole('button', { name: /sign in/i }).click();
 	await page.waitForURL(`${ORIGIN}/`).catch(async (error: unknown) => {
 		await shot(page, 'sign-in-failed');
-		console.log(page.url(), await page.locator('main').innerText().catch(() => ''));
+		say(
+			page.url(),
+			await page
+				.locator('main')
+				.innerText()
+				.catch(() => ''),
+		);
 		throw error;
 	});
 	await page.evaluate(() => navigator.serviceWorker.ready);
@@ -112,11 +129,22 @@ let ctx = await launch();
 			if (performance.now() - t > 900_000) throw new Error('the offline copy did not finish');
 			await page.waitForTimeout(1000);
 		}
-		console.log('copy record:', await page.evaluate(async () => {
-			const m = (await (await (await caches.open('offline')).match('/__offline/meta.json'))?.json()) as Record<string, unknown>;
-			return { ...m, pages: (m['pages'] as string[]).length, entries: (await (await caches.open('offline')).keys()).length };
-		}));
-		console.log(`copy saved in ${String(Math.round((performance.now() - t) / 1000))} s, ${String(Math.round(app.bytesDown / 1e6))} MB`);
+		say(
+			'copy record:',
+			await page.evaluate(async () => {
+				const m = (await (
+					await (await caches.open('offline')).match('/__offline/meta.json')
+				)?.json()) as Record<string, unknown>;
+				return {
+					...m,
+					pages: (m['pages'] as string[]).length,
+					entries: (await (await caches.open('offline')).keys()).length,
+				};
+			}),
+		);
+		say(
+			`copy saved in ${String(Math.round((performance.now() - t) / 1000))} s, ${String(Math.round(app.bytesDown / 1e6))} MB`,
+		);
 	}
 }
 await ctx.close();
@@ -125,7 +153,9 @@ for (const mode of args.modes.split(',') as NetMode[]) {
 	const add = (what: string, ms: number | null, note = ''): void => {
 		const kb = Math.round((app.bytesDown + convex.bytesDown) / 1024);
 		rows.push({ mode, what, ms, note, kb });
-		console.log(`${mode.padEnd(8)} ${what.padEnd(34)} ${(ms === null ? `>${String(LIMIT / 1000)}s` : `${String(ms)} ms`).padStart(9)}  ${String(kb).padStart(6)} KB  ${note}`);
+		say(
+			`${mode.padEnd(8)} ${what.padEnd(34)} ${(ms === null ? `>${String(LIMIT / 1000)}s` : `${String(ms)} ms`).padStart(9)}  ${String(kb).padStart(6)} KB  ${note}`,
+		);
 		app.resetCounters();
 		convex.resetCounters();
 	};
@@ -144,8 +174,17 @@ for (const mode of args.modes.split(',') as NetMode[]) {
 	const usable = await timed(async () => {
 		// The first tap that works: retry until the section changes.
 		for (;;) {
-			await page.getByRole('link', { name: 'Money' }).first().click({ timeout: LIMIT, noWaitAfter: true });
-			if (await h1(page, /^money/i).then(() => true, () => false)) return;
+			await page
+				.getByRole('link', { name: 'Money' })
+				.first()
+				.click({ timeout: LIMIT, noWaitAfter: true });
+			if (
+				await h1(page, /^money/i).then(
+					() => true,
+					() => false,
+				)
+			)
+				return;
 		}
 	});
 	add('open: first tap answers', usable);
@@ -163,7 +202,9 @@ for (const mode of args.modes.split(',') as NetMode[]) {
 	convex.resetCounters();
 	await page.evaluate(() => ((window as unknown as { alive: boolean }).alive = true));
 	const reloaded = async (): Promise<string> =>
-		(await page.evaluate(() => (window as unknown as { alive?: boolean }).alive === true).catch(() => false))
+		(await page
+			.evaluate(() => (window as unknown as { alive?: boolean }).alive === true)
+			.catch(() => false))
 			? ''
 			: 'the page reloaded itself';
 	const tap = (name: string, heading: RegExp): Promise<number | null> =>

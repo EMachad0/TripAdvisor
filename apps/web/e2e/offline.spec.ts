@@ -1,4 +1,4 @@
-// Slice L, offline (plan section 11, spike S25): the service worker opens saved pages with no network, the
+// Slice L, offline (plan section 11, spike S25): the service worker opens the app with no network, the
 // IndexedDB outbox keeps writes made offline across a reload and replays them in order with their clientOpId (the
 // backend dedupes through appliedOps), and a Frozen refusal keeps the entries behind "Writes paused, N waiting".
 // The owner describe starts from the e2e data set and restores it when done (scripts/convex-local.sh seed-data).
@@ -149,10 +149,15 @@ test.describe('owner @offline', () => {
 		await press(badge(cold));
 		await expect(details(cold)).toContainText(/Offline · last synced .*\d{2}:\d{2} UTC[+−]\d/);
 		await cold.keyboard.press('Escape');
-		// A page never opened online says so instead of failing.
+		// A screen never opened online opens too: the app is one saved shell and one saved content.
 		await cold.goto('/money');
+		await expect(cold.getByRole('heading', { level: 1, name: 'Money' })).toBeVisible();
+		// A place page never opened online says so instead of failing, with a way back into the app.
+		await cold.goto('/place/harbin-ice-world');
 		await expect(cold.getByRole('heading', { name: 'You are offline' })).toBeVisible();
-		await expect(cold.getByRole('link', { name: '/trip/itinerary' })).toBeVisible();
+		await expect(cold.getByRole('link', { name: 'Try again' })).toBeVisible();
+		await cold.getByRole('link', { name: 'Open the app' }).click();
+		await expect(cold.getByRole('navigation', { name: 'Sections' })).toBeVisible();
 		await context.setOffline(false);
 	});
 

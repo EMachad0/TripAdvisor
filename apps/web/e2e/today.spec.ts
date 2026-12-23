@@ -309,7 +309,9 @@ test.describe('owner, dated cards @write', () => {
 		await expect(tasks).not.toContainText('Buy an eSIM');
 		await page.goto('/prep/todo');
 		const row = page.getByTestId('check-row').filter({ hasText: 'Buy an eSIM' });
-		await press(row.getByRole('checkbox'));
+		await press(row.getByRole('checkbox', { name: 'Mark not done: Buy an eSIM' }));
+		// The box turns once the write is stored on the device. The next page opens too fast now to leave before that.
+		await expect(row.getByRole('checkbox', { name: 'Mark done: Buy an eSIM' })).toBeVisible();
 		await open(page, '/today/2027-02-06');
 		await expect(title(page, 'tasks')).toHaveText(/2 open of 3/);
 	});

@@ -31,6 +31,8 @@ export class BadNet {
 	/** Bytes sent towards the browser since the last `resetCounters`. */
 	bytesDown = 0;
 	connections = 0;
+	/** Times the browser sent something (requests, socket messages) since the last `resetCounters`. */
+	requests = 0;
 
 	readonly #opts: Required<BadNetOptions>;
 	readonly #server: net.Server;
@@ -70,6 +72,7 @@ export class BadNet {
 	resetCounters(): void {
 		this.bytesDown = 0;
 		this.connections = 0;
+		this.requests = 0;
 	}
 
 	#connect(client: net.Socket): void {
@@ -92,6 +95,7 @@ export class BadNet {
 		}
 		// Bytes that met a dead link are lost, as on the road: only a new request brings an answer after it recovers.
 		client.on('data', (chunk) => {
+			this.requests++;
 			if (this.mode === 'stall') return;
 			const wait = this.mode === 'slow' ? this.#opts.rttMs / 2 : 0;
 			this.#later(wait, () => server.write(chunk));

@@ -17,8 +17,10 @@ test.describe('signed out', () => {
 			await expect(page).toHaveURL(/\/login/);
 			await expect(page.getByLabel('Username')).toBeVisible();
 		}
+		// By now the service worker answers with the app shell: the app goes on to the section's first page, then asks the
+		// server who is signed in, and the sign-in page keeps the way back.
 		await page.goto('/trip');
-		expect(new URL(page.url()).searchParams.get('redirectTo')).toBe('/trip');
+		await expect(page).toHaveURL(/\/login\?redirectTo=%2Ftrip(%2Fitinerary)?$/);
 	});
 
 	test('the owner signs in through the form and sees the shell', async ({ page }, testInfo) => {
