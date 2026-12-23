@@ -231,6 +231,12 @@ test.describe('offline copy @offline', () => {
 		test.setTimeout(150_000);
 		const script = /\/embed\/place\.js$/;
 		await context.route(script, (route) => route.fulfill({ status: 404 }));
+		await page.goto('/prep/offline');
+		await controlled(page);
+		await page.waitForLoadState('networkidle');
+		await page.getByRole('button', { name: 'Sync now' }).click();
+		// Once may be a deploy under way.
+		await expect(cloud(page)).toHaveAttribute('data-status', 'stale', { timeout: 90_000 });
 		const asked = await saved(page, context);
 		await expect(page.getByTestId('offline-missing')).toContainText('missing');
 		await editRecord(page, ['etag', 'checkedAt'], {});
@@ -238,6 +244,73 @@ test.describe('offline copy @offline', () => {
 		await expect(cloud(page)).toHaveAttribute('data-status', 'synced');
 		await page.waitForTimeout(2000);
 		expect(asked).toEqual([]);
+	});
+
+	test('a page from the old server during a deploy does not count as up to date', async ({
+		page,
+		context,
+	}) => {
+		test.setTimeout(150_000);
+		const asked = await saved(page, context);
+		const forget = (): Promise<void> =>
+			page.evaluate(async (path) => {
+				await (await caches.open('offline')).delete(path);
+			}, PLACE);
+		const old = (headers: Record<string, string>) =>
+			context.route(`**${PLACE}`, (route) =>
+				route.fulfill({
+					headers: { 'content-type': 'text/html; charset=utf-8', ...headers },
+					body: '<h1>The old text</h1>',
+				}),
+			);
+		const savedPage = (): Promise<string | undefined> =>
+			page.evaluate(async (path) => {
+				const res = await (await caches.open('offline')).match(path);
+				return res?.text();
+			}, PLACE);
+
+		// The list has not changed, but a page is gone from the copy: the 304 is not taken for an answer.
+		await forget();
+		await editRecord(page, ['checkedAt'], {});
+		await old({ 'x-atr-tag': 'old' });
+		await update(page);
+		await expect(cloud(page)).toHaveAttribute('data-status', 'stale', { timeout: 30_000 });
+		expect(new Set(asked)).toEqual(new Set([PLACE]));
+		expect(await savedPage()).toContain('The old text');
+
+		// A server from before tags: nothing would tell later that this page is an old one.
+		await context.unroute(`**${PLACE}`);
+		await forget();
+		await old({});
+		await update(page);
+		await expect.poll(() => asked.length, { timeout: 30_000 }).toBeGreaterThan(1);
+		await expect(cloud(page)).toHaveAttribute('data-status', 'stale');
+		expect(await savedPage()).toBeUndefined();
+
+		await context.unroute(`**${PLACE}`);
+		await page.goto('/');
+		await expect(cloud(page)).toHaveAttribute('data-status', 'synced', { timeout: 30_000 });
+		expect(await savedPage()).not.toContain('The old text');
+	});
+
+	test('every file whose bytes can change comes with the tag on the list', async ({ page }) => {
+		const list = (await (await page.request.get('/api/offline')).json()) as {
+			tags: Record<string, string>;
+		};
+		const one = (start: string): string =>
+			Object.keys(list.tags).find((u) => u.startsWith(start)) ?? start;
+		for (const url of [
+			'/place/',
+			'/area/',
+			'/map/',
+			'/area-map/',
+			'/route-map/',
+			'/assets/',
+			'/embed/',
+		].map(one)) {
+			const res = await page.request.get(url);
+			expect(res.headers()['x-atr-tag'], url).toBe(list.tags[url]);
+		}
 	});
 
 	test('a phone without room says so, and keeps what fits', async ({ page }) => {

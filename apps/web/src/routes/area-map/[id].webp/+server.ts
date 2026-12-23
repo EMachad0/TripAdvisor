@@ -4,4 +4,4 @@ import { fileResponse } from '../../media/serve.server.js';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params }) =>
-	fileResponse((await areaMap(params.id).catch(() => null))?.file, MAP_CACHE_CONTROL);
+	fileResponse((await areaMap(params.id).catch(() => null))?.file, MAP_CACHE_CONTROL, 'name');

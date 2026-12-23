@@ -227,7 +227,8 @@ async function wholePage(req: Request, save?: (res: Response) => Promise<void>):
 		// A navigation's redirect (to /login) must go back to the browser as it is.
 		if (whole.res.type === 'opaqueredirect') return whole.res;
 		const res = rebuilt(whole);
-		if (cacheable(whole.res)) await save?.(res.clone());
+		// Without room to save it, the page still opens.
+		if (cacheable(whole.res)) await save?.(res.clone()).catch(() => undefined);
 		return res;
 	} catch {
 		return offlinePage();

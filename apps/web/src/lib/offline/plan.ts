@@ -1,5 +1,5 @@
 // What a download fetches, given what the offline copy already holds (pure, tested in plan.test.ts).
-import { offlineKey, OFFLINE_META_PATH } from '../../service-worker/strategy.ts';
+import { isLeftover, offlineKey, OFFLINE_META_PATH } from '../../service-worker/strategy.ts';
 
 export type Kind = 'page' | 'map' | 'photo' | 'style';
 
@@ -132,6 +132,13 @@ export function removable(stale: readonly string[], unsaved: readonly { key: str
 	const open = new Set(unsaved.map((i) => ownerOf(i.key)));
 	return stale.filter((k) => !open.has(ownerOf(k)));
 }
+
+/**
+ * Whether an older worker still answers with this saved entry: the app screens (before the app shell) and the sheet's
+ * own copies of pages. They stay until this build's own worker is in charge.
+ */
+export const oldWorkerNeeds = (key: string): boolean =>
+	key.includes('?') || isLeftover(new URL(key, 'https://offline.invalid'));
 
 /** "240 MB", "1.2 GB", "800 kB". */
 export function formatBytes(n: number): string {

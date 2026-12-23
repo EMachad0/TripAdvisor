@@ -51,6 +51,7 @@ import { missed, retryDue, tooSoon } from './missing.ts';
 import { nearestFirst } from './order.ts';
 import {
 	keyOf,
+	oldWorkerNeeds,
 	planDownload,
 	removable,
 	weigh,
@@ -72,6 +73,12 @@ const AUTO_DELAY_MS = 4000;
 const GIVE_UP_AFTER = 10;
 /** An up-to-date copy is compared with the server's list at most this often (a new renderer changes no version). */
 const CHECK_EVERY_MS = 3_600_000;
+/**
+ * A run that ended with files the server did not give (a deploy, mostly) is followed by another after this long, a few
+ * times for the same content.
+ */
+const FOLLOW_UP_MS = 60_000;
+const FOLLOW_UPS = 3;
 /** Without room, and with the same content, it is not worth trying again before this. */
 const NO_ROOM_PAUSE_MS = 3_600_000;
 /** The server draws a map on the first request for it and says nothing meanwhile. */
@@ -204,6 +211,7 @@ class OfflineCopy {
 	#task: { quiet: boolean; abort: AbortController; end: Promise<void> } | null = null;
 	#autoTimer: ReturnType<typeof setTimeout> | undefined;
 	#content = '';
+	#followUps = 0;
 	#started = false;
 	readonly #quiet = new Quiet();
 
@@ -260,10 +268,18 @@ class OfflineCopy {
 
 	/** Schedule a quiet look for `content` (new content calls this too). */
 	auto(content: string): void {
+		if (content !== this.#content) this.#followUps = 0;
 		this.#content = content;
 		if (!this.supported || !autoAllowed()) return;
 		clearTimeout(this.#autoTimer);
 		this.#autoTimer = setTimeout(() => void this.#autoRun(), AUTO_DELAY_MS);
+	}
+
+	#followUp(): void {
+		if ((this.meta?.failed ?? 0) === 0 || !autoAllowed() || this.#followUps >= FOLLOW_UPS) return;
+		this.#followUps++;
+		clearTimeout(this.#autoTimer);
+		this.#autoTimer = setTimeout(() => void this.#autoRun(), FOLLOW_UP_MS);
 	}
 
 	async #autoRun(): Promise<void> {
@@ -400,6 +416,7 @@ class OfflineCopy {
 				this.#task = null;
 				this.running = false;
 				this.stopping = false;
+				if (!abort.signal.aborted) this.#followUp();
 			});
 		this.#task = { quiet, abort, end };
 		await end;
@@ -409,7 +426,12 @@ class OfflineCopy {
 		const { signal } = abort;
 		const before = this.meta;
 		const retry = before !== null && retryDue(before, Date.now());
-		const known = quiet && before?.complete === true && !retry ? before.etag : undefined;
+		// Without a file it is not the copy the server's 304 speaks of: the worker drops a page the server no longer has,
+		// another tab may have removed the copy, and the browser may clear it.
+		const known =
+			quiet && before?.complete === true && !retry && (await this.#filesSaved()) >= before.saved
+				? before.etag
+				: undefined;
 		const manifest = await this.#fetchManifest(signal, known);
 		if (manifest === null) {
 			if (before !== null) await this.#record({ ...before, checkedAt: new Date().toISOString() });
@@ -432,6 +454,12 @@ class OfflineCopy {
 		} finally {
 			await lock?.release().catch(() => undefined);
 		}
+	}
+
+	/** How many files the copy holds. */
+	async #filesSaved(): Promise<number> {
+		const keys = await (await caches.open(OFFLINE_CACHE)).keys();
+		return keys.filter((r) => new URL(r.url).pathname !== OFFLINE_META_PATH).length;
 	}
 
 	async #record(meta: OfflineMeta): Promise<void> {
@@ -502,9 +530,9 @@ class OfflineCopy {
 			for (const key of Object.keys(misses)) open.push({ key } as PlanItem);
 			let stale = removable(plan.stale, open);
 			cleaned = true;
-			// The sheet's own copies of pages: only a worker that makes the sheet's form itself can do without.
-			if (stale.some((k) => k.includes('?')) && (await savedShell()) !== version) {
-				stale = stale.filter((k) => !k.includes('?'));
+			// Not what the worker in charge still answers with, when it is not this build's yet.
+			if (stale.some(oldWorkerNeeds) && (await savedShell()) !== version) {
+				stale = stale.filter((k) => !oldWorkerNeeds(k));
 				cleaned = false;
 			}
 			for (const k of stale) {
@@ -591,6 +619,15 @@ class OfflineCopy {
 			if (res.status === 401 || (res.redirected && new URL(res.url).pathname === '/login'))
 				throw new Stop('You were signed out. Sign in again, then sync.');
 			if (!cacheable(res)) throw new Refused(res.status);
+			// During a deploy the old server still answers now and then, after the new one gave the list. Its file is not
+			// the one on the list, so the copy is not up to date yet: asked for again at the next look.
+			const got = res.headers.get(TAG_HEADER);
+			if (item.tag !== undefined && got !== item.tag) {
+				failed.push(item);
+				this.failed++;
+				// Without a tag it is from a server before tags, and nothing would tell later that it is an old one.
+				if (got === null) return;
+			}
 			await store(item, res, body);
 		};
 		const one = async (item: PlanItem): Promise<void> => {
