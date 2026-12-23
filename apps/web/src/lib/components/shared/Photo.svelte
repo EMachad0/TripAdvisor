@@ -16,6 +16,7 @@
 		new URL(url, location.origin).pathname.replace(/-\d+\.webp$/, '');
 
 	/** The rendition of each photo last shown on this page. */
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- read once per photo: a later size must not swap the stand-in
 	const shown = new Map<string, string>();
 </script>
 

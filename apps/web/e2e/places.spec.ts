@@ -281,7 +281,9 @@ test.describe('owner', () => {
 			else await route.continue();
 		});
 		await openPlaces(page);
-		await press(row(page, 'harbin-ice-world').getByRole('button', { name: /Harbin Ice and Snow World/ }));
+		await press(
+			row(page, 'harbin-ice-world').getByRole('button', { name: /Harbin Ice and Snow World/ }),
+		);
 		const sheet = page.getByRole('dialog', { name: 'Harbin Ice and Snow World' });
 		await expect(sheet.frameLocator('iframe').locator('h1')).toBeVisible();
 		await sheet.getByRole('button', { name: 'See the whole photo' }).click();

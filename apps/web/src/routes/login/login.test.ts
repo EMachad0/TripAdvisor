@@ -5,12 +5,18 @@ import { actions } from './+page.server.ts';
 type Action = NonNullable<(typeof actions)['default']>;
 type Event = Parameters<Action>[0];
 
+const action = (event: Event): ReturnType<Action> => {
+	const run = actions['default'];
+	if (run === undefined) throw new Error('the login page has no sign-in action');
+	return run(event);
+};
+
 async function signIn(answer: () => Promise<Response>): Promise<unknown> {
 	const body = new FormData();
 	body.set('username', 'someone');
 	body.set('password', 'a-password');
 	const url = new URL('https://trip.test/login');
-	return await (actions['default'] as Action)({
+	return await action({
 		request: new Request(url, { method: 'POST', body }),
 		url,
 		fetch: answer,
