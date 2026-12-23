@@ -6,29 +6,29 @@ area: Mapo-gu · Hongdae
 category: stay
 tags: [hostel, social, rooftop, korean-bbq, hongdae, nightlife-base]
 kind: Stay
-why: "Hongdae's most social small hostel: atmosphere 9.8, a rooftop, weekend Korean BBQ. ₩39,999 a weeknight dorm, but Jan 10–19 is not on sale yet."
+why: "Hongdae's most social small hostel (atmosphere 9.8, rooftop, weekend BBQ), but on 23 Dec it still sold no bed for 11–20 Jan: have another bed booked."
 
 cost:
   local: 39999
   currency: KRW
   brl: 166.24
-  note: "Hostelworld, 6-bed dorm, Tue 5 Jan 2027 (latest night on sale 12 Nov). Deposit online, rest in cash on arrival; card +10%"
+  note: "Hostelworld, 6-bed dorm, Mon 4 Jan 2027 (latest night on sale 23 Dec). Deposit online, rest in cash on arrival; card +10%"
 fx: { rate: 0.004156, date: 2026-11-11, source: "frankfurter.dev (ECB reference rate)" }
 
 book_ahead:
   required: recommended
   lead_days: 16
-  lead_time: "Book as soon as Jan 10–19 opens; free cancellation ends 15 days before"
-  method: website
+  lead_time: "Not on sale for 11–20 Jan on 23 Dec; look once more by Sun 27 Dec"
+  method: platform
   links:
     - label: Hostelworld (Mon 11 Jan search)
       url: "https://www.hostelworld.com/pwa/hosteldetails.php/Jin-s-Paradise/Seoul/295727?from=2027-01-11&to=2027-01-12&guests=1&currency=KRW"
-      note: "On 12 Nov this said \"no availability\" for every night 10–19 Jan; re-check from early December"
-  notes: "Recommended because it is small and the trip nights are not on sale yet: on 12 Nov Hostelworld sold beds up to Tue 5 Jan and none from 6 Jan on. Book when they appear; free cancellation ends 15 days before each night (26 Dec for Sun 10 Jan)."
+      note: "On 23 Dec: no beds for any stay of 1–5 or 9 nights from 11 Jan. Look again by 27 Dec"
+  notes: "On 23 Dec Hostelworld sold beds up to Mon 4 Jan and none after it; it does not say if later nights are full or not open yet. If 11 Jan opens, free cancellation runs until **Sun 27 Dec, 23:59 UTC+9**. After that, cancelling costs the deposit and the first night."
 
 hours:
   summary: "Check-in 14:00–23:00 (later: self check-in, arrange in advance) · check-out by 11:00 · no curfew"
-  winter: "No seasonal notes on Hostelworld. On 12 Nov no beds were on sale for 10–19 Jan (\"no availability\" for each night). Latest prices on sale for the Basic 6-bed dorm: ₩69,000 Sat 5 Dec, ₩39,999 weeknights mid-Dec to Tue 5 Jan."
+  winter: "No seasonal notes on Hostelworld. On 23 Dec no beds were on sale from Tue 5 Jan on, so none for 11–20 Jan. Prices on sale for the Basic 6-bed dorm: ₩39,999 Mon 4 Jan, ₩49,000 Sun 3 Jan, ₩69,000 Sat 2 Jan."
 
 location:
   address: "4F, 92 Eoulmadang-ro, Mapo-gu, Seoul"
@@ -39,17 +39,23 @@ location:
 
 sources:
   - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Jin-s-Paradise/Seoul/295727?from=2027-01-11&to=2027-01-12&guests=1&currency=KRW"
-    title: "Jin's Paradise on Hostelworld, Mon 11 Jan 2027 search: \"no availability\"; house rules, rating 9.4 (661), atmosphere 9.8, reviews"
-    checked: 2026-11-12
-  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Jin-s-Paradise/Seoul/295727?from=2027-01-05&to=2027-01-06&guests=1&currency=KRW"
-    title: "Jin's Paradise on Hostelworld, Tue 5 Jan 2027 search (latest night on sale): Basic 6-bed dorm ₩39,999, Standard ₩42,000"
-    checked: 2026-11-12
+    title: "Jin's Paradise on Hostelworld, Mon 11 Jan 2027 search: \"no availability\"; house rules, rating 9.4 (666), atmosphere 9.8, reviews"
+    checked: 2026-12-23
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Jin-s-Paradise/Seoul/295727?from=2027-01-04&to=2027-01-05&guests=1&currency=KRW"
+    title: "Jin's Paradise on Hostelworld, Mon 4 Jan 2027 search (latest night on sale): Basic 6-bed dorm ₩39,999, Standard ₩42,000"
+    checked: 2026-12-23
   - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/295727/availability/?guests=1&num-nights=1&date-start=2027-01-16&currency=KRW&application=web"
-    title: "Hostelworld availability feed (change date-start): read nightly 5 Dec – 21 Jan; no rooms from 6 Jan, free cancellation to 15 days before"
-    checked: 2026-11-12
+    title: "Hostelworld availability feed (change date-start): no rooms from 5 Jan on; free cancellation to 15 days before"
+    checked: 2026-12-23
   - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/295727/?application=web"
     title: "Hostelworld property feed, house rules: check-in 14:00–23:00, check-out till 11am, cash on arrival (card +10%)"
-    checked: 2026-11-12
+    checked: 2026-12-23
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/273421/availability/?guests=1&num-nights=9&date-start=2027-01-11&currency=KRW&application=web"
+    title: "Hostelworld feed, Time Travelers Relax: 11–20 Jan on sale as one stay, 8-bed mixed dorm from ₩29,412 a night"
+    checked: 2026-12-23
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/338902/availability/?guests=1&num-nights=9&date-start=2027-01-11&currency=KRW&application=web"
+    title: "Hostelworld feed, Lazy Cube: 11–20 Jan on sale, mixed capsule dorm from ₩35,010 a night"
+    checked: 2026-12-23
   - url: https://www.hostelworld.com/hostels/p/295727/jin-s-paradise/
     title: "Jin's Paradise, Hostelworld property page: map coordinates, free-cancellation rule (15+ days ahead)"
     checked: 2026-11-10
@@ -60,8 +66,8 @@ sources:
     title: "Seoul (Wikipedia): January climate normals 1991–2020"
     checked: 2026-11-10
 confidence: medium
-confidence_note: "No price for the trip nights: on 12 Nov Hostelworld sold nothing for 10–19 Jan, so ₩39,999 is the latest weeknight on sale (Tue 5 Jan); sold out or not yet released is not stated. Feed read with curl (403 to link checker). Lift not listed. Road address from OpenStreetMap, lot address from Hostelworld; station distance measured on the map."
-last_updated: 2026-11-12
+confidence_note: "No price for the trip nights: on 23 Dec Hostelworld sold nothing from 5 Jan on, so ₩39,999 is the latest weeknight on sale (Mon 4 Jan); full or not yet released is not stated. Feed read with curl (403 to link checker). Lift not listed. Road address from OpenStreetMap, lot address from Hostelworld; station distance measured on the map."
+last_updated: 2026-12-23
 
 blocks:
   - type: hero
@@ -76,27 +82,27 @@ blocks:
   - type: stay
     style: hostel
     beds:
-      - label: "Basic 6-bed mixed dorm · weeknight (Tue 5 Jan)"
+      - label: "Basic 6-bed mixed dorm · weeknight (Mon 4 Jan)"
         local: 39999
         brl: 166.24
-        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Jin-s-Paradise/Seoul/295727?from=2027-01-05&to=2027-01-06&guests=1&currency=KRW"
-        note: "Latest night on sale on 12 Nov; 10–19 Jan not on sale yet. Same price mid-Dec weeknights"
-      - label: "Standard 6-bed mixed dorm, ensuite · Tue 5 Jan"
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Jin-s-Paradise/Seoul/295727?from=2027-01-04&to=2027-01-05&guests=1&currency=KRW"
+        note: "Latest night on sale on 23 Dec; nothing for 11–20 Jan"
+      - label: "Standard 6-bed mixed dorm, ensuite · Mon 4 Jan"
         local: 42000
         brl: 174.55
-        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Jin-s-Paradise/Seoul/295727?from=2027-01-05&to=2027-01-06&guests=1&currency=KRW"
-      - label: "Basic 6-bed mixed dorm · a Saturday (Sat 5 Dec)"
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Jin-s-Paradise/Seoul/295727?from=2027-01-04&to=2027-01-05&guests=1&currency=KRW"
+      - label: "Basic 6-bed mixed dorm · a Saturday (Sat 2 Jan)"
         local: 69000
         brl: 286.76
-        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Jin-s-Paradise/Seoul/295727?from=2026-12-05&to=2026-12-06&guests=1&currency=KRW"
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Jin-s-Paradise/Seoul/295727?from=2027-01-02&to=2027-01-03&guests=1&currency=KRW"
         note: "Weekend rate for comparison: expect Sat 16 Jan to cost more than weeknights"
     rating:
       score: 9.4
       out_of: 10
       source: Hostelworld
-      reviews: 661
+      reviews: 666
       atmosphere: 9.8
-      checked: 2026-11-12
+      checked: 2026-12-23
     social:
       - "**Weekend Korean BBQ**: \"Every weekend you can sign up for a Korean BBQ with people\", says the hostel."
       - "A **rooftop** with \"entertaining things\", and \"Party with guests\" on the hostel's list of daily events."
@@ -109,8 +115,8 @@ blocks:
       - "**Pay in cash:** Hostelworld takes a deposit; the rest is paid on arrival in cash, or by card with 10% extra (₩39,999 becomes about ₩44,000)."
       - "**Day sleep after shifts:** check-out is by 11:00, so on a move-out day you can't sleep in after a 06:00 finish."
       - "The address says **4F** (fourth floor); a lift is not mentioned."
-      - "No children. Free cancellation only if you book more than 15 days ahead."
-      - "Cleanliness scores lowest of its Hostelworld sub-scores (8.6)."
+      - "No children. Free cancellation only up to 15 days before check-in."
+      - "Cleanliness scores lowest of its Hostelworld sub-scores (8.5)."
   - type: highlights
     items:
       - title: Built for meeting people
@@ -118,7 +124,7 @@ blocks:
       - title: Hongdae on the doorstep
         text: "It sits in Seogyo-dong, the Hongdae nightlife district. Club Street and NB2 are a few hundred metres away on the map."
       - title: Cheapest on weeknights
-        text: "The same dorm bed is **₩39,999** on weeknights and **₩69,000** on a Saturday (Hostelworld, December nights seen 12 Nov)."
+        text: "The same dorm bed is **₩39,999** on weeknights and **₩69,000** on a Saturday (Hostelworld, 2 and 4 Jan, seen 23 Dec)."
   - type: gallery
     images:
       - file: lounge
@@ -129,10 +135,10 @@ blocks:
         caption: "The rooftop by day, with hammock and grill"
   - type: book_ahead
     steps:
-      - days_before: 30
-        text: "From early December, check Hostelworld for 10–19 Jan: on 12 Nov nothing after Tue 5 Jan was on sale."
-      - days_before: 16
-        text: "Book by **26 Dec** (for a Sun 10 Jan arrival) to keep **free cancellation**: it ends 15 days before each night."
+      - days_before: 19
+        text: "**Now:** book a bed elsewhere for 11–20 Jan. On 23 Dec Time Travelers Relax sold the whole stay (from ₩29,412 a night) and so did Lazy Cube (from ₩35,010)."
+      - days_before: 15
+        text: "**By Sun 27 Dec:** look at Hostelworld once more. If 11 Jan is on sale, book before 23:59 UTC+9 to keep **free cancellation**, then cancel the other bed. If not, drop this hostel."
       - days_before: 1
         text: "Answer the hostel's message with your arrival time, especially if it is after 23:00."
       - days_before: 0
@@ -142,13 +148,13 @@ blocks:
   - type: tips
     variant: insider
     items:
-      - "Weeknights are the cheap ones (₩39,999 against ₩69,000 on a Saturday in December): expect Fri 15 and Sat 16 Jan to cost more."
+      - "Weeknights are the cheap ones (₩39,999 against ₩69,000 on Sat 2 Jan): expect Fri 15 and Sat 16 Jan to cost more."
       - "Ask at check-in when the next **weekend BBQ** is and sign up early."
   - type: tips
     variant: pitfalls
     items:
-      - "**Not bookable yet for your dates**: on 12 Nov every night 10–19 Jan showed \"no availability\". Have a backup (Time Travelers Relax or Lazy Cube nearby both had beds)."
-      - "**Work week:** cleanliness is its weakest score (8.6), and no source mentions a desk or an all-night lounge. For the Jan 11–15 shifts, the cleaner Lazy Cube (9.9) or Original Backpackers (10/10, coworking room) may suit better."
+      - "**Not bookable for your dates**: on 23 Dec nothing from Tue 5 Jan on was on sale, and Hostelworld gives no opening date. Don't wait for it without another bed."
+      - "**Work week:** cleanliness is its weakest score (8.5), and no source mentions a desk or an all-night lounge. For the Jan 11–15 shifts, the cleaner Lazy Cube (9.9) or Original Backpackers (10/10, coworking room) may suit better."
   - type: weather
     temp_low_c: -6
     temp_high_c: 2
@@ -162,6 +168,6 @@ blocks:
       - id: t1-base-camp
         note: "The T1 PC bang is also in Hongdae"
       - id: lazy-cube-hongdae
-        note: "Cleaner capsule alternative nearby, beds on sale for 10–19 Jan"
+        note: "Cleaner capsule alternative nearby, beds on sale for 11–20 Jan (23 Dec)"
       - id: time-travelers-relax-hongdae
         note: "Quieter, cheaper Hongdae alternative"

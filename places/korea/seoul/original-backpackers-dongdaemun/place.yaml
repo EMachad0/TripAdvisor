@@ -7,29 +7,32 @@ area: Jongno · Dongdaemun
 category: stay
 tags: [hostel, social, spotless, coworking, breakfast-included, dongdaemun, jongno]
 kind: Stay
-why: "10/10 for cleanliness on Hostelworld (134 reviews), with a coworking room, blackout curtains on every bunk and a staff WhatsApp group that gets people out."
+why: "10/10 for cleanliness on Hostelworld (140 reviews), with a coworking room, blackout curtains on every bunk and a staff WhatsApp group that gets people out."
 
 cost:
-  local: 57000
+  local: 43636
   currency: KRW
-  brl: 236.89
-  note: "Hostelworld, 6-bed mixed dorm, Tue 1 Dec 2026 (latest date on sale; January not open yet), searched 12 Nov 2026"
-fx: { rate: 0.004156, date: 2026-11-11, source: "frankfurter.dev (ECB reference rate)" }
+  brl: 185.02
+  note: "Booking.com, 6-bed mixed dorm, per night for Sat 16 – Wed 20 Jan with free cancellation and 10% tax, seen 23 Dec 2026"
+fx: { rate: 0.00424, date: 2026-12-22, source: "frankfurter.dev (ECB reference rate)" }
 
 book_ahead:
   required: recommended
-  lead_days: 30
-  lead_time: "Watch for January beds to go on sale and book as soon as they do"
-  method: website
+  lead_days: 21
+  lead_time: "Now for 16–20 Jan (3 dorm beds left on 23 Dec); 11–16 Jan has none"
+  method: platform
   links:
-    - label: Hostelworld (date search)
-      url: "https://www.hostelworld.com/pwa/hosteldetails.php/Original-Backpackers/Seoul/330544?from=2027-01-11&to=2027-01-12&guests=1&currency=KRW"
-      note: "On 12 Nov: no beds on sale for any night 10–19 Jan (Mon 11 Jan search)"
-  notes: "Small and popular: only 3 dorm beds were on sale for 1 Dec, none for later dates. Cancelling within 7 days of check-in costs 100% of the booking."
+    - label: Booking.com (16–20 Jan)
+      url: "https://www.booking.com/hotel/kr/orijinalbaegpaekeoseu.html?checkin=2027-01-16&checkout=2027-01-20&group_adults=1&no_rooms=1&selected_currency=KRW"
+      note: "6-bed dorm, 4 nights ₩158,675 + 10% tax, free cancellation before 9 Jan"
+    - label: Hostelworld (16–20 Jan)
+      url: "https://www.hostelworld.com/pwa/hosteldetails.php/Original-Backpackers/Seoul/330544?from=2027-01-16&to=2027-01-20&guests=1&currency=KRW"
+      note: "Same dorm about ₩52,700 a night, tax included; free cancellation to 8 Jan"
+  notes: "Search **two nights or more**: on 23 Dec one-night searches for 16–19 Jan showed nothing, while stays of 2–4 nights had beds. No stay starting 11–15 Jan was on sale on either site, so those nights need another hostel."
 
 hours:
   summary: "Reception 07:40–22:00 · check-in 15:00–midnight (24 h on request) · check-out by 11:00 · no curfew"
-  winter: "Searched 12 Nov 2026 night by night: no beds of any kind on sale for 10–19 Jan 2027, and none on the December nights checked (2, 5, 15, 28 Dec) except 3 dorm beds on 1 Dec. Dorm prices for the trip are unknown. No winter closures or New Year rules listed."
+  winter: "On 23 Dec 2026 Hostelworld and Booking.com had beds for 16–20 Jan 2027 (stays of 2 nights or more) and none for stays starting 11–15 Jan. Neither site says if 11–15 Jan is full or closed. No winter closures or New Year rules listed."
 
 location:
   address: "3rd–5th floor, 313-3 Jong-ro, Jongno-gu, Seoul"
@@ -39,17 +42,23 @@ location:
   nearest_transit: "Dongdaemun (Line 1 / 4), Exit 3, about 1 min on foot"
 
 sources:
-  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Original-Backpackers/Seoul/330544?from=2027-01-11&to=2027-01-12&guests=1&currency=KRW"
-    title: "Original Backpackers on Hostelworld, Mon 11 Jan 2027 search: no beds; description, house rules, facilities, rating 9.9 (134)"
-    checked: 2026-11-12
-  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/330544/availability/?guests=1&num-nights=1&date-start=2027-01-16&currency=KRW&application=web"
-    title: "Hostelworld availability feed (change date-start): every night 10–19 Jan 2027 read; no rooms returned"
-    checked: 2026-11-12
+  - url: "https://www.booking.com/hotel/kr/orijinalbaegpaekeoseu.html?checkin=2027-01-16&checkout=2027-01-20&group_adults=1&no_rooms=1&selected_currency=KRW"
+    title: "Original Backpackers on Booking.com, 16–20 Jan 2027: 6-bed dorm ₩158,675 + 10% tax, free cancellation before 9 Jan, 3 beds left"
+    checked: 2026-12-23
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/Original-Backpackers/Seoul/330544?from=2027-01-16&to=2027-01-20&guests=1&currency=KRW"
+    title: "Original Backpackers on Hostelworld, 16–20 Jan 2027: 6-bed dorm ₩52,700 a night, tax included; house rules, rating 9.9 (140)"
+    checked: 2026-12-23
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/330544/availability/?guests=1&num-nights=4&date-start=2027-01-16&currency=KRW&application=web"
+    title: "Hostelworld availability feed (change date-start and num-nights): stays of 1–4 nights read for 11–20 Jan 2027"
+    checked: 2026-12-23
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/273421/availability/?guests=1&num-nights=5&date-start=2027-01-11&currency=KRW&application=web"
+    title: "Hostelworld feed, Time Travelers Relax: 11–16 Jan on sale as one stay, 8-bed mixed dorm from ₩29,412 a night"
+    checked: 2026-12-23
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/338902/availability/?guests=1&num-nights=5&date-start=2027-01-11&currency=KRW&application=web"
+    title: "Hostelworld feed, Lazy Cube: 11–16 Jan on sale, mixed capsule dorm from ₩35,010 a night"
+    checked: 2026-12-23
   - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/330544/reviews/?sort=newest&page=1&monthCount=36&application=web"
     title: "Hostelworld guest reviews, newest first (all 11 pages read: Mar 2025 – Nov 2026)"
-    checked: 2026-11-12
-  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/330544/availability/?guests=1&num-nights=1&date-start=2026-12-01&currency=KRW&application=web"
-    title: "Hostelworld availability for 1 Dec 2026: 6-bed mixed dorm ₩57,000, 3 beds left"
     checked: 2026-11-12
   - url: "https://www.openstreetmap.org/?mlat=37.57186&mlon=127.01149#map=17/37.57186/127.01149"
     title: "OpenStreetMap: Dongdaemun station"
@@ -57,9 +66,9 @@ sources:
   - url: https://en.wikipedia.org/wiki/Seoul
     title: "Seoul (Wikipedia): January climate normals 1991–2020"
     checked: 2026-11-12
-confidence: low
-confidence_note: "No trip-night price: on 12 Nov Hostelworld sold no beds for 10–19 Jan, so ₩57,000 is the 1 Dec dorm price (the only one). Trip.com, Booking and Expedia block bots; Hostelz's undated 'from ₩28,765' is a snippet. Night-work details come from single reviews. Pin from Hostelworld coordinates. Reviews feed read with curl (403 to the link checker)."
-last_updated: 2026-11-12
+confidence: medium
+confidence_note: "Prices and beds for 16–20 Jan read on Booking.com and Hostelworld on 23 Dec 2026; they move. The 2-night minimum is what the searches show, not a stated rule. Trip.com asks for a login. Night-work details come from single reviews (read 12 Nov). Pin from Hostelworld coordinates. Feeds read with curl (403 to the link checker)."
+last_updated: 2026-12-23
 
 blocks:
   - type: hero
@@ -74,18 +83,23 @@ blocks:
   - type: stay
     style: hostel
     beds:
-      - label: "6-bed mixed dorm · Tue 1 Dec 2026"
-        local: 57000
-        brl: 236.89
-        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Original-Backpackers/Seoul/330544?from=2026-12-01&to=2026-12-02&guests=1&currency=KRW"
-        note: "Not a January price (not on sale on 12 Nov). VAT included, refunded at check-in"
+      - label: "6-bed mixed dorm · 16–20 Jan (Booking.com)"
+        local: 43636
+        brl: 185.02
+        url: "https://www.booking.com/hotel/kr/orijinalbaegpaekeoseu.html?checkin=2027-01-16&checkout=2027-01-20&group_adults=1&no_rooms=1&selected_currency=KRW"
+        note: "Per night, 10% tax added, free cancellation. Non-refundable is about 5% less"
+      - label: "6-bed mixed dorm · 16–20 Jan (Hostelworld)"
+        local: 52700
+        brl: 223.45
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/Original-Backpackers/Seoul/330544?from=2027-01-16&to=2027-01-20&guests=1&currency=KRW"
+        note: "Average per night, tax included. The hostel says it refunds the VAT at check-in"
     rating:
       score: 9.9
       out_of: 10
       source: Hostelworld
-      reviews: 134
+      reviews: 140
       atmosphere: 9.6
-      checked: 2026-11-12
+      checked: 2026-12-23
     social:
       - "Staff run a **WhatsApp group** with daily plans and food tips; several 2026 guests say it got them out with others."
       - "Events: **movie nights** and yoga (2026 reviews), a BBQ (2025). Rooftop terrace and a big kitchen on the top floor."
@@ -110,10 +124,12 @@ blocks:
         text: "Dongdaemun station is a minute away, and the airport bus to Incheon stops in front of the hostel."
   - type: book_ahead
     steps:
-      - days_before: 60
-        text: "Check the Hostelworld page for January dates; on 12 Nov they were not on sale yet."
-      - days_before: 30
-        text: "Book as soon as beds appear: it is small and the December beds were nearly gone. Cancelling inside 7 days costs the full price."
+      - days_before: 24
+        text: "**Now:** book **Sat 16 – Wed 20 Jan** with free cancellation, on Booking.com (cheaper) or Hostelworld. Three 6-bed dorm beds were left on 23 Dec."
+      - days_before: 23
+        text: "Book another hostel for **Mon 11 – Sat 16 Jan**: Time Travelers Relax (from ₩29,412 a night) and Lazy Cube (from ₩35,010) both sold those five nights on 23 Dec."
+      - days_before: 8
+        text: "Last day to cancel free for a 16 Jan check-in: **Fri 8 Jan**, 23:59 UTC+9. Later, the hostel charges the full price inside 7 days."
       - days_before: 0
         text: "Arriving after midnight? Ask in advance for late check-in."
   - type: map
@@ -134,6 +150,7 @@ blocks:
   - type: tips
     variant: pitfalls
     items:
+      - "It can't cover your whole Seoul stay: on 23 Dec it had no beds for 11–16 Jan, so you would change hostels on **Sat 16 Jan**, your free day."
       - "It is not in a nightlife district (a Mar 2026 guest's one complaint): on club nights, plan the trip back from Hongdae before you go out."
   - type: weather
     temp_low_c: -6
