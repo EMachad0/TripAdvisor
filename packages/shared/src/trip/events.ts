@@ -19,7 +19,8 @@ function rangesOf(p: TripPlace): { from: string; to: string }[] {
 const verdictRank = (p: TripPlace): number =>
 	p.verdict === 'must' ? 0 : p.verdict === 'maybe' ? 1 : 2;
 
-const km = (a: LatLng, b: LatLng): number => {
+/** Kilometres in a straight line (great circle). */
+export const km = (a: LatLng, b: LatLng): number => {
 	const r = Math.PI / 180,
 		dLat = (b.lat - a.lat) * r,
 		dLng = (b.lng - a.lng) * r;

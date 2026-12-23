@@ -1,6 +1,7 @@
 <!--
-	The sync badge (plan section 11), mounted once per tab by runtime.svelte.ts: a small pill just under the header on
-	the right, so it never hides the page while the traveler is offline for hours. It says "Offline", "N unsynced" or
+	The sync badge (plan section 11), mounted once per tab by runtime.svelte.ts: a small pill in the phone's top
+	bar beside the icons (top right of the page from md), so it never hides the page while the traveler is offline for
+	hours. It says "Offline", "N unsynced" or
 	"Paused · N"; a tap opens the details: "Offline · last synced 14:05 UTC+8", "N unsynced", or "Writes paused,
 	N waiting" with "Copy pending changes" and "Retry". Hidden when everything is saved and the tab is online.
 -->
@@ -58,14 +59,17 @@
 </script>
 
 {#if kind !== 'hidden'}
-	<div class="fixed top-16 right-4 z-20 mt-2">
+	<div
+		class="fixed top-0 right-34 z-40 flex h-13 items-center pt-safe md:top-18 md:right-4 md:z-20 md:block md:h-auto md:pt-0"
+	>
 		<Popover.Root bind:open>
 			<Popover.Trigger>
 				{#snippet child({ props })}
 					<Button
 						{...props}
 						variant="outline"
-						size="sm"
+						size="xs"
+						class="relative max-xl:after:absolute max-xl:after:-inset-2.5"
 						data-testid="sync-badge"
 						data-kind={kind}
 						aria-label={`${label}. Show sync details`}

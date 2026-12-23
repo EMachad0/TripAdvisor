@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import type { TripLeg } from '../trip/types.ts';
 import {
 	bookingList,
+	bookingRows,
 	bookingTarget,
+	firstRows,
 	legItems,
 	peakOf,
 	placeItems,
@@ -289,6 +291,72 @@ describe('bookingList', () => {
 			'2026-11-25',
 		);
 		expect(x).toMatchObject({ placeId: 'yu', legId: null });
+	});
+});
+
+describe('bookingRows', () => {
+	const TODAY = '2026-12-23';
+	const rows = (legs: TripLeg[], places: TodayPlace[]) =>
+		bookingRows(bookingList({ legs, places, today: TODAY }), TODAY);
+	const hostel = (id: string, city: string, over: Partial<TodayPlace> = {}): TodayPlace =>
+		place(id, { category: 'stay', city, ...over });
+	const recommended = (id: string, lead: number): TodayPlace =>
+		place(id, {
+			city: 'chongqing',
+			booking: { level: 'recommended', lead_days: lead, badge: null, links: [] },
+		});
+
+	it('one row per missing bed, with its own candidates folded inside', () => {
+		const out = rows(
+			[
+				stay('booked', '2026-12-24', '2026-12-28', 'booked', { city: 'chongqing' }),
+				stay('chongqing', '2026-12-28', '2027-01-02'),
+				stay('bangkok', '2027-01-06', '2027-01-10', 'planned', { country: 'thailand' }),
+			],
+			[hostel('a', 'chongqing'), hostel('b', 'bangkok'), hostel('c', 'chongqing')],
+		);
+		expect(out.map((x) => [x.id, x.options.map((o) => o.id)])).toEqual([
+			['chongqing', ['a', 'c']],
+			['bangkok', ['b']],
+		]);
+	});
+
+	it('a candidate whose own closing day is this week keeps its row', () => {
+		const closes = (deadline: string): TodayPlace =>
+			hostel('deal', 'bangkok', {
+				booking: { level: 'recommended', deadline, badge: null, links: [] },
+			});
+		const legs = [stay('bangkok', '2027-01-06', '2027-01-10', 'planned', { country: 'thailand' })];
+		expect(rows(legs, [closes('2026-12-26')]).map((x) => [x.id, x.pressing])).toEqual([
+			['deal', true],
+			['bangkok', false],
+		]);
+		expect(rows(legs, [closes('2027-01-04')]).map((x) => x.id)).toEqual(['bangkok']);
+	});
+
+	it('what cannot wait comes first, then required before recommended', () => {
+		const out = rows(
+			[
+				stay('chongqing', '2026-12-28', '2027-01-02'),
+				stay('bangkok', '2027-01-02', '2027-01-04', 'planned', { country: 'thailand' }),
+			],
+			[
+				recommended('cafe', 30),
+				place('museum', {
+					city: 'bangkok',
+					booking: { level: 'required', lead_days: 40, badge: null, links: [] },
+				}),
+			],
+		);
+		expect(out.map((x) => x.id)).toEqual(['chongqing', 'museum', 'bangkok', 'cafe']);
+	});
+
+	it('a phone shows three rows, or every one that cannot wait', () => {
+		const week = ['24', '25', '26', '27'].map((d) =>
+			stay(`n${d}`, `2026-12-${d}`, `2026-12-${String(Number(d) + 1)}`),
+		);
+		expect(firstRows(rows(week, []))).toBe(4);
+		expect(firstRows(rows(week.slice(0, 1), []))).toBe(3);
 	});
 });
 

@@ -166,6 +166,61 @@ export function addressMaps(
 				{ label: 'Apple Maps', href: appleMaps(address) },
 			];
 }
+
+/** The script an address is written in where it is, and the language tag that picks its font (a Japanese 直 is not a Chinese one). */
+const LOCAL_SCRIPT: Readonly<Record<string, { lang: string; script: RegExp }>> = {
+	china: { lang: 'zh-Hans', script: /\p{Script=Han}/gu },
+	'hong-kong': { lang: 'zh-Hant', script: /\p{Script=Han}/gu },
+	japan: { lang: 'ja', script: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu },
+	korea: { lang: 'ko', script: /\p{Script=Hangul}/gu },
+	thailand: { lang: 'th', script: /\p{Script=Thai}/gu },
+};
+const count = (s: string, re: RegExp): number => s.match(re)?.length ?? 0;
+
+export interface LegAddress {
+	/** What a driver there can read; '' when nobody wrote it down. */
+	local: string;
+	/** Language tag of `local`. */
+	lang: string;
+	/** The address in Latin letters; '' when there is only the local one. */
+	latin: string;
+	/** The place's name in the local script; '' when it has none. */
+	localName: string;
+	/** The Amap link of the card. */
+	amap: string | undefined;
+}
+
+/**
+ * The address of a leg: the local-script one of the card it names, else its own when that is written in the local
+ * script (an English address with a Chinese landmark in brackets is not). null when no address is known.
+ */
+export function legAddress(
+	leg: { address?: string; country?: string },
+	card?: {
+		name_local: string | null;
+		address_local?: string;
+		address?: string;
+		amap?: string;
+	} | null,
+): LegAddress | null {
+	const own = (leg.address ?? '').trim();
+	const there = LOCAL_SCRIPT[leg.country ?? ''];
+	const has = (s: string): boolean => there !== undefined && count(s, there.script) > 0;
+	const ownIsLocal = there !== undefined && count(own, there.script) > count(own, /[A-Za-z]/g);
+	const onCard = card?.address_local ?? '';
+	const local = has(onCard) ? onCard : ownIsLocal ? own : '';
+	const latin = own !== '' && !ownIsLocal ? own : (card?.address ?? '');
+	if (local === '' && latin === '') return null;
+	const name = card?.name_local ?? '';
+	return {
+		local,
+		lang: there?.lang ?? '',
+		latin: latin === local ? '' : latin,
+		localName: has(name) ? name : '',
+		amap: card?.amap,
+	};
+}
+
 export const uberTo = (d: string, o?: string): string =>
 	`https://m.uber.com/ul/?action=setPickup&${o !== undefined && o !== '' ? `pickup%5Bformatted_address%5D=${enc(o)}` : 'pickup=my_location'}&dropoff%5Bformatted_address%5D=${enc(d)}`;
 export const gdirections = (o: string, d: string): string =>

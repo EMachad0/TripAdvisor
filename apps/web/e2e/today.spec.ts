@@ -108,7 +108,7 @@ test.describe('owner @readonly', () => {
 			await expect(clocks.locator('[data-clock="china"]')).toHaveText(
 				/China\s+Sun\s+20:00\s*UTC\+8/,
 			);
-			const flight = block(page, 'next-flight');
+			const flight = block(page, 'next-move');
 			await expect(flight.locator('[data-leg="gru-pvg"]')).toBeVisible();
 			await expect(flight).toContainText('in 19 days');
 			await expect(flight.locator('time').first()).toHaveText(/23:55\s*UTC−3/);
@@ -189,7 +189,10 @@ test.describe('owner @readonly', () => {
 		await open(page, '/today/2026-12-21');
 		await expect(page.getByTestId('eyebrow')).toHaveText('Mon 21 Dec 2026 · not today');
 		await expect(page.getByText('Looking at')).toBeVisible();
-		await expect(block(page, 'next-flight')).toContainText('No flight ahead');
+		// The only move after it is January's train; every flight has left.
+		await expect(title(page, 'next-move')).toHaveText('Next train');
+		await expect(block(page, 'next-move').locator('[data-leg="train-osaka"]')).toBeVisible();
+		await expect(block(page, 'later-flight')).toHaveCount(0);
 		await expect(block(page, 'only-today')).toContainText(
 			'Nothing with a date falls on Mon 21 Dec in China.',
 		);
@@ -313,7 +316,11 @@ test.describe('owner, dated cards @write', () => {
 		await expect(tasks).not.toContainText('Buy an eSIM');
 		await page.goto('/prep/todo');
 		const row = page.getByTestId('check-row').filter({ hasText: 'Buy an eSIM' });
-		await press(row.getByRole('checkbox'));
+		const box = row.getByRole('checkbox', { name: 'Done: Buy an eSIM' });
+		await expect(box).toBeChecked();
+		await press(box);
+		// The box turns once the write is stored on the device. The next page opens too fast now to leave before that.
+		await expect(box).not.toBeChecked();
 		await open(page, '/today/2027-02-06');
 		await expect(title(page, 'tasks')).toHaveText(/2 open of 3/);
 	});
@@ -349,7 +356,7 @@ const TRAVEL = [
 			start: '2026-12-24',
 			end: '2026-12-28',
 			status: 'booked',
-			address: '1 Test Road',
+			address: '测试路1号',
 		},
 	},
 ] as const satisfies TripWrite[];
@@ -373,7 +380,7 @@ test.describe('owner, a travel day @write @tz', () => {
 		await expect(page.getByTestId('lede')).toHaveText('China. You leave today. Next: Chongqing.');
 		await expect(steps(page)).toHaveText([/by\s+12:00/, /16:38/, /Sleep in Chongqing/]);
 		await expect(block(page, 'leave').getByTestId('here-chip')).toBeVisible();
-		await expect(block(page, 'tonight')).toContainText('1 Test Road');
+		await expect(block(page, 'tonight')).toContainText('测试路1号');
 		await expect(title(page, 'musts')).toHaveText('Still to do in Harbin hostel');
 
 		await page.clock.setFixedTime(new Date('2026-12-24T17:00:00+08:00'));
@@ -392,6 +399,40 @@ test.describe('owner, a travel day @write @tz', () => {
 		const where = block(page, 'where').locator('[data-leg="e2e-today-bed"]');
 		await expect(where.getByTestId('here-chip')).toBeVisible();
 		await expect(block(page, 'earlier').locator('[data-leg="e2e-today-train"]')).toBeVisible();
+	});
+
+	test('the day before, the train leads; its card takes over on the day', async ({ page }) => {
+		await page.clock.setFixedTime(new Date('2026-12-23T10:00:00+08:00'));
+		await open(page, '/');
+		await expect(title(page, 'next-move')).toHaveText('Next train');
+		const train = block(page, 'next-move').locator('[data-leg="e2e-today-train"]');
+		await expect(train).toContainText('tomorrow');
+		await page.clock.setFixedTime(new Date('2026-12-24T08:30:00+08:00'));
+		await open(page, '/');
+		await expect(block(page, 'moves').locator('[data-leg="e2e-today-train"]')).toBeVisible();
+		await expect(block(page, 'next-move')).toHaveCount(0);
+	});
+
+	test('the bed’s address in Chinese opens full screen with no network; Back closes it', async ({
+		page,
+		context,
+	}) => {
+		await page.clock.setFixedTime(new Date('2026-12-24T21:00:00+08:00'));
+		await open(page, '/');
+		const bed = block(page, 'where').locator('[data-leg="e2e-today-bed"]');
+		await expect(bed.getByRole('button', { name: 'Copy address: 测试路1号' })).toBeVisible();
+		await context.setOffline(true);
+		await press(bed.getByRole('button', { name: 'Show to driver' }));
+		const view = page.getByTestId('driver-view');
+		await expect(view.getByRole('paragraph')).toHaveText('测试路1号');
+		await expect(view.getByRole('button', { name: 'Copy address' })).toBeVisible();
+		await page.goBack();
+		await expect(view).toHaveCount(0);
+		await expect(bed).toBeVisible();
+		await press(bed.getByRole('button', { name: 'Show to driver' }));
+		await view.getByRole('button', { name: 'Close' }).click();
+		await expect(view).toHaveCount(0);
+		await context.setOffline(false);
 	});
 
 	test('the Itinerary and the Calendar use the trip’s day; a note shows no raw marks', async ({

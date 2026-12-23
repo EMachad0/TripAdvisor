@@ -1,6 +1,6 @@
-// The offline copy: the app saves every screen and every place and area page by itself once it opens online, so
-// they open with no network even if they were never visited; the header's cloud says when it is up to date; a page
-// that is not saved goes to its saved parent; one saved photo answers every width; Sync now and Remove work by hand.
+// The offline copy: the app saves every place and area page by itself once it opens online, so they open with no
+// network even if they were never visited, as every screen does, also for one date; the header's cloud says when the
+// copy is up to date; one saved photo answers every width; Sync now and Remove work by hand.
 // Runs as the guest (the download writes nothing). Automatic updates are off under Playwright unless
 // localStorage `atr-offline-auto` is `on`.
 // @offline
@@ -41,7 +41,7 @@ test.describe('offline copy @offline', () => {
 		await page.close();
 		const cold = await context.newPage();
 
-		// Never opened online, saved by the download.
+		// Never opened online.
 		await cold.goto('/money');
 		await expect(cold.getByRole('heading', { level: 1, name: 'Money' })).toBeVisible();
 		await expect(cloud(cold)).toHaveAttribute('data-status', 'synced');
@@ -52,14 +52,15 @@ test.describe('offline copy @offline', () => {
 		await cold.goto('/area/harbin');
 		await expect(cold.locator('h1')).toBeVisible();
 
-		// Not saved: the nearest saved screen.
+		// A screen for one date opens as itself.
 		await cold.goto('/today/2027-01-30');
-		await expect(cold).toHaveURL(/\/today$/);
+		await expect(cold).toHaveURL(/\/today\/2027-01-30$/);
+		await expect(cold.getByRole('heading', { level: 1 })).toBeVisible();
 		await cold.goto('/trip');
 		await expect(cold).toHaveURL(/\/trip\/itinerary$/);
 		await expect(cold.getByRole('heading', { level: 1, name: 'Itinerary' })).toBeVisible();
 
-		// One saved photo answers every width: up to its own from the copy, larger ones when the network fails.
+		// One saved photo answers every width: up to its own, and larger ones when there is no better.
 		const widths = await cold.evaluate(async () => {
 			const cache = await caches.open('offline');
 			await cache.put(

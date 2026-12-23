@@ -10,9 +10,17 @@
 -->
 <script lang="ts">
 	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
+	import BusIcon from '@lucide/svelte/icons/bus-front';
+	import CarIcon from '@lucide/svelte/icons/car-front';
+	import PlaneIcon from '@lucide/svelte/icons/plane';
+	import ShipIcon from '@lucide/svelte/icons/ship';
+	import TrainIcon from '@lucide/svelte/icons/train-front';
 	import { untrack } from 'svelte';
 	import { lerpView, project, type Rect } from '@atr/shared/routemap';
 	import type { LongHaul, RouteFrame } from '@atr/shared/routemodel';
+	import type { RideKind } from '@atr/shared/trip';
+	import { onReconnect } from '#lib/components/shared/reconnect.js';
+	import { SLOW_MS } from '#lib/components/shared/slow.js';
 	import { cn } from '#lib/utils.js';
 	import CityPopup from './CityPopup.svelte';
 	import { WHOLE_TRIP, type CityCard, type Leg, type MapView } from './model.ts';
@@ -22,6 +30,8 @@
 	interface Props {
 		legs: readonly Leg[];
 		longHaul: LongHaul | null;
+		/** The flight or train the traveler is on (overlay.ts). */
+		moving?: { to: string; share: number; kind: RideKind } | null;
 		frames: Record<string, RouteFrame | null>;
 		view: MapView;
 		/** Changes on every zoom request (the same view again refits it). */
@@ -43,6 +53,7 @@
 	let {
 		legs,
 		longHaul,
+		moving = null,
 		frames,
 		view,
 		zoomSeq,
@@ -126,6 +137,23 @@
 	const overview = $derived(frames['overview'] ?? null);
 	const bare = $derived(overview === null || failed[overview.url] === true);
 	const waiting = $derived(!bare && overview !== null && loaded[overview.url] !== true);
+	let slow = $state(false);
+	$effect(() => {
+		if (!waiting) return;
+		const timer = setTimeout(() => {
+			slow = true;
+		}, SLOW_MS);
+		return () => {
+			clearTimeout(timer);
+			slow = false;
+		};
+	});
+	// A base image that failed is asked for again when the network comes back; the pins and the route work without it.
+	$effect(() =>
+		onReconnect(() => {
+			failed = {};
+		}),
+	);
 	/**
 	 * Where the map is wider or taller than the overview image (the monitor), its edges fade into the map's own
 	 * background instead of ending on a hard line.
@@ -162,6 +190,7 @@
 		return computeOverlay({
 			legs,
 			longHaul,
+			moving,
 			view,
 			skipped,
 			sel,
@@ -224,6 +253,15 @@
 			svg.removeEventListener('keydown', onKey);
 		};
 	}
+
+	const RIDE_ICON: Readonly<Record<RideKind, typeof PlaneIcon>> = {
+		plane: PlaneIcon,
+		train: TrainIcon,
+		bus: BusIcon,
+		ferry: ShipIcon,
+		car: CarIcon,
+		other: TrainIcon,
+	};
 
 	const f1 = (n: number): number => Math.round(n * 10) / 10;
 </script>
@@ -336,11 +374,11 @@
 						<path d={l.head} class={cn('long-head', l.id === 'out' && 'long-head-out')} />
 					{:else if l.kind === 'hop'}
 						<path d={l.d} class="case case-hop" />
-						<path d={l.d} class="hop" data-hop={l.id} />
-						<path d={l.head} class="hop-head" />
+						<path d={l.d} class={cn('hop', `tone-${l.tone}`)} data-hop={l.id} />
+						{#if l.head !== ''}<path d={l.head} class={cn('hop-head', `tone-${l.tone}`)} />{/if}
 					{:else}
 						<path d={l.d} class="case" />
-						<path d={l.d} class="land" data-land={l.id} />
+						<path d={l.d} class={cn('land', `tone-${l.tone}`)} data-land={l.id} />
 					{/if}
 				{/each}
 			</g>
@@ -357,22 +395,43 @@
 						aria-pressed={p.sel}
 					>
 						{#if p.sel}<circle cx={f1(p.x)} cy={f1(p.y)} r={p.r + 7} class="halo" />{/if}
-						<circle cx={f1(p.x)} cy={f1(p.y)} r={p.r} class="pin-{p.kind}" />
+						{#if p.tone === 'now'}
+							<circle cx={f1(p.x)} cy={f1(p.y)} r={p.r + 6} class="here-ring" />
+						{/if}
+						<circle
+							cx={f1(p.x)}
+							cy={f1(p.y)}
+							r={p.r}
+							class={cn(`pin-${p.kind}`, p.tone && `at-${p.tone}`)}
+						/>
 						{#if p.kind === 'stop'}
 							<text
 								x={f1(p.x)}
 								y={f1(p.y)}
-								class={cn('pin-n', (p.fontSize ?? 11) < 11 && 'pin-n-sm')}>{p.n}</text
+								class={cn(
+									'pin-n',
+									(p.fontSize ?? 11) < 11 && 'pin-n-sm',
+									(p.tone === 'ahead' || p.tone === 'plan') && 'pin-n-ahead',
+								)}>{p.n}</text
 							>
 						{/if}
 						<circle cx={f1(p.x)} cy={f1(p.y)} r="22" class="hit" />
 					</g>
 				{/each}
 			</g>
+			{#if overlay.mover}
+				{@const m = overlay.mover}
+				{@const Icon = RIDE_ICON[m.kind]}
+				<g class="mover" role="img" aria-label={m.label} data-mover={m.kind}>
+					<circle cx={f1(m.x)} cy={f1(m.y)} r="20" class="here-ring" />
+					<circle cx={f1(m.x)} cy={f1(m.y)} r="14" class="mover-disc" />
+					<Icon x={f1(m.x - 8)} y={f1(m.y - 8)} width="16" height="16" class="mover-icon" />
+				</g>
+			{/if}
 			<g>
 				{#each overlay.labels as it (it.id)}
 					<g
-						class={cn('lab', `lab-${it.kind}`, it.sel && 'is-sel')}
+						class={cn('lab', `lab-${it.kind}`, it.sel && 'is-sel', it.here && 'is-here')}
 						data-zoom={it.zoom ?? undefined}
 						data-city={it.city ?? undefined}
 						data-label={it.kind}
@@ -416,10 +475,15 @@
 	<span
 		class={cn(
 			'pointer-events-none absolute top-3.5 left-1/2 -translate-x-1/2 rounded-full border border-border bg-card/90 px-3 py-1.5 text-xs font-semibold text-muted-foreground opacity-0 shadow-soft backdrop-blur-md transition-opacity',
-			waiting && 'opacity-100',
+			(waiting || (bare && overview !== null)) && 'opacity-100',
 		)}
 		aria-hidden="true"
-		data-map-wait>Drawing the map…</span
+		data-map-wait
+		>{bare
+			? 'The base map needs a connection'
+			: slow
+				? 'Slow connection: the base map is on its way'
+				: 'Drawing the map…'}</span
 	>
 	{#if view !== WHOLE_TRIP}
 		<button
@@ -539,6 +603,13 @@
 		stroke-dasharray: 8 6;
 		stroke-linecap: round;
 	}
+	.tone-ahead,
+	.tone-plan {
+		stroke: color-mix(in oklab, var(--cat) 48%, var(--surface));
+	}
+	.tone-plan.land {
+		stroke-dasharray: 1 7;
+	}
 	.hop-head {
 		fill: none;
 		stroke: var(--rt-line);
@@ -591,6 +662,59 @@
 		stroke-width: 2.5;
 		filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
 	}
+	/* Ahead: an open ring. Only planned: the ring is dashed. */
+	.at-ahead,
+	.at-plan {
+		fill: var(--surface);
+		stroke: color-mix(in oklab, var(--cat) 70%, var(--surface));
+		stroke-width: 2.2;
+		filter: none;
+	}
+	.at-plan {
+		stroke-dasharray: 3 2.2;
+	}
+	.pin-n-ahead {
+		fill: var(--cat) !important;
+	}
+	/* Where the traveler is: the one thing on the map that moves. */
+	.at-now {
+		stroke-width: 3;
+	}
+	.here-ring {
+		fill: color-mix(in oklab, var(--cat) 24%, transparent);
+		stroke: var(--cat);
+		stroke-width: 1.5;
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.here-ring {
+			animation: here 2.4s var(--ease-soft) infinite;
+		}
+	}
+	@keyframes here {
+		0% {
+			transform: scale(0.75);
+			opacity: 1;
+		}
+		80%,
+		100% {
+			transform: scale(1.35);
+			opacity: 0;
+		}
+	}
+	.mover {
+		pointer-events: none;
+	}
+	.mover-disc {
+		fill: var(--ink);
+		stroke: var(--surface);
+		stroke-width: 2.5;
+		filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+	}
+	.mover :global(.mover-icon) {
+		color: var(--bg);
+	}
 	.pin-n {
 		fill: var(--surface);
 		font: 700 11px/1 var(--font-sans);
@@ -638,6 +762,15 @@
 	}
 	.lab-stop rect {
 		stroke: color-mix(in oklab, var(--cat) 45%, var(--line));
+	}
+	.lab.is-here rect {
+		fill: var(--cat);
+		stroke: var(--surface);
+		stroke-width: 1.5;
+	}
+	.lab.is-here text,
+	.lab.is-here .lab-sub {
+		fill: var(--surface);
 	}
 	.lab.is-sel rect {
 		stroke: var(--cat);

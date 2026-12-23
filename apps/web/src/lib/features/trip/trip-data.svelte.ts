@@ -1,6 +1,6 @@
 // trip.all, live in the browser (the old GET /api/trip plus its 30 s poll), with typed legs and days, and the
-// places joined with the traveler's verdicts (the trip maths skips cards called Skip). Subscribed client side only:
-// every server-side Convex call costs a JWKS check on Better Auth (see the (app) layout load).
+// places joined with the traveler's verdicts (the trip maths skips cards called Skip). Offline, the
+// query mirror (#lib/sync/mirror.ts) answers.
 import { useQuery } from 'convex-svelte';
 import { api } from '#convex/_generated/api.js';
 import type { AppData } from '#lib/content/app-data.svelte.js';

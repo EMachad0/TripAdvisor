@@ -18,9 +18,11 @@
 		categories: Readonly<Record<string, { label: string; icon: string }>>;
 		noted?: boolean;
 		fill?: boolean;
+		/** On the first screen: the photo loads at once. */
+		eager?: boolean;
 	}
 
-	let { area, categories, noted = false, fill = false }: Props = $props();
+	let { area, categories, noted = false, fill = false, eager = false }: Props = $props();
 	const lang = $derived(langOf(area.country));
 </script>
 
@@ -38,7 +40,7 @@
 			fill ? 'h-2/5 md:h-auto md:w-5/12' : 'aspect-video',
 		)}
 	>
-		<CardImage image={area.image} sizes="(max-width: 600px) 100vw, 420px" alt={area.name}>
+		<CardImage image={area.image} sizes="(max-width: 600px) 100vw, 420px" alt={area.name} {eager}>
 			{#snippet fallback()}
 				<span
 					aria-hidden="true"

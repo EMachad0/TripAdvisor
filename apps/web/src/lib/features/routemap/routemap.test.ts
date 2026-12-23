@@ -89,7 +89,7 @@ describe('plan model', () => {
 		expect(leg('thailand').stops[0]?.n).toBe(7);
 		expect(china.others).toEqual([]);
 		expect(routeTotals(legs)).toEqual({ placed: 14, unplaced: 0 });
-		expect(eyebrow(model.countries)).toBe('6 Dec → 9 Feb · 6 legs');
+		expect(eyebrow(legs)).toBe('6 Dec → 9 Feb · 6 countries');
 		expect(eyebrow([])).toBe('The trip');
 	});
 
@@ -306,9 +306,13 @@ describe('map view and overlay', () => {
 		expect(stops.find((p) => p.key === 'china/beijing')).toMatchObject({ n: 3, sel: true });
 		expect(o.lines.filter((l) => l.kind === 'hop')).toHaveLength(5);
 		expect(o.lines.filter((l) => l.kind === 'land').map((l) => l.id)).toEqual([
-			'land-china',
-			'land-thailand',
-			'land-japan',
+			'land-china/beijing',
+			'land-china/harbin',
+			'land-china/chengdu',
+			'land-china/chongqing',
+			'land-thailand/bangkok',
+			'land-japan/osaka',
+			'land-japan/kyoto',
 		]);
 		expect(o.lines.filter((l) => l.kind === 'long').map((l) => l.id)).toEqual(['in', 'out']);
 		expect(o.fixed.map((f) => f.lines[0])).toEqual(['✈︎ From São Paulo', '✈︎ Home to São Paulo']);
@@ -331,6 +335,52 @@ describe('map view and overlay', () => {
 		});
 		expect(moving.labels).toEqual([]);
 		expect(arrowHead({ x: 0, y: 0 }, 0)).toBe('M-6.1 3.4L0 0L-6.1 -3.4');
+	});
+
+	it('tells done, now and ahead apart, and draws the train between two cities', () => {
+		const state = { beijing: 'past', harbin: 'here', chengdu: 'ahead' } as const;
+		const trip = legs
+			.filter((l) => l.c.id === 'china')
+			.map((l) => ({
+				...l,
+				stops: l.stops
+					.filter((s) => s.area in state)
+					.map((s) => ({
+						...s,
+						source: 'stay' as const,
+						state: state[s.area as keyof typeof state],
+						arrive: 'train' as const,
+					})),
+			}));
+		const vb = targetView(trip, WHOLE_TRIP, false, W, H);
+		if (!vb) throw new Error('no view');
+		const draw = (moving: { to: string; share: number; kind: 'train' } | null) =>
+			computeOverlay({
+				legs: trip,
+				longHaul: null,
+				view: WHOLE_TRIP,
+				skipped: false,
+				sel: null,
+				W,
+				H,
+				vb,
+				labels: true,
+				textW,
+				sans: 'sans',
+				moving,
+			});
+		const still = draw(null);
+		expect(still.pins.filter((p) => p.kind === 'stop').map((p) => p.tone)).toEqual([
+			'done',
+			'now',
+			'ahead',
+		]);
+		expect(still.lines.map((l) => ('tone' in l ? l.tone : ''))).toEqual(['done', 'ahead']);
+		expect(still.labels.some((l) => l.here && l.name === 'Harbin')).toBe(true);
+		expect(still.mover).toBeNull();
+		const on = draw({ to: 'china/chengdu', share: 0.5, kind: 'train' });
+		expect(on.lines.map((l) => ('tone' in l ? l.tone : ''))).toEqual(['done', 'now']);
+		expect(on.mover).toMatchObject({ kind: 'train', label: 'On the way to Chengdu' });
 	});
 
 	it('shows unplaced Must and Maybe cities, and skipped ones only on request', () => {
@@ -364,6 +414,13 @@ describe('map view and overlay', () => {
 		expect(run(false).pins.some((p) => p.key === 'china/shanghai')).toBe(false);
 		expect(run(true).pins.find((p) => p.key === 'china/shanghai')?.kind).toBe('skip');
 		expect(routeTotals(edited).unplaced).toBe(1);
+		// a city with a stay is not missing, whatever the plan says
+		const slept = routeLegs(
+			edited.map((l) => l.c),
+			(_, area) => area === 'harbin',
+		);
+		expect(routeTotals(slept).unplaced).toBe(0);
+		expect(cityCard(slept, 'china/harbin')?.status).toBe('In the itinerary · not in the plan');
 	});
 });
 

@@ -116,8 +116,9 @@
 				{/if}
 			</span>
 			{#if role === 'guest'}
+				<!-- On a phone it gives its room in the bar to the sync badge while that shows. -->
 				<span
-					class="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground md:max-xl:rounded-lg md:max-xl:px-1 md:max-xl:text-center md:max-xl:text-3xs"
+					class="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground max-md:in-[body:has([data-testid=sync-badge])]:hidden md:max-xl:rounded-lg md:max-xl:px-1 md:max-xl:text-center md:max-xl:text-3xs"
 					>Guest · read only</span
 				>
 			{/if}
