@@ -2,8 +2,13 @@
 // against the e2e trip set (packages/migrate/fixtures/e2e/trip, reseeded on every backend start). Writes go through
 // the UI and each test undoes its own. No direct Convex calls: each one re-checks the JWT against Better Auth's
 // rate-limited JWKS route, and a reset per file was enough to hit the 429.
+import { RATES } from '@atr/shared/trip';
 import { expect, test, type Page, type Response } from '@playwright/test';
 import { STORAGE } from './support';
+
+/** An amount in R$ at the current rate, as the page writes it. */
+const inBRL = (amount: number, currency: string): string =>
+	`R$ ${String(Math.round(amount * (RATES[currency] ?? 0)))}`;
 
 /**
  * page.goto / page.reload that waits out one Better Auth rate-limit window. Every server-side Convex call fetches
@@ -74,16 +79,15 @@ test.describe('owner', () => {
 		await expect(check.getByLabel('Country')).toHaveValue('china');
 		await expect(check.getByLabel('Currency')).toHaveValue('CNY');
 		await check.getByLabel('Price').fill('100');
-		await expect(verdict).toHaveText(
-			'100 CNY ≈ R$ 72. R$ 48 under your R$ 120 bed budget per night in China.',
-		);
+		await expect(verdict).toContainText(`100 CNY ≈ ${inBRL(100, 'CNY')} (rate of `);
+		await expect(verdict).toContainText('under your R$ 120 bed budget per night in China.');
 		await expect(verdict).toHaveAttribute('data-level', 'ok');
 		// Typed key by key, as on a phone: neither decimal mark wipes what came before it.
 		for (const typed of ['12.50', '12,50']) {
 			await check.getByLabel('Price').fill('');
 			await check.getByLabel('Price').pressSequentially(typed);
 			await expect(check.getByLabel('Price')).toHaveValue(typed);
-			await expect(verdict).toContainText('12,5 CNY ≈ R$ 9.');
+			await expect(verdict).toContainText(`12,5 CNY ≈ ${inBRL(12.5, 'CNY')} (`);
 		}
 		await check.getByLabel('Price').fill('100');
 		await check.getByLabel('What').selectOption('food');
@@ -112,17 +116,18 @@ test.describe('owner', () => {
 		await dialog.getByLabel('Currency').selectOption('THB');
 		await dialog.getByLabel('Country').selectOption('thailand');
 		await expect(dialog.getByLabel('Type')).toHaveValue('food');
+		await expect(dialog.getByTestId('rate-note')).toContainText(`≈ ${inBRL(100, 'THB')} (rate of `);
 		await dialog.getByRole('button', { name: 'Save' }).click();
 		await expect(dialog).toBeHidden();
 		await expect(page.getByText('Added', { exact: true })).toBeVisible();
 		const row = page.getByTestId('spend-row').filter({ hasText: note });
-		await expect(row).toContainText('R$ 16');
+		await expect(row).toContainText(inBRL(100, 'THB'));
 		await expect(row).toContainText('100 THB');
 		await expect(row).toContainText('Thailand');
 		await expect(row).toContainText('Food');
 
 		await navigate(page, () => page.reload());
-		await expect(row).toContainText('R$ 16');
+		await expect(row).toContainText(inBRL(100, 'THB'));
 
 		await row.getByRole('button', { name: `Edit: ${note}` }).click();
 		dialog = page.getByRole('dialog', { name: 'Edit expense' });
@@ -132,7 +137,7 @@ test.describe('owner', () => {
 		await expect(dialog.getByLabel('Amount')).toHaveValue('200,50');
 		await dialog.getByRole('button', { name: 'Save' }).click();
 		await expect(page.getByText('Saved', { exact: true })).toBeVisible();
-		await expect(row).toContainText('R$ 31');
+		await expect(row).toContainText(inBRL(200.5, 'THB'));
 		await expect(row).toContainText('200,5 THB');
 
 		await row.getByRole('button', { name: `Edit: ${note}` }).click();
@@ -176,18 +181,48 @@ test.describe('owner', () => {
 		await expect(page.getByTestId('eyebrow')).toHaveText('R$ 16.290 planned · cap R$ 40.000');
 	});
 
-	test('Escape and Cancel close the sheet without writing', async ({ page }) => {
+	test('Escape keeps what was typed for next time; Start over and Cancel drop it', async ({
+		page,
+	}) => {
 		await openMoney(page);
 		await page.getByRole('button', { name: 'Log expense' }).click();
 		const dialog = page.getByRole('dialog', { name: 'Add expense' });
 		await dialog.getByLabel('Amount').fill('5');
 		await page.keyboard.press('Escape');
 		await expect(dialog).toBeHidden();
+		await expect(page.getByText('Not saved. What you typed is kept')).toBeVisible();
+		await page.getByRole('button', { name: 'Log expense' }).click();
+		await expect(dialog.getByLabel('Amount')).toHaveValue('5');
+		await dialog.getByRole('button', { name: 'Start over' }).click();
+		await expect(dialog.getByLabel('Amount')).toHaveValue('');
+		await dialog.getByLabel('Amount').fill('6');
+		await dialog.getByRole('button', { name: 'Cancel' }).click();
+		await expect(dialog).toBeHidden();
 		await page.getByRole('button', { name: 'Log expense' }).click();
 		await expect(dialog.getByLabel('Amount')).toHaveValue('');
 		await dialog.getByRole('button', { name: 'Cancel' }).click();
-		await expect(dialog).toBeHidden();
 		await expect(page.getByTestId('spend-row')).toHaveCount(1);
+	});
+
+	test('Back closes the form, not the page, and keeps what was typed', async ({ page }) => {
+		await navigate(page, () => page.goto('/prep/todo'));
+		await openMoney(page);
+		await page.getByRole('button', { name: 'Log expense' }).click();
+		const dialog = page.getByRole('dialog', { name: 'Add expense' });
+		await dialog.getByLabel('What').fill('Noodles');
+		await page.goBack();
+		await expect(dialog).toBeHidden();
+		await expect(page).toHaveURL(/\/money$/);
+		await page.getByRole('button', { name: 'Log expense' }).click();
+		await expect(dialog.getByLabel('What')).toHaveValue('Noodles');
+		await dialog.getByRole('button', { name: 'Cancel' }).click();
+		await expect(dialog).toBeHidden();
+		// Closed by its button, the form leaves no entry behind: Back leaves the page.
+		await expect
+			.poll(() => page.evaluate(() => JSON.stringify(history.state)))
+			.not.toContain('atrSheet');
+		await page.goBack();
+		await expect(page).toHaveURL(/\/prep\/todo$/);
 	});
 });
 

@@ -1,7 +1,7 @@
 // Event logs from feedback/*.jsonl (plan section 4). Insert-only: no function updates or deletes these rows.
 import { defineTable } from 'convex/server';
 import { v } from 'convex/values';
-import { country, eventFields, round, routeStop, verdict } from './validators';
+import { country, eventFields, round, routeStop, swipeVerdict } from './validators';
 
 export const swipes = defineTable({
 	...eventFields,
@@ -9,7 +9,7 @@ export const swipes = defineTable({
 	session: v.string(),
 	round,
 	id: v.string(),
-	verdict,
+	verdict: swipeVerdict,
 	country: v.optional(country),
 	/** Integer milliseconds on the card, clamped 0..3,600,000. */
 	ms: v.optional(v.number()),

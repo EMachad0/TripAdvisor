@@ -149,6 +149,38 @@ export function findPlaces(
 	});
 }
 
+/** What a search shows when it is narrowed to a city. */
+export interface SearchResults {
+	/** The cards to list: the city's, or every other city's when the city has none. */
+	list: PlaceHit[];
+	/** The list is from other cities: the chosen city has no match for the words. */
+	elsewhere: boolean;
+	/** Matches in other cities that the list leaves out. */
+	more: number;
+	/** Matches for the words that only the Kind or Which cards choice hides (counted when the list is empty). */
+	hidden: number;
+}
+
+/**
+ * findPlaces for the page. The page opens on the city you are in, so a search there also looks everywhere else:
+ * with no match in the city it lists the other cities' cards, and it always says how many more there are.
+ */
+export function searchEverywhere(
+	hits: readonly PlaceHit[],
+	f: PlacesFilter,
+	visited: readonly { id: string }[],
+	categories: Readonly<Record<string, { label: string }>>,
+): SearchResults {
+	const here = findPlaces(hits, f, visited, categories);
+	if (f.q.trim() === '') return { list: here, elsewhere: false, more: 0, hidden: 0 };
+	const all = f.city === null ? here : findPlaces(hits, { ...f, city: null }, visited, categories);
+	if (here.length > 0)
+		return { list: here, elsewhere: false, more: all.length - here.length, hidden: 0 };
+	if (all.length > 0) return { list: all, elsewhere: true, more: 0, hidden: 0 };
+	const any = findPlaces(hits, { q: f.q, city: null, cat: null, show: 'all' }, visited, categories);
+	return { list: [], elsewhere: false, more: 0, hidden: any.length };
+}
+
 export interface CityGroup {
 	key: string;
 	country: string;

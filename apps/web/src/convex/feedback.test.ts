@@ -201,6 +201,25 @@ describe('feedback.swipe', () => {
 		expect('event' in res && res.event.ms).toBe(stored);
 	});
 
+	test('none (an undone call) is one more line, and the card has no call again', async () => {
+		const call = (verdict: 'must' | 'skip' | 'none') =>
+			w.owner.mutation(api.feedback.swipe, {
+				round: 'place',
+				id: 'yu-garden',
+				verdict,
+				clientOpId: w.op(),
+			});
+		const verdictNow = async () =>
+			(await w.owner.query(api.feedback.state, {})).verdicts.place['yu-garden'];
+		await call('skip');
+		expect(await verdictNow()).toBe('skip');
+		await call('none');
+		expect(await verdictNow()).toBeUndefined();
+		expect(await countRows(w.t, 'swipes')).toBe(2);
+		await call('must');
+		expect(await verdictNow()).toBe('must');
+	});
+
 	test('refuses an unknown id, a place id in the area round, and a bad verdict', async () => {
 		const call = (args: { round: 'area' | 'place'; id: string }) =>
 			w.owner.mutation(api.feedback.swipe, { ...args, verdict: 'must', clientOpId: w.op() });
@@ -210,7 +229,7 @@ describe('feedback.swipe', () => {
 			w.owner.mutation(api.feedback.swipe, {
 				round: 'place',
 				id: 'yu-garden',
-				// @ts-expect-error -- a verdict outside must|maybe|skip is refused by the args validator
+				// @ts-expect-error -- a verdict outside must|maybe|skip|none is refused by the args validator
 				verdict: 'love',
 				clientOpId: w.op(),
 			}),

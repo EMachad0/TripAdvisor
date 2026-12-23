@@ -190,7 +190,7 @@
 							</section>
 						{/if}
 
-						<section class="flex flex-col gap-4" aria-labelledby="money-fixed">
+						<section class="flex min-w-0 flex-col gap-4" aria-labelledby="money-fixed">
 							<div class="flex items-end justify-between gap-3">
 								<h2
 									id="money-fixed"
@@ -275,7 +275,7 @@
 						</section>
 					</div>
 
-					<section class="flex flex-col gap-4" aria-labelledby="money-spend">
+					<section class="flex min-w-0 flex-col gap-4" aria-labelledby="money-spend">
 						<h2
 							id="money-spend"
 							class="flex flex-wrap items-baseline gap-x-2.5 font-serif text-2xl font-semibold tracking-tight"

@@ -88,11 +88,11 @@
 			<p class="truncate text-xs font-medium opacity-85 md:text-sm">
 				{place.cityName}{place.area === undefined ? '' : ` · ${place.area}`}
 			</p>
-			<h3
+			<h2
 				class="line-clamp-2 font-serif text-xl leading-tight font-semibold md:text-2xl xl:text-3xl 3xl:text-4xl"
 			>
 				{place.name}
-			</h3>
+			</h2>
 			{#if place.name_local !== null}
 				<p lang={card.lang} class="hidden truncate text-sm opacity-80 md:block">
 					{place.name_local}

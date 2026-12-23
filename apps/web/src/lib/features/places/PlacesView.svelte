@@ -3,6 +3,7 @@
 	case ignored, 120 ms after typing), City (route cities first, then elsewhere; a /places/<a+b> link picks those
 	cities), Kind, and All / Must + Maybe / Not been / Been. Results grouped by city with "N/M been", each card a
 	PlaceTile that opens the place sheet and ticks "been there". The first visit starts in the city of today's stay.
+	A search in one city also looks in the others: with no match there it lists theirs, else it says how many more.
 	The filters stay as they were while moving between pages. The guest sees everything; the tick is read only.
 
 	Layout (docs/DESIGN.md): on a phone the search and filters float in a dock above the tab bar, where the thumb is,
@@ -22,6 +23,7 @@
 	import PlaceSheet from '#lib/components/shared/PlaceSheet.svelte';
 	import type { SheetTarget } from '#lib/components/shared/PlaceSheet.types.js';
 	import PageHeader from '#lib/components/shell/PageHeader.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Empty from '#lib/components/ui/empty/index.js';
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { getAppData } from '#lib/content/app-data.svelte.js';
@@ -38,12 +40,12 @@
 		cityIndex,
 		cityValue,
 		citiesFromArg,
-		findPlaces,
 		groupByCity,
 		isShow,
 		noMatchHint,
 		placeHits,
 		plural,
+		searchEverywhere,
 		startCities,
 		usedCategories,
 	} from './model.ts';
@@ -110,15 +112,16 @@
 			app.feedback?.ratings ?? {},
 		),
 	);
-	const results = $derived(findPlaces(hits, filter, visited, content.categories));
+	const found = $derived(searchEverywhere(hits, filter, visited, content.categories));
+	const results = $derived(found.list);
 	const groups = $derived(groupByCity(results, cities, been));
 	const flag = (country: string): string =>
 		content.countries.find((c) => c.id === country)?.flag ?? '';
-	const multi = $derived(
-		city !== null && city.length > 1
-			? city.map((c) => cities.find((x) => x.id === c)?.name ?? c).join(' + ')
-			: null,
+	/** The chosen city or cities, by name. */
+	const cityNames = $derived(
+		(city ?? []).map((c) => cities.find((x) => x.id === c)?.name ?? c).join(' + '),
 	);
+	const multi = $derived(city !== null && city.length > 1 ? cityNames : null);
 	const beenShown = $derived(groups.reduce((n, g) => n + g.been, 0));
 	/** How many filters narrow the list (the phone's Filters button shows it). */
 	const active = $derived(
@@ -145,6 +148,8 @@
 		}
 	}
 </script>
+
+<svelte:head><title>Places · Asia Trip Ranker</title></svelte:head>
 
 <section class="page-wide" data-places>
 	<PageHeader
@@ -305,6 +310,11 @@
 		</aside>
 
 		<div class="min-w-0 flex-1">
+			{#if found.elsewhere}
+				<p class="mb-1 text-sm text-ink-2" data-places-elsewhere>
+					Nothing in {cityNames} for “{F.q}”. In other cities:
+				</p>
+			{/if}
 			{#if results.length > 0}
 				<p
 					class="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-muted-foreground md:mb-5"
@@ -314,6 +324,16 @@
 					>
 					{#if beenShown > 0}
 						<span class="nums">{beenShown} been</span>
+					{/if}
+					{#if found.more > 0}
+						<Button
+							variant="link"
+							size="sm"
+							class="-my-2 -ml-2.5 max-xl:h-11"
+							onclick={() => {
+								setCity('');
+							}}>{found.more} more in other cities</Button
+						>
 					{/if}
 				</p>
 				<div class="flex flex-col gap-8 md:gap-10">
@@ -385,9 +405,28 @@
 				<Empty.Root data-places-empty>
 					<Empty.Header>
 						<Empty.Media><span class="text-5xl" aria-hidden="true">🧭</span></Empty.Media>
-						<Empty.Title>No card matches</Empty.Title>
-						<Empty.Description>{noMatchHint(filter)}</Empty.Description>
+						{#if found.hidden > 0}
+							<Empty.Title>Hidden by your filters</Empty.Title>
+							<Empty.Description
+								>{plural(found.hidden, 'card')} for “{F.q}”, but not of this kind or choice.</Empty.Description
+							>
+						{:else}
+							<Empty.Title>No card matches</Empty.Title>
+							<Empty.Description>{noMatchHint(filter)}</Empty.Description>
+						{/if}
 					</Empty.Header>
+					{#if found.hidden > 0}
+						<Empty.Content>
+							<Button
+								variant="outline"
+								onclick={() => {
+									setCity('');
+									F.cat = null;
+									F.show = 'all';
+								}}>Show {found.hidden === 1 ? 'it' : `all ${String(found.hidden)}`}</Button
+							>
+						</Empty.Content>
+					{/if}
 				</Empty.Root>
 			{/if}
 			<!-- Room under the last card for the phone's dock. -->

@@ -26,6 +26,7 @@ platform/
   lib/staticmap.js       build-time OSM static map (tiles cached in .cache/tiles, maps in .cache/maps)
   lib/media/index.js     Commons search/fetch/preview (contact sheet), retry+backoff+throttle, license filter, sharp → WebP 640/1280/2048, credits.yaml
   lib/fx.js              frankfurter.dev (ECB) → fallback open.er-api.com; cache .cache/fx.json
+  lib/siterates.js       the rates the site converts with (packages/shared/src/trip/rates.ts), rewritten by `./atr fx --save`
   lib/build.js           static site → build/ (fixtures → build/fixtures/)
   lib/shot.js            playwright-core + installed Chrome; desktop 1440 / phone 390; light/dark
   lib/kinds.js           isStay / isAttraction / countsAgainstBudget / focusPos

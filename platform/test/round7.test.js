@@ -11,7 +11,7 @@ import { validatePlace, validateArea, validateAll } from '../lib/validate.js';
 import { renderAreaPage, renderAreaCard, renderAreasPage, renderPlacePage, areaPlaces, areaMustDo } from '../lib/render/index.js';
 import { overviewLayout, numberedAreas, unproject } from '../lib/overview.js';
 import { project } from '../lib/staticmap.js';
-import { readFeedback, newFeedback, formatNewFeedback, placeFeedback, markSeen, readSeen, seenFile } from '../lib/feedback/index.js';
+import { readFeedback, newFeedback, formatNewFeedback, placeFeedback, markSeen, readSeen, seenFile, tasteSummary } from '../lib/feedback/index.js';
 import { nextTasks } from '../lib/next.js';
 import { gapReport } from '../lib/gaps.js';
 import { areaTemplate } from '../lib/scaffold.js';
@@ -237,6 +237,16 @@ test('feedback --new: events after the cursor, grouped for action', () => {
   assert.match(text, /\? Is there a cheaper takeaway window and can I pay cash\?/);
   assert.match(text, /\.\/atr feedback --mark-seen --upto 2026-11-21T11:10:00Z/);
   assert.match(formatNewFeedback(newFeedback(fb, { since: '2026-11-22T00:00:00Z' })), /Nothing new\./);
+});
+
+test('feedback: an undone call (none) leaves the card uncalled and is listed as undone', () => {
+  const sw = (id, verdict, ts) => ({ v: 1, ts, session: 's', round: 'place', id, verdict });
+  const fb = { swipes: [sw('yu-garden', 'skip', '2026-12-23T10:00:00Z'), sw('yu-garden', 'none', '2026-12-23T10:00:05Z')], duels: [], questions: [], notes: [] };
+  const n = newFeedback(fb, { since: null, places: PL, areas: AR });
+  assert.deepEqual([n.musts, n.skips, n.undone.map((x) => x.id)], [[], [], ['yu-garden']]);
+  assert.match(formatNewFeedback(n), /## Calls undone \(no call now\)\n {2}yu-garden/);
+  const t = tasteSummary(fb, { places: PL, areas: AR });
+  assert.deepEqual([t.totals.uniqueSwipes, t.totals.skip, t.top.length, t.bottom.length], [0, 0, 0, 0]);
 });
 
 test('feedback: signals name the strongest new pattern ("3 musts in nightlife, all tagged club")', () => {

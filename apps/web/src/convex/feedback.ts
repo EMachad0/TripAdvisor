@@ -21,7 +21,7 @@ import {
 	readGameState,
 	requireContentIndex,
 } from './lib/state';
-import { round, verdict } from './tables/validators';
+import { round, swipeVerdict } from './tables/validators';
 
 export const MAX_NOTE_LENGTH = 2000;
 export const MAX_MS = 3_600_000;
@@ -102,9 +102,13 @@ export const trackSeen = ownerMutation({
 
 type SwipeEvent = Omit<Doc<'swipes'>, '_id' | '_creationTime' | 'userId'>;
 
-/** One verdict on a card (POST /api/swipe). Country comes from the content index, never from the client. */
+/**
+ * One verdict on a card (POST /api/swipe), or `none` for an undone call that had no call before it: the log is
+ * append-only, so undo is one more line and the latest line wins. Country comes from the content index, never from
+ * the client.
+ */
 export const swipe = ownerMutation({
-	args: { round, id: v.string(), verdict, ms: v.optional(v.number()) },
+	args: { round, id: v.string(), verdict: swipeVerdict, ms: v.optional(v.number()) },
 	handler: async (ctx, args): Promise<{ ok: true; event: SwipeEvent }> => {
 		const index = await requireContentIndex(ctx.db);
 		const card = findCard(index, args.round, args.id);

@@ -56,14 +56,14 @@
 	class="flex min-w-0 scroll-mt-24 flex-col gap-3.5 panel p-5 text-card-foreground md:p-6"
 >
 	<div class="flex flex-col gap-1.5">
-		<h3
+		<h2
 			class="flex items-start gap-3 font-serif text-base leading-snug font-semibold wrap-anywhere md:text-lg 3xl:text-xl"
 		>
 			<span
 				class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full font-sans text-xs font-bold bg-accent-fill shadow-flat"
 				aria-hidden="true">Q</span
 			><span class="min-w-0">{answer.question}</span>
-		</h3>
+		</h2>
 		<p class="pl-10 text-xs leading-normal font-medium text-ink-3" data-answer-meta>
 			<time datetime={answer.asked}>Asked {answerDate(answer.asked)}</time>
 			{#if answer.updated !== null}

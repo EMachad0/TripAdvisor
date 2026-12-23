@@ -19,11 +19,13 @@ The game **appends** events to JSONL files in `feedback/`. The curator only read
 | `session` | string | yes | |
 | `round` | `area` \| `place` | yes | areas round or attraction swipe round |
 | `id` | string | yes | area id or place id |
-| `verdict` | `must` \| `maybe` \| `skip` | yes | |
+| `verdict` | `must` \| `maybe` \| `skip` \| `none` | yes | `none`: an undone call, the card has no call again |
 | `country` | country id | no | `china`, `korea`, `japan`, `hong-kong`, `thailand` |
 | `ms` | integer | no | time spent on the card |
 
 When the same `(round, id)` is swiped twice, the **latest** verdict counts.
+
+Undo (added 2026-12-23, still `v: 1`) follows the same rule: it appends one more line instead of removing the swipe. The line carries the call the card had before (`"verdict":"maybe"`), or `"verdict":"none"` when it had none; a card whose latest line is `none` counts as not swiped everywhere (verdicts, taste, ratings, notes). `./atr feedback --new` lists it under "Calls undone". A reader from before this date skips a `none` line with a warning and keeps the undone call.
 
 ```json
 {"v":1,"ts":"2026-11-20T14:05:30Z","session":"s1","round":"place","id":"yu-garden","verdict":"must","country":"china"}

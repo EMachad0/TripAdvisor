@@ -1,20 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { cardKey, isVerdict, lastUndoIndex, stripUndone, type UndoEntry } from './model.ts';
+import { isVerdict, lastUndoIndex, withCall, type UndoEntry } from './model.ts';
 
-describe('local undo', () => {
+describe('calls and undo', () => {
 	const verdicts = {
 		area: { harbin: 'must' as const },
 		place: { harbin: 'skip' as const, shibuya: 'maybe' as const },
 	};
 
-	it('clears only the undone card of the right round', () => {
-		const out = stripUndone(verdicts, new Set([cardKey('area', 'harbin')]));
-		expect(out.area).toEqual({});
-		expect(out.place).toEqual({ harbin: 'skip', shibuya: 'maybe' });
-	});
-	it('returns the verdicts unchanged when nothing is undone, and empty maps before feedback loads', () => {
-		expect(stripUndone(verdicts, new Set())).toBe(verdicts);
-		expect(stripUndone(undefined, new Set(['place:x']))).toEqual({ area: {}, place: {} });
+	it('changes or clears only the card of the right round', () => {
+		const cleared = withCall(verdicts, 'area', 'harbin', undefined);
+		expect(cleared).toEqual({ area: {}, place: { harbin: 'skip', shibuya: 'maybe' } });
+		expect(withCall(cleared, 'area', 'harbin', 'maybe').area).toEqual({ harbin: 'maybe' });
+		expect(verdicts.area).toEqual({ harbin: 'must' });
 	});
 	it('finds the newest entry of a round', () => {
 		const stack: UndoEntry[] = [

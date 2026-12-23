@@ -37,7 +37,7 @@
 </script>
 
 <article
-	class="flex flex-col gap-2.5 panel p-3 md:p-3.5"
+	class="flex min-w-0 flex-col gap-2.5 panel p-3 md:p-3.5"
 	data-call={`${row.round}:${row.id}`}
 	data-v={row.verdict ?? 'none'}
 	data-cat={row.place?.category}

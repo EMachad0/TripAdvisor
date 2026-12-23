@@ -419,7 +419,7 @@ test.describe('guest (read only)', () => {
 	test('sees everything; ticks are disabled and edit buttons hidden', async ({ page }) => {
 		await open(page, '/today/2026-12-21');
 		await expect(block(page, 'where').locator('[data-leg="stay-harbin"]')).toBeVisible();
-		await expect(today(page).getByRole('button', { name: 'Edit', exact: true })).toHaveCount(0);
+		await expect(today(page).getByRole('button', { name: /^Edit/ })).toHaveCount(0);
 		await expect(today(page).getByRole('button', { name: /^Edit:/ })).toHaveCount(0);
 		const tasks = block(page, 'tasks');
 		await expect(tasks.getByTestId('check-row')).toHaveCount(2);

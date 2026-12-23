@@ -26,6 +26,21 @@ describe('feedback', () => {
 		});
 	});
 
+	test('latestVerdicts: an undone call (none) clears the card until it is swiped again', () => {
+		const at = (day: number, verdict: SwipeRecord['verdict']): SwipeRecord => ({
+			v: 1,
+			ts: `2026-11-0${String(day)}T00:00:00Z`,
+			session: 's',
+			round: 'place',
+			id: 'a',
+			verdict,
+		});
+		expect(latestVerdicts([at(1, 'skip'), at(2, 'none')]).place).toStrictEqual({});
+		expect(latestVerdicts([at(1, 'skip'), at(2, 'none'), at(3, 'must')]).place).toStrictEqual({
+			a: 'must',
+		});
+	});
+
 	test('sortedDuels: oldest first, stable for equal timestamps', () => {
 		const duels: DuelRecord[] = [
 			{ v: 1, ts: '2026-11-02T00:00:00Z', session: 's', winner: 'a', loser: 'b' },

@@ -41,8 +41,10 @@
       "enum": [
         "must",
         "maybe",
-        "skip"
-      ]
+        "skip",
+        "none"
+      ],
+      "description": "The call; none: undone, the card has no call again"
     },
     "country": {
       "enum": [

@@ -1,8 +1,8 @@
 // The trip edit forms as data (game/public/trip.js SCHEMA, openEdit and submitEdit): fields per collection, the
 // values a form opens with, and the trip.write request a submit makes. The server (normalizeTripFields) does the
 // rest of the old shaping: leg date + time joined, "a, b" cities split, IATA codes upper-cased, order, done.
-import { RATES, dayKey, timeOf } from '@atr/shared/trip';
-import { fmtDay } from './format.ts';
+import { RATES, RATES_DATE, dayKey, timeOf } from '@atr/shared/trip';
+import { fmtDay, fmtShort } from './format.ts';
 import type { TripCollection, TripDoc, TripValue } from './types.ts';
 
 export type FieldType = 'text' | 'textarea' | 'number' | 'date' | 'time' | 'select';
@@ -175,7 +175,7 @@ export function tripSchema(
 					show: 'fstk',
 					options: [{ value: '', label: 'Not set' }, ...CURRENCIES],
 				}),
-				f('priceBRL', 'Charged in R$ (empty: a rough conversion)', 'number', {
+				f('priceBRL', `Charged in R$ (empty: converted at the rate of ${fmtShort(RATES_DATE)})`, 'number', {
 					show: 'fstk',
 					optional: true,
 				}),

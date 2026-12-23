@@ -11,6 +11,7 @@ import {
 	legLabel,
 	legsOfPlace,
 	legsSorted,
+	RATES,
 	type Leg,
 } from '../src/trip.ts';
 
@@ -62,6 +63,9 @@ const HOSTEL: Leg = {
 };
 const LEGS = [BEIJING, TRAIN, HOSTEL, SHANGHAI];
 
+/** The hostel has no amount charged in R$: its price at the current rate, to the cent. */
+const HOSTEL_BRL = Math.round(319 * (RATES['CNY'] ?? 0) * 100) / 100;
+
 describe('bookings', () => {
 	test('a train sits between the stay it leaves and the stay it reaches', () => {
 		expect(legsSorted(LEGS).map((l) => l.id)).toEqual([
@@ -100,7 +104,7 @@ describe('bookings', () => {
 		expect(bookingCost(HOSTEL)).toEqual({
 			amount: 319,
 			currency: 'CNY',
-			brl: 229.68,
+			brl: HOSTEL_BRL,
 			estimate: true,
 		});
 		expect(bookingCost({ priceBRL: 999 })).toEqual({
@@ -114,7 +118,7 @@ describe('bookings', () => {
 
 	test('money lines: a bed counts against the bed budget, the rest are fixed costs', () => {
 		expect(bookingMoney(LEGS).map((b) => [b.id, b.kind, b.date, b.cost.brl, b.title])).toEqual([
-			['leg:cn-shanghai', 'bed', '2026-11-24', 229.68, 'Shanghai · Dayin Hostel'],
+			['leg:cn-shanghai', 'bed', '2026-11-24', HOSTEL_BRL, 'Shanghai · Dayin Hostel'],
 			['leg:g12', 'fixed', '2026-11-30', 618, 'Train G12 Shanghai → Beijing'],
 		]);
 		// not booked: no line, whatever price it carries

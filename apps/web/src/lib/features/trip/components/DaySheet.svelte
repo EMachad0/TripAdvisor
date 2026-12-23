@@ -49,6 +49,7 @@
 
 <TripSheet
 	open
+	inUrl
 	title={`${fmtDay(day)} ${day.slice(0, 4)}`}
 	subtitle={`${m.position}${m.stay ? ` · ${stayName(m.stay)}` : ''}`}
 	{onclose}
