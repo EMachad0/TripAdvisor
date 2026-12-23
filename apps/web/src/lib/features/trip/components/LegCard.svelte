@@ -27,6 +27,7 @@
 		countryFlag,
 		countryName,
 		fmtDay,
+		isTimedRide,
 		or,
 		legStatus,
 		parsePlan,
@@ -84,8 +85,9 @@
 			? (places.find((p) => p.id === l.place) ?? null)
 			: null,
 	);
-	/** A timed transfer (a train): departure and arrival, not "Leave by". */
-	const timed = $derived(timeOf(l.start) !== '' && timeOf(l.end) !== '');
+	/** The Amap listing of the leg's card, for its address (whether or not the view can open the card). */
+	const amap = $derived((l.place ?? '') === '' ? undefined : places.find((p) => p.id === l.place)?.amap);
+	const timed = $derived(isTimedRide(l));
 	/** "+1" on a train that arrives the next day. */
 	const arriveDays = $derived(timed && start !== '' && end !== '' ? diffDays(start, end) : 0);
 	const plusDays = $derived(start !== '' && end !== '' ? diffDays(start, end) : 0);
@@ -413,7 +415,11 @@
 			</div>
 			{#if hasSide}
 				<div class="flex min-w-0 flex-col gap-3 @2xl:pt-9">
-					{#if l.address}<AddressBlock address={l.address} country={l.country} />{/if}
+					{#if l.address}<AddressBlock
+							address={l.address}
+							country={l.country}
+							{amap}
+						/>{/if}
 					{@render note(off.start)}
 					{@render bookingLink()}
 					{#if here && here.n > 0}
@@ -439,7 +445,11 @@
 				{or(l.title, 'Untitled')}
 			</h3>
 			{@render bookedLine()}
-			{#if l.address}<AddressBlock address={l.address} country={l.country} />{/if}
+			{#if l.address}<AddressBlock
+							address={l.address}
+							country={l.country}
+							{amap}
+						/>{/if}
 			{@render note(off.start)}
 			{@render bookingLink()}
 		</div>

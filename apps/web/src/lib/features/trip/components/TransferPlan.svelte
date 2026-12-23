@@ -9,7 +9,7 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { cn } from '#lib/utils.js';
 	import { copyText } from '../actions.ts';
-	import { gdirections, parsePlan, uberTo } from '../format.ts';
+	import { gdirections, isTimedRide, parsePlan, uberTo } from '../format.ts';
 	import type { TripLeg } from '../types.ts';
 	import Label from './Label.svelte';
 	import LinkedText from './LinkedText.svelte';
@@ -32,7 +32,7 @@
 	<div class="flex items-center gap-3.5">
 		{#if timeOf(l.start) !== ''}
 			<div class="shrink-0 rounded-xl bg-seal/10 px-3.5 py-2.5 text-center">
-				<Label tone="seal">Leave by</Label>
+				<Label tone="seal">{isTimedRide(l) ? 'Departs' : 'Leave by'}</Label>
 				<b class="font-serif text-2xl leading-none font-semibold text-seal nums"
 					><TimeTz time={l.start ?? ''} offset={off} /></b
 				>

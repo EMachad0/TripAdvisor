@@ -78,6 +78,14 @@ test.describe('owner', () => {
 			'100 CNY ≈ R$ 72. R$ 48 under your R$ 120 bed budget per night in China.',
 		);
 		await expect(verdict).toHaveAttribute('data-level', 'ok');
+		// Typed key by key, as on a phone: neither decimal mark wipes what came before it.
+		for (const typed of ['12.50', '12,50']) {
+			await check.getByLabel('Price').fill('');
+			await check.getByLabel('Price').pressSequentially(typed);
+			await expect(check.getByLabel('Price')).toHaveValue(typed);
+			await expect(verdict).toContainText('12,5 CNY ≈ R$ 9.');
+		}
+		await check.getByLabel('Price').fill('100');
 		await check.getByLabel('What').selectOption('food');
 		await check.getByLabel('Currency').selectOption('BRL');
 		await expect(verdict).toHaveText(
@@ -119,11 +127,13 @@ test.describe('owner', () => {
 		await row.getByRole('button', { name: `Edit: ${note}` }).click();
 		dialog = page.getByRole('dialog', { name: 'Edit expense' });
 		await expect(dialog.getByLabel('Amount')).toHaveValue('100');
-		await dialog.getByLabel('Amount').fill('200');
+		await dialog.getByLabel('Amount').fill('');
+		await dialog.getByLabel('Amount').pressSequentially('200,50');
+		await expect(dialog.getByLabel('Amount')).toHaveValue('200,50');
 		await dialog.getByRole('button', { name: 'Save' }).click();
 		await expect(page.getByText('Saved', { exact: true })).toBeVisible();
 		await expect(row).toContainText('R$ 31');
-		await expect(row).toContainText('200 THB');
+		await expect(row).toContainText('200,5 THB');
 
 		await row.getByRole('button', { name: `Edit: ${note}` }).click();
 		await dialog.getByRole('button', { name: 'Delete' }).click();
