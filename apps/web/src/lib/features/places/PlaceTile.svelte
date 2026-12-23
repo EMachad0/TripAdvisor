@@ -19,6 +19,8 @@
 		visited?: boolean;
 		verdict?: 'must' | 'maybe' | 'skip' | null;
 		note?: string | null;
+		/** On the first screen: the photo loads at once. */
+		eager?: boolean;
 		onopen: (id: string) => void;
 		/** Leave out to hide the tick. */
 		ontogglevisited?: (id: string, next: boolean) => void;
@@ -29,6 +31,7 @@
 		visited = false,
 		verdict = null,
 		note = null,
+		eager = false,
 		onopen,
 		ontogglevisited,
 	}: Props = $props();
@@ -60,7 +63,7 @@
 				visited && 'grayscale',
 			)}
 		>
-			<CardImage image={place.card.cover} sizes="(max-width: 703px) 112px, 360px">
+			<CardImage image={place.card.cover} sizes="(max-width: 703px) 112px, 360px" {eager}>
 				{#snippet fallback()}
 					<span
 						aria-hidden="true"

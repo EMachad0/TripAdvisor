@@ -15,6 +15,7 @@
 	import type { ContentPlace } from '#lib/content/types.js';
 	import { mapUrl } from '#lib/features/places/model.js';
 	import { cn } from '#lib/utils.js';
+	import Photo from './Photo.svelte';
 
 	interface Props {
 		place: ContentPlace;
@@ -25,6 +26,8 @@
 		/** The traveler's note on the card. */
 		note?: string | null;
 		showCity?: boolean;
+		/** On the first screen: the photo loads at once. */
+		eager?: boolean;
 		/** Replaces the soft when line (Today's "This day only", a date range...). */
 		when?: Snippet;
 		/** Opens the place sheet. */
@@ -39,12 +42,12 @@
 		verdict = null,
 		note = null,
 		showCity = true,
+		eager = false,
 		when,
 		onopen,
 		ontogglevisited,
 	}: Props = $props();
 	const app = getAppData();
-	let thumbFailed = $state(false);
 	const category = $derived(app.content.categories[place.category]);
 	const meta = $derived(
 		[showCity ? place.cityName : '', category?.label ?? place.category, place.area ?? '']
@@ -108,19 +111,9 @@
 		<span
 			class="relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-linear-150 from-cat/80 to-cat/30 text-2xl shadow-flat"
 		>
-			{#if place.thumb !== null && !thumbFailed}
-				<img
-					src={place.thumb}
-					alt=""
-					loading="lazy"
-					class="absolute inset-0 size-full object-cover"
-					onerror={() => {
-						thumbFailed = true;
-					}}
-				/>
-			{:else}
-				<span aria-hidden="true">{category?.icon ?? ''}</span>
-			{/if}
+			<Photo src={place.thumb} {eager}>
+				{#snippet fallback()}<span aria-hidden="true">{category?.icon ?? ''}</span>{/snippet}
+			</Photo>
 		</span>
 		<span class="flex min-w-0 flex-col gap-0.5">
 			<b
