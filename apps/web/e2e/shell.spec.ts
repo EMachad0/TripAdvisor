@@ -125,7 +125,7 @@ test.describe('health and data @smoke', () => {
 		expect(plain.status()).toBe(200);
 		const body = (await plain.json()) as { ok: boolean; sha: string };
 		expect(body.ok).toBe(true);
-		expect(body.sha).toMatch(/^[0-9a-f]{40}$|^build-/);
+		expect(body.sha).toMatch(/^[0-9a-f]{40}$/);
 		const deep = await request.get('/healthz?deep=1');
 		expect(deep.status()).toBe(200);
 		expect(await deep.json()).toMatchObject({ ok: true, sha: body.sha, convex: { ok: true } });

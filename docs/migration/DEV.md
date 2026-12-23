@@ -136,5 +136,9 @@ four times slower than on a laptop. `lint` (format, ESLint, typecheck) and `test
   `src/lib/sync/write.ts`, shared components `src/lib/components/shared/{PlaceSheet,PlaceRow,AnswerCard}.svelte`,
   `GET /healthz`. Ownership per slice: `docs/migration/ownership.json`, checked by `node scripts/check-ownership.ts`
   (tests: `node --test scripts/ownership.test.ts`).
+- Build version: `scripts/build-version.ts` hashes the files the client is built from into Kit's version name. When the
+  client starts to use files from somewhere new (another workspace package, a config file), add them to `BUILD_INPUTS`;
+  otherwise a change there ships without open tabs noticing. Tailwind reads classes from `src/` alone (`layout.css`).
+  Under Playwright `/healthz` reports the fixed `GIT_SHA` of `playwright.config.ts`.
 - shadcn components: `src/lib/components/ui/` (variants in `*.variants.ts`, so type-aware lint can read them).
 - Agent skill for shadcn-svelte: `.claude/skills/shadcn-svelte/` (installed with `pnpm dlx skills add huntabyte/shadcn-svelte`, lock in `skills-lock.json`).
