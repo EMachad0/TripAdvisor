@@ -2,10 +2,11 @@
 // open; the server then changes to the new build, on a link of your choice; the app is used, closed, and opened with
 // no network. Prints what the traveler gets at each step and fails when a step leaves them without the app.
 //
-//   ATR_SLOT=1 node apps/web/scripts/upgrade-lab.ts --old build-old --new build-s1 [--modes good,slow,stall,cut]
+//   ATR_SLOT=1 node apps/web/scripts/upgrade-lab.ts --old build-old --new build-s1 [--modes good,slow,stall,cut,held]
 //
 // Needs the slot's seeded backend, and two builds of different versions (scripts/build-version.ts). `cut` breaks the
-// link in the middle of the new build's install.
+// link in the middle of the new build's install; `held` never lets that install finish, while the pages come from the
+// new build and bring the offline copy up to date.
 import { spawn, type ChildProcess } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -19,7 +20,7 @@ const { values: args } = parseArgs({
 	options: {
 		old: { type: 'string', default: 'build-old' },
 		new: { type: 'string' },
-		modes: { type: 'string', default: 'good,slow,trickle,stall,cut' },
+		modes: { type: 'string', default: 'good,slow,trickle,stall,cut,held' },
 	},
 });
 const S = slot();
@@ -107,6 +108,21 @@ const device = (page: Page): Promise<string> =>
 		const worker = `active ${String(reg?.active?.state)}, waiting ${String(reg?.waiting?.state)}, installing ${String(reg?.installing?.state)}`;
 		return `${names.filter((n) => n.startsWith('precache')).join(' ')} | old app pages ${String(leftovers)} | ${dbs} | ${worker}`;
 	});
+/** Waits until the offline copy is complete and of another build than `not`; returns its build. */
+async function copied(page: Page, not: string | null): Promise<string> {
+	for (let i = 0; i < 120; i++) {
+		const build = await page
+			.evaluate(async () => {
+				const res = await caches.match('/__offline/meta.json', { cacheName: 'offline' });
+				const meta = (await res?.json()) as { version: string; complete: boolean } | undefined;
+				return meta?.complete === true ? meta.version : null;
+			})
+			.catch(() => null);
+		if (build !== null && build !== not) return build;
+		await page.waitForTimeout(1000);
+	}
+	throw new Error(`the offline copy did not finish; ${await device(page)}`);
+}
 let failures = 0;
 async function step(name: string, run: () => Promise<string | undefined>): Promise<void> {
 	const t = performance.now();
@@ -141,9 +157,12 @@ for (const mode of args.modes.split(',')) {
 	await page.waitForURL(`${ORIGIN}/`);
 	await page.evaluate(() => navigator.serviceWorker.ready);
 	await page.reload();
+	await page.evaluate(() => {
+		localStorage.setItem('atr-offline-auto', 'on');
+	});
 	for (const p of ['/trip/itinerary', '/places', '/money', '/']) await page.goto(ORIGIN + p);
 	await nav(page).waitFor();
-	await page.waitForTimeout(3000);
+	const oldCopy = await copied(page, null);
 	say(`        old build: ${await device(page)}`);
 	const before = await page.evaluate(async () =>
 		(await caches.keys()).filter((n) => n.startsWith('precache-')).join(),
@@ -151,7 +170,8 @@ for (const mode of args.modes.split(',')) {
 
 	// The deploy, under an open tab; coming back to the app makes the old build look for a new worker.
 	await serve(args.new ?? S.buildDir);
-	link(mode === 'cut' ? 'slow' : (mode as NetMode));
+	link(mode === 'cut' ? 'slow' : mode === 'held' ? 'good' : (mode as NetMode));
+	if (mode === 'held') app.broken = '/app-shell';
 	await page.waitForTimeout(5500);
 	await page.evaluate(() => {
 		window.dispatchEvent(new Event('focus'));
@@ -187,10 +207,18 @@ for (const mode of args.modes.split(',')) {
 			const html = await page.content();
 			return `the tab runs ${before.split(',').some((n) => html.includes(n.replace('precache-', ''))) ? 'the old build' : 'the new build'}`;
 		});
+	} else if (mode === 'held') {
+		await step('the new pages bring the copy up to date', async () => {
+			// An older build may reload its tab by itself at this very moment, which ends the first try.
+			await openApp(page, 30_000).catch(() => openApp(page, 30_000));
+			await copied(page, oldCopy);
+			return await device(page);
+		});
 	} else {
 		await page.waitForTimeout(8000);
 	}
 	await ctx.close();
+	app.broken = null;
 
 	link('offline');
 	ctx = await launch(profile);
@@ -200,6 +228,12 @@ for (const mode of args.modes.split(',')) {
 		return await device(page);
 	});
 	await step('a section with no network', () => tap(page, 'Places', 15_000).then(() => undefined));
+	for (const p of ['/money', '/trip/itinerary', '/prep/todo'])
+		await step(`${p} with no network`, async () => {
+			await page.goto(ORIGIN + p, { waitUntil: 'commit', timeout: 15_000 });
+			await nav(page).waitFor({ timeout: 15_000 });
+			return undefined;
+		});
 	await ctx.close();
 
 	link('good');

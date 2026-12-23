@@ -48,7 +48,7 @@ const MIN_GAP_MS = 5000;
 const EVERY_MS = 60_000;
 
 /** The build whose shell the service worker in charge has saved, or null when it does not say. */
-function savedShell(): Promise<string | null> {
+export function savedShell(): Promise<string | null> {
 	const worker = navigator.serviceWorker.controller;
 	if (worker === null) return Promise.resolve(null);
 	return new Promise((resolve) => {

@@ -28,6 +28,8 @@ export interface BadNetOptions {
 
 export class BadNet {
 	mode: NetMode = 'good';
+	/** Requests for this path break off, on any link: a file that never arrives. */
+	broken: string | null = null;
 	/** Bytes sent towards the browser since the last `resetCounters`. */
 	bytesDown = 0;
 	connections = 0;
@@ -96,6 +98,10 @@ export class BadNet {
 		// Bytes that met a dead link are lost, as on the road: only a new request brings an answer after it recovers.
 		client.on('data', (chunk) => {
 			this.requests++;
+			if (this.broken !== null && chunk.includes(`GET ${this.broken} HTTP/`)) {
+				client.destroy();
+				return;
+			}
 			if (this.mode === 'stall') return;
 			const wait = this.mode === 'slow' ? this.#opts.rttMs / 2 : 0;
 			this.#later(wait, () => server.write(chunk));
