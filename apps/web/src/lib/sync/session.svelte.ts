@@ -9,6 +9,7 @@ import { accessErrorCode } from '#lib/access-error.js';
 import type { Me } from '#lib/members.js';
 import { fetchWhole } from '#lib/net/patient.js';
 import { lacksAuth, reauthenticate } from './auth';
+import { inTime } from './in-time';
 import { ME_KEY, type Mirror } from './mirror';
 
 /** Ask the server at most this often when the socket keeps refusing. */
@@ -17,6 +18,10 @@ const ASK_GAP_MS = 5000;
 const RETRY_MS = 5000;
 /** The same with a known member, while the socket has no token: the app works, only live data waits. */
 const RETRY_KNOWN_MS = 20_000;
+/** After handing the socket its token fetcher again: long enough for a slow fetch, which asking again would replace. */
+const RETRY_TOKEN_MS = 45_000;
+/** Reading the saved member takes milliseconds; past this the database is broken, and the server is asked. */
+const SAVED_MS = 5000;
 
 export type SessionAnswer = { kind: 'in'; me: Me } | { kind: 'out' } | { kind: 'unknown' };
 
@@ -48,6 +53,7 @@ export class Session {
 	#asking = false;
 	#askedAt = 0;
 	#ended = false;
+	#again: ReturnType<typeof setTimeout> | undefined;
 
 	/** Subscribe to members.me and, with no saved answer, ask the server. Safe to call more than once. */
 	start(mirror: Mirror | null): void {
@@ -63,10 +69,14 @@ export class Session {
 				if (accessErrorCode(error) === 'Unauthenticated') void this.ask();
 			},
 		);
-		void mirror.ready.then(() => {
-			// The subscription's own callback for a mirrored row runs in the same turn.
-			if (mirror.get(ME_KEY) === undefined) void this.ask();
-		});
+		void inTime(mirror.ready, SAVED_MS, 'the saved member')
+			.catch((error: unknown) => {
+				console.warn('session: asking the server', error);
+			})
+			.then(() => {
+				// The subscription's own callback for a mirrored row runs in the same turn.
+				if (this.me === null && mirror.get(ME_KEY) === undefined) void this.ask();
+			});
 	}
 
 	/** Ask the server whether the session still stands. */
@@ -84,7 +94,11 @@ export class Session {
 				}
 				// Signed in, yet the socket has no token (its fetch gave up on a bad link): hand it the fetcher again.
 				const client = getConvexClient();
-				if (lacksAuth(client)) reauthenticate(client);
+				if (lacksAuth(client)) {
+					reauthenticate(client);
+					// That fetch may give up as well.
+					this.#askAgain(RETRY_TOKEN_MS, () => lacksAuth(client));
+				}
 				return;
 			}
 			case 'out':
@@ -94,16 +108,24 @@ export class Session {
 				const known = this.me !== null;
 				if (known && !lacksAuth(getConvexClient())) return;
 				if (!known) this.unreachable = true;
-				setTimeout(() => void this.ask(), known ? RETRY_KNOWN_MS : RETRY_MS);
+				this.#askAgain(known ? RETRY_KNOWN_MS : RETRY_MS);
 			}
 		}
+	}
+
+	#askAgain(after: number, still: () => boolean = () => true): void {
+		clearTimeout(this.#again);
+		this.#again = setTimeout(() => {
+			if (still()) void this.ask();
+		}, after);
 	}
 
 	/** The server said so: forget who was signed in and go to the sign-in page. */
 	async end(): Promise<void> {
 		if (this.#ended) return;
 		this.#ended = true;
-		await this.#mirror?.forget(ME_KEY);
+		const forgotten = this.#mirror?.forget(ME_KEY) ?? Promise.resolve();
+		await inTime(forgotten, SAVED_MS, 'forgetting the member').catch(() => undefined);
 		const here = `${location.pathname}${location.search}`;
 		location.replace(here === '/' ? '/login' : `/login?redirectTo=${encodeURIComponent(here)}`);
 	}
