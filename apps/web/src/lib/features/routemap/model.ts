@@ -1,6 +1,9 @@
-// The Route tab's plan model (port of game/public/game.js routeLegs, legCard, stopRow, refreshPop and the edit
-// helpers). Pure: the page feeds it the live RouteModel (app data) with any unsaved local edits laid over it.
+// The Route tab's models. Two make the same `Leg` shape for the map: the trip itself (trip-legs.ts: the itinerary's
+// stays, then the plan where there are none yet), which is what the page shows, and the saved route plan alone
+// (routeLegs here), which is what "Edit route" edits. Pure: the page feeds them the live RouteModel (app data), with
+// any unsaved local edits laid over it.
 import { legPlan, type LegPlan, type PlannedStop } from '@atr/shared/routemap';
+import type { RideKind, StopState } from '@atr/shared/trip';
 import type { RouteCity, RouteModelLeg, RouteModelStop } from '#lib/content/types.js';
 
 /** Which map is shown: the whole trip or one country leg (its id). */
@@ -17,25 +20,47 @@ export type LegStop = PlannedStop<RouteModelStop> & {
 	i: number;
 	/** 1-based number across the whole trip. */
 	n: number;
-	/** `<country>/<area>`: the map pin and the popup selection. */
+	/** `<country>/<area>`, with `~2` for the second time there: the map pin and the popup selection. */
 	key: string;
 	located: boolean;
+	/** City ids it covers. */
+	cities: readonly string[];
+	/** Its dates come from a stay in the itinerary, or from the plan. */
+	source: 'stay' | 'plan';
+	/** Behind the traveler, where they are, or ahead; null while the plan is edited. */
+	state: StopState | null;
+	/** How the traveler gets there, when the itinerary says. */
+	arrive: RideKind | null;
 };
 
 /** A city of the leg's country that is not on the route. */
 export type OtherCity = RouteCity & { key: string };
 
+/** Stops of one country in a row. */
 export interface Leg {
+	/** The country id, with `~2` for the second time there. */
+	id: string;
+	/** 1-based position in the trip. */
+	n: number;
 	c: RouteModelLeg;
-	plan: LegPlan<RouteModelStop>;
+	from: string;
+	to: string;
+	nights: number;
+	/** Nights still to give to a city: while there are none, the cities not on the route are left off the map. */
+	open: number;
 	stops: LegStop[];
 	others: OtherCity[];
+}
+
+/** A country of the saved plan, as "Edit route" shows it. */
+export interface PlanLeg extends Leg {
+	plan: LegPlan<RouteModelStop>;
 }
 
 const isNum = (v: unknown): v is number => typeof v === 'number';
 
 /** Legs with dates per stop, a trip-wide stop number and the cities to show on the map (old routeLegs). */
-export function routeLegs(countries: readonly RouteModelLeg[]): Leg[] {
+export function routeLegs(countries: readonly RouteModelLeg[]): PlanLeg[] {
 	let n = 0;
 	return countries.map((c) => {
 		const plan = legPlan({ from: c.from, nights: c.nights, stops: c.stops });
@@ -45,16 +70,21 @@ export function routeLegs(countries: readonly RouteModelLeg[]): Leg[] {
 			n: ++n,
 			key: `${c.id}/${s.area}`,
 			located: isNum(s.lat) && isNum(s.lng),
+			cities: [s.area],
+			source: 'plan',
+			state: null,
+			arrive: null,
 		}));
 		const inRoute = new Set(stops.map((s) => s.area));
 		const others = c.cities
 			.filter((x) => !inRoute.has(x.area))
 			.map((x) => ({ ...x, key: `${c.id}/${x.area}` }));
-		return { c, plan, stops, others };
+		const { id, n: at, from, to, nights } = c;
+		return { id, n: at, c, from, to, nights, open: nights, plan, stops, others };
 	});
 }
 
-/** Stops placed across the trip, and Must cities not placed yet (the header line). */
+/** Stops placed across the plan, and Must cities not placed yet (the header line while editing). */
 export function routeTotals(legs: readonly Leg[]): { placed: number; unplaced: number } {
 	return {
 		placed: legs.reduce((n, l) => n + l.stops.length, 0),
@@ -82,16 +112,18 @@ export const plural = (n: number, w: string, ws = `${w}s`): string =>
 
 export const VERDICT_LABEL = { must: 'Must', maybe: 'Maybe', skip: 'Skip' } as const;
 
-/** The header eyebrow: "6 Dec → 9 Feb · 6 legs", or "The trip" with no legs. */
-export function eyebrow(countries: readonly RouteModelLeg[]): string {
-	const first = countries[0];
-	const last = countries.at(-1);
+/** The header eyebrow: "6 Dec → 9 Feb · 6 countries", or "The trip" with no legs. */
+export function eyebrow(legs: readonly Leg[]): string {
+	const first = legs[0];
+	const last = legs.at(-1);
 	if (first === undefined || last === undefined) return 'The trip';
-	return `${fmtDate(first.from)} → ${fmtDate(last.to)} · ${String(countries.length)} legs`;
+	const n = new Set(legs.map((l) => l.c.id)).size;
+	return `${fmtDate(first.from)} → ${fmtDate(last.to)} · ${plural(n, 'country', 'countries')}`;
 }
 
-/** A stop's dates in the plan (old stopRow). */
+/** A stop's dates. */
 export function stopWhen(s: LegStop): string {
+	if (s.nights === 0 && s.start !== null) return `${fmtDate(s.start)} · layover, no bed`;
 	if (s.start !== null && s.end !== null) return `${fmtDate(s.start)} → ${fmtDate(s.end)}`;
 	if (s.start !== null) return `from ${fmtDate(s.start)}`;
 	return 'dates open until the stops above have nights';
@@ -104,7 +136,7 @@ export type Meter =
 	| { status: 'empty'; nights: number }
 	| { status: 'under'; planned: number; nights: number; left: number };
 
-export function meter(l: Leg): Meter {
+export function meter(l: PlanLeg): Meter {
 	const { plan, c } = l;
 	switch (plan.status) {
 		case 'over':
@@ -132,7 +164,7 @@ export interface NightSeg {
 	title: string;
 }
 
-export function nightSegments(l: Leg): NightSeg[] {
+export function nightSegments(l: PlanLeg): NightSeg[] {
 	const withNights = l.stops.filter((s) => isNum(s.nights) && s.nights > 0);
 	const left = Math.max(0, l.plan.left);
 	const total = withNights.reduce((n, s) => n + (s.nights ?? 0), 0) + left;
@@ -178,17 +210,25 @@ export interface CityCard {
 	lng: number | null;
 }
 
+/** What sets a stop of the trip apart, after its position; '' while the plan is edited. */
+function stopNote(s: LegStop): string {
+	if (s.state === 'here') return ' · you are here';
+	if (s.state === 'past') return ' · done';
+	return s.state === 'ahead' && s.source === 'plan' ? ' · from the plan' : '';
+}
+
 /** What the card for a selected city says (old refreshPop); null when the key is no city of the route. */
 export function cityCard(legs: readonly Leg[], key: string): CityCard | null {
-	const [cid, area] = key.split('/');
-	const l = legs.find((x) => x.c.id === cid);
-	if (l === undefined || area === undefined) return null;
-	const stop = l.stops.find((s) => s.area === area) ?? null;
-	const x = stop ?? l.others.find((o) => o.area === area);
+	const l = legs.find(
+		(x) => x.stops.some((s) => s.key === key) || x.others.some((o) => o.key === key),
+	);
+	if (l === undefined) return null;
+	const stop = l.stops.find((s) => s.key === key) ?? null;
+	const x = stop ?? l.others.find((o) => o.key === key);
 	if (x === undefined) return null;
-	const v = x.verdict;
+	const { area, verdict: v } = x;
 	const status = stop
-		? `Stop ${String(stop.i + 1)} of ${String(l.stops.length)} in ${l.c.name}`
+		? `Stop ${String(stop.i + 1)} of ${String(l.stops.length)} in ${l.c.name}${stopNote(stop)}`
 		: v === 'must'
 			? 'Must · not placed yet'
 			: v === 'maybe'
@@ -197,7 +237,9 @@ export function cityCard(legs: readonly Leg[], key: string): CityCard | null {
 					? 'Skipped · not placed'
 					: 'Not swiped yet';
 	let when: string;
-	if (stop === null) when = `${l.c.name} leg: ${fmtDate(l.c.from)} – ${fmtDate(l.c.to)}`;
+	if (stop === null) when = `${l.c.name} leg: ${fmtDate(l.from)} – ${fmtDate(l.to)}`;
+	else if (stop.nights === 0 && stop.start !== null)
+		when = `${fmtWeek(stop.start)} · layover, no bed`;
 	else if (stop.start !== null && stop.end !== null)
 		when = `${fmtWeek(stop.start)} → ${fmtWeek(stop.end)} · ${plural(stop.nights ?? 0, 'night')}`;
 	else if (stop.start !== null) when = `From ${fmtWeek(stop.start)} · nights not set`;

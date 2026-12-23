@@ -23,6 +23,7 @@ export const APP_PAGES = [
 	'/trip/itinerary',
 	'/trip/calendar',
 	'/trip/map',
+	'/trip/so-far',
 	'/places',
 	'/places/answers',
 	'/money',

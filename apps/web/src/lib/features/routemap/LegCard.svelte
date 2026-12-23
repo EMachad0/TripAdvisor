@@ -1,12 +1,11 @@
 <!--
-	One country leg of the plan (old legCard and stopRow): the title zooms the map to it, the nights meter and bar,
-	the ordered stops, and the cities not placed yet. In edit mode each stop gets move / remove buttons and a nights
-	stepper, the unplaced Must and Maybe cities become add chips, and a leg the game changed gets Reset.
+	One country of the saved plan while it is edited (old legCard and stopRow): the title zooms the map to it, the
+	nights meter and bar, the ordered stops with move / remove buttons and a nights stepper, the cities not placed yet
+	as add chips, and Reset for a country changed from its seed. The trip itself is TripCountry.svelte.
 -->
 <script lang="ts">
 	import ArrowDownIcon from '@lucide/svelte/icons/arrow-down';
 	import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';
-	import MapIcon from '@lucide/svelte/icons/map';
 	import MapPinnedIcon from '@lucide/svelte/icons/map-pinned';
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import XIcon from '@lucide/svelte/icons/x';
@@ -22,16 +21,14 @@
 		meter,
 		nightSegments,
 		normalizeNights,
-		plural,
 		stopWhen,
-		type Leg,
+		type PlanLeg,
 	} from './model.ts';
 
 	interface Props {
-		leg: Leg;
+		leg: PlanLeg;
 		/** The map shows this leg. */
 		on: boolean;
-		edit: boolean;
 		onzoom: (cid: string) => void;
 		oncity: (key: string) => void;
 		/** false when nothing changed (the input then shows the stored value again). */
@@ -40,23 +37,9 @@
 		onremove: (cid: string, i: number) => void;
 		onadd: (cid: string, area: string) => void;
 		onreset: (cid: string) => void;
-		/** The city map of a stop's key (`country/area`), or null when it has none. */
-		citymap?: (key: string) => string | null;
 	}
 
-	let {
-		leg,
-		on,
-		edit,
-		onzoom,
-		oncity,
-		onnights,
-		onmove,
-		onremove,
-		onadd,
-		onreset,
-		citymap,
-	}: Props = $props();
+	let { leg, on, onzoom, oncity, onnights, onmove, onremove, onadd, onreset }: Props = $props();
 
 	const c = $derived(leg.c);
 	const m = $derived(meter(leg));
@@ -132,7 +115,7 @@
 				aria-hidden="true"
 			/>
 		</button>
-		{#if edit && canReset(c)}
+		{#if canReset(c)}
 			<Button
 				variant="link"
 				size="sm"
@@ -203,8 +186,7 @@
 			{#each leg.stops as s (s.area)}
 				<li
 					class={cn(
-						'stop relative flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl py-1.5 pr-1 pl-1.5 transition-colors',
-						edit ? 'bg-muted/60' : 'hover:bg-muted/60',
+						'stop relative flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-muted/60 py-1.5 pr-1 pl-1.5',
 					)}
 					data-stop={s.key}
 					data-stop-i={s.i}
@@ -234,107 +216,85 @@
 								>{/if}</small
 						>
 					</button>
-					{#if !edit}
-						{@const mapHref = citymap?.(s.key) ?? null}
-						{#if mapHref !== null}
-							<!-- eslint-disable svelte/no-navigation-without-resolve -- built with resolve() by RouteView -->
-							<a
-								href={mapHref}
-								class="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-card hover:text-cat pointer-coarse:size-11"
-								aria-label={`City map of ${s.name}`}
-								title="City map"
-								data-stop-citymap><MapIcon class="size-4" /></a
-							>
-							<!-- eslint-enable svelte/no-navigation-without-resolve -->
-						{/if}
-						<span
-							class={cn(
-								'shrink-0 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap nums',
-								s.nights ? 'bg-muted text-foreground' : 'text-muted-foreground italic',
-							)}
-							data-stop-nights>{s.nights ? plural(s.nights, 'night') : 'nights open'}</span
+					<div class="flex gap-0.5 self-start">
+						<Button
+							variant="ghost"
+							size="icon"
+							class="pointer-coarse:size-11"
+							aria-label="Move {s.name} earlier"
+							disabled={s.i === 0}
+							data-move="-1"
+							onclick={() => {
+								onmove(c.id, s.i, -1);
+							}}><ArrowUpIcon /></Button
 						>
-					{:else}
-						<div class="flex gap-0.5 self-start">
-							<Button
-								variant="ghost"
-								size="icon"
-								class="pointer-coarse:size-11"
-								aria-label="Move {s.name} earlier"
-								disabled={s.i === 0}
-								data-move="-1"
-								onclick={() => {
-									onmove(c.id, s.i, -1);
-								}}><ArrowUpIcon /></Button
-							>
-							<Button
-								variant="ghost"
-								size="icon"
-								class="pointer-coarse:size-11"
-								aria-label="Move {s.name} later"
-								disabled={s.i === leg.stops.length - 1}
-								data-move="1"
-								onclick={() => {
-									onmove(c.id, s.i, 1);
-								}}><ArrowDownIcon /></Button
-							>
-							<Button
-								variant="ghost"
-								size="icon"
-								class="pointer-coarse:size-11"
-								aria-label="Remove {s.name} from the route"
-								data-remove
-								onclick={() => {
-									onremove(c.id, s.i);
-								}}><XIcon /></Button
-							>
-						</div>
-						<div
-							class="flex basis-full items-center gap-1 pb-1 pl-10"
-							role="group"
+						<Button
+							variant="ghost"
+							size="icon"
+							class="pointer-coarse:size-11"
+							aria-label="Move {s.name} later"
+							disabled={s.i === leg.stops.length - 1}
+							data-move="1"
+							onclick={() => {
+								onmove(c.id, s.i, 1);
+							}}><ArrowDownIcon /></Button
+						>
+						<Button
+							variant="ghost"
+							size="icon"
+							class="pointer-coarse:size-11"
+							aria-label="Remove {s.name} from the route"
+							data-remove
+							onclick={() => {
+								onremove(c.id, s.i);
+							}}><XIcon /></Button
+						>
+					</div>
+					<div
+						class="flex basis-full items-center gap-1 pb-1 pl-10"
+						role="group"
+						aria-label="Nights in {s.name}"
+					>
+						<Button
+							variant="outline"
+							size="icon"
+							class="pointer-coarse:size-11"
+							aria-label="One night less in {s.name}"
+							disabled={!s.nights}
+							onclick={() => {
+								onnights(c.id, s.i, (s.nights ?? 0) - 1);
+							}}>−</Button
+						>
+						<input
+							type="number"
+							inputmode="numeric"
+							min={MIN_NIGHTS}
+							max={MAX_NIGHTS}
+							value={s.nights ?? ''}
+							placeholder="–"
 							aria-label="Nights in {s.name}"
+							class="nights-input h-9 w-13 rounded-lg border border-input bg-card p-0 text-center font-serif text-lg font-semibold nums focus:border-cat focus:ring-3 focus:ring-cat/20 focus:outline-none pointer-coarse:h-11"
+							data-nights-input
+							oninput={(e) => {
+								onInput(s.i, e);
+							}}
+							onchange={(e) => {
+								onChange(s.i, e);
+							}}
+						/>
+						<Button
+							variant="outline"
+							size="icon"
+							class="pointer-coarse:size-11"
+							aria-label="One night more in {s.name}"
+							onclick={() => {
+								onnights(c.id, s.i, (s.nights ?? 0) + 1);
+							}}>+</Button
 						>
-							<Button
-								variant="outline"
-								size="icon"
-								class="pointer-coarse:size-11"
-								aria-label="One night less in {s.name}"
-								disabled={!s.nights}
-								onclick={() => {
-									onnights(c.id, s.i, (s.nights ?? 0) - 1);
-								}}>−</Button
-							>
-							<input
-								type="number"
-								inputmode="numeric"
-								min={MIN_NIGHTS}
-								max={MAX_NIGHTS}
-								value={s.nights ?? ''}
-								placeholder="–"
-								aria-label="Nights in {s.name}"
-								class="nights-input h-9 w-13 rounded-lg border border-input bg-card p-0 text-center font-serif text-lg font-semibold nums focus:border-cat focus:ring-3 focus:ring-cat/20 focus:outline-none pointer-coarse:h-11"
-								data-nights-input
-								oninput={(e) => {
-									onInput(s.i, e);
-								}}
-								onchange={(e) => {
-									onChange(s.i, e);
-								}}
-							/>
-							<Button
-								variant="outline"
-								size="icon"
-								class="pointer-coarse:size-11"
-								aria-label="One night more in {s.name}"
-								onclick={() => {
-									onnights(c.id, s.i, (s.nights ?? 0) + 1);
-								}}>+</Button
-							>
-							<span class="ml-1 text-sm text-muted-foreground"
-								>{s.nights === 1 ? 'night' : 'nights'}</span
-							>
-						</div>
-					{/if}
+						<span class="ml-1 text-sm text-muted-foreground"
+							>{s.nights === 1 ? 'night' : 'nights'}</span
+						>
+					</div>
 				</li>
 			{/each}
 		</ol>
@@ -344,18 +304,7 @@
 		</p>
 	{/if}
 
-	{#if !edit}
-		{#if musts.length > 0}
-			<p
-				class="mt-3 border-t border-dashed border-cat/40 pt-2.5 text-sm text-muted-foreground"
-				data-unplaced
-			>
-				{plural(musts.length, 'Must city', 'Must cities')} not placed: {musts
-					.map((x) => x.name)
-					.join(', ')}.
-			</p>
-		{/if}
-	{:else if musts.length > 0 || maybes.length > 0}
+	{#if musts.length > 0 || maybes.length > 0}
 		<div class="mt-3.5 grid gap-1.5 border-t border-border/70 pt-3">
 			{#each [{ h: 'Must, not placed yet', xs: musts }, { h: 'Maybe', xs: maybes }] as group (group.h)}
 				{#if group.xs.length > 0}
