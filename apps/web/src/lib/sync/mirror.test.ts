@@ -1,12 +1,20 @@
 // Offline reads: the mirror answers localQueryResult while there is no live result, records live results, and
 // replays a stored result to a new subscriber after a cold start.
+import 'fake-indexeddb/auto';
 import type { ConvexClient } from 'convex/browser';
 import { getFunctionName, makeFunctionReference } from 'convex/server';
 import type { Value } from 'convex/values';
-import { describe, expect, test } from 'vitest';
-import type { MirrorRow } from './db';
+import { describe, expect, test, vi } from 'vitest';
+import { ME_KEY, openSyncDB, type MirrorRow, type SyncDatabase } from './db';
 import type { OptimisticLocalStore } from 'convex/browser';
-import { installMirror, Mirror, mirroredStore, mirrorKey, type MirrorStore } from './mirror';
+import {
+	idbMirrorStore,
+	installMirror,
+	Mirror,
+	mirroredStore,
+	mirrorKey,
+	type MirrorStore,
+} from './mirror';
 
 const tripAll = makeFunctionReference<'query'>('trip:all');
 
@@ -98,6 +106,27 @@ describe('mirror', () => {
 		mirror.record('a|{}', 1);
 		await mirror.ready;
 		expect(mirror.get('a|{}')?.value).toBe(1);
+	});
+
+	test('one damaged row costs that row, not the signed-in member', async () => {
+		vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+		const db = await openSyncDB();
+		const at = '2026-12-10T05:00:00.000Z';
+		await db.put('mirror', { key: ME_KEY, value: { role: 'owner' }, at });
+		await db.put('mirror', { key: 'trip:all|{}', value: { legs: [1] }, at });
+		const broken = (): Promise<never> => Promise.reject(new Error('Failed to read large value'));
+		const damaged = {
+			getAll: broken,
+			getAllKeys: () => db.getAllKeys('mirror'),
+			get: (_s: string, key: string) => (key.startsWith('trip') ? broken() : db.get('mirror', key)),
+		} as unknown as SyncDatabase;
+		const mirror = new Mirror(Promise.resolve(idbMirrorStore(damaged)));
+		await mirror.ready;
+		expect(mirror.get(ME_KEY)?.value).toEqual({ role: 'owner' });
+		expect(mirror.get('trip:all|{}')).toBeUndefined();
+		// Nothing readable at all: it still gets ready, so the server is asked who this is.
+		const none = { getAll: broken, getAllKeys: broken } as unknown as SyncDatabase;
+		await new Mirror(Promise.resolve(idbMirrorStore(none))).ready;
 	});
 });
 
