@@ -69,6 +69,9 @@ export interface ContentPlace {
 	loc: { lat: number; lng: number } | null;
 	/** Mainland China only: the Amap link (the listing with `amap_poiid`, else a name search near the pin). */
 	amap?: string;
+	/** The address on the card, in the local script and in Latin letters. */
+	address_local?: string;
+	address?: string;
 	brl: number;
 	costLabel: string;
 	budgeted: boolean;
