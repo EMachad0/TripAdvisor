@@ -28,6 +28,10 @@
 				return `Updating the offline copy, ${String(copy.total > 0 ? Math.round((copy.done / copy.total) * 100) : 0)}%`;
 			case 'waiting':
 				return 'Offline copy up to date; photos wait for Wi-Fi';
+			case 'full':
+				return 'Offline copy incomplete: no room on this device';
+			case 'unsaved':
+				return 'Offline copy incomplete: the trip is not saved on this device';
 			case 'stale':
 				return 'Offline copy out of date';
 			case 'none':

@@ -74,7 +74,11 @@ fetches a manifest without cookies).
 The app keeps the whole site on the device (every screen, place and area page, photo and map) and updates the copy
 by itself in the background whenever it opens online, so the installed app opens all of it with no network. A small
 cloud beside the theme toggle shows whether the copy is up to date and links to Prep → Offline; see DECISIONS.md,
-"Offline copy".
+"App shell" and "Offline copy".
+
+Before its scripts have run, the app shows the boot frame (`src/lib/components/shell/boot-frame.html`): the brand tile,
+the page background in the current theme and a skeleton, and after 5 s a line that the connection is slow with "Try
+again". It repeats a few colour tokens of `routes/layout.css`, which may still be on its way: change both together.
 
 ## Visual language
 
@@ -89,8 +93,8 @@ Warm paper, ink, and one accent. An editorial travel journal, not a dashboard ki
   write a hex colour in a component. The accent (`cat`) follows `data-cat` on any ancestor, so a food card turns
   amber without extra code. Tints are made with `color-mix` or an opacity (`bg-cat/12`).
 - **Surfaces.** Three levels. The page (`bg-background`, with the soft washes on `body`). The panel: class `panel`
-  (card colour, hairline border, radius 2xl, the flat shadow). Floating chrome: class `glass` (see-through and
-  blurred; the phone tab bar, sticky bars over content). A panel that is one big link or button also gets
+  (card colour, hairline border, radius 2xl, the flat shadow). Floating chrome: class `glass` (nearly opaque and
+  blurred, readable without the blur; the phone tab bar, sticky bars over content). A panel that is one big link or button also gets
   `panel-lift`. Do not nest a panel in a panel: inside a panel, group with `bg-muted/60 rounded-xl` or a hairline.
 - **Shape.** Radius: `rounded-2xl` for panels, `rounded-xl` for things inside them, `rounded-full` for chips, pills
   and segmented controls. Shadows: `shadow-flat` at rest, `shadow-soft` when raised or hovered, `shadow-big` only for
@@ -109,6 +113,15 @@ Warm paper, ink, and one accent. An editorial travel journal, not a dashboard ki
   "Start over" the next time it opens. Only Cancel drops it at once.
 - **Empty and loading states.** Use `Empty` and `Skeleton` from `components/ui`, sized like the content they stand
   in for, so the page does not jump.
+- **Slow and dead connections.** Whatever comes from the network shows at once that it is loading, says after 4 s
+  (`SLOW_MS`, `components/shared/slow.ts`) that the connection is slow, and offers "Try again" where trying again can
+  help. A failure gets its own words. What the device already knows stays on screen meanwhile: the place sheet shows the
+  card's facts until its page arrives (`SheetPage`, `SheetFacts`). Things that failed try again by themselves when the
+  network is back (`reconnect.ts`). No spinner runs without end.
+- **Photos on screen.** Every photo goes through `components/shared/Photo.svelte` (`CardImage` for an `ImageSet`): a
+  quiet box while it loads, a short fade, and the card's fallback (icon, local name) when it is slow or fails, never the
+  browser's broken image. Lazy by default; pass `eager` for what the first screen shows. The parent gives the size and
+  is `relative`.
 
 ## Rules for changes
 

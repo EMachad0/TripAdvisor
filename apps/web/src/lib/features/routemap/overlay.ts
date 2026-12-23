@@ -13,13 +13,26 @@ import {
 	type Rect,
 } from '@atr/shared/routemap';
 import type { LongHaul } from '@atr/shared/routemodel';
-import { WHOLE_TRIP, fmtDate, fmtWeek, plural, type Leg, type MapView } from './model.ts';
+import type { RideKind } from '@atr/shared/trip';
+import { onMap } from './view.ts';
+import {
+	isMissing,
+	WHOLE_TRIP,
+	fmtDate,
+	fmtWeek,
+	plural,
+	type Leg,
+	type LegStop,
+	type MapView,
+} from './model.ts';
 
 export type TextWidth = (text: string, font: string) => number;
 
 export interface OverlayInput {
 	legs: readonly Leg[];
 	longHaul: LongHaul | null;
+	/** The flight or train the traveler is on: the stop it goes to and how much of the way is done (0 to 1). */
+	moving?: { to: string; share: number; kind: RideKind } | null;
 	view: MapView;
 	skipped: boolean;
 	/** The selected city key. */
@@ -34,9 +47,12 @@ export interface OverlayInput {
 	sans: string;
 }
 
+/** How a line reads: travelled (and every line while editing), under way, booked ahead, or only planned. */
+export type LineTone = 'done' | 'now' | 'ahead' | 'plan';
+
 export type OverlayLine =
-	| { kind: 'land'; id: string; d: string }
-	| { kind: 'hop'; id: string; d: string; head: string }
+	| { kind: 'land'; id: string; d: string; tone: LineTone }
+	| { kind: 'hop'; id: string; d: string; head: string; tone: LineTone }
 	| {
 			kind: 'long';
 			id: 'in' | 'out';
@@ -60,6 +76,16 @@ export interface OverlayPin {
 	n?: number;
 	/** Font size of the stop number. */
 	fontSize?: number;
+	/** How a stop reads: slept there (and every stop while editing), there now, booked ahead, or only planned. */
+	tone?: LineTone;
+}
+
+/** The train or plane the traveler is on. */
+export interface OverlayMover {
+	x: number;
+	y: number;
+	kind: RideKind;
+	label: string;
 }
 
 export type LabelKind = 'stop' | 'must' | 'maybe' | 'skip' | 'leg' | 'hop';
@@ -73,6 +99,8 @@ export interface OverlayLabel {
 	textX: number;
 	textY: number;
 	subX: number;
+	/** The stop the traveler is at. */
+	here: boolean;
 	/** A leader line from the pin to the label. */
 	lead: { x1: number; y1: number; x2: number; y2: number } | null;
 	/** Tapping the label zooms to this country. */
@@ -93,6 +121,7 @@ export interface Overlay {
 	pins: OverlayPin[];
 	labels: OverlayLabel[];
 	fixed: OverlayFixed[];
+	mover: OverlayMover | null;
 	/** The map's accessible name. */
 	aria: string;
 }
@@ -110,6 +139,16 @@ export function arrowHead(p: Point, angle: number, back = 0): string {
 	return `M${f(l.x)} ${f(l.y)}L${f(tip.x)} ${f(tip.y)}L${f(r.x)} ${f(r.y)}`;
 }
 
+/** A stop's tone; the line that leads to it reads the same, except to where the traveler is (travelled). */
+export const toneOf = (s: Pick<LegStop, 'state' | 'source'>): LineTone =>
+	s.state === null || s.state === 'past'
+		? 'done'
+		: s.state === 'here'
+			? 'now'
+			: s.source === 'plan'
+				? 'plan'
+				: 'ahead';
+
 const rank = (v: string | null): number => (v === 'must' ? 3 : v === 'maybe' ? 2 : 1);
 
 /** Extra data a label item carries besides what layoutLabels reads. */
@@ -124,6 +163,7 @@ interface LabelMeta {
 	priority: number;
 	must?: boolean;
 	prefer?: Dir;
+	here?: boolean;
 	name: string;
 	sub: string;
 	font: string;
@@ -143,11 +183,14 @@ export function computeOverlay(input: OverlayInput): Overlay {
 	const zoomed = view !== WHOLE_TRIP;
 	const phone = W < 520;
 	const rStop = zoomed ? 11 : phone ? 8.5 : 10;
-	const show = (x: { verdict: string | null }): boolean =>
-		x.verdict === 'must' || x.verdict === 'maybe' || skipped;
-	const radius = (x: { verdict: string | null }, stop: boolean): number =>
+	const moving = input.moving ?? null;
+	const show =
+		(l: Leg) =>
+		(x: { verdict: string | null }): boolean =>
+			onMap(l, x, skipped);
+	const radius = (x: { verdict: string | null; state?: string | null }, stop: boolean): number =>
 		stop
-			? rStop
+			? rStop + (x.state === 'here' ? 3 : 0)
 			: x.verdict === 'must'
 				? zoomed
 					? 7.5
@@ -161,7 +204,7 @@ export function computeOverlay(input: OverlayInput): Overlay {
 	// Cities closer than their pins (Kyoto and Osaka on the whole-trip view) are nudged apart so every pin shows;
 	// lines and labels use the nudged spots.
 	const nodes = [
-		...legs.flatMap((l) => l.others.filter(show).map((x) => ({ x, stop: false }))),
+		...legs.flatMap((l) => l.others.filter(show(l)).map((x) => ({ x, stop: false }))),
 		...legs.flatMap((l) => l.stops.filter((s) => s.located).map((x) => ({ x, stop: true }))),
 	].map(({ x, stop }) => ({ key: x.key, r: radius(x, stop), p: raw(x) }));
 	relaxPins(nodes, { gap: 3 });
@@ -284,11 +327,14 @@ export function computeOverlay(input: OverlayInput): Overlay {
 	};
 	// on a country's map, only that country's own long-haul flight
 	if (lh && firstStop && (!zoomed || view === lh.in.country))
-		longHaul(firstStop, 'in', [`✈︎ From ${lh.in.from}`, `lands ${fmtWeek(lh.in.date)}`]);
+		longHaul(firstStop, 'in', [
+			`✈︎ From ${lh.in.from}`,
+			`${firstStop.state === 'past' || firstStop.state === 'here' ? 'landed' : 'lands'} ${fmtWeek(lh.in.date)}`,
+		]);
 	if (lh && lastStop && (!zoomed || view === lh.out.country))
 		longHaul(lastStop, 'out', [
 			`✈︎ Home to ${lh.out.to}`,
-			`~${fmtWeek(lh.out.date)}${lh.out.booked ? '' : ' · not booked'}`,
+			lh.out.booked ? fmtWeek(lh.out.date) : `~${fmtWeek(lh.out.date)} · not booked`,
 		]);
 	const [fa, fb] = fixed;
 	if (fa !== undefined && fb !== undefined) {
@@ -304,49 +350,64 @@ export function computeOverlay(input: OverlayInput): Overlay {
 		}
 	}
 
-	// 2. flights between countries (dashed arcs) and 3. overland legs (solid)
-	const hops: { mid: Point; date: string; id: string }[] = [];
-	for (let i = 0; i + 1 < legs.length; i++) {
-		const la = legs[i];
-		const lb = legs[i + 1];
-		if (la === undefined || lb === undefined) continue;
-		const a = [...la.stops].reverse().find((s) => s.located);
-		const b = lb.stops.find((s) => s.located);
-		if (!a || !b) continue;
-		const ar = arc(P(a), P(b), 0.16);
-		hops.push({ mid: ar.mid, date: lb.c.from, id: `hop-${String(i)}` });
-		lines.push({ kind: 'hop', id: `hop-${String(i)}`, d: ar.d, head: arrowHead(ar.mid, ar.angle) });
-	}
-	for (const l of legs) {
-		const st = l.stops.filter((s) => s.located);
-		if (st.length < 2) continue;
-		const d = st
-			.map((s, i) => {
-				const p = P(s);
-				return `${i ? 'L' : 'M'}${f(p.x)} ${f(p.y)}`;
-			})
-			.join('');
-		lines.push({ kind: 'land', id: `land-${l.c.id}`, d });
+	// 2. the way from each stop to the next: a dashed arc for a flight, a solid line overland. The itinerary says
+	//    which; without it, a new country means a flight.
+	const hops: { mid: Point; date: string; id: string; tone: LineTone }[] = [];
+	let mover: OverlayMover | null = null;
+	const seq = legs.flatMap((l) => l.stops.filter((s) => s.located).map((s) => ({ l, s })));
+	for (const [i, a] of seq.entries()) {
+		const b = seq[i + 1];
+		if (b === undefined) continue;
+		const crosses = a.l.id !== b.l.id;
+		const air = b.s.arrive === null ? crosses : b.s.arrive === 'plane';
+		const on = moving?.to === b.s.key ? moving : null;
+		const tone: LineTone = on ? 'now' : b.s.state === 'here' ? 'done' : toneOf(b.s);
+		const pa = P(a.s);
+		const pb = P(b.s);
+		const id = `${air ? 'hop' : 'land'}-${b.s.key}`;
+		const ar = arc(pa, pb, 0.16);
+		if (air) {
+			lines.push({ kind: 'hop', id, d: ar.d, head: on ? '' : arrowHead(ar.mid, ar.angle), tone });
+			if (crosses && !on) hops.push({ mid: ar.mid, date: b.s.start ?? b.l.from, id, tone });
+		} else {
+			lines.push({ kind: 'land', id, d: `M${f(pa.x)} ${f(pa.y)}L${f(pb.x)} ${f(pb.y)}`, tone });
+		}
+		if (on) {
+			// never on top of either pin
+			const t = Math.max(0.2, Math.min(0.8, on.share));
+			const at = (p: 'x' | 'y'): number =>
+				air
+					? (1 - t) ** 2 * pa[p] + 2 * t * (1 - t) * ar.c[p] + t ** 2 * pb[p]
+					: pa[p] + (pb[p] - pa[p]) * t;
+			mover = { x: at('x'), y: at('y'), kind: on.kind, label: `On the way to ${b.s.name}` };
+		}
 	}
 
 	// 4. pins: other cities first (skipped, maybe, must not placed), stops on top
 	const others = legs
-		.flatMap((l) => l.others)
-		.filter(show)
+		.flatMap((l) => l.others.filter(show(l)))
 		.sort((a, b) => rank(a.verdict) - rank(b.verdict));
 	for (const x of others) {
 		const p = P(x);
 		if (!inView(p)) continue;
-		const kind: PinKind = x.verdict === 'must' ? 'must' : x.verdict === 'maybe' ? 'maybe' : 'skip';
+		const kind: PinKind = isMissing(x)
+			? 'must'
+			: x.slept === true
+				? 'maybe'
+				: x.verdict === 'maybe'
+					? 'maybe'
+					: 'skip';
 		const r = radius(x, false);
 		const state =
-			kind === 'must'
-				? 'Must, not placed yet'
-				: kind === 'maybe'
-					? 'Maybe'
-					: x.verdict === 'skip'
-						? 'Skip'
-						: 'not swiped';
+			x.slept === true
+				? 'in the itinerary'
+				: kind === 'must'
+					? 'Must, not placed yet'
+					: kind === 'maybe'
+						? 'Maybe'
+						: x.verdict === 'skip'
+							? 'Skip'
+							: 'not swiped';
 		pins.push({
 			key: x.key,
 			kind,
@@ -379,6 +440,20 @@ export function computeOverlay(input: OverlayInput): Overlay {
 			font,
 		});
 	}
+	// The traveler's own stops always keep a label: where they are, or the two ends of the ride they are on, and the
+	// next one.
+	const focus = new Set<string>();
+	const next = seq.find(({ s }) => s.state === 'ahead');
+	if (next) focus.add(next.s.key);
+	for (const [i, { s }] of seq.entries()) {
+		if (s.state === 'here') focus.add(s.key);
+		if (moving?.to !== s.key) continue;
+		focus.add(s.key);
+		const from = seq[i - 1];
+		if (from) focus.add(from.s.key);
+	}
+	// A phone has no room for every name on the whole trip: there the others show where they fit.
+	const crowded = phone && !zoomed;
 	// Stops of one leg whose pins sit close together share one label in travel order ("Tokyo · Kyoto · Osaka").
 	type Located = Leg['stops'][number];
 	const grouped = new Map<string, Located[]>();
@@ -393,8 +468,9 @@ export function computeOverlay(input: OverlayInput): Overlay {
 			const near =
 				run.length > 0 &&
 				run.some((o) => Math.hypot(P(o).x - P(s).x, P(o).y - P(s).y) < Math.max(34, rStop * 3.4));
-			if (run.length > 0 && !near) flush();
+			if (run.length > 0 && (!near || focus.has(s.key))) flush();
 			run.push(s);
+			if (focus.has(s.key)) flush();
 		}
 		flush();
 	}
@@ -404,35 +480,44 @@ export function computeOverlay(input: OverlayInput): Overlay {
 			if (!s.located) continue;
 			const p = P(s);
 			if (!inView(p)) continue;
+			const here = s.state === 'here';
+			const tone = toneOf(s);
+			const said =
+				s.state === null
+					? ''
+					: { done: ', done', now: ', you are here', ahead: '', plan: ', from the plan' }[tone];
+			const r = radius(s, true);
 			pins.push({
 				key: s.key,
 				kind: 'stop',
 				x: p.x,
 				y: p.y,
-				r: rStop,
+				r,
 				sel: sel === s.key,
-				label: `Stop ${String(s.n)}: ${s.name}${s.nights ? `, ${plural(s.nights, 'night')}` : ''}`,
+				tone,
+				label: `Stop ${String(s.n)}: ${s.name}${s.nights ? `, ${plural(s.nights, 'night')}` : ''}${said}`,
 				n: s.n,
 				fontSize: rStop > 9 ? 11 : 9.5,
 			});
 			obstacles.push({
 				id: s.key,
-				x: p.x - rStop - 1,
-				y: p.y - rStop - 1,
-				w: 2 * rStop + 2,
-				h: 2 * rStop + 2,
+				x: p.x - r - 1,
+				y: p.y - r - 1,
+				w: 2 * r + 2,
+				h: 2 * r + 2,
 			});
 			const font = `600 12.5px ${sans}`;
-			const sub = s.nights ? `${String(s.nights)}n` : '';
+			const sub = here ? 'now' : s.nights && !crowded ? `${String(s.nights)}n` : '';
 			stopLabels.push({
 				id: s.key,
 				x: p.x,
 				y: p.y,
 				w: textW(s.name, font) + (sub ? textW(sub, `500 11px ${sans}`) + 5 : 0) + 17,
 				h: 22,
-				r: rStop + 3,
-				priority: 1,
-				must: true,
+				r: r + (here ? 7 : 3),
+				priority: focus.has(s.key) ? 0 : 1,
+				must: !crowded || focus.has(s.key) || s.state === null,
+				here,
 				kind: 'stop',
 				name: s.name,
 				sub,
@@ -466,7 +551,7 @@ export function computeOverlay(input: OverlayInput): Overlay {
 				h: 22,
 				r: spread + rStop + 3,
 				priority: 1,
-				must: true,
+				must: !crowded || group.some((g) => g.state === null),
 				kind: 'stop',
 				name,
 				sub: '',
@@ -481,6 +566,7 @@ export function computeOverlay(input: OverlayInput): Overlay {
 	if (input.labels) {
 		for (const fx of fixed) obstacles.push({ id: fx.id, ...fx.box });
 		obstacles.push(...stubBoxes);
+		if (mover) obstacles.push({ id: 'mover', x: mover.x - 15, y: mover.y - 15, w: 30, h: 30 });
 		obstacles.push(
 			{ id: 'osm', x: W - 190, y: H - 22, w: 190, h: 22 },
 			{ id: 'back', x: 0, y: 0, w: zoomed ? 130 : 0, h: zoomed ? 52 : 0 },
@@ -493,13 +579,16 @@ export function computeOverlay(input: OverlayInput): Overlay {
 				const pts = st.map(P);
 				const cx = pts.reduce((n, p) => n + p.x, 0) / pts.length;
 				const cy = pts.reduce((n, p) => n + p.y, 0) / pts.length;
-				const text = `${String(l.c.n)} ${l.c.name}`;
-				const sub = `${String(l.c.nights)}n`;
+				const text = `${String(l.n)} ${l.c.name}`;
+				const sub = l.nights > 0 ? `${String(l.nights)}n` : '';
 				labelItems.push({
-					id: `leg-${l.c.id}`,
+					id: `leg-${l.id}`,
 					x: cx,
 					y: cy,
-					w: textW(text, `700 11px ${sans}`) + textW(sub, `500 10.5px ${sans}`) + 20,
+					w:
+						textW(text, `700 11px ${sans}`) +
+						(sub === '' ? -5 : textW(sub, `500 10.5px ${sans}`)) +
+						20,
 					h: 20,
 					r: rStop + 26,
 					priority: 4,
@@ -566,7 +655,7 @@ export function computeOverlay(input: OverlayInput): Overlay {
 	const aria = `Map of the route: ${legs
 		.map((l) => `${l.c.name}${l.stops.length ? ` (${l.stops.map((s) => s.name).join(', ')})` : ''}`)
 		.join(', then ')}`;
-	return { lines, pins, labels, fixed, aria };
+	return { lines, pins, labels, fixed, mover, aria };
 }
 
 function labelOf(
@@ -606,6 +695,7 @@ function labelOf(
 		textX: r1(plain ? b.x + 2 : b.x + pad),
 		textY: r1(plain ? b.y + b.h - 4 : b.y + b.h / 2 + 4.2),
 		subX: r1(b.x + pad + textW(it.name, it.font || `700 11px ${sans}`) + (it.sub ? 5 : 0)),
+		here: it.here === true,
 		lead,
 		zoom,
 		city,

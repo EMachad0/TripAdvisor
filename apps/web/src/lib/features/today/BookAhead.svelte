@@ -1,7 +1,8 @@
 <!--
 	Book ahead (Today): every stay with no bed, flight not bought, train or ticket still to book and picked card that
 	needs a ticket, with the day to book it by. Due rows (book-by within a week, or past) show; the rest fold under
-	"Later".
+	"Later". A missing bed is one row, with the hostels picked for it folded inside. Below xl only the most urgent
+	due rows show until "See all"; one that cannot wait is always among them (bookingRows, firstRows).
 
 	Every row is about something and opens it: a card row opens the card, a leg row opens that leg on the Itinerary.
 	When a row has both (a bed with its stay card, a stay card with the stay it would fill) a second button opens the
@@ -18,10 +19,10 @@
 	import TrainFrontIcon from '@lucide/svelte/icons/train-front';
 	import { cn } from '#lib/utils.js';
 	import { fmtDay, plural } from '../trip/format.ts';
-	import type { BookItem } from './booking.ts';
+	import { firstRows, type BookItem, type BookRow } from './booking.ts';
 
 	interface Props {
-		items: readonly BookItem[];
+		items: readonly BookRow[];
 		canEdit: boolean;
 		/** Open the stay, flight or train on the Itinerary. */
 		onopenleg: (id: string) => void;
@@ -36,9 +37,29 @@
 	const later = $derived(items.filter((x) => x.tone === 'later'));
 	const beds = $derived(due.filter((x) => x.kind === 'bed').length);
 	let showLater = $state(false);
+	const first = $derived(firstRows(due));
+	let showAll = $state(false);
+	/** The bed whose candidate hostels are open. */
+	let openBed: string | null = $state(null);
 </script>
 
-{#snippet row(x: BookItem)}
+{#snippet tick(x: BookItem)}
+	{#if canEdit && onbook}
+		<button
+			type="button"
+			class="grid size-11 shrink-0 place-items-center rounded-xl text-ink-3 transition-colors duration-150 ease-soft hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+			aria-label={`Record booking: ${x.title}`}
+			title="Booked"
+			onclick={() => {
+				onbook(x);
+			}}
+		>
+			<CheckIcon class="size-4" />
+		</button>
+	{/if}
+{/snippet}
+
+{#snippet row(x: BookRow, folded: boolean)}
 	{@const Icon =
 		x.kind === 'bed'
 			? BedDoubleIcon
@@ -48,7 +69,7 @@
 					? TrainFrontIcon
 					: TicketIcon}
 	<li
-		class="flex items-center gap-1"
+		class={cn('flex flex-wrap items-center gap-1', folded && 'max-xl:hidden')}
 		data-testid="book-row"
 		data-kind={x.kind}
 		data-id={x.id}
@@ -115,18 +136,46 @@
 				<RouteIcon class="size-4" />
 			</button>
 		{/if}
-		{#if canEdit && onbook}
-			<button
-				type="button"
-				class="grid size-11 shrink-0 place-items-center rounded-xl text-ink-3 transition-colors duration-150 ease-soft hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-				aria-label={`Record booking: ${x.title}`}
-				title="Booked"
-				onclick={() => {
-					onbook(x);
-				}}
-			>
-				<CheckIcon class="size-4" />
-			</button>
+		{@render tick(x)}
+		{#if x.options.length > 0}
+			{@const open = openBed === x.id}
+			<div class="w-full min-w-0 pl-11">
+				<button
+					type="button"
+					class="flex min-h-11 items-center gap-1.5 rounded-xl px-2.5 text-sm font-medium text-ink-2 transition-colors duration-150 ease-soft hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none xl:min-h-8"
+					aria-expanded={open}
+					onclick={() => (openBed = open ? null : x.id)}
+				>
+					{plural(x.options.length, 'place')} you picked
+					<ChevronDownIcon
+						class={cn('size-4 transition-transform duration-200 ease-soft', open && 'rotate-180')}
+						aria-hidden="true"
+					/>
+				</button>
+				{#if open}
+					<ul
+						class="flex min-w-0 flex-col border-l border-border/70 pl-1"
+						aria-label={`Picked for ${x.title}`}
+					>
+						{#each x.options as o (o.id)}
+							<li class="flex items-center gap-1" data-testid="book-option" data-id={o.id}>
+								<button
+									type="button"
+									class="flex min-h-11 min-w-0 flex-1 flex-col justify-center gap-0.5 rounded-xl px-2.5 py-2 text-left transition-colors duration-150 ease-soft hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+									onclick={() => {
+										onopenplace(o.id);
+									}}
+								>
+									<b class="text-sm leading-snug font-semibold">{o.title}</b>
+									{#if o.hint !== ''}<span class="text-xs leading-relaxed text-ink-3">{o.hint}</span
+										>{/if}
+								</button>
+								{@render tick(o)}
+							</li>
+						{/each}
+					</ul>
+				{/if}
+			</div>
 		{/if}
 	</li>
 {/snippet}
@@ -142,8 +191,25 @@
 			</p>
 		{/if}
 		<ul class="flex flex-col gap-0.5" aria-label="Book now">
-			{#each due as x (x.kind + x.id)}{@render row(x)}{/each}
+			{#each due as x, i (x.kind + x.id)}{@render row(x, !showAll && i >= first)}{/each}
 		</ul>
+		{#if due.length > first}
+			<button
+				type="button"
+				class="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-semibold hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none xl:hidden"
+				aria-expanded={showAll}
+				onclick={() => (showAll = !showAll)}
+			>
+				<span class="flex-1">{showAll ? 'Show fewer' : `See all ${String(due.length)}`}</span>
+				<ChevronDownIcon
+					class={cn(
+						'size-4 text-ink-2 transition-transform duration-200 ease-soft',
+						showAll && 'rotate-180',
+					)}
+					aria-hidden="true"
+				/>
+			</button>
+		{/if}
 	{:else}
 		<p class="px-3 py-3 text-sm text-ink-3">
 			{items.length === 0
@@ -175,7 +241,7 @@
 			</button>
 			{#if showLater}
 				<ul class="flex flex-col gap-0.5" aria-label="Book later">
-					{#each later as x (x.kind + x.id)}{@render row(x)}{/each}
+					{#each later as x (x.kind + x.id)}{@render row(x, false)}{/each}
 				</ul>
 			{/if}
 		</div>

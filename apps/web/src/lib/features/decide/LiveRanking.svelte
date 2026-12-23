@@ -7,6 +7,7 @@
 	import { flip } from 'svelte/animate';
 	import { fly } from 'svelte/transition';
 	import { resolve } from '$app/paths';
+	import Photo from '#lib/components/shared/Photo.svelte';
 	import type { DecidePlace } from './model.ts';
 
 	interface Props {
@@ -40,13 +41,11 @@
 					>{i + 1}</span
 				>
 				<span
-					class="grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-cat/15 text-base"
+					class="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-cat/15 text-base"
 				>
-					{#if p.thumb !== null}
-						<img src={p.thumb} alt="" loading="lazy" class="size-full object-cover" />
-					{:else}
-						<span aria-hidden="true">{p.card.categoryIcon}</span>
-					{/if}
+					<Photo src={p.thumb}>
+						{#snippet fallback()}<span aria-hidden="true">{p.card.categoryIcon}</span>{/snippet}
+					</Photo>
 				</span>
 				<span class="flex min-w-0 flex-1 flex-col">
 					<span class="truncate font-medium">{p.short ?? p.name}</span>

@@ -1,6 +1,8 @@
 // Slice C: the route map and route editor (old game.js viewRoute and friends) and GET /route-map/<key>.webp, on the
 // e2e data set: the config seeds plus two saved lines (China: Harbin 4, Chongqing 5, Shanghai 6; Japan: Kyoto 5),
-// Harbin a Must area and Kyoto a Maybe. The owner describe reseeds the slot first and writes through the UI.
+// Harbin a Must area and Kyoto a Maybe, and two stays in the itinerary (Harbin 20 to 24 Dec, Kyoto & Osaka 10 to
+// 15 Jan). The page shows the itinerary's stays and the plan only for nights with none, as of now, so the clock is set.
+// "Edit route" shows and edits the plan alone. The owner describe reseeds the slot first and writes through the UI.
 // The browser's base-image requests are answered with a placeholder here, so no test fetches OpenStreetMap tiles;
 // the endpoint test seeds the server's map cache file instead.
 import { execFileSync } from 'node:child_process';
@@ -15,6 +17,11 @@ const MAP_CACHE = path.resolve(
 	import.meta.dirname,
 	'../../../packages/migrate/fixtures/e2e/content/.cache/maps',
 );
+
+/** In Harbin, on the second day of its stay. */
+const NOW = new Date('2026-12-21T12:00:00+08:00');
+
+const HARBIN = 'Stop 1: Harbin, 4 nights, you are here';
 
 let placeholder: Buffer | null = null;
 async function tile(): Promise<Buffer> {
@@ -43,6 +50,7 @@ async function navigate(page: Page, go: () => Promise<Response | null>): Promise
 }
 
 async function openMap(page: Page): Promise<void> {
+	await page.clock.setFixedTime(NOW);
 	await page.route('**/route-map/**', async (route) => {
 		await route.fulfill({ status: 200, contentType: 'image/webp', body: await tile() });
 	});
@@ -128,49 +136,48 @@ test.describe('owner', () => {
 	// Leave the e2e data set as the next spec expects it: a CI shard runs any mix of spec files on one backend.
 	test.afterAll(reseed);
 
-	test('shows the route read only: header, chips, map, legend and every leg in order', async ({
+	test('shows the trip: stays from the itinerary, then the plan for the nights with none', async ({
 		page,
 	}) => {
 		await openMap(page);
 		await expect(
 			page.getByRole('navigation', { name: 'Trip' }).getByRole('link', { name: 'Map' }),
 		).toHaveAttribute('aria-current', 'page');
-		await expect(page.locator('[data-route-eyebrow]')).toHaveText('6 Dec → 9 Feb · 6 legs');
-		await expect(sum(page)).toHaveText('9 stops in order');
+		await expect(page.locator('[data-route-eyebrow]')).toHaveText('20 Dec → 9 Feb · 5 countries');
+		await expect(page.locator('[data-route-now]')).toHaveText('Now in Harbin');
+		await expect(sum(page)).toContainText('7 cities ahead');
 		const chips = page.getByRole('navigation', { name: 'Zoom the map' });
+		// the whole trip, then six runs: Japan has a stay before Korea and open nights after it
 		await expect(chips.getByRole('button')).toHaveCount(7);
 		await expect(chips.getByRole('button', { name: 'Whole trip' })).toHaveAttribute(
 			'aria-pressed',
 			'true',
 		);
-		await expect(chips.getByRole('button', { name: /China/ })).toContainText('6 Dec – 2 Jan · 27n');
-		await expect(page.locator('[data-route-plan] [data-leg]')).toHaveCount(6);
+		await expect(chips.getByRole('button', { name: /China/ })).toContainText(
+			'20 Dec – 2 Jan · 13n',
+		);
+		const china = legCard(page, 'china');
 		await expect(stopNames(page, 'china')).toHaveText(['Harbin', 'Chongqing', 'Shanghai']);
-		await expect(legCard(page, 'china').locator('[data-stop-nights]')).toHaveText([
-			'4 nights',
-			'5 nights',
-			'6 nights',
-		]);
-		await expect(legCard(page, 'china').locator('[data-nights-meter]')).toContainText(
-			'15 of 27 nights placed · 12 left',
-		);
-		await expect(legCard(page, 'japan').locator('[data-stop]')).toContainText('Maybe');
-		await expect(legCard(page, 'thailand').locator('[data-stop]').nth(1)).toContainText(
-			'dates open until the stops above have nights',
-		);
+		await expect(china.locator('[data-stop]').first()).toHaveAttribute('data-state', 'here');
+		await expect(china.locator('[data-stop]').first()).toContainText('20 Dec → 24 Dec');
+		// the plan has six nights for Shanghai; four are left before the country ends
+		await expect(china.locator('[data-stop]').nth(2)).toContainText('29 Dec → 2 Jan');
+		await expect(china.locator('[data-from-plan]')).toHaveCount(2);
+		await expect(china.locator('[data-open-nights]')).toContainText('9 nights');
+		await expect(stopNames(page, 'japan')).toHaveText(['Kyoto & Osaka']);
 		// read only: no edit controls until "Edit route"
 		await expect(page.getByRole('button', { name: /Move .* earlier/ })).toHaveCount(0);
 		await expect(page.locator('[data-add]')).toHaveCount(0);
 		await expect(page.getByRole('button', { name: 'Edit route' })).toBeEnabled();
 		// the map: numbered stops, the overview image, the long-haul labels and the legend
-		await expect(pin(page, 'Stop 1: Harbin, 4 nights')).toBeVisible();
-		await expect(page.locator('[data-route-overlay] [data-pin="stop"]')).toHaveCount(9);
+		await expect(pin(page, HARBIN)).toBeVisible();
+		await expect(page.locator('[data-route-overlay] [data-pin="stop"]')).toHaveCount(8);
 		await expect(page.locator('image[data-frame="overview"]')).toHaveAttribute(
 			'href',
 			/^\/route-map\/overview\.webp\?v=\d+_[\d.-]+_[\d.-]+_\d+$/,
 		);
 		await expect(page.locator('[data-label="long"]')).toHaveCount(2);
-		await expect(page.locator('[data-route-legend]')).toContainText('Flight between countries');
+		await expect(page.locator('[data-route-legend]')).toContainText('Planned, no stay yet');
 		await expect(page.locator('[data-route-fine]')).toContainText('in from São Paulo');
 	});
 
@@ -179,12 +186,10 @@ test.describe('owner', () => {
 	}) => {
 		await openMap(page);
 		const chips = page.getByRole('navigation', { name: 'Zoom the map' });
-		await press(page, chips.getByRole('button', { name: /Japan/ }));
+		const japanChip = chips.getByRole('button', { name: /Japan/ }).first();
+		await press(page, japanChip);
 		await expect(page.locator('[data-route-map]')).toHaveAttribute('data-view', 'japan');
-		await expect(chips.getByRole('button', { name: /Japan/ })).toHaveAttribute(
-			'aria-pressed',
-			'true',
-		);
+		await expect(japanChip).toHaveAttribute('aria-pressed', 'true');
 		await expect(page.locator('image[data-frame="japan"]')).toHaveCount(1);
 		await expect(page.locator('[data-route-map]:not([data-animating])')).toBeVisible();
 		await press(page, page.locator('[data-map-back]'));
@@ -192,26 +197,28 @@ test.describe('owner', () => {
 		await expect(page.locator('[data-map-back]')).toHaveCount(0);
 
 		// keyboard: Enter on a focused pin selects it
-		await pin(page, 'Stop 1: Harbin, 4 nights').focus();
+		await pin(page, HARBIN).focus();
 		await page.keyboard.press('Enter');
 		const card = page.getByRole('dialog', { name: 'Harbin' });
 		await expect(card).toBeVisible();
 		await expect(card.locator('[data-card-status]')).toContainText('Stop 1 of 3 in China');
-		await expect(card.locator('[data-card-when]')).toHaveText('Sun 6 Dec → Thu 10 Dec · 4 nights');
+		await expect(card.locator('[data-card-when]')).toHaveText(
+			/^Sun 20 Dec → Thu 24 Dec · 4 nights/,
+		);
 		await expect(card.getByRole('button', { name: 'Area page →' })).toBeVisible();
 		await expect(card.getByRole('button', { name: 'Remove from route' })).toHaveCount(0);
 		await page.keyboard.press('Escape');
 		await expect(card).toHaveCount(0);
 
 		// a tap on the empty map near a city zooms to its country; with a card open it only closes the card
-		const spot = await emptySpotNear(page, 'Stop 8: Kyoto, 5 nights');
+		const spot = await emptySpotNear(page, 'Stop 6: Kyoto & Osaka, 5 nights');
 		await tapAt(page, spot.x, spot.y);
 		await expect(page.locator('[data-route-map]')).toHaveAttribute('data-view', 'japan');
 		await press(page, page.locator('[data-map-back]'));
 		await expect(
 			page.locator('[data-route-map][data-view="all"]:not([data-animating])'),
 		).toBeVisible();
-		await tapPin(page, 'Stop 1: Harbin, 4 nights');
+		await tapPin(page, HARBIN);
 		await expect(card).toBeVisible();
 		await tapAt(page, spot.x, spot.y);
 		await expect(card).toHaveCount(0);
@@ -219,13 +226,13 @@ test.describe('owner', () => {
 
 		// a stop in the plan selects its city and zooms to its country
 		await press(page, legCard(page, 'japan').getByRole('button', { name: /Kyoto/ }));
-		await expect(page.getByRole('dialog', { name: 'Kyoto' })).toBeVisible();
+		await expect(page.getByRole('dialog', { name: 'Kyoto & Osaka' })).toBeVisible();
 		await expect(page.locator('[data-route-map]')).toHaveAttribute('data-view', 'japan');
 		await press(
 			page,
-			page.getByRole('dialog', { name: 'Kyoto' }).getByRole('button', { name: 'Close' }),
+			page.getByRole('dialog', { name: 'Kyoto & Osaka' }).getByRole('button', { name: 'Close' }),
 		);
-		await expect(page.getByRole('dialog', { name: 'Kyoto' })).toHaveCount(0);
+		await expect(page.getByRole('dialog', { name: 'Kyoto & Osaka' })).toHaveCount(0);
 
 		// "Show skipped" adds the cities nobody swiped; zooming again (the leg title) fits them in, as before
 		await expect(pin(page, 'Tokyo: not swiped')).toHaveCount(0);
@@ -241,7 +248,7 @@ test.describe('owner', () => {
 
 	test('the area page opens in the sheet from the city card', async ({ page }) => {
 		await openMap(page);
-		await tapPin(page, 'Stop 1: Harbin, 4 nights');
+		await tapPin(page, HARBIN);
 		await press(
 			page,
 			page.getByRole('dialog', { name: 'Harbin' }).getByRole('button', { name: 'Area page →' }),
@@ -282,14 +289,15 @@ test.describe('owner', () => {
 		await sh.blur();
 		await saved(page);
 		await navigate(page, () => page.reload());
-		await expect(stopNames(page, 'china')).toHaveText(['Harbin', 'Shanghai', 'Chongqing']);
-		await expect(china.locator('[data-stop-nights]')).toHaveText([
-			'5 nights',
-			'6 nights',
-			'5 nights',
-		]);
-
 		await press(page, page.getByRole('button', { name: 'Edit route' }));
+		await expect(stopNames(page, 'china')).toHaveText(['Harbin', 'Shanghai', 'Chongqing']);
+		for (const [city, n] of [
+			['Harbin', '5'],
+			['Shanghai', '6'],
+			['Chongqing', '5'],
+		] as const)
+			await expect(china.getByRole('spinbutton', { name: `Nights in ${city}` })).toHaveValue(n);
+
 		await press(page, china.locator('[data-reset]'));
 		await expect(page.getByText('China: back to the plan')).toBeVisible();
 		await expect(stopNames(page, 'china')).toHaveText([
@@ -318,20 +326,20 @@ test.describe('owner', () => {
 		await expect(stopNames(page, 'japan')).toHaveText(['Kyoto']);
 		await expect(japan.getByRole('spinbutton', { name: 'Nights in Kyoto' })).toBeFocused();
 
-		// a Must city taken off the route shows as "not placed", on the map and in the header (China is back on
+		// a city taken off the plan that has a stay reads as in the itinerary, never as not placed (China is back on
 		// its six seed stops after the Reset above)
 		const china = legCard(page, 'china');
 		await expect(sum(page)).toHaveText('12 stops in order');
 		await press(page, china.getByRole('button', { name: 'Remove Harbin from the route' }));
-		await expect(sum(page)).toContainText('1 must city not placed');
+		await expect(sum(page)).toHaveText('11 stops in order');
 		await press(
 			page,
 			page.getByRole('navigation', { name: 'Zoom the map' }).getByRole('button', { name: /China/ }),
 		);
 		await expect(page.locator('[data-route-map]:not([data-animating])')).toBeVisible();
-		await tapPin(page, 'Harbin: Must, not placed yet');
+		await tapPin(page, 'Harbin: in the itinerary');
 		const card = page.getByRole('dialog', { name: 'Harbin' });
-		await expect(card.locator('[data-card-status]')).toContainText('Must · not placed yet');
+		await expect(card.locator('[data-card-status]')).toContainText('In the itinerary');
 		await press(page, card.getByRole('button', { name: 'Add to China route' }));
 		await expect(card.getByRole('button', { name: 'Remove from route' })).toBeVisible();
 		await expect(sum(page)).toHaveText('12 stops in order');
@@ -341,6 +349,7 @@ test.describe('owner', () => {
 		await press(page, page.getByRole('button', { name: 'Done editing' }));
 		await saved(page);
 		await navigate(page, () => page.reload());
+		await press(page, page.getByRole('button', { name: 'Edit route' }));
 		await expect(stopNames(page, 'china')).toHaveText([
 			'Shanghai',
 			'Huangshan (flexible)',
@@ -348,9 +357,7 @@ test.describe('owner', () => {
 			'Chengdu',
 			'Chongqing',
 		]);
-		await expect(legCard(page, 'china').locator('[data-unplaced]')).toHaveText(
-			'1 Must city not placed: Harbin.',
-		);
+		await expect(sum(page)).toHaveText('11 stops in order');
 	});
 
 	test('GET /route-map/<key>.webp: the cached image with max-age=86400; unknown keys are a JSON 404', async ({

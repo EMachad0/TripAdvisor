@@ -1,6 +1,6 @@
 // The content model every screen reads (FROZEN: slices code against these types; change them only through the
 // integrator). Built on the server by #lib/server/content.ts from places/, areas/, answers/ and config/ (the
-// content half of the old GET /api/state, plus GET /api/answers), handed to screens by the (app) layout load and
+// content half of the old GET /api/state, plus GET /api/answers), sent in sections (sections.ts), saved on the device and
 // kept live by #lib/content/app-data.svelte.ts. Plain data, safe to import in the browser.
 import type { HolidayFacts, ImageSet } from '@atr/shared/content';
 import type { RouteModel, RouteModelCountry } from '@atr/shared/routemodel';
@@ -69,6 +69,9 @@ export interface ContentPlace {
 	loc: { lat: number; lng: number } | null;
 	/** Mainland China only: the Amap link (the listing with `amap_poiid`, else a name search near the pin). */
 	amap?: string;
+	/** The address on the card, in the local script and in Latin letters. */
+	address_local?: string;
+	address?: string;
 	brl: number;
 	costLabel: string;
 	budgeted: boolean;

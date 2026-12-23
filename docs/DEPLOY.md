@@ -55,8 +55,8 @@ Three different values say what is live:
 
 So a deploy that only adds a card leaves the app version, every hashed file and the service worker as they were: open
 tabs do not reload and the worker does not reinstall. A change only in `platform/` moves neither version, because the
-server runs the platform and the client never loads it: pages opened online show it at once, while pages already in an
-offline copy keep the old rendering until the next app or content change.
+server runs the platform and the client never loads it: pages opened online show it at once, and an offline copy fetches
+the pages that look different within an hour of use (DECISIONS.md, "Offline copy").
 
 Answer cards (`answers/*.md`) ship with `./atr answers publish <file>`: it opens a pull request from a temporary
 worktree, merges it and waits until `/healthz` reports the merge commit. The site URL it uses is in

@@ -447,9 +447,9 @@
 
 {#snippet cardBody(c: Card, noted: boolean)}
 	{#if c.round === 'area'}
-		<AreaCard area={c.item} categories={app.content.categories} {noted} fill />
+		<AreaCard area={c.item} categories={app.content.categories} {noted} fill eager />
 	{:else}
-		<PlaceCard place={c.item} {noted} fill />
+		<PlaceCard place={c.item} {noted} fill eager />
 	{/if}
 {/snippet}
 

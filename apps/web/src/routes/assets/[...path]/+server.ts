@@ -5,4 +5,4 @@ import { fileResponse, inside } from '../../media/serve.server.js';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = ({ params }) =>
-	fileResponse(inside(assetsDir(), params.path), 'max-age=3600');
+	fileResponse(inside(assetsDir(), params.path), 'max-age=3600', 'bytes');

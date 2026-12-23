@@ -11,14 +11,35 @@ type SetAuthArgs = Parameters<ConvexClient['setAuth']>;
 const remembered = new WeakMap<ConvexClient, SetAuthArgs>();
 const patched = new WeakSet<ConvexClient>();
 
-/** Wrap `client.setAuth` to remember its last arguments. Idempotent per client. */
+/**
+ * Wrap `client.setAuth` to remember its last arguments. Idempotent per client.
+ *
+ * It also mends a race in Convex. The library calls setAuth at start and again when the session has arrived. When
+ * the token of the first call comes in after the second call was made, Convex drops that token but still lets the
+ * paused socket go on, and every query is sent before the socket is signed in: screens then see Unauthenticated
+ * first. A fetch that a newer setAuth has replaced therefore never settles, and only the newest one lets the socket on.
+ */
 export function rememberAuth(client: ConvexClient): void {
 	if (patched.has(client)) return;
 	patched.add(client);
 	const setAuth = client.setAuth.bind(client);
 	client.setAuth = (...args: SetAuthArgs): void => {
 		remembered.set(client, args);
-		setAuth(...args);
+		const [fetchToken, ...rest] = args;
+		const replaced = (): boolean => remembered.get(client) !== args;
+		const never = new Promise<never>(() => undefined);
+		setAuth(
+			async (options) => {
+				try {
+					const token = await fetchToken(options);
+					return replaced() ? await never : token;
+				} catch (error) {
+					if (replaced()) return never;
+					throw error;
+				}
+			},
+			...rest,
+		);
 	};
 }
 
