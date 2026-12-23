@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { formatBytes, isPhoto, planDownload } from './plan';
+import { formatBytes, isPhoto, planDownload, removable } from './plan';
 
 describe('planDownload', () => {
 	const manifest = {
@@ -58,6 +58,12 @@ describe('planDownload', () => {
 		);
 		expect(plan.fetch.map((i) => i.url)).toEqual(['/media/a/x-1280.webp']);
 	});
+});
+
+test('app screens an older worker still answers with stay until the new worker is in charge', () => {
+	const stale = ['/', '/money', '/trip/itinerary', '/place/gone', '/media/gone/a.webp'];
+	expect(removable(stale, false)).toEqual(['/place/gone', '/media/gone/a.webp']);
+	expect(removable(stale, true)).toEqual(stale);
 });
 
 test('formatBytes', () => {
