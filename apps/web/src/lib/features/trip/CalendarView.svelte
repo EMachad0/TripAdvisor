@@ -208,11 +208,11 @@
 			<div class="grid min-w-0 flex-1 gap-x-6 gap-y-8 md:grid-cols-2 xl:gap-x-8 3xl:gap-x-12">
 				{#each m.months as month (month.key)}
 					<div data-month={month.key} class="@container min-w-0">
-						<h3
+						<h2
 							class="mb-3 flex items-baseline gap-2 font-serif text-xl font-semibold tracking-tight md:text-2xl"
 						>
 							{month.name} <span class="font-normal text-muted-foreground">{month.year}</span>
-						</h3>
+						</h2>
 						<div class="grid grid-cols-7 gap-1 @md:gap-1.5">
 							{#each ['S', 'M', 'T', 'W', 'T', 'F', 'S'] as w, i (i)}
 								<div

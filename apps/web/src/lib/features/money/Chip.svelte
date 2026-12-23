@@ -18,10 +18,10 @@
 	class={cn(
 		'inline-flex h-5 shrink-0 items-center rounded-full px-2 text-2xs font-semibold tracking-wide whitespace-nowrap uppercase',
 		tone === 'booked' && 'bg-ok/12 text-ok',
-		tone === 'planned' && 'bg-amber/14 text-amber',
+		tone === 'planned' && 'bg-amber/12 text-amber',
 		tone === 'tbd' && 'bg-muted text-muted-foreground',
 		tone === 'bed' && 'bg-k3/12 text-k3',
-		tone === 'food' && 'bg-k4/14 text-k4',
+		tone === 'food' && 'bg-amber/12 text-amber',
 		tone === 'other' && 'bg-k5/12 text-k5',
 	)}
 >

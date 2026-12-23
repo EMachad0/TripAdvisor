@@ -235,6 +235,39 @@ test.describe('owner @write', () => {
 		await expect(card(page, 'stay-harbin')).toContainText('hosted by Old Town Hostel');
 	});
 
+	test('Back closes the plan and the stop form on the page, and keeps what was typed', async ({
+		page,
+	}) => {
+		await openItinerary(page);
+		const plan = page.getByTestId('transfer-plan');
+		await card(page, 'train-osaka')
+			.getByRole('button', { name: /See the plan/ })
+			.click();
+		await expect(plan).toBeVisible();
+		await page.goBack();
+		await expect(plan).toHaveCount(0);
+		await expect(page).toHaveURL(/\/trip\/itinerary$/);
+
+		// The plan gives way to its form: one Back closes the form.
+		await card(page, 'train-osaka')
+			.getByRole('button', { name: /See the plan/ })
+			.click();
+		await page.getByTestId('trip-sheet').getByRole('button', { name: 'Edit' }).click();
+		const form = page.getByTestId('trip-form');
+		await form.getByLabel('Mode (Uber, taxi, train…)').fill('night bus');
+		await page.goBack();
+		await expect(form).toHaveCount(0);
+		await expect(page).toHaveURL(/\/trip\/itinerary$/);
+		await expect(page.getByText('Not saved. What you typed is kept')).toBeVisible();
+
+		await card(page, 'train-osaka').getByRole('button', { name: 'Edit' }).click();
+		await expect(form.getByLabel('Mode (Uber, taxi, train…)')).toHaveValue('night bus');
+		await form.getByRole('button', { name: 'Start over' }).click();
+		await expect(form.getByLabel('Mode (Uber, taxi, train…)')).toHaveValue('train');
+		await form.getByRole('button', { name: 'Cancel' }).click();
+		await expect(form).toHaveCount(0);
+	});
+
 	test('the plan sheet opens the stop form with Edit', async ({ page }) => {
 		await openItinerary(page);
 		await card(page, 'train-osaka')

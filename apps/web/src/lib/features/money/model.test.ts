@@ -1,3 +1,4 @@
+import { RATES } from '@atr/shared/trip';
 import { describe, expect, it } from 'vitest';
 import type { ContentCountry } from '#lib/content/types.js';
 import {
@@ -11,12 +12,18 @@ import {
 	fmtMoney,
 	fmtDay,
 	fmtR,
+	RATE_DAY,
+	rateNote,
 	settingsOf,
 	spendGroups,
 	spendRows,
 	summary,
 } from './model.ts';
 import { byOrder, type TripData } from './trip-docs.ts';
+
+/** An amount in R$ at the current rate, to the cent. */
+const inBRL = (amount: number, currency: string): number =>
+	Math.round(amount * (RATES[currency] ?? 0) * 100) / 100;
 
 const COUNTRIES: ContentCountry[] = [
 	{
@@ -248,18 +255,20 @@ describe('bookings from the itinerary', () => {
 			country: 'china',
 			currency: 'CNY',
 			amount: 300,
-			amountBRL: 216,
+			amountBRL: inBRL(300, 'CNY'),
 			label: 'Hostel Chongqing',
 			derived: true,
 			legId: 'bed1',
 		});
-		expect(bed?.note).toBe('¥300 (≈ R$ 216, a rough conversion) · booked 1 Dec');
+		expect(bed?.note).toBe(`¥300 (≈ ${fmtR(inBRL(300, 'CNY'))}, ${RATE_DAY}) · booked 1 Dec`);
 		expect(rows.filter((r) => !r.derived)).toEqual(spendRows(BASE));
 		expect(rows.map((r) => r.id)).toEqual(['b', 'c', 'a', 'leg:bed1', 'd']);
 		const budget = budgetRows(WITH, COUNTRIES);
-		expect(summary(WITH, budget, fixedRows(WITH), rows).spentT).toBeCloseTo(232.4 + 216);
+		expect(summary(WITH, budget, fixedRows(WITH), rows).spentT).toBeCloseTo(
+			232.4 + inBRL(300, 'CNY'),
+		);
 		const [cn] = countryCards(budget, rows);
-		expect(cn?.spent).toBeCloseTo(222.4 + 216);
+		expect(cn?.spent).toBeCloseTo(222.4 + inBRL(300, 'CNY'));
 	});
 	it('writes local amounts with their symbol', () => {
 		expect(fmtMoney(740, 'CNY')).toBe('¥740');
@@ -307,6 +316,23 @@ describe('totals', () => {
 	});
 });
 
+describe('the rate shown while an expense is typed', () => {
+	it('converts at the rate of its day, and says nothing for reais or without an amount', () => {
+		expect(RATE_DAY).toMatch(/^rate of \d{1,2} [A-Z][a-z]{2}$/);
+		expect(rateNote({ amount: '100', currency: 'CNY' })).toBe(
+			`≈ ${fmtR(inBRL(100, 'CNY'))} (${RATE_DAY})`,
+		);
+		expect(rateNote({ amount: '12,50', currency: 'CNY' })).toContain(fmtR(inBRL(12.5, 'CNY')));
+		expect(rateNote({ amount: '100', currency: 'BRL' })).toBe('');
+		expect(rateNote({ amount: '', currency: 'CNY' })).toBe('');
+	});
+	it('an expense already logged keeps its R$ value until its amount or currency changes', () => {
+		const doc = { id: 's', amount: 50, currency: 'CNY', amountBRL: 36 };
+		expect(rateNote({ amount: '50', currency: 'CNY' }, doc)).toBe('Logged as R$ 36.');
+		expect(rateNote({ amount: '60', currency: 'CNY' }, doc)).toContain(RATE_DAY);
+	});
+});
+
 describe('booking check', () => {
 	const rows = budgetRows(BASE, COUNTRIES);
 	it('asks for a price first', () => {
@@ -318,7 +344,10 @@ describe('booking check', () => {
 	it('says how far under the budget a price is, with the conversion', () => {
 		const v = checkVerdict(rows, { country: 'china', kind: 'bed', price: '100', cur: 'CNY' });
 		expect(v.level).toBe('ok');
-		expect(v.text).toBe('100 CNY ≈ R$ 72. R$ 48 under your R$ 120 bed budget per night in China.');
+		const brl = inBRL(100, 'CNY');
+		expect(v.text).toBe(
+			`100 CNY ≈ ${fmtR(brl)} (${RATE_DAY}). ${fmtR(120 - brl)} under your R$ 120 bed budget per night in China.`,
+		);
 	});
 	it('warns a little over and alarms far over', () => {
 		const warn = checkVerdict(rows, { country: 'china', kind: 'food', price: '100', cur: 'BRL' });
@@ -345,7 +374,7 @@ describe('booking check', () => {
 		});
 		expect(v).toEqual({
 			level: 'idle',
-			text: '1.000 JPY ≈ R$ 34. No bed budget per night set for Japan.',
+			text: `1.000 JPY ≈ ${fmtR(inBRL(1000, 'JPY'))} (${RATE_DAY}). No bed budget per night set for Japan.`,
 		});
 	});
 	it('defaults to the country you are in, else the next stay, else the first row', () => {

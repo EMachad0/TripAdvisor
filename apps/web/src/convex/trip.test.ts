@@ -1,9 +1,13 @@
 import { beforeEach, describe, expect, test } from 'vitest';
+import { RATES } from '@atr/shared/trip';
 import { api, internal } from './_generated/api';
 import type { TripFields } from './lib/logic/trip';
 import { codeOf, countRows, freeze, messageOf, world, type World } from './test.helpers';
 import { newTest } from './test.setup';
 import type { TripCollection, TripOp } from './tables/validators';
+
+const inBRL = (amount: number, currency: string): number =>
+	Math.round(amount * (RATES[currency] ?? 0) * 100) / 100;
 
 let w: World;
 beforeEach(async () => {
@@ -220,9 +224,9 @@ describe('trip.write (form shaping)', () => {
 			amountBRL: 1,
 			category: 'food',
 		});
-		expect(res).toMatchObject({ doc: { amountBRL: 72 } });
+		expect(res).toMatchObject({ doc: { amountBRL: inBRL(100, 'CNY') } });
 		expect(await write('spend', 'update', 's', { currency: 'JPY' })).toMatchObject({
-			doc: { amountBRL: 3.4 },
+			doc: { amountBRL: inBRL(100, 'JPY') },
 		});
 		expect(await write('spend', 'update', 's', { currency: 'XYZ' })).toMatchObject({
 			doc: { amountBRL: 100 },
@@ -404,7 +408,7 @@ describe('bookings: the leg is the record', () => {
 			via: 'Trip.com',
 			price: 100,
 			currency: 'CNY',
-			priceBRL: 72,
+			priceBRL: inBRL(100, 'CNY'),
 		});
 	});
 
@@ -415,7 +419,7 @@ describe('bookings: the leg is the record', () => {
 		await write('legs', 'update', 'g12', { note: 'Car 10, seat 07F' });
 		expect(await docOf('legs', 'g12')).toMatchObject({ priceBRL: 618 });
 		await write('legs', 'update', 'g12', { price: 100 });
-		expect(await docOf('legs', 'g12')).toMatchObject({ price: 100, priceBRL: 72 });
+		expect(await docOf('legs', 'g12')).toMatchObject({ price: 100, priceBRL: inBRL(100, 'CNY') });
 		// the form sends an emptied price as null: both go
 		await write('legs', 'update', 'g12', { price: null, priceBRL: null });
 		const doc = await docOf('legs', 'g12');

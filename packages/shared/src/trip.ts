@@ -2,6 +2,7 @@
 // Dates are local wall-clock strings: "YYYY-MM-DD" or "YYYY-MM-DDTHH:MM", local to the airport or city they describe.
 export * from './trip/bookings.ts';
 export * from './trip/constants.ts';
+export * from './trip/rates.ts';
 export * from './trip/dates.ts';
 export * from './trip/events.ts';
 export * from './trip/legs.ts';

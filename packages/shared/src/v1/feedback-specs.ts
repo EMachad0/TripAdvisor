@@ -21,7 +21,9 @@ export const FEEDBACK_SPECS: Readonly<Record<FeedbackKind, ObjectSpec>> = {
 		session: t.string({ max: 80, example: 's-2026-11-20-a' }),
 		round: t.enum(['area', 'place']),
 		id: t.slug({ desc: 'Place or area id', example: 'yu-garden' }),
-		verdict: t.enum(['must', 'maybe', 'skip']),
+		verdict: t.enum(['must', 'maybe', 'skip', 'none'], {
+			desc: 'The call; none: undone, the card has no call again',
+		}),
 		country: t.opt(t.enum(COUNTRY_IDS)),
 		ms: t.opt(t.int({ min: 0, desc: 'Time spent on the card' })),
 	}),

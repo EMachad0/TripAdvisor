@@ -1,46 +1,77 @@
 // The traveler's calls (Must / Maybe / Skip) as every screen sees them, and the one way to change one.
 //
-// - `verdictsOf(feedback)`: feedback.state verdicts with locally undone cards cleared. Undo is local only (v1 rule:
-//   the swipe log is append-only), so an undone card stays unswiped in this tab until it is swiped again, exactly
-//   like the old S.undone set: it survives screen changes and background refreshes, not a reload.
 // - `setCall(round, id, verdict)`: feedback.swipe through #lib/sync/write.ts with an optimistic update of
 //   feedback.state (Convex rolls it back when the write fails), plus the old toasts.
-// - `undoStack` / `undoLast`: the deck's undo (the area sheet pushes an entry too, as the old openArea did).
+// - `undoStack` / `undoLast`: the deck's undo (the area sheet pushes an entry too, as the old openArea did). Undo is
+//   a write like any other: the log is append-only and its latest line wins, so it adds a line with the call the
+//   card had before, or `none` when it had no call. It goes through the outbox, so it holds after a reload and works
+//   offline.
 import { toast } from 'svelte-sonner';
-import { SvelteSet } from 'svelte/reactivity';
 import { api } from '#convex/_generated/api.js';
 import type { FeedbackState } from '#convex/feedback.js';
 import { write, type WriteOutcome } from '#lib/sync/write.js';
 import {
-	cardKey,
 	lastUndoIndex,
-	stripUndone,
 	VERDICT_LABEL,
+	withCall,
 	type Round,
 	type UndoEntry,
 	type Verdict,
 	type VerdictMap,
 } from './model.ts';
 
-/** Cards undone in this tab. Browser only: nothing adds to it during SSR. */
-export const undone = new SvelteSet<string>();
-
 /** Undo entries, newest last. */
 export const undoStack: UndoEntry[] = $state([]);
 
-/** Verdicts with locally undone cards cleared (reactive on `undone`). */
+const NO_CALLS: VerdictMap = { area: {}, place: {} };
+
+/** The verdicts, empty before feedback loads. */
 export const verdictsOf = (feedback: Pick<FeedbackState, 'verdicts'> | undefined): VerdictMap =>
-	stripUndone(feedback?.verdicts, undone);
+	feedback?.verdicts ?? NO_CALLS;
 
 export const canUndo = (round: Round): boolean => lastUndoIndex(undoStack, round) >= 0;
 
-/** Undo the newest swipe of a round: the card comes back unswiped (locally). Returns the entry, or null. */
+/** Append one line to the log, shown at once. `undefined`: the card has no call again. */
+const send = (
+	round: Round,
+	id: string,
+	verdict: Verdict | undefined,
+	ms?: number,
+): Promise<WriteOutcome<'feedback.swipe'>> =>
+	write(
+		'feedback.swipe',
+		{ round, id, verdict: verdict ?? 'none', ...(ms === undefined ? {} : { ms }) },
+		{
+			quiet: true,
+			optimistic: (store) => {
+				const cur = store.getQuery(api.feedback.state, {});
+				if (cur === undefined) return;
+				store.setQuery(
+					api.feedback.state,
+					{},
+					{ ...cur, verdicts: withCall(cur.verdicts, round, id, verdict) },
+				);
+			},
+		},
+	);
+
+/** A refused write that waits in the outbox and is sent later (writes paused, signed out). */
+const isKept = (outcome: Refusal): boolean =>
+	outcome.reason === 'frozen' || outcome.reason === 'auth';
+
+/**
+ * Undo the newest swipe of a round: the card gets back the call it had, or none, at once on screen. Returns the
+ * entry, or null when there is nothing to undo. A refused undo puts its entry back, so it can be tried again.
+ */
 export function undoLast(round: Round): UndoEntry | null {
 	const i = lastUndoIndex(undoStack, round);
-	if (i < 0) return null;
-	const [entry] = undoStack.splice(i, 1);
+	const entry = i < 0 ? undefined : undoStack.splice(i, 1)[0];
 	if (entry === undefined) return null;
-	undone.add(cardKey(round, entry.id));
+	void send(round, entry.id, entry.prev).then((outcome) => {
+		if (outcome.ok) return;
+		if (!isKept(outcome)) undoStack.push(entry);
+		reportRefusal(outcome, 'Couldn’t undo');
+	});
 	return entry;
 }
 
@@ -73,32 +104,10 @@ export async function setCall(
 	prev: Verdict | undefined,
 	options: SetCallOptions = {},
 ): Promise<boolean> {
-	const k = cardKey(round, id);
-	const wasUndone = undone.has(k);
-	undone.delete(k);
 	if (options.undo === true) undoStack.push({ round, id, prev });
-	const outcome = await write(
-		'feedback.swipe',
-		{ round, id, verdict, ...(options.ms === undefined ? {} : { ms: options.ms }) },
-		{
-			quiet: true,
-			optimistic: (store) => {
-				const cur = store.getQuery(api.feedback.state, {});
-				if (cur === undefined) return;
-				store.setQuery(
-					api.feedback.state,
-					{},
-					{
-						...cur,
-						verdicts: { ...cur.verdicts, [round]: { ...cur.verdicts[round], [id]: verdict } },
-					},
-				);
-			},
-		},
-	);
+	const outcome = await send(round, id, verdict, options.ms);
 	if (!outcome.ok) {
-		if (wasUndone) undone.add(k);
-		if (options.undo === true) {
+		if (options.undo === true && !isKept(outcome)) {
 			const i = undoStack.findLastIndex((u) => u.round === round && u.id === id);
 			if (i >= 0) undoStack.splice(i, 1);
 		}

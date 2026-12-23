@@ -13,18 +13,6 @@ export const COLLECTIONS = [
 ] as const;
 export type Collection = (typeof COLLECTIONS)[number];
 
-/** Rough R$ per unit of each currency, for the booking check and the spending log (the bank app shows the real one). */
-export const RATES: Readonly<Record<string, number>> = {
-	BRL: 1,
-	USD: 5.15,
-	CNY: 0.72,
-	THB: 0.155,
-	SGD: 4.4,
-	KRW: 0.0037,
-	JPY: 0.034,
-	HKD: 0.66,
-};
-
 /** The traveler works 09:00–18:00 São Paulo time; this is that shift in each country's clock. */
 export const SHIFT: Readonly<Record<string, string>> = {
 	china: '20:00–05:00',

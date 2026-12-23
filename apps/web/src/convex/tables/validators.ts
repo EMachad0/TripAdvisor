@@ -16,6 +16,8 @@ export const ROLES = ['owner', 'guest'] as const;
 
 export const country = literals(...COUNTRY_IDS);
 export const round = literals(...ROUNDS);
+/** What a swipe row holds: a call, or `none` when the traveler undid it and the card has no call again. */
+export const swipeVerdict = literals(...VERDICTS, 'none');
 export const verdict = literals(...VERDICTS);
 export const role = literals(...ROLES);
 export const tripCollection = literals(...TRIP_COLLECTIONS);

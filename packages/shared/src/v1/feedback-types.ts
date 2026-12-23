@@ -8,6 +8,8 @@ import type { Extra } from './json.ts';
 
 export type Round = 'area' | 'place';
 export type Verdict = 'must' | 'maybe' | 'skip';
+/** What a swipe line can say: a call, or `none` when the traveler undid it and the card has no call again. */
+export type SwipeVerdict = Verdict | 'none';
 
 interface EventBase {
 	v: 1;
@@ -20,7 +22,7 @@ export interface SwipeRecord extends EventBase {
 	session: string;
 	round: Round;
 	id: string;
-	verdict: Verdict;
+	verdict: SwipeVerdict;
 	country?: CountryId;
 	ms?: number;
 }

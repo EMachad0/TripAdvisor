@@ -59,7 +59,7 @@
 
 {#snippet box(x: TaskRow | StepRow, small: boolean)}
 	<Checkbox
-		aria-label={`${x.status === 'done' ? 'Mark not done' : 'Mark done'}: ${x.title}`}
+		aria-label={`Done: ${x.title}`}
 		class={small ? 'size-4' : 'size-5'}
 		disabled={!canEdit || busy.has(x.id)}
 		bind:checked={

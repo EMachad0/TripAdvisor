@@ -103,6 +103,10 @@ Warm paper, ink, and one accent. An editorial travel journal, not a dashboard ki
   cross-fade (view transitions, started in `src/routes/+layout.svelte`). Respect `prefers-reduced-motion`
   (`motion-safe:`).
 - **Dark mode.** Follows the system unless the toggle set `data-theme`. Every screen is checked in both.
+- **Back and typed text.** Back closes what is open over the page, never the page under it: a sheet or form calls
+  `backCloses` (`src/lib/components/shared/back-closes.svelte.ts`), unless its URL already holds it (a calendar day).
+  A form closed with something typed and not saved keeps it (`drafts.ts`), says so in a toast, and shows it again with
+  "Start over" the next time it opens. Only Cancel drops it at once.
 - **Empty and loading states.** Use `Empty` and `Skeleton` from `components/ui`, sized like the content they stand
   in for, so the page does not jump.
 

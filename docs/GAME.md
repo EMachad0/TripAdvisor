@@ -10,6 +10,7 @@ Rank attractions per country so the traveler can see what's worth a day. The out
 
 1. **Areas round.** Swipe region/city cards per country: **Must / Maybe / Skip**. This decides which cities get researched in depth (especially China, where only Shanghai is fixed, and Japan).
 2. **Swipe round.** Swipe attraction cards for kept cities. Each card shows type, a short why, cost (R$ and local currency), and a 📅 badge if it must be booked ahead, with how far ahead.
+   Undo takes back the last swipe for good: the card gets the call it had before, or none, on every device and after a reload.
 3. **Duels.** This-or-that matchups between Musts and Maybes, mostly within the same country. Elo-style rating, so the traveler only makes quick pairwise calls.
 4. **Board.** Ranked list per country with:
    - **Cutoff line** at the number of days in that country (one attraction per day). Moving days between countries moves the lines.

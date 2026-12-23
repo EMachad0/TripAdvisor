@@ -36,8 +36,8 @@
   --shadow: 0 1px 2px rgba(40, 30, 10, .05), 0 12px 32px -12px rgba(40, 30, 10, .18);
   --shadow-lg: 0 2px 4px rgba(40, 30, 10, .06), 0 30px 60px -20px rgba(40, 30, 10, .28);
   --cool: #e7eef3;
-  --ok: #2e7d4f;
-  --warn: #a05a00;
+  --ok: #256b44;
+  --warn: #8f5000;
   color-scheme: light;
 }
 [data-cat], :root { --c-l: #9b3d2a; --c-d: #f08c6e; --accent: var(--c-l); --accent-soft: color-mix(in oklab, var(--accent) 12%, var(--surface)); --accent-line: color-mix(in oklab, var(--accent) 35%, var(--line)); }

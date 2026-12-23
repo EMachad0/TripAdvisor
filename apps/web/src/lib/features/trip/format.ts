@@ -1,6 +1,14 @@
 // Formatting and small parsers shared by the Itinerary, the Calendar and the trip forms. Ports of the helpers at
 // the top of game/public/trip.js (fmtDay, fmtShort, plural, legStatus, parsePlan, linkify, the map and Uber links).
-import { bookingCost, bookingFacts, dayKey, timeOf, weekday, type Leg } from '@atr/shared/trip';
+import {
+	bookingCost,
+	bookingFacts,
+	dayKey,
+	RATES_DATE,
+	timeOf,
+	weekday,
+	type Leg,
+} from '@atr/shared/trip';
 
 export const MON = [
 	'Jan',
@@ -199,11 +207,13 @@ export function fmtMoney(n: number, currency: string): string {
 	return `${sign}${n.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}`;
 }
 
-/** What a booked leg cost: the local amount ('' when it was paid in R$) and the R$ ("about R$ …" when rough). */
+/** What a booked leg cost: the local amount ('' when it was paid in R$) and the R$ ("about R$ … (rate of 22 Dec)" when
+ * converted). */
 export function bookingPrice(l: Leg): { local: string; brl: string } | null {
 	const cost = bookingCost(l);
 	if (cost === null) return null;
-	const brl = `${cost.estimate ? 'about ' : ''}${fmtMoney(Math.round(cost.brl), 'BRL')}`;
+	const reais = fmtMoney(Math.round(cost.brl), 'BRL');
+	const brl = cost.estimate ? `about ${reais} (rate of ${fmtShort(RATES_DATE)})` : reais;
 	return { local: cost.currency === 'BRL' ? '' : fmtMoney(cost.amount, cost.currency), brl };
 }
 

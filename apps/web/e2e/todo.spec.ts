@@ -49,7 +49,7 @@ test.describe('owner', () => {
 		const done = page.getByRole('list', { name: 'Done tasks' });
 		await expect(done.getByTestId('check-row')).toHaveText([/Check China visa-free entry/]);
 		await expect(
-			page.getByRole('checkbox', { name: 'Mark not done: Check China visa-free entry' }),
+			page.getByRole('checkbox', { name: 'Done: Check China visa-free entry' }),
 		).toBeChecked();
 	});
 
@@ -62,7 +62,7 @@ test.describe('owner', () => {
 		await done.getByRole('button', { name: 'Check China visa-free entry', exact: true }).click();
 		await expect(done).toContainText('Transit rule covers 30 days.');
 		await expect(
-			page.getByRole('checkbox', { name: 'Mark not done: Check China visa-free entry' }),
+			page.getByRole('checkbox', { name: 'Done: Check China visa-free entry' }),
 		).toBeChecked();
 		await expect(page.getByTestId('eyebrow')).toHaveText('2 open · 1 done');
 
@@ -72,9 +72,7 @@ test.describe('owner', () => {
 		await jr.getByRole('button', { name: 'Decide on the JR pass', exact: true }).click();
 		const steps = jr.getByRole('list', { name: 'Steps: Decide on the JR pass' });
 		await expect(steps.getByTestId('step')).toHaveText([/Price the 7-day pass/, /Buy it online/]);
-		await expect(
-			steps.getByRole('checkbox', { name: 'Mark not done: Price the 7-day pass' }),
-		).toBeChecked();
+		await expect(steps.getByRole('checkbox', { name: 'Done: Price the 7-day pass' })).toBeChecked();
 		// A code in a note is a button that copies it; amounts are set apart.
 		await expect(steps.getByRole('button', { name: 'Copy JR-EAST-7' })).toBeVisible();
 		await expect(steps.locator('[data-fact]')).toHaveText(['JPY 50,000']);
@@ -91,12 +89,12 @@ test.describe('owner', () => {
 		await openTodo(page);
 		const jr = row(page, 'Decide on the JR pass');
 		await jr.getByRole('button', { name: 'Decide on the JR pass', exact: true }).click();
-		await jr.getByRole('checkbox', { name: 'Mark done: Buy it online' }).click();
+		await jr.getByRole('checkbox', { name: 'Done: Buy it online' }).click();
 		await expect(page.getByTestId('eyebrow')).toHaveText('1 open · 2 done');
 		await expect(
 			page.getByRole('list', { name: 'Done tasks' }).getByTestId('check-row'),
 		).toHaveText([/Check China visa-free entry/, /Decide on the JR pass/]);
-		await jr.getByRole('checkbox', { name: 'Mark not done: Buy it online' }).click();
+		await jr.getByRole('checkbox', { name: 'Done: Buy it online' }).click();
 		await expect(page.getByTestId('eyebrow')).toHaveText('2 open · 1 done');
 		await expect(jr.getByTestId('steps-count')).toHaveText('1 of 2 steps');
 		await jr.getByRole('button', { name: 'Decide on the JR pass', exact: true }).click();
@@ -120,15 +118,15 @@ test.describe('owner', () => {
 
 	test('ticks a task off and back; the change survives a reload @write', async ({ page }) => {
 		await openTodo(page);
-		await page.getByRole('checkbox', { name: 'Mark done: Buy an eSIM' }).click();
+		await page.getByRole('checkbox', { name: 'Done: Buy an eSIM' }).click();
 		await expect(page.getByTestId('eyebrow')).toHaveText('1 open · 2 done');
 		const done = page.getByRole('list', { name: 'Done tasks' });
 		await expect(done.getByTestId('check-row').filter({ hasText: 'Buy an eSIM' })).toBeVisible();
 		await navigate(page, () => page.reload());
-		await expect(page.getByRole('checkbox', { name: 'Mark not done: Buy an eSIM' })).toBeChecked();
-		await page.getByRole('checkbox', { name: 'Mark not done: Buy an eSIM' }).click();
+		await expect(page.getByRole('checkbox', { name: 'Done: Buy an eSIM' })).toBeChecked();
+		await page.getByRole('checkbox', { name: 'Done: Buy an eSIM' }).click();
 		await expect(page.getByTestId('eyebrow')).toHaveText('2 open · 1 done');
-		await expect(page.getByRole('checkbox', { name: 'Mark done: Buy an eSIM' })).not.toBeChecked();
+		await expect(page.getByRole('checkbox', { name: 'Done: Buy an eSIM' })).not.toBeChecked();
 	});
 
 	test('adds a task, marks it in progress, ticks it and deletes it @write', async ({
@@ -179,7 +177,7 @@ test.describe('owner', () => {
 		await expect(r.getByTestId('steps-count')).toHaveText('0 of 1 steps');
 		await expect(page.getByTestId('eyebrow')).toHaveText('3 open · 1 done');
 
-		await r.getByRole('checkbox', { name: 'Mark done: Pick the dates' }).click();
+		await r.getByRole('checkbox', { name: 'Done: Pick the dates' }).click();
 		await expect(page.getByTestId('eyebrow')).toHaveText('2 open · 2 done');
 
 		await r.getByRole('button', { name: `Edit: ${title}` }).click();

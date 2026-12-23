@@ -94,9 +94,9 @@
 		</div>
 	</div>
 	<div class={cn('flex min-h-0 flex-1 flex-col gap-2 p-4', fill && 'md:p-6')}>
-		<h3 class={cn('font-serif text-xl leading-tight font-semibold', fill && 'md:text-3xl')}>
+		<h2 class={cn('font-serif text-xl leading-tight font-semibold', fill && 'md:text-3xl')}>
 			{place.name}
-		</h3>
+		</h2>
 		{#if place.name_local !== null}
 			<p lang={card.lang} class="-mt-1 text-sm text-muted-foreground">{place.name_local}</p>
 		{/if}
