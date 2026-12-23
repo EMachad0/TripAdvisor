@@ -2,7 +2,7 @@
 // `status: 'booked'` says it is booked, `place` names the card it is about, and `bookedOn`, `via`, `price`,
 // `currency` and `priceBRL` say when, where and for how much. Nothing else stores a booking: Book ahead, the
 // to-do list, Money and the card read it from the legs through the functions here. Pure.
-import { RATES } from './constants.ts';
+import { RATES } from './rates.ts';
 import { dayKey } from './dates.ts';
 import { legsSorted } from './legs.ts';
 import type { Leg } from './types.ts';

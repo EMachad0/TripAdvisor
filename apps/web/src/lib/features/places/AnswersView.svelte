@@ -57,6 +57,8 @@
 	let sheet: SheetTarget | null = $state(null);
 </script>
 
+<svelte:head><title>Answers · Asia Trip Ranker</title></svelte:head>
+
 {#if all.length === 0}
 	<Empty.Root data-answers-empty>
 		<Empty.Header>
@@ -96,7 +98,7 @@
 				>
 					{#each filters as f (f.id)}
 						<ToggleGroup.Item value={f.id} class="h-10 shrink-0 xl:h-9"
-							>{f.label} <span class="text-xs nums opacity-60">{f.n}</span></ToggleGroup.Item
+							>{f.label} <span class="text-xs font-normal nums">{f.n}</span></ToggleGroup.Item
 						>
 					{/each}
 				</ToggleGroup.Root>

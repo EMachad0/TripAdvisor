@@ -116,6 +116,28 @@ test.describe('owner', () => {
 		await expect(count(page)).toHaveText('21 cards');
 	});
 
+	test('a search in one city never hides the matches of the others', async ({ page }) => {
+		await openPlaces(page, '/places/shanghai');
+		await expect(page).toHaveTitle(/^Places/);
+		await expect(count(page)).toHaveText('5 cards');
+		// nothing in Shanghai: the other cities' cards, said as such
+		await search(page).fill('Osaka');
+		await expect(page.locator('[data-places-elsewhere]')).toContainText('Nothing in Shanghai');
+		await expect(row(page, 'dotonbori-kani-doraku')).toBeVisible();
+		await expect(page.locator('[data-places-empty]')).toHaveCount(0);
+		// some in Shanghai: the rest are one tap away
+		await search(page).fill('market');
+		await expect(count(page)).toHaveText('1 card for “market”');
+		await page.getByRole('button', { name: '2 more in other cities' }).click();
+		await expect(count(page)).toHaveText('3 cards for “market”');
+		// only the kind hides them: says so, and shows them
+		await page.getByRole('combobox', { name: 'Kind' }).selectOption('views');
+		await search(page).fill('dumplings');
+		await expect(page.locator('[data-places-empty]')).toContainText('Hidden by your filters');
+		await page.getByRole('button', { name: 'Show it' }).click();
+		await expect(row(page, 'nanxiang-dumplings')).toBeVisible();
+	});
+
 	test('a /places/<a+b> link picks those cities', async ({ page }) => {
 		await openPlaces(page, '/places/harbin+osaka');
 		await expect(page.getByRole('combobox', { name: 'City' })).toHaveValue('harbin+osaka');
@@ -219,12 +241,8 @@ test.describe('owner', () => {
 		await openPlaces(page);
 		const ice = row(page, 'harbin-ice-world');
 		// a run stopped half-way may have left it ticked: start from "not been"
-		const left = ice.getByRole('checkbox', { name: 'Not been yet: Harbin Ice and Snow World' });
-		if (await left.isVisible()) {
-			await press(left);
-			await expect(ice).not.toHaveAttribute('data-been');
-		}
 		const tick = ice.getByRole('checkbox', { name: 'Been there: Harbin Ice and Snow World' });
+		if ((await tick.getAttribute('aria-checked')) === 'true') await press(tick);
 		await expect(tick).toHaveAttribute('aria-checked', 'false');
 		await press(tick);
 		await expect(ice).toHaveAttribute('data-been', '');
@@ -233,8 +251,9 @@ test.describe('owner', () => {
 		await expect(count(page)).toHaveText('1 card');
 
 		const untick = row(page, 'harbin-ice-world').getByRole('checkbox', {
-			name: 'Not been yet: Harbin Ice and Snow World',
+			name: 'Been there: Harbin Ice and Snow World',
 		});
+		await expect(untick).toBeChecked();
 		await press(untick);
 		await expect(page.locator('[data-places-empty]')).toBeVisible();
 		await press(page.getByRole('radio', { name: 'All' }));

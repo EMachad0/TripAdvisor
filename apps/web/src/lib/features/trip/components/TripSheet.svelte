@@ -1,12 +1,13 @@
 <!--
 	The trip sheet (the old <dialog id="tsheet">): a bottom Drawer on a phone, a side sheet from the Fold's inner
 	screen up (docs/DESIGN.md: detail views are a side sheet there), so the page stays in view beside it. Escape, the
-	backdrop and the close button close it. Background refreshes are held while it is open (old: tripSheetOpen()).
+	backdrop, the close button and Back close it. Background refreshes are held while it is open (old: tripSheetOpen()).
 	The head and the action row stay put; only the body scrolls.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
+	import { backCloses } from '#lib/components/shared/back-closes.svelte.js';
 	import { holdRefresh } from '#lib/components/shell/refresh.svelte.js';
 	import * as Drawer from '#lib/components/ui/drawer/index.js';
 	import * as Sheet from '#lib/components/ui/sheet/index.js';
@@ -18,19 +19,28 @@
 		subtitle?: string;
 		/** Small text above the title ("Train · Fri 15 Jan"). */
 		eyebrow?: string;
+		/** The sheet has a URL of its own (a calendar day), so Back already closes it. */
+		inUrl?: boolean;
 		onclose: () => void;
 		children: Snippet;
 		/** The action row at the bottom. */
 		footer?: Snippet;
 	}
 
-	let { open, title, subtitle, eyebrow, onclose, children, footer }: Props = $props();
+	let { open, title, subtitle, eyebrow, inUrl = false, onclose, children, footer }: Props = $props();
 	const wide = new MediaQuery('min-width: 44rem');
 
 	$effect(() => {
 		if (!open) return;
 		return holdRefresh();
 	});
+
+	backCloses(
+		() => open && !inUrl,
+		() => {
+			onclose();
+		},
+	);
 
 	let content: HTMLElement | null = $state(null);
 	/**

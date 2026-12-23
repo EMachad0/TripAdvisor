@@ -204,10 +204,17 @@ function fieldDocs(spec, indent = '') {
 // ───────────────────────── fx ─────────────────────────
 cmd('fx', {
   summary: 'exchange rate to BRL (ECB via frankfurter.dev; cached) to paste into `fx:`',
-  usage: './atr fx <CUR> [--date YYYY-MM-DD] [--amount N] [--json]',
-  options: { date: { type: 'string', desc: 'historical date' }, amount: { type: 'string', desc: 'also convert this local amount to R$' }, 'no-cache': { type: 'boolean', desc: 'ignore the cache' } },
-  examples: ['./atr fx CNY', './atr fx KRW --amount 15000'],
+  usage: './atr fx <CUR> [--date YYYY-MM-DD] [--amount N] [--json]\n       ./atr fx --save   (today\'s rates into the table the site converts with; ship it with a pull request)',
+  options: { date: { type: 'string', desc: 'historical date' }, amount: { type: 'string', desc: 'also convert this local amount to R$' }, 'no-cache': { type: 'boolean', desc: 'ignore the cache' }, save: { type: 'boolean', desc: 'write every currency of the site to packages/shared/src/trip/rates.ts' } },
+  examples: ['./atr fx CNY', './atr fx KRW --amount 15000', './atr fx --save'],
   async run(o, pos) {
+    if (o.save) {
+      const { saveSiteRates, RATES_FILE } = await import('../lib/siterates.js');
+      const { getRate } = await import('../lib/fx.js');
+      const { before, after } = await saveSiteRates({ rate: (cur) => getRate(cur, { noCache: o['no-cache'] }) });
+      out(o, { before, after }, `${c.green('✔')} wrote the rates of ${after.date} to ${nameOf(RATES_FILE)} (they were from ${before.date})\n${Object.entries(after.rates).filter(([k]) => k !== 'BRL').map(([k, v]) => `  1 ${k} = R$ ${v}  (was ${before.rates[k]})`).join('\n')}\nThe site uses them after the next deploy: open a pull request with this file. Amounts already logged keep their R$ value.`);
+      return;
+    }
     const cur = (pos[0] || '').toUpperCase();
     if (!/^[A-Z]{3}$/.test(cur)) return fail('give a currency code, e.g. `./atr fx CNY` (CNY, KRW, JPY, HKD, THB, SGD)');
     const { getRate, toBRL } = await import('../lib/fx.js');
@@ -215,9 +222,14 @@ cmd('fx', {
     const amount = o.amount !== undefined ? Number(o.amount) : undefined;
     const brl = amount !== undefined ? toBRL(amount, r.rate) : undefined;
     if (amount !== undefined && !Number.isFinite(amount)) return fail(`--amount must be a number, e.g. \`./atr fx ${cur} --amount 40\``);
+    // A site table that has drifted is said here, where someone is looking at the real rate.
+    const { readSiteRates, drift } = await import('../lib/siterates.js');
+    const site = await readSiteRates().catch(() => null);
+    const off = site && !o.date ? drift(site, cur, r.rate) : null;
+    const stale = off !== null && off > 0.03 ? `\n\n${c.yellow('▲')} the site converts ${cur} at ${site.rates[cur]} (${site.date}), ${Math.round(off * 100)}% off: run ./atr fx --save` : '';
     // The converted amount goes on the FIRST line (people pipe this through `head`).
     out(o, { ...r, ...(amount !== undefined ? { amount, brl } : {}) },
-      `${amount !== undefined ? `${amount} ${cur} = R$ ${brl}\n` : ''}1 ${cur} = R$ ${r.rate}  (${r.date}, ${r.source}${r.cached ? ', cached' : ''})\n\npaste into place.yaml:\nfx: { rate: ${r.rate}, date: ${r.date}, source: "${r.source}" }`);
+      `${amount !== undefined ? `${amount} ${cur} = R$ ${brl}\n` : ''}1 ${cur} = R$ ${r.rate}  (${r.date}, ${r.source}${r.cached ? ', cached' : ''})\n\npaste into place.yaml:\nfx: { rate: ${r.rate}, date: ${r.date}, source: "${r.source}" }${stale}`);
   },
 });
 

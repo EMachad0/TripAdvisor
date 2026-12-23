@@ -102,9 +102,7 @@ const left = (page: Page) => page.locator('[data-deck-left]');
 async function openTodo(page: Page): Promise<void> {
 	await page.goto('/prep/todo');
 	await expect(page.getByRole('heading', { level: 1, name: 'To do' })).toBeVisible();
-	await expect(
-		page.getByRole('checkbox', { name: /^Mark (not )?done: Buy an eSIM$/ }),
-	).toBeVisible();
+	await expect(page.getByRole('checkbox', { name: 'Done: Buy an eSIM' })).toBeVisible();
 	// Hydrated before the first tap.
 	await page.waitForLoadState('networkidle');
 }
@@ -184,7 +182,7 @@ test.describe('owner @offline', () => {
 			await page.waitForTimeout(400);
 		}
 		await openTodo(page);
-		await press(page.getByRole('checkbox', { name: 'Mark done: Buy an eSIM' }));
+		await press(page.getByRole('checkbox', { name: 'Done: Buy an eSIM' }));
 		await expect.poll(async () => (await outbox(page)).length).toBe(4);
 		await expect(badge(page)).toHaveAttribute('data-kind', 'offline', { timeout: 10_000 });
 		await expect(badge(page)).toHaveText('Offline · 4');
@@ -220,7 +218,7 @@ test.describe('owner @offline', () => {
 			[ids[2], 'skip'],
 		]);
 		expect((await tripDoc('tasks', 'esim'))?.['status']).toBe('done');
-		await expect(page.getByRole('checkbox', { name: 'Mark not done: Buy an eSIM' })).toBeChecked();
+		await expect(page.getByRole('checkbox', { name: 'Done: Buy an eSIM' })).toBeChecked();
 
 		// Replaying a clientOpId that already landed adds nothing (appliedOps).
 		const op = kept[0];

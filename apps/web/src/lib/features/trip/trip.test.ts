@@ -1,7 +1,7 @@
 // Unit tests for the Trip tab's pure parts: formatting, the itinerary and calendar models, and the form shaping.
 // Expected values come from the old code (game/public/trip.js) run on the same inputs.
 import { describe, expect, it } from 'vitest';
-import type { TripPlace } from '@atr/shared/trip';
+import { RATES, RATES_DATE, type TripPlace } from '@atr/shared/trip';
 import { calendarModel, dayArg, daySheetModel } from './calendar.ts';
 import {
 	addressMaps,
@@ -165,7 +165,7 @@ describe('format', () => {
 		expect(bookingPrice(train)).toEqual({ local: '¥740', brl: 'R$ 618' });
 		// No charge recorded: a rough conversion, said as such.
 		expect(bookingLine({ id: 'm', type: 'ticket', status: 'booked', price: 3000, currency: 'JPY' })).toBe(
-			'¥3.000 · about R$ 102',
+			`¥3.000 · about R$ ${String(Math.round(3000 * (RATES['JPY'] ?? 0)))} (rate of ${fmtShort(RATES_DATE)})`,
 		);
 		// Paid in R$: one amount.
 		expect(bookingLine({ id: 'b', type: 'stay', status: 'booked', priceBRL: 450, via: 'Booking.com' })).toBe(

@@ -49,8 +49,8 @@
 	--ink-3: #6b6358;
 	--line: #e3dacb;
 	--cool: #e7eef3;
-	--ok: #2e7d4f;
-	--warn: #a05a00;
+	--ok: #256b44;
+	--warn: #8f5000;
 	--elev-0: 0 1px 1px rgb(40 30 10 / 0.04), 0 2px 6px -2px rgb(40 30 10 / 0.06);
 	--elev-1: 0 1px 2px rgb(40 30 10 / 0.05), 0 10px 28px -12px rgb(40 30 10 / 0.16);
 	--elev-2: 0 2px 4px rgb(40 30 10 / 0.06), 0 30px 60px -20px rgb(40 30 10 / 0.28);
@@ -64,14 +64,14 @@
 	--glass: rgb(255 253 250 / 0.78);
 	--glass-line: rgb(60 45 20 / 0.1);
 
-	/* verdicts and notes (game.css) */
-	--must: #2e7d4f;
-	--maybe: #b07800;
+	/* verdicts and notes (game.css): dark enough to read at 11 px on a 12% tint of themselves (4.5:1) */
+	--must: #256b44;
+	--maybe: #805500;
 	--skip: #b23a2e;
 	--note: #2f55a4;
 
 	/* trip (trip.css): amber, seal and the country palette k1-k7 */
-	--amber: #a05a00;
+	--amber: #8f5000;
 	--seal: #b23a2e;
 	--k1: #2e7d4f;
 	--k2: #c2352a;

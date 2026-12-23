@@ -10,6 +10,7 @@ import {
 	moneyTotals,
 	priceCheck,
 	RATES,
+	RATES_DATE,
 	weekday,
 } from '@atr/shared/trip';
 import { parseAmount } from '../../amount.ts';
@@ -57,6 +58,25 @@ export const plural = (n: number, w: string, ws = `${w}s`): string =>
 
 /** A local amount as the old page wrote it ("1.500,5"). */
 export const fmtLocal = (n: unknown): string => (Number(n) || 0).toLocaleString('pt-BR');
+
+/** When the rates used for a conversion were published: "rate of 22 Dec". */
+export const RATE_DAY = `rate of ${fmtShort(RATES_DATE)}`;
+
+/**
+ * What an expense being typed is in R$: "≈ R$ 85 (rate of 22 Dec)". An expense already logged keeps the R$ value it
+ * was saved with while its amount and currency stay the same. '' for reais or before there is an amount.
+ */
+export function rateNote(
+	values: Readonly<Record<string, string | undefined>>,
+	doc: TripDoc | null = null,
+): string {
+	const currency = values['currency'] ?? '';
+	const amount = parseAmount(values['amount'] ?? '');
+	if (currency === '' || currency === 'BRL' || !(amount > 0)) return '';
+	if (doc !== null && num(doc, 'amount') === amount && str(doc, 'currency') === currency)
+		return `Logged as ${fmtR(num(doc, 'amountBRL'))}.`;
+	return `≈ ${fmtR(amount * (RATES[currency] ?? 1))} (${RATE_DAY})`;
+}
 
 /** Country name for an id: Brazil is not a trip country but appears in forms and the log. */
 export function countryName(countries: readonly ContentCountry[], id: string): string {
@@ -124,12 +144,12 @@ export const fmtMoney = (amount: number, currency: string): string =>
 	currency === 'BRL' ? fmtR(amount) : fmtAmount(amount, currency);
 
 /**
- * What a booking cost, local currency first: "¥740 (R$ 618)", "R$ 618", or "¥300 (≈ R$ 216, a rough conversion)"
+ * What a booking cost, local currency first: "¥740 (R$ 618)", "R$ 618", or "¥300 (≈ R$ 254, rate of 22 Dec)"
  * when the amount charged in R$ is not known.
  */
 export function costText(cost: BookingCost): string {
 	if (cost.currency === 'BRL') return fmtR(cost.amount);
-	const brl = cost.estimate ? `≈ ${fmtR(cost.brl)}, a rough conversion` : fmtR(cost.brl);
+	const brl = cost.estimate ? `≈ ${fmtR(cost.brl)}, ${RATE_DAY}` : fmtR(cost.brl);
 	return `${fmtMoney(cost.amount, cost.currency)} (${brl})`;
 }
 
@@ -401,7 +421,7 @@ export function checkVerdict(rows: readonly BudgetRow[], input: CheckInput): Che
 	const brl = 'brl' in r ? r.brl : 0;
 	const conv =
 		brl && input.cur !== 'BRL'
-			? `${price.toLocaleString('pt-BR')} ${input.cur} ≈ ${fmtR(brl)}. `
+			? `${price.toLocaleString('pt-BR')} ${input.cur} ≈ ${fmtR(brl)} (${RATE_DAY}). `
 			: '';
 	if (r.level === 'idle') {
 		return {

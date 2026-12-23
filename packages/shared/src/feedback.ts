@@ -1,7 +1,7 @@
 // Derived feedback state (port of game/lib/store.js latestVerdicts, sortedDuels, trackSeen and
 // platform/lib/feedback/index.js latestNotes). Inputs are events in file order; every function sorts by `ts`
 // and keeps file order for equal timestamps, exactly like the old code.
-import type { Round, Verdict } from './v1/feedback-types.ts';
+import type { Round, SwipeVerdict, Verdict } from './v1/feedback-types.ts';
 
 interface Stamped {
 	ts: string;
@@ -20,12 +20,14 @@ export interface Verdicts {
 	place: Record<string, Verdict>;
 }
 
-/** Latest verdict per (round, id). */
+/** Latest verdict per (round, id). A card whose latest line is `none` (an undone call) has no verdict. */
 export function latestVerdicts(
-	swipes: readonly (Stamped & { round: Round; id: string; verdict: Verdict })[],
+	swipes: readonly (Stamped & { round: Round; id: string; verdict: SwipeVerdict })[],
 ): Verdicts {
+	const latest = new Map<string, (typeof swipes)[number]>();
+	for (const s of byTs(swipes)) latest.set(`${s.round}:${s.id}`, s);
 	const out: Verdicts = { area: {}, place: {} };
-	for (const s of byTs(swipes)) out[s.round][s.id] = s.verdict;
+	for (const s of latest.values()) if (s.verdict !== 'none') out[s.round][s.id] = s.verdict;
 	return out;
 }
 

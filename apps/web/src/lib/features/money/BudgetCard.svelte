@@ -25,7 +25,7 @@
 
 <article
 	class={cn(
-		'flex flex-col panel',
+		'flex min-w-0 flex-col panel',
 		current && 'ring-2 ring-cat/35 ring-offset-2 ring-offset-background',
 	)}
 	data-testid="budget-card"

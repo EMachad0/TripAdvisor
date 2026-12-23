@@ -58,12 +58,12 @@
 		<div
 			class="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 bg-linear-to-t from-scrim/75 via-scrim/35 to-transparent px-4 pt-14 pb-3.5 text-on-scrim"
 		>
-			<h3 class="font-serif text-2xl leading-tight font-semibold">
+			<h2 class="font-serif text-2xl leading-tight font-semibold">
 				{area.name}
 				{#if area.name_local !== null}
 					<span {lang} class="ml-1 text-lg font-normal text-on-scrim/80">{area.name_local}</span>
 				{/if}
-			</h3>
+			</h2>
 			<p class="text-sm text-on-scrim/85">{area.flag} {area.region ?? ''}</p>
 		</div>
 	</div>

@@ -1,6 +1,6 @@
 // Calendar strip and money totals of the trip page.
 import { lookup, orZero } from '../util.ts';
-import { RATES } from './constants.ts';
+import { RATES } from './rates.ts';
 import type { BudgetRow, DayDoc } from './types.ts';
 
 export interface Period {

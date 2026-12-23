@@ -118,7 +118,7 @@ test.describe('owner @write', () => {
 		await form.getByLabel('Booked with (site or app)').fill('Trip.com');
 		await form.getByLabel('Price paid').fill('330');
 		await form.getByLabel('Price currency').selectOption('CNY');
-		await form.getByLabel('Charged in R$ (empty: a rough conversion)').fill('250');
+		await form.getByLabel(/^Charged in R\$/).fill('250');
 		await form.getByRole('button', { name: 'Save' }).click();
 		await expect(page.getByText('Added')).toBeVisible();
 

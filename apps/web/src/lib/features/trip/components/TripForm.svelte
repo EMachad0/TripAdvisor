@@ -3,7 +3,8 @@
 	settings, and the Money and Prep collections, from one schema. A leg shows only the fields of its kind. Delete
 	asks twice ("Tap Delete again to remove it."). Mount it to open it; it calls `onclose` when done.
 	Writes are pessimistic: the sheet stays open until the server answers, and stays open on a refusal so nothing
-	typed is lost.
+	typed is lost. Closing it any other way than Cancel (Back, Escape, a tap outside) keeps what was typed for the next
+	time the same form opens.
 -->
 <script lang="ts">
 	import { untrack } from 'svelte';
@@ -15,6 +16,8 @@
 	import * as NativeSelect from '#lib/components/ui/native-select/index.js';
 	import { Spinner } from '#lib/components/ui/spinner/index.js';
 	import { Textarea } from '#lib/components/ui/textarea/index.js';
+	import DraftNotice from '#lib/components/shared/DraftNotice.svelte';
+	import { draftKey, draftOf, dropDraft, keepDraft } from '#lib/components/shared/drafts.js';
 	import { getAppData } from '#lib/content/app-data.svelte.js';
 	import type { ContentCountry } from '#lib/content/types.js';
 	import { write } from '#lib/sync/write.js';
@@ -90,7 +93,27 @@
 	const { col, id, schema, exists, title, initial, categories } = opened;
 
 	// A preset (recording a booking) is laid over the document's values: it differs from `initial`, so it is sent.
-	let values: FormValues = $state({ ...initial, ...untrack(() => target.preset ?? {}) });
+	const openedWith: FormValues = { ...initial, ...untrack(() => target.preset ?? {}) };
+	const draft = untrack(() => draftKey(target));
+	let values: FormValues = $state({ ...openedWith, ...draftOf(draft) });
+	/** The form opened with what was typed last time. */
+	let restored = $state(Object.keys(draftOf(draft)).length > 0);
+
+	/** Closed without Save or Cancel. */
+	function dismiss(): void {
+		keepDraft(draft, values, openedWith);
+		onclose();
+	}
+	/** Saved, deleted or cancelled: nothing to keep. */
+	function finish(): void {
+		dropDraft(draft);
+		onclose();
+	}
+	function startOver(): void {
+		dropDraft(draft);
+		values = { ...openedWith };
+		restored = false;
+	}
 	let delArmed = $state(false);
 	let busy = $state(false);
 	const legType = $derived(values['type'] ?? '');
@@ -117,7 +140,7 @@
 		if (busy) return;
 		const result = submitArgs(col, schema, id, exists, values, initial);
 		if (result === null) {
-			onclose();
+			finish();
 			return;
 		}
 		if (!result.ok) {
@@ -129,7 +152,7 @@
 		busy = false;
 		if (outcome.ok) toast.success(exists ? 'Saved' : 'Added');
 		// Frozen keeps the write in the outbox: the change is not lost, so the sheet can close.
-		if (outcome.ok || outcome.reason === 'frozen') onclose();
+		if (outcome.ok || outcome.reason === 'frozen') finish();
 	}
 
 	async function del(): Promise<void> {
@@ -142,11 +165,11 @@
 		const outcome = await write('trip.write', { col, op: 'delete', id });
 		busy = false;
 		if (outcome.ok) toast.success('Deleted');
-		if (outcome.ok || outcome.reason === 'frozen') onclose();
+		if (outcome.ok || outcome.reason === 'frozen') finish();
 	}
 </script>
 
-<TripSheet open {title} {onclose}>
+<TripSheet open {title} onclose={dismiss}>
 	<form
 		{@attach focusFirst}
 		novalidate
@@ -155,6 +178,7 @@
 		data-col={col}
 		onsubmit={submit}
 	>
+		{#if restored}<DraftNotice onstartover={startOver} />{/if}
 		<Field.Group class="grid grid-cols-1 md:grid-cols-2">
 			{#each schema.fields as field (field.key)}
 				{@const fid = `f-${col}-${field.key}`}
@@ -222,7 +246,7 @@
 					>{/if}
 			{/if}
 			<span class="flex-1"></span>
-			<Button type="button" variant="outline" onclick={onclose}>Cancel</Button>
+			<Button type="button" variant="outline" onclick={finish}>Cancel</Button>
 			<Button type="submit" disabled={busy}
 				>{#if busy}<Spinner data-icon="inline-start" />{/if}Save</Button
 			>

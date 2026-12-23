@@ -98,9 +98,11 @@
 	let flash: string | null = $state(null);
 	/** The page has scrolled to a leg or to today: do it only once per hash. */
 	let scrolled = false;
-	// page.url follows link clicks, goto and a hash typed in the address bar alike.
+	// page.url follows link clicks, goto and a hash typed in the address bar alike. Derived, so a sheet that opens or
+	// closes on this URL (a history entry with the same hash) does not scroll to the leg again.
+	const urlLeg = $derived(legFromHash(page.url.hash));
 	$effect(() => {
-		const id = legFromHash(page.url.hash);
+		const id = urlLeg;
 		untrack(() => {
 			hashLeg = id;
 		});
@@ -240,7 +242,10 @@
 				</div>
 			</aside>
 
-			<ol class="relative flex min-w-0 flex-1 flex-col gap-4 md:gap-5">
+			<h2 id="itinerary-stops" class="sr-only">Stops in date order</h2>
+			<ol
+				aria-labelledby="itinerary-stops"
+				class="relative flex min-w-0 flex-1 flex-col gap-4 md:gap-5">
 				<!-- The spine: a hairline that ties the dates together from the Fold's inner screen up. -->
 				<span
 					class="absolute top-2 bottom-2 left-18 hidden w-px bg-border md:block 3xl:left-22"

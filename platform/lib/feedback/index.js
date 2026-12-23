@@ -11,7 +11,7 @@ export const FEEDBACK_SPECS = {
     v: t.enum([1]), ts, session: t.string({ max: 80, example: 's-2026-11-20-a' }),
     round: t.enum(['area', 'place']),
     id: t.slug({ desc: 'Place or area id', example: 'yu-garden' }),
-    verdict: t.enum(['must', 'maybe', 'skip']),
+    verdict: t.enum(['must', 'maybe', 'skip', 'none'], { desc: 'The call; none: undone, the card has no call again' }),
     country: t.opt(t.enum(COUNTRY_IDS)),
     ms: t.opt(t.int({ min: 0, desc: 'Time spent on the card' })),
   }),
@@ -91,7 +91,7 @@ export function latestNotes(notes = [], { keepCleared = false } = {}) {
 export function currentNotes(fb, { places = [], areas = [] } = {}) {
   const names = new Map([...places.map((p) => [`place:${p.id}`, p.name]), ...areas.map((a) => [`area:${a.id}`, a.name])]);
   const verdict = new Map();
-  for (const s of byTs(fb.swipes || [])) verdict.set(`${s.round}:${s.id}`, s.verdict);
+  for (const s of byTs(fb.swipes || [])) verdict.set(`${s.round}:${s.id}`, s.verdict === 'none' ? null : s.verdict);
   return [...latestNotes(fb.notes || []).entries()].map(([k, n]) => ({ round: n.round, id: n.id, name: names.get(k) || n.id, exists: names.has(k), verdict: verdict.get(k) || null, text: String(n.text).trim(), ts: n.ts }))
     .sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
 }
@@ -108,10 +108,10 @@ const STOP = new Set('the a an is are to of in on for and or it this that what h
  */
 export function tasteSummary(fb, { places = [], areas = [], cfg } = {}) {
   const byId = new Map([...places.map((p) => [p.id, { ...p, _type: 'place' }]), ...areas.map((a) => [a.id, { ...a, _type: 'area' }])]);
-  // latest verdict per (round,id) wins
+  // latest verdict per (round,id) wins; an undone call (none) leaves the card uncalled
   const latest = new Map();
   for (const s of [...fb.swipes].sort((a, b) => a.ts.localeCompare(b.ts))) latest.set(`${s.round}:${s.id}`, s);
-  const swipes = [...latest.values()];
+  const swipes = [...latest.values()].filter((s) => s.verdict !== 'none');
   const counts = { must: 0, maybe: 0, skip: 0 };
   for (const s of swipes) counts[s.verdict]++;
 
@@ -308,7 +308,8 @@ export function cityLevel(q, place, areas = []) {
  * Events after the cursor, grouped for action.
  * opts: { since?: ISO ts (default: the cursor), places, areas, fixtures/root }
  * Returns { since, latest, counts: { swipes, duels, questions }, questions: [{ id, name, exists, items: [{ ts, question, answer_summary }] }],
- *           musts, skips: [{ id, name, category, tags, ts }], areaMusts: [{ id, name, ts }], signals: [text] }
+ *           musts, skips: [{ id, name, category, tags, ts }], areaMusts: [{ id, name, ts }],
+ *           undone?: [{ id, name, ts }], signals: [text] }
  */
 export function newFeedback(fb, opts = {}) {
   const since = opts.since === undefined ? readSeen(opts) : opts.since;
@@ -329,8 +330,9 @@ export function newFeedback(fb, opts = {}) {
   const musts = news.filter((s) => s.round === 'place' && s.verdict === 'must').map(item);
   const skips = news.filter((s) => s.round === 'place' && s.verdict === 'skip').map(item);
   const areaMusts = news.filter((s) => s.round === 'area' && s.verdict === 'must').map(item).map(({ id, name, ts }) => ({ id, name, ts }));
+  const undone = news.filter((s) => s.verdict === 'none').map(item).map(({ id, name, ts }) => ({ id, name, ts }));
   // notes: cards whose latest note line is new (a cleared note shows as cleared: the reasoning was withdrawn)
-  const verdictOf = new Map([...latest.entries()].map(([k, s]) => [k, s.verdict]));
+  const verdictOf = new Map([...latest.entries()].map(([k, s]) => [k, s.verdict === 'none' ? null : s.verdict]));
   const notes = [...latestNotes(fb.notes || [], { keepCleared: true }).entries()].filter(([, n]) => fresh(n))
     .map(([k, n]) => ({ round: n.round, id: n.id, name: byId.get(k)?.name || n.id, exists: byId.has(k), verdict: verdictOf.get(k) || null, text: String(n.text).trim(), ts: n.ts }));
   // route: countries whose latest route line is new, shown as they stand now
@@ -341,7 +343,7 @@ export function newFeedback(fb, opts = {}) {
   return {
     since, latest: latestTs(fb),
     counts: { swipes: (fb.swipes || []).filter(fresh).length, duels: (fb.duels || []).filter(fresh).length, questions: (fb.questions || []).filter(fresh).length, notes: (fb.notes || []).filter(fresh).length, ...(routeCount ? { route: routeCount } : {}) },
-    questions: [...qs.values()], musts, skips, areaMusts, notes, signals: [...signals(musts, 'must'), ...signals(skips, 'skip')],
+    questions: [...qs.values()], musts, skips, areaMusts, ...(undone.length ? { undone } : {}), notes, signals: [...signals(musts, 'must'), ...signals(skips, 'skip')],
     ...(changed.length ? { routeChanged: changed, route } : {}),
   };
 }
@@ -374,6 +376,7 @@ export function formatNewFeedback(n, c = { dim: (s) => s, bold: (s) => s, yellow
   row('## Places swiped MUST', n.musts);
   row('## Places swiped SKIP', n.skips);
   row('## Areas swiped MUST', n.areaMusts);
+  row('## Calls undone (no call now)', n.undone || []);
   if (n.signals.length) L.push('', c.bold('## Signals'), ...n.signals.map((s) => '  ' + s));
   L.push('', c.dim(`When you have processed these: ./atr feedback --mark-seen${n.latest ? ` --upto ${n.latest}` : ''}`));
   return L.join('\n');
@@ -393,7 +396,7 @@ export function placeFeedback(fb, id) {
 export function formatPlaceFeedback(f, c = { dim: (s) => s, bold: (s) => s }) {
   const L = [c.bold(`# Feedback for ${f.id}`)];
   if (!f.verdicts.length && !f.questions.length && !f.duels.won.length && !f.duels.lost.length && !f.notes?.length) { L.push('  Nothing yet: the traveler has not swiped, duelled or asked about it.'); return L.join('\n'); }
-  if (f.verdicts.length) L.push('', c.bold('## Verdicts') + c.dim('  (the latest one counts)'), ...f.verdicts.map((v) => `  ${String(v.ts).slice(0, 16).replace('T', ' ')}  ${v.verdict}${v.round === 'area' ? c.dim(' (area round)') : ''}`));
+  if (f.verdicts.length) L.push('', c.bold('## Verdicts') + c.dim('  (the latest one counts)'), ...f.verdicts.map((v) => `  ${String(v.ts).slice(0, 16).replace('T', ' ')}  ${v.verdict === 'none' ? 'undone (no call)' : v.verdict}${v.round === 'area' ? c.dim(' (area round)') : ''}`));
   if (f.duels.won.length || f.duels.lost.length) L.push('', c.bold('## Duels'), `  won ${f.duels.won.length}${f.duels.won.length ? ` (against ${[...new Set(f.duels.won.map((d) => d.against))].join(', ')})` : ''} · lost ${f.duels.lost.length}${f.duels.lost.length ? ` (to ${[...new Set(f.duels.lost.map((d) => d.against))].join(', ')})` : ''}`);
   const cur = [...latestNotes((f.notes || []).map((n) => ({ ...n, id: f.id })), { keepCleared: true }).values()];
   if (cur.length) L.push('', c.bold('## Note') + c.dim(`  (the traveler's own words; ${plural(f.notes.length, 'edit')})`), ...cur.map((n) => `  ${String(n.ts).slice(0, 16).replace('T', ' ')}  ${n.text.trim() ? `“${oneLine(n.text)}”` : c.dim('(cleared)')}${n.round === 'area' ? c.dim(' (area round)') : ''}`));

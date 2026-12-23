@@ -16,6 +16,7 @@ import {
 	onDay,
 	periods,
 	priceCheck,
+	RATES,
 	reachOf,
 	searchPlaces,
 	stayOn,
@@ -228,9 +229,10 @@ describe('trip maths', () => {
 			days: 28,
 		});
 		const b = { bed: 80, food: 100 };
-		expect(priceCheck(b, 'bed', 100, 'CNY').level).toBe('ok');
-		expect(priceCheck(b, 'bed', 130, 'CNY').level).toBe('warn');
-		expect(priceCheck(b, 'bed', 200, 'CNY').level).toBe('over');
+		const yuan = (brl: number) => brl / (RATES['CNY'] ?? 0);
+		expect(priceCheck(b, 'bed', yuan(72), 'CNY').level).toBe('ok');
+		expect(priceCheck(b, 'bed', yuan(94), 'CNY').level).toBe('warn');
+		expect(priceCheck(b, 'bed', yuan(144), 'CNY').level).toBe('over');
 		expect(priceCheck(b, 'bed', '', 'CNY').level).toBe('idle');
 		expect(priceCheck(b, 'other', 50, 'BRL').level).toBe('idle');
 	});

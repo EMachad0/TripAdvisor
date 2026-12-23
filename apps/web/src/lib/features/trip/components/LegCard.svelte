@@ -15,7 +15,7 @@
 	import BedDoubleIcon from '@lucide/svelte/icons/bed-double';
 	import PencilIcon from '@lucide/svelte/icons/pencil';
 	import PlaneIcon from '@lucide/svelte/icons/plane';
-	import { dayKey, diffDays, legOffsets, stayCities, timeOf } from '@atr/shared/trip';
+	import { dayKey, diffDays, legLabel, legOffsets, stayCities, timeOf } from '@atr/shared/trip';
 	import { resolve } from '$app/paths';
 	import TimeTz from '#lib/components/shell/TimeTz.svelte';
 	import TzText from './TzLine.svelte';
@@ -148,7 +148,7 @@
 					variant="ghost"
 					size="icon-sm"
 					class="-mr-1.5"
-					aria-label="Edit"
+					aria-label={`Edit: ${legLabel(l)}`}
 					onclick={() => {
 						onedit(l.id);
 					}}><PencilIcon /></Button

@@ -148,7 +148,7 @@
 			class="group/check absolute top-0 left-0 z-10 grid size-11 place-items-center rounded-2xl outline-none disabled:cursor-not-allowed md:top-1 md:left-1"
 			role="checkbox"
 			aria-checked={visited}
-			aria-label={`${visited ? 'Not been yet' : 'Been there'}: ${place.name}`}
+			aria-label={`Been there: ${place.name}`}
 			disabled={readonly}
 			title={readonly ? 'Signed in as a guest: you can look, not change' : 'Been there'}
 			onclick={() => {

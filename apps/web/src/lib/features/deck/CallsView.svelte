@@ -140,14 +140,14 @@
 							aria-label="Cards"
 						>
 							<ToggleGroup.Item value="all"
-								>All <span class="nums opacity-60">{all.length}</span></ToggleGroup.Item
+								>All <span class="font-normal nums">{all.length}</span></ToggleGroup.Item
 							>
 							<ToggleGroup.Item value="area"
-								>Areas <span class="nums opacity-60">{cnt((x) => x.round === 'area')}</span
+								>Areas <span class="font-normal nums">{cnt((x) => x.round === 'area')}</span
 								></ToggleGroup.Item
 							>
 							<ToggleGroup.Item value="place"
-								>Places <span class="nums opacity-60">{cnt((x) => x.round === 'place')}</span
+								>Places <span class="font-normal nums">{cnt((x) => x.round === 'place')}</span
 								></ToggleGroup.Item
 							>
 						</ToggleGroup.Root>
@@ -178,7 +178,7 @@
 										)}
 										aria-hidden="true"
 									></span>{VERDICT_LABEL[k]}
-									<span class="nums opacity-60">{cnt((x) => x.verdict === k)}</span
+									<span class="font-normal nums">{cnt((x) => x.verdict === k)}</span
 									></ToggleGroup.Item
 								>
 							{/each}
@@ -200,7 +200,7 @@
 						>
 							<ToggleGroup.Item value="noted"
 								><PenLine aria-hidden="true" />With notes
-								<span class="nums opacity-60">{noted}</span></ToggleGroup.Item
+								<span class="font-normal nums">{noted}</span></ToggleGroup.Item
 							>
 						</ToggleGroup.Root>
 					</div>
@@ -227,7 +227,7 @@
 								<ToggleGroup.Item value={c.id}
 									>{c.flag}
 									{c.name}
-									<span class="nums opacity-60">{cnt((x) => x.country === c.id)}</span
+									<span class="font-normal nums">{cnt((x) => x.country === c.id)}</span
 									></ToggleGroup.Item
 								>
 							{/each}

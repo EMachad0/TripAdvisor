@@ -2,12 +2,16 @@
 	The add / edit sheet of the Money and Prep screens (old trip.js openEdit / submitEdit and the #tsheet dialog):
 	one form per collection, Save, Cancel, and Delete that asks for a second tap. Writes are pessimistic, as on the
 	old site: the sheet closes, the write goes through #lib/sync/write.ts, and a toast says how it went. Background
-	refreshes are held while it is open.
+	refreshes are held while it is open. Closing it any other way than Save, Delete or Cancel (Back, Escape, a tap
+	outside, opening a step) keeps what was typed for the next time the same form opens.
 -->
 <script lang="ts">
 	import PencilIcon from '@lucide/svelte/icons/pencil';
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import { toast } from 'svelte-sonner';
+	import { backCloses } from '#lib/components/shared/back-closes.svelte.js';
+	import DraftNotice from '#lib/components/shared/DraftNotice.svelte';
+	import { draftKey, draftOf, dropDraft, keepDraft } from '#lib/components/shared/drafts.js';
 	import { holdRefresh } from '#lib/components/shell/refresh.svelte.js';
 	import type { ContentCountry } from '#lib/content/types.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -18,7 +22,7 @@
 	import { Textarea } from '#lib/components/ui/textarea/index.js';
 	import { write } from '#lib/sync/write.js';
 	import { cn } from '#lib/utils.js';
-	import { plural } from '../model.ts';
+	import { plural, rateNote } from '../model.ts';
 	import { sortedByOrder, str, type TripData } from '../trip-docs.ts';
 	import {
 		bagCategories,
@@ -45,6 +49,8 @@
 	let values: FormValues = $state({});
 	let initial: FormValues = $state({});
 	let delArmed = $state(false);
+	/** The form opened with what was typed last time. */
+	let restored = $state(false);
 	let formEl: HTMLFormElement | null = $state(null);
 
 	const open = $derived(target !== null);
@@ -102,8 +108,11 @@
 		newStep = '';
 		if (target === null || schema === null) return;
 		const v = initialValues(schema, target.col, doc, spendDefaults);
-		values = { ...v };
-		initial = { ...v };
+		const { newStep: step = '', ...fields } = draftOf(draftKey(target));
+		initial = v;
+		values = { ...v, ...fields };
+		newStep = step;
+		restored = step !== '' || Object.keys(fields).length > 0;
 	});
 
 	$effect(() => {
@@ -111,9 +120,28 @@
 		return holdRefresh();
 	});
 
+	/** Saved, deleted or cancelled: nothing to keep. */
 	function close(): void {
+		if (target !== null) dropDraft(draftKey(target));
 		onclose();
 	}
+	/** Keep what was typed (the step not added yet too) before the form goes away without Save or Cancel. */
+	function keep(): void {
+		if (target !== null) {
+			keepDraft(draftKey(target), { ...values, newStep }, { ...initial, newStep: '' });
+		}
+	}
+	function dismiss(): void {
+		keep();
+		onclose();
+	}
+	function startOver(): void {
+		if (target !== null) dropDraft(draftKey(target));
+		values = { ...initial };
+		newStep = '';
+		restored = false;
+	}
+	backCloses(() => open, dismiss);
 
 	async function save(event: SubmitEvent): Promise<void> {
 		event.preventDefault();
@@ -161,7 +189,7 @@
 <Dialog.Root
 	{open}
 	onOpenChange={(next) => {
-		if (!next) close();
+		if (!next) dismiss();
 	}}
 >
 	<!-- On a phone the sheet sits at the bottom, in reach of the thumb; elsewhere it is centred. -->
@@ -181,6 +209,7 @@
 				</Dialog.Description>
 			</Dialog.Header>
 			<form bind:this={formEl} tabindex="-1" novalidate class="outline-none" onsubmit={save}>
+				{#if restored}<DraftNotice onstartover={startOver} class="mb-5" />{/if}
 				<Field.FieldGroup class="grid grid-cols-2">
 					{#each schema.fields as f (f.key)}
 						{@const fid = `f-${target.col}-${f.key}`}
@@ -218,6 +247,11 @@
 						</Field.Field>
 					{/each}
 				</Field.FieldGroup>
+				{#if target.col === 'spend'}
+					<p class="mt-3 text-sm text-muted-foreground nums empty:hidden" data-testid="rate-note">
+						{rateNote(values, doc)}
+					</p>
+				{/if}
 				{#if canHaveSteps}
 					<section class="mt-6 flex flex-col gap-2" aria-labelledby="record-steps">
 						<h3 id="record-steps" class="eyebrow">Steps</h3>
@@ -242,6 +276,7 @@
 												aria-label={`Edit step: ${str(s, 'title')}`}
 												title="Edit step"
 												onclick={() => {
+													keep();
 													onretarget({ col: 'tasks', id: s.id });
 												}}
 											>

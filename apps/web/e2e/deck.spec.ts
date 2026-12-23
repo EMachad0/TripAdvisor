@@ -58,7 +58,9 @@ test.describe('owner', () => {
 		await expect(page.getByRole('button', { name: /Undo/ })).toBeDisabled();
 	});
 
-	test('arrow keys swipe, Z undoes locally, and a swipe survives a reload', async ({ page }) => {
+	test('arrow keys swipe, Z undoes, and both a swipe and an undo survive a reload', async ({
+		page,
+	}) => {
 		await openDeck(page, '/decide/areas');
 		const n = await leftCount(page);
 		const after = (k: number): string => `${String(n - k)} left`;
@@ -71,18 +73,20 @@ test.describe('owner', () => {
 		await expect(page.getByText('Card is back. Swipe it again to change your call.')).toBeVisible();
 		await expect(left(page)).toHaveText(after(0));
 		await expect(page.getByRole('button', { name: /Undo/ })).toBeDisabled();
-		// Undo is local only (v1 rule): the swipe is still logged, so a reload shows it swiped.
+		// The undo is saved too: after a reload the card still has no call.
 		await page.reload();
-		await expect(left(page)).toHaveText(after(1));
+		await expect(left(page)).toHaveText(after(0));
 		// The server-rendered deck shows before the key handler is attached: wait for the app to load, as openDeck does.
 		await page.waitForLoadState('networkidle');
 		await page.keyboard.press('ArrowLeft');
-		await expect(left(page)).toHaveText(after(2));
+		await expect(left(page)).toHaveText(after(1));
 		await settle(page);
 		await page.keyboard.press('ArrowUp');
-		await expect(left(page)).toHaveText(after(3));
-		await page.keyboard.press('Backspace');
 		await expect(left(page)).toHaveText(after(2));
+		await page.keyboard.press('Backspace');
+		await expect(left(page)).toHaveText(after(1));
+		await page.reload();
+		await expect(left(page)).toHaveText(after(1));
 	});
 
 	test('the buttons swipe, and dragging past 110 px swipes while a short drag springs back', async ({

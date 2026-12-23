@@ -17,6 +17,7 @@ import {
 	noMatchHint,
 	placeHits,
 	safeUrl,
+	searchEverywhere,
 	startCities,
 	tzMarkup,
 	usedCategories,
@@ -154,6 +155,26 @@ describe('findPlaces and groupByCity', () => {
 		const d = hits.find((h) => h.id === 'dumplings');
 		expect(d).toMatchObject({ verdict: null, note: 'soup dumplings at 08:30', rating: null });
 		expect(hits.find((h) => h.id === 'stairs')?.rating).toBe(1600);
+	});
+
+	it('a search in one city also looks in the others', () => {
+		const inCity = (q: string, city: string, cat: string | null = null) =>
+			searchEverywhere(hits, { ...all, q, city: [city], cat }, [], cats);
+		const elsewhere = inCity('shibuya', 'shanghai');
+		expect(elsewhere).toMatchObject({ elsewhere: true, more: 0 });
+		expect(elsewhere.list.map((p) => p.id)).toEqual(['sky']);
+		const some = inCity('views', 'shanghai');
+		expect(some.elsewhere).toBe(false);
+		expect(some.list.length + some.more).toBe(
+			findPlaces(hits, { ...all, q: 'views' }, [], cats).length,
+		);
+		expect(inCity('shibuya', 'shanghai', 'food')).toEqual({
+			list: [],
+			elsewhere: false,
+			more: 0,
+			hidden: 1,
+		});
+		expect(inCity('nowhere', 'shanghai').hidden).toBe(0);
 	});
 
 	it('sorts Must, Maybe, not called, Skip; then rating; then name', () => {

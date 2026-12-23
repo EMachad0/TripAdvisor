@@ -1,7 +1,8 @@
 <!--
 	The Areas and Swipe rounds (old game.js viewDeck, bindTopCard, swipeTop, undo, the deck note panel and the deck
 	keys). Three cards stacked; drag the top one (110 px or a 0.6 px/ms flick sideways, 110 px up) or use the
-	buttons or keys: ← Skip, ↑ Maybe, → Must; Z or Backspace undo (local only); Space or Enter open; N note;
+	buttons or keys: ← Skip, ↑ Maybe, → Must; Z or Backspace undo (saved: the card gets
+	back the call it had, or none); Space or Enter open; N note;
 	Escape closes the note panel. Later (↓, the clock button, or a drag down) sends the top card to the back of the
 	deck without a call; Find (F or /) lists every card left and brings the picked one to the top. Both only reorder
 	the deck in this browser. Haptics: 8 ms on Skip, 14 on Must and Maybe. A tap opens the place or area sheet.
@@ -34,7 +35,7 @@
 	import AreaCard from '#lib/features/cards/AreaCard.svelte';
 	import { canUndo, setCall, undoLast, verdictsOf } from '#lib/features/cards/calls.svelte.js';
 	import { haptic } from '#lib/features/cards/haptic.js';
-	import type { Round, Verdict } from '#lib/features/cards/model.js';
+	import { VERDICT_LABEL, type Round, type Verdict } from '#lib/features/cards/model.js';
 	import PlaceCard from '#lib/features/cards/PlaceCard.svelte';
 	import { VERDICTS } from '#lib/features/cards/verdicts.js';
 	import { cn } from '#lib/utils.js';
@@ -320,9 +321,14 @@
 	onMount(loadDeckOrder);
 
 	function undo(): void {
-		if (undoLast(round) === null) return;
+		const entry = undoLast(round);
+		if (entry === null) return;
 		noteOpen = false;
-		toast('Card is back. Swipe it again to change your call.');
+		toast(
+			entry.prev === undefined
+				? 'Card is back. Swipe it again to change your call.'
+				: `Undone: your call is ${VERDICT_LABEL[entry.prev]} again.`,
+		);
 	}
 
 	function onkeydown(e: KeyboardEvent): void {
@@ -509,12 +515,12 @@
 						>
 							{#each filters as f (f.id)}
 								<ToggleGroup.Item value={f.id}>
-									{f.label} <span class="nums opacity-60">{f.count}</span>
+									{f.label} <span class="font-normal nums">{f.count}</span>
 								</ToggleGroup.Item>
 							{/each}
 							{#if filter !== 'all' && !filters.some((f) => f.id === filter)}
 								<ToggleGroup.Item value={filter}
-									>{countryName(filter)} <span class="opacity-60">0</span></ToggleGroup.Item
+									>{countryName(filter)} <span class="font-normal">0</span></ToggleGroup.Item
 								>
 							{/if}
 						</ToggleGroup.Root>
