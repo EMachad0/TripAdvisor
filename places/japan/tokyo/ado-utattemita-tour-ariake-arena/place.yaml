@@ -11,16 +11,16 @@ fame: popular
 must_do: ado
 tags: [anime, concert, j-pop, arena]
 kind: Do
-why: "Ado opens her 10th-anniversary covers tour in Tokyo on Jan 10 and 11, 2027, inside your Japan dates. A seats ¥10,000; tickets by lottery."
+why: "You can't make these Tokyo shows: on Jan 10–11 you are flying to Seoul. Aim for the same tour in Osaka, Jan 30–31; no general sale date yet."
 cost:
   local: 10000
   currency: JPY
   brl: 351
-  note: "A seat. S seat ¥15,000, VIP ¥20,000 (with extras). Tickets so far only by fan-site lottery"
+  note: "A seat, same price in Osaka. S seat ¥15,000, VIP ¥20,000. Every lottery so far has closed"
 fx: { rate: 0.0351, date: 2026-11-10, source: "frankfurter.dev (ECB reference rate)" }
 
 time_needed: "About 5 h with doors and queues"
-best_time: "Sun Jan 10 (17:00) or Mon Jan 11 holiday (16:00)"
+best_time: "Osaka instead: Sat Jan 30 (17:00) or Sun Jan 31 (16:00)"
 
 when:
   dates:
@@ -31,18 +31,19 @@ when:
 
 book_ahead:
   required: true
-  lead_days: 45
-  lead_time: "Fan-site lotteries now; general sale date not announced"
+  lead_days: 28
+  lead_time: "Nothing on sale on 23 Dec; check for an Osaka sale from Mon 28 Dec"
   method: website
   links:
-    - { label: "DISK GARAGE: Sun Jan 10", url: "https://diskgarage.com/ticket/detail/103120", note: "Tokyo promoter's page: prices, rules, sale status ('before general sale')" }
-    - { label: "DISK GARAGE: Mon Jan 11", url: "https://diskgarage.com/ticket/detail/103119", note: "Same page for the holiday show" }
-    - { label: "Ado's fan site (lottery)", url: "https://ado-dokidokihimitsukichi-daigakuimo.com/", note: "Paid membership; 2nd member lottery opened Nov 5, 2026" }
-  notes: "So far tickets go only through lotteries on Ado's paid fan site (1st Oct 20–27, 2nd from Nov 5, 2026). DISK GARAGE lists the general sale as not yet started; its date isn't announced. Up to 4 tickets per application. Resale without the promoter's consent is banned."
+    - { label: "Osaka shows, Jan 30–31 (Kyodo Osaka)", url: "https://kyodo-osaka.co.jp/search/detail/14143", note: "The ones you can reach. On 23 Dec: not on sale, date to be announced" }
+    - { label: "Ado's fan site: news", url: "https://ado-dokidokihimitsukichi-daigakuimo.com/", note: "New ticket rounds are posted here, some with English text" }
+    - { label: "Lawson Ticket: Ado", url: "https://l-tike.com/ado/", note: "Ran the December lottery, with a form for overseas residents. Nothing listed on 23 Dec" }
+    - { label: "Tokyo, Jan 10 (DISK GARAGE)", url: "https://diskgarage.com/ticket/detail/103120", note: "Not reachable on your route. General sale not started on 23 Dec" }
+  notes: "Closed lotteries: fan site (Oct 20–27, again from Nov 5), Cloud Nine app (Nov 24–29), Lawson (Dec 8–15). If you entered one, check your email. A general sale is not confirmed: for Ado's July 2026 stadium shows it opened four weeks before, which for Osaka would be about Jan 2."
 
 hours:
   summary: "Sun Jan 10: doors 15:30, show 17:00. Mon Jan 11 (holiday): doors 14:30, show 16:00"
-  winter: "Only these two Tokyo dates fall in your Japan window (now Jan 4–22, 2027). The tour's Osaka shows are Jan 30–31, after you leave for Bangkok. Jan 10 is the free Sunday of your work week; Jan 11 is Coming-of-Age Day. If you start in Osaka, you'd need to be in Tokyo by then."
+  winter: "Not on your route: on Jan 10 you fly Bangkok → Singapore, on Jan 11 you land in Seoul, and you reach Tokyo on Jan 21. The tour's **Osaka** shows, Sat Jan 30 (doors 15:30, show 17:00) and Sun Jan 31 (doors 14:30, show 16:00) at Asue Arena Osaka, fall on your Osaka nights."
 
 location:
   address: "Ariake Arena, 1-11-1 Ariake, Koto-ku, Tokyo"
@@ -54,13 +55,28 @@ location:
 sources:
   - url: https://www.universal-music.co.jp/ado/news/2026-10-19/
     title: "Adoの歌ってみたツアー2027 announcement — Universal Music Japan (dates, times, prices, lottery)"
-    checked: 2026-11-11
+    checked: 2026-12-23
   - url: https://diskgarage.com/ticket/detail/103120
     title: "Ado, Jan 10 2027, Ariake Arena — DISK GARAGE (prices, age rule, general sale not yet open)"
-    checked: 2026-11-11
+    checked: 2026-12-23
+  - url: https://kyodo-osaka.co.jp/search/detail/14143
+    title: "Kyodo Osaka: Ado at Asue Arena Osaka, Jan 30–31 2027 (times, prices, 'not on sale, date to be announced')"
+    checked: 2026-12-23
+  - url: https://cloud9pro.co.jp/news/p/17209/
+    title: "Cloud Nine (Ado's agency), Dec 7: Lawson lottery Dec 8–15, open to overseas residents; Tokyo seats sold out; face-photo entry"
+    checked: 2026-12-23
   - url: https://ado-dokidokihimitsukichi-daigakuimo.com/
-    title: "Adoのドキドキ秘密基地 — official fan site (2nd member lottery news, Nov 5, 2026)"
-    checked: 2026-11-11
+    title: "Ado's official fan site: news to Dec 18, 2026: no general sale or resale notice"
+    checked: 2026-12-23
+  - url: https://cloud9pro.co.jp/news/p/17020/
+    title: "Cloud Nine (Ado's agency), Nov 23: app lottery, Nov 24–29"
+    checked: 2026-12-23
+  - url: https://tixplus.jp/feature/ado/eticket/en/
+    title: "Ticketplus (English): Ado e-tickets, face photo 5+ days before, help desk for overseas phones"
+    checked: 2026-12-23
+  - url: "https://motoryokoblog.com/?p=68856"
+    title: "Fan blog: order of Ado ticket rounds; July 2026 stadium general sale opened Jun 6, official resale Jun 21–28"
+    checked: 2026-12-23
   - url: https://www.universal-music.co.jp/ado/
     title: "Ado — Universal Music Japan artist page (covers album その2 out Dec 23, 2026)"
     checked: 2026-11-11
@@ -77,46 +93,47 @@ sources:
     title: "Tokyo — Wikipedia (climate table, 1991–2020 normals)"
     checked: 2026-11-11
 confidence: medium
-confidence_note: "Dates, times, prices, lottery: Universal Music and DISK GARAGE, read 2026-11-11. Unknown: general sale date, whether foreigners can join the fan site or buy, ticket delivery. lead_days is a guess. Jan 10 as the anniversary date itself is from Natalie/Yahoo headlines seen only in search. No Ado pop-up or collab café found for Jan 4–22."
-last_updated: 2026-11-11
+confidence_note: "Dates, prices and sale status: promoters and Ado's fan site, read 23 Dec 2026. Unknown: whether a general sale or official resale will happen, when, and whether it takes foreign cards or phones. The July 2026 sale dates come from one fan blog. lead_days is a guess from them. The second fan-site lottery (Nov 5) was read on 11 Nov."
+last_updated: 2026-12-23
 
 blocks:
   - type: hero
     image: mars-budokan
     focus: center
     caption: "Ado on her 2023 'Mars' tour at the Budokan: a laser show, a lit stage and a hall of penlights"
-    hook: Ado's 10th year as a singer, celebrated with a covers tour that opens in Tokyo on her anniversary day.
+    hook: "Tokyo is out of reach for you: you land ten days later. The same tour plays Osaka on Jan 30–31, while you are there."
   - type: quick_facts
     time_needed: About 5 h
-    best_time: Sun Jan 10 or Mon Jan 11
+    best_time: "In Osaka: Sat Jan 30 or Sun Jan 31"
     extra:
-      - { label: Tickets, value: Lottery only so far, detail: "Fan site; general sale date not announced" }
+      - { label: Tickets, value: "None on sale (23 Dec)", detail: "Lotteries closed Dec 15; no general sale date" }
       - { label: Age rule, value: "3+ need a ticket", detail: "Under 3 not admitted" }
       - { label: Venue, value: "Arena, ~12,000 seats", detail: "Up to 15,000 with extra seating" }
   - type: highlights
     items:
-      - title: Exactly on your dates
-        text: "The only Ado concerts in Jan 4–22: **Sun Jan 10** (17:00) and **Mon Jan 11** (16:00, holiday) at Ariake Arena. The tour then goes to Osaka (Jan 30–31) and Nagoya (Feb 27–28)."
+      - title: Go for Osaka, not Tokyo
+        text: "On **Jan 10–11** you are between Bangkok, Singapore and Seoul. The tour's next stop is **Asue Arena Osaka**: **Sat Jan 30** (17:00) and **Sun Jan 31** (16:00), on your Osaka nights. Nagoya (Feb 27–28) is after you fly home."
       - title: A 10th-anniversary show
         text: "The *Utattemita* (\"I tried singing it\") tour marks ten years since Ado started as a cover singer. Opening night falls on the anniversary date itself, **Jan 10**."
       - title: Covers, fresh off an album
-        text: "Her new covers album, *Adoの歌ってみたアルバム その2*, comes out Dec 23, 2026, two weeks before the tour opens."
+        text: "Her new covers album, *Adoの歌ってみたアルバム その2*, is dated Dec 23, 2026, two weeks before the tour opens."
       - title: Arena size, not stadium
         text: "Ariake Arena seats about 12,000. Ado played Nissan Stadium in July 2026, so this is a much closer room."
   - type: prose
     title: How to get a ticket
     dropcap: true
     text: |-
-      This is the hard part. So far tickets have been sold only by **lottery** to members of Ado's paid fan site, *Ado no Dokidoki Himitsu Kichi*. The first round ran Oct 20–27, 2026 and a second member lottery opened on Nov 5. DISK GARAGE, the Tokyo promoter, lists the **general sale** as "before general sale", with no date yet.
+      **On 23 December nothing is on sale.** Every round so far was a lottery, and all have closed: Ado's fan site in October and November, the Cloud Nine app on Nov 29, and Lawson Ticket on Dec 15. The Lawson one was open to everyone, with a form for people living outside Japan. If you entered any of them, look for the result in your email.
 
-      Prices (tax included): **A seat ¥10,000**, S seat ¥15,000, VIP ¥20,000 with extras. There are seated-only versions of A and S. Up to four tickets per application. At R$351 for the cheapest seat it's two days of your budget. The trade: it's the one Ado concert anywhere near your trip.
+      What is left is a **general sale**, or an official resale. Neither is announced: Kyodo Osaka lists the Osaka shows as "not on sale, date to be announced". Ado's July 2026 stadium shows had both, with the general sale four weeks before and the resale two weeks before, according to a fan blog. On that pattern Osaka would come around **Jan 2** and **mid-January**. That is a guess.
 
-      Watch DISK GARAGE's page for the general sale. We couldn't confirm whether a foreign visitor can join the fan site or buy without a Japanese phone number, so check that first.
+      Prices (tax included): **A seat ¥10,000**, S seat ¥15,000, VIP ¥20,000 with extras, the same in both cities. At R$351 the cheapest seat is two days of your budget. Entry is by face recognition: you need a free Plus member ID, a photo registered at least 5 days before the show, and the Ticketplus app on your phone.
   - type: book_ahead
     steps:
-      - { days_before: 60, text: "Check Ado's fan site for any further member lottery, and whether you can join from abroad." }
-      - { days_before: 45, text: "Watch the **DISK GARAGE** pages for the general sale date; buy the moment it opens." }
-      - { days_before: 0, text: "Doors open 90 min before the show. Bring the ticket in whatever form the seller issues it." }
+      - { days_before: 33, text: "**From Mon 28 Dec**, look every few days at Kyodo Osaka and the fan site's news for a general sale (一般発売) or official resale (公式リセール) for Osaka." }
+      - { days_before: 28, text: "Around **Jan 2** is the likeliest time, going by Ado's July 2026 shows. Make the free **Plus member ID** first, with your name as in your passport." }
+      - { days_before: 5, text: "Last day to register your **face photo** at Ticketplus. Without it you can't get in." }
+      - { days_before: 0, text: "Doors open 90 min before the show. If your foreign phone can't show the ticket, go to the e-ticket desk with your passport." }
   - type: gallery
     images:
       - { file: ariake-arena, caption: "Ariake Arena, the venue for both Tokyo nights" }
@@ -131,16 +148,16 @@ blocks:
       - { label: "Upgrade to S seat (¥15,000)", local: 5000, brl: 175.5, optional: true }
   - type: map
     zoom: 15
-    note: "8 min on foot from **Shin-Toyosu** or **Ariake Tennis no Mori** (Yurikamome). The venue says the Toei 05-2 bus from Tokyo Station may be too full to board on event days."
+    note: "This is the **Tokyo** hall, not the Osaka one. 8 min on foot from **Shin-Toyosu** or **Ariake Tennis no Mori** (Yurikamome). The venue says the Toei 05-2 bus from Tokyo Station may be too full to board on event days."
   - type: tips
     variant: insider
     items:
-      - "Bookmark the **DISK GARAGE** pages for both dates. They'll show when the general sale opens."
-      - "**Jan 10** suits your work week (it's a Sunday); **Jan 11** is a public holiday at the start of your vacation."
+      - "Bookmark **Kyodo Osaka's** page: it will show when the Osaka sale opens."
+      - "Either Osaka show fits: you are there from Jan 29 to Feb 2, all vacation."
   - type: tips
     variant: pitfalls
     items:
-      - "**Don't buy from resellers.** DISK GARAGE bans resale without the promoter's consent and has a form for reporting resold tickets."
+      - "**Don't buy from resellers.** The ticket carries the buyer's name and face, so a resold one won't get you in."
       - "Family seats need a child aged 3–12 with you, and staff may check. Don't pick them to save time."
       - "Leave time for the queue: doors open 90 minutes before the show."
   - type: weather
@@ -151,4 +168,4 @@ blocks:
     wear: Warm coat for the queue, layers for the hall
   - type: pairs_well
     items:
-      - { id: shibuya-crossing-and-sky, note: "Tokyo icon to do on the free day around the show" }
+      - { id: shibuya-crossing-and-sky, note: "Tokyo icon for your own Tokyo days, 21–29 Jan" }
