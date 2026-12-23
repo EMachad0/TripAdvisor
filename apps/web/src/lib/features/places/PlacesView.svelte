@@ -86,7 +86,7 @@
 	});
 	// First visit: start in the city you are in (once the legs have loaded).
 	$effect(() => {
-		if (F.touched || trip.loading || arg !== undefined) return;
+		if (F.touched || trip.all === undefined || arg !== undefined) return;
 		F.city = startCities(positionAt(trip.legs, Date.now()).stay, cities);
 		F.touched = true;
 	});

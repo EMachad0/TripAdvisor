@@ -11,6 +11,8 @@ import { getFunctionName, type FunctionReference } from 'convex/server';
 import { convexToJson, type Value } from 'convex/values';
 import { openSyncDB, type MirrorRow, type SyncDatabase } from './db';
 
+export { ME_KEY } from './db';
+
 /** `trip:all|{}`: the query name and its arguments as Convex JSON. */
 export function mirrorKey(name: string, args: Record<string, Value> | undefined): string {
 	return `${name}|${JSON.stringify(convexToJson(args ?? {}))}`;
@@ -20,13 +22,27 @@ export function mirrorKey(name: string, args: Record<string, Value> | undefined)
 export interface MirrorStore {
 	all(): Promise<MirrorRow[]>;
 	put(row: MirrorRow): Promise<void>;
+	delete(key: string): Promise<void>;
 }
 
 export function idbMirrorStore(db: SyncDatabase): MirrorStore {
 	return {
-		all: () => db.getAll('mirror'),
+		all: async () => {
+			try {
+				return await db.getAll('mirror');
+			} catch (error) {
+				// One damaged row fails the whole read. The others still count, the signed-in member above all.
+				console.warn('sync: a saved query result is damaged, reading them one by one', error);
+				const keys = await db.getAllKeys('mirror');
+				const rows = await Promise.all(keys.map((k) => db.get('mirror', k).catch(() => undefined)));
+				return rows.filter((row) => row !== undefined);
+			}
+		},
 		put: async (row) => {
 			await db.put('mirror', row);
+		},
+		delete: async (key) => {
+			await db.delete('mirror', key);
 		},
 	};
 }
@@ -39,21 +55,22 @@ export class Mirror {
 	readonly #store: Promise<MirrorStore | null>;
 	readonly #listeners = new Set<Listener>();
 	#lastSynced: string | null = null;
-	/** Resolves once the stored rows are in memory. */
+	/** Resolves once the stored rows are in memory, or cannot be read (never rejects). */
 	readonly ready: Promise<void>;
 
 	constructor(store: Promise<MirrorStore | null>) {
 		this.#store = store;
-		this.ready = store.then(
-			async (s) => {
+		this.ready = store
+			.then(async (s) => {
 				for (const row of (await s?.all()) ?? []) {
 					// A live result that arrived while loading wins over the stored one.
 					if (!this.#rows.has(row.key)) this.#rows.set(row.key, row);
 					this.#bump(row.at);
 				}
-			},
-			() => undefined,
-		);
+			})
+			.catch((error: unknown) => {
+				console.warn('sync: could not read the saved query results', error);
+			});
 	}
 
 	get(key: string): MirrorRow | undefined {
@@ -70,6 +87,16 @@ export class Mirror {
 			.catch((error: unknown) => {
 				console.warn('sync: could not mirror a query result', error);
 			});
+	}
+
+	/** Drop one result, here and in IndexedDB (never rejects). */
+	async forget(key: string): Promise<void> {
+		this.#rows.delete(key);
+		try {
+			await (await this.#store)?.delete(key);
+		} catch (error) {
+			console.warn('sync: could not forget a query result', error);
+		}
 	}
 
 	/** ISO time of the newest live result ever received (stored ones included). */
