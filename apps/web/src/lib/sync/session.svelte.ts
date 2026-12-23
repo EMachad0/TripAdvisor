@@ -15,6 +15,8 @@ import { ME_KEY, type Mirror } from './mirror';
 const ASK_GAP_MS = 5000;
 /** Not known yet and the server did not answer: ask again after this. */
 const RETRY_MS = 5000;
+/** The same with a known member, while the socket has no token: the app works, only live data waits. */
+const RETRY_KNOWN_MS = 20_000;
 
 export type SessionAnswer = { kind: 'in'; me: Me } | { kind: 'out' } | { kind: 'unknown' };
 
@@ -88,10 +90,12 @@ export class Session {
 			case 'out':
 				await this.end();
 				return;
-			case 'unknown':
-				if (this.me !== null) return;
-				this.unreachable = true;
-				setTimeout(() => void this.ask(), RETRY_MS);
+			case 'unknown': {
+				const known = this.me !== null;
+				if (known && !lacksAuth(getConvexClient())) return;
+				if (!known) this.unreachable = true;
+				setTimeout(() => void this.ask(), known ? RETRY_KNOWN_MS : RETRY_MS);
+			}
 		}
 	}
 

@@ -14,7 +14,7 @@
 import { version } from '$app/env';
 import { assets, immutable, prerendered } from '$app/manifest';
 import { self } from '$app/service-worker';
-import { openSavedContent } from '#lib/content/saved.js';
+import { contentOnDisk } from '#lib/content/saved.js';
 import { updateContent } from '#lib/content/update.js';
 import { fetchWhole, Final, rebuilt, retrying } from '#lib/net/patient.js';
 import { ME_KEY, openSyncDB } from '#lib/sync/db.js';
@@ -98,27 +98,37 @@ async function installBuild(): Promise<void> {
 /**
  * The first build with the shell takes over from one that kept its content in the saved pages. Those pages go when
  * this build takes over, so the content and the member come first; if the link does not deliver them, the install
- * fails, the old build stays in charge and the browser tries again later.
+ * fails, the old build stays in charge and the browser tries again later. Each is looked for on its own: an install
+ * that broke off may have saved one and not the other.
  */
 async function bringContent(): Promise<void> {
 	if (self.registration.active === null) return;
-	const saved = await openSavedContent();
-	if ((await saved.manifest()) !== null) return;
-	const result = await updateContent(saved, { tries: 5 });
-	if (result === 'signed-out') return;
-	if (result === 'failed') throw new Error('the content could not be saved');
-	await retrying(async () => {
-		const { res, body } = await fetchWhole('/api/session');
-		if (res.status === 401) return;
-		if (!res.ok) throw new Error(`/api/session answered ${String(res.status)}`);
-		const db = await openSyncDB();
-		await db.put('mirror', {
-			key: ME_KEY,
-			value: JSON.parse(new TextDecoder().decode(body)),
-			at: new Date().toISOString(),
-		});
+	const saved = contentOnDisk();
+	if ((await saved.manifest()) === null) {
+		const result = await updateContent(saved, { tries: 5 });
+		if (result === 'signed-out') return;
+		if (result === 'failed') throw new Error('the content could not be saved');
+	}
+	await bringMember();
+}
+
+async function bringMember(): Promise<void> {
+	const db = await openSyncDB();
+	try {
+		if ((await db.get('mirror', ME_KEY)) !== undefined) return;
+		await retrying(async () => {
+			const { res, body } = await fetchWhole('/api/session');
+			if (res.status === 401) return;
+			if (!res.ok) throw new Error(`/api/session answered ${String(res.status)}`);
+			await db.put('mirror', {
+				key: ME_KEY,
+				value: JSON.parse(new TextDecoder().decode(body)),
+				at: new Date().toISOString(),
+			});
+		}, INSTALL_TRIES);
+	} finally {
 		db.close();
-	}, INSTALL_TRIES);
+	}
 }
 
 self.addEventListener('install', (event) => {
@@ -173,10 +183,21 @@ function offlinePage(): Response {
 	});
 }
 
-/** The app: this build's shell. Only without it (cleared by the browser) does the network answer. */
-async function appShell(req: Request): Promise<Response> {
+let restoring: Promise<void> | null = null;
+
+/** The app: this build's shell. Only without it (cleared by the browser) does the network answer, and it is saved again. */
+async function appShell(event: FetchEvent): Promise<Response> {
 	const shell = await (await caches.open(PRECACHE)).match(SHELL);
-	return shell ?? wholePage(req);
+	if (shell !== undefined) return shell;
+	restoring ??= installBuild()
+		.catch((error: unknown) => {
+			console.warn('sw: could not save the app again', error);
+		})
+		.finally(() => {
+			restoring = null;
+		});
+	event.waitUntil(restoring);
+	return wholePage(event.request);
 }
 
 /** A page from the network, whole or not at all: a body that stops half way would leave a page loading for ever. */
@@ -184,7 +205,7 @@ async function wholePage(req: Request, save?: (res: Response) => Promise<void>):
 	try {
 		const whole = await fetchWhole(req, {}, PAGE_IDLE_MS);
 		// A navigation's redirect (to /login) must go back to the browser as it is.
-		if (whole.res.type === 'opaqueredirect' || whole.res.redirected) return whole.res;
+		if (whole.res.type === 'opaqueredirect') return whole.res;
 		const res = rebuilt(whole);
 		if (cacheable(whole.res)) await save?.(res.clone());
 		return res;
@@ -295,7 +316,11 @@ async function forgetAccount(): Promise<void> {
 		caches.delete(PAGES_CACHE),
 		caches.delete(RUNTIME_CACHE),
 		caches.delete(OFFLINE_CACHE),
-		openSavedContent().then((saved) => saved.clear()),
+		contentOnDisk()
+			.clear()
+			.catch((error: unknown) => {
+				console.warn('sw: could not clear the saved content', error);
+			}),
 	]);
 	try {
 		const db = await openSyncDB();
@@ -342,7 +367,7 @@ self.addEventListener('fetch', (event) => {
 			event.respondWith(immutableFile(event));
 			return;
 		case 'shell':
-			event.respondWith(appShell(req));
+			event.respondWith(appShell(event));
 			return;
 		case 'gone':
 			event.respondWith(new Response(null, { status: 410 }));

@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { readContent } from '#lib/server/content.js';
 import { encodingFor, sectionsOf } from '#lib/server/content-sections.js';
 import { brotliDecompressSync, gunzipSync } from 'node:zlib';
-import { memoryContent, openSavedContent, type SavedContent } from './saved';
+import { contentOnDisk, memoryContent, openSavedContent, type SavedContent } from './saved';
 import { isManifest, isSection, joinContent, splitContent } from './sections';
 import type { ContentPayload } from './types';
 import { updateContent } from './update';
@@ -86,13 +86,14 @@ describe('sections', () => {
 });
 
 for (const [kind, open] of [
-	['IndexedDB', openSavedContent],
-	['memory', () => Promise.resolve(memoryContent())],
+	['IndexedDB', contentOnDisk],
+	['memory', memoryContent],
+	['IndexedDB with memory behind it', openSavedContent],
 ] as const) {
 	describe(`updateContent over ${kind}`, () => {
 		let saved: SavedContent;
 		beforeEach(async () => {
-			saved = await open();
+			saved = open();
 			await saved.clear();
 		});
 
@@ -136,6 +137,19 @@ for (const [kind, open] of [
 			expect(await saved.load()).toEqual(second);
 		});
 
+		test('two updates at once: a section the other one dropped is fetched again', async () => {
+			// This one stored everything of `first`; before it commits, another tab moves to `second`.
+			await updateContent(saved, FAST);
+			const old = sectionsOf(first).manifest;
+			live = second;
+			await updateContent(saved, FAST);
+			await expect(saved.commit(old)).rejects.toThrow();
+			expect(await saved.load()).toEqual(second);
+			live = first;
+			expect(await updateContent(saved, FAST)).toBe('updated');
+			expect(await saved.load()).toEqual(first);
+		});
+
 		test('signed out only when the server says 401', async () => {
 			answerWith = () => new Response(null, { status: 401 });
 			expect(await updateContent(saved, { tries: 3, baseMs: 1 })).toBe('signed-out');
@@ -149,3 +163,59 @@ for (const [kind, open] of [
 		});
 	});
 }
+
+describe('a device that cannot read or store', () => {
+	const broken = (): Promise<never> =>
+		Promise.reject(new Error('Failed to read large IndexedDB value'));
+	const full = (): Promise<never> => Promise.reject(new DOMException('full', 'QuotaExceededError'));
+	let disk: SavedContent;
+	beforeEach(async () => {
+		disk = contentOnDisk();
+		await disk.clear();
+	});
+
+	test('a section gone from the disk is fetched again, not taken for current', async () => {
+		await updateContent(disk, FAST);
+		const { openDB } = await import('idb');
+		const db = await openDB('atr-content', 1);
+		await db.delete('sections', `areas/${sectionsOf(first).manifest.sections.areas}`);
+		db.close();
+		expect(await disk.manifest()).toBeNull();
+		asked = [];
+		expect(await updateContent(disk, FAST)).toBe('updated');
+		expect(asked.map((u) => u.split('/')[3])).toEqual([undefined, 'areas']);
+		expect(await disk.load()).toEqual(first);
+	});
+
+	test('damaged content is fetched again and written over', async () => {
+		await updateContent(disk, FAST);
+		const saved = openSavedContent({ ...disk, load: broken });
+		expect(await saved.load()).toBeNull();
+		expect(await updateContent(saved, FAST)).toBe('updated');
+		// Still not readable: what was fetched is shown from memory, and is not fetched again.
+		expect(await saved.load()).toEqual(first);
+		expect(await updateContent(saved, FAST)).toBe('same');
+		expect(await disk.load()).toEqual(first);
+	});
+
+	test('a full disk: new content is shown anyway, what was saved stays', async () => {
+		await updateContent(disk, FAST);
+		live = second;
+		const saved = openSavedContent({ ...disk, put: full, commit: full });
+		expect(await saved.load()).toEqual(first);
+		asked = [];
+		expect(await updateContent(saved, FAST)).toBe('updated');
+		expect(asked.map((u) => u.split('/')[3])).toEqual([undefined, 'answers']);
+		expect(await saved.load()).toEqual(second);
+		expect(await updateContent(saved, FAST)).toBe('same');
+		expect(await disk.load()).toEqual(first);
+	});
+
+	test('no storage at all', async () => {
+		const none = Object.fromEntries(Object.keys(disk).map((k) => [k, broken]));
+		const saved = openSavedContent(none as unknown as SavedContent);
+		expect(await saved.load()).toBeNull();
+		expect(await updateContent(saved, FAST)).toBe('updated');
+		expect(await saved.load()).toEqual(first);
+	});
+});

@@ -2,9 +2,9 @@
 // date behind the screen; `payload` changes in one step, so no screen ever sees half an update.
 import { browser } from '$app/env';
 import { isoNow } from './derive.ts';
-import { memoryContent, openSavedContent, type SavedContent } from './saved.ts';
+import { openSavedContent, type SavedContent } from './saved.ts';
 import type { ContentPayload } from './types.ts';
-import { updateContent, type UpdateResult } from './update.ts';
+import { updateContent } from './update.ts';
 
 /** With nothing saved and nothing arriving, try again by itself this often. */
 const RETRY_MISSING_MS = 10_000;
@@ -24,7 +24,9 @@ export class ContentStore {
 	/** When this content was loaded (ISO): the "now" of cards with no firstSeen row yet. */
 	loadedAt = $state('');
 
-	#saved: Promise<SavedContent> | null = null;
+	#saved: SavedContent | null = null;
+	/** The server said so before anyone listened (a page's `load` starts the store before the layout is there). */
+	#signedOut = false;
 	#updating: Promise<void> | null = null;
 	#hooks: ContentHooks = { signedOut: () => undefined, free: () => Promise.resolve() };
 	#retry: ReturnType<typeof setTimeout> | undefined;
@@ -38,64 +40,50 @@ export class ContentStore {
 	start(): void {
 		if (!browser || this.#saved !== null) return;
 		this.#saved = openSavedContent();
-		void this.#saved
-			.then((saved) => saved.load())
-			.catch((error: unknown) => {
-				console.warn('content: could not read the saved copy', error);
-				return null;
-			})
-			.then((payload) => {
-				if (payload !== null) this.#show(payload);
-				return this.refresh();
-			});
+		void this.#saved.load().then((payload) => {
+			if (payload !== null) this.#show(payload);
+			return this.refresh();
+		});
 	}
 
 	connect(hooks: ContentHooks): void {
 		this.#hooks = hooks;
+		if (this.#signedOut) hooks.signedOut();
 	}
 
 	/** Look for newer content. One look at a time; a failure leaves the content on screen as it is. */
 	refresh(): Promise<void> {
-		if (this.#saved === null) return Promise.resolve();
+		if (this.#saved === null || this.#signedOut) return Promise.resolve();
 		clearTimeout(this.#retry);
-		this.#updating ??= this.#update(this.#saved).finally(() => {
-			this.#updating = null;
-		});
+		this.#updating ??= this.#update(this.#saved)
+			.catch((error: unknown) => {
+				console.warn('content: update failed', error);
+			})
+			.finally(() => {
+				this.#updating = null;
+				if (this.payload !== null) return;
+				if (!this.#signedOut) {
+					this.missing = true;
+					this.#retry = setTimeout(() => void this.refresh(), RETRY_MISSING_MS);
+				}
+				this.#settle();
+			});
 		return this.#updating;
 	}
 
-	async #update(opening: Promise<SavedContent>): Promise<void> {
-		const saved = await opening;
-		const result: UpdateResult = await updateContent(saved, { tries: 2 }).catch(
-			(error: unknown) => {
-				console.warn('content: update failed', error);
-				return 'failed' as const;
-			},
-		);
-		if (result === 'signed-out') {
+	async #update(saved: SavedContent): Promise<void> {
+		if ((await updateContent(saved, { tries: 2 })) === 'signed-out') {
+			this.#signedOut = true;
 			this.#hooks.signedOut();
 			return;
 		}
-		try {
-			// `same` still loads when another tab saved this content while this one showed an older one.
-			const current = await saved.manifest();
-			if (current !== null && current.version !== this.payload?.version) {
-				const next = await saved.load();
-				if (next !== null) {
-					if (this.payload !== null) await this.#hooks.free();
-					this.#show(next);
-				}
-			}
-		} catch (error) {
-			// The browser dropped the database under us: carry on in memory, so the next look can still show something.
-			console.warn('content: could not read the saved copy', error);
-			this.#saved = Promise.resolve(memoryContent());
-		}
-		if (this.payload === null) {
-			this.missing = true;
-			this.#settle();
-			this.#retry = setTimeout(() => void this.refresh(), RETRY_MISSING_MS);
-		}
+		// `same` still loads when another tab saved this content while this one showed an older one.
+		const current = await saved.manifest();
+		if (current === null || current.version === this.payload?.version) return;
+		const next = await saved.load();
+		if (next === null) return;
+		if (this.payload !== null) await this.#hooks.free();
+		this.#show(next);
 	}
 
 	#show(payload: ContentPayload): void {

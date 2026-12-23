@@ -14,9 +14,9 @@
 
 	let { children }: LayoutProps = $props();
 
+	session.start(queryMirror());
 	contentStore.connect({ signedOut: () => void session.end(), free: refreshFree });
 	contentStore.start();
-	session.start(queryMirror());
 
 	const me = $derived(session.me);
 	const content = $derived(contentStore.payload);
