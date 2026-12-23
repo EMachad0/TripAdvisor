@@ -9,7 +9,7 @@ category: culture
 fame: popular
 tags: [gaming, museum, nintendo, retro, uji]
 kind: See
-why: "Nintendo's own museum in its old Uji factory: every console side by side, play-with-coins exhibits, hanafuda cards. Tickets by online lottery only."
+why: "Nintendo's own museum in its old Uji factory: every console side by side, play-with-coins exhibits, hanafuda cards. Dated online tickets only."
 
 cost:
   local: 4020
@@ -23,23 +23,24 @@ best_time: "First time slot; skip Tuesdays (closed)"
 
 book_ahead:
   required: true
-  lead_days: 70
-  lead_time: "Now: Jan 2027 tickets on sale; Feb 2027 lottery closes 30 Nov"
+  lead_days: 1
+  deadline: 2027-02-03
+  lead_time: "29 Jan – 5 Feb sold out on 23 Dec; check daily for cancelled tickets"
   method: website
   links:
-    - label: Official ticketing site
-      url: "https://museum-tickets.nintendo.com/en/"
-      note: "The only place tickets are sold. Free Nintendo Account needed; card with 3-D Secure"
-    - label: How the lottery works
-      url: "https://museum.nintendo.com/en/guide/visit-flow/"
-      note: "Official step-by-step: drawing, results, payment deadline, QR code"
+    - label: Official ticket calendar
+      url: "https://museum-tickets.nintendo.com/en/calendar"
+      note: "The only place tickets are sold. Open the Jan and Feb tabs: ○ = buy it, – = sold out, × = closed"
+    - label: How tickets work
+      url: "https://museum.nintendo.com/en/visit-flow/index.html"
+      note: "Official step-by-step: first-come sale, payment, QR code, passport"
   passport: true
   notes: "No tickets at the door, and each ticket is in your name. Resale is banned: ignore third-party sellers."
 
 hours:
   summary: "10:00–20:00"
   closed: "Tuesdays (Wednesday if Tuesday is a holiday); 30 Dec – 3 Jan"
-  winter: "Open as normal during your Japan dates except **Tue 26 Jan and Tue 2 Feb 2027** (Tuesday closures). The New Year closure (30 Dec – 3 Jan) is before you arrive. No other winter changes listed on the official site."
+  winter: "Open during your Japan dates except **Tue 26 Jan and Tue 2 Feb 2027** (Tuesday closures, marked × on the ticket calendar). The New Year closure (30 Dec – 3 Jan) is before you arrive. No other winter changes listed on the official site."
 
 location:
   address: "56 Kaguraden, Ogura-cho, Uji-shi, Kyoto 611-0042"
@@ -49,15 +50,24 @@ location:
   nearest_transit: "Ogura (Kintetsu Kyoto Line), East exit, 5 min walk"
 
 sources:
-  - url: https://museum.nintendo.com/en/
-    title: "Nintendo Museum official: news (Jan 2027 first-come sale; Feb 2027 drawing to 30 Nov), hours, closed days, address"
-    checked: 2026-11-12
-  - url: https://museum.nintendo.com/en/guide/visit-flow/
-    title: "Nintendo Museum official: drawing 3 months ahead, results 1st, pay by 7th, QR day before, passport as ID, prices"
-    checked: 2026-11-12
+  - url: https://museum-tickets.nintendo.com/en/calendar
+    title: "Nintendo Museum ticket calendar: every open day in Jan and Feb 2027 sold out; Tue 26 Jan and Tue 2 Feb closed"
+    checked: 2026-12-23
+  - url: https://museum.nintendo.com/en/news/index.html
+    title: "Nintendo Museum official news: Feb 2027 first-come sale opened 9 Dec 2026; the open drawing is for March 2027"
+    checked: 2026-12-23
+  - url: https://museum.nintendo.com/en/visit-flow/index.html
+    title: "Nintendo Museum official: first-come sale of cancelled tickets, 3-D Secure card, QR from 14:00 the day before, passport"
+    checked: 2026-12-23
+  - url: https://museum.nintendo.com/en/guide/index.html
+    title: "Nintendo Museum official user guide: adult ¥3,300, 10:00–20:00, closed days, names must match ID"
+    checked: 2026-12-23
+  - url: https://museum.nintendo.com/en/access/index.html
+    title: "Nintendo Museum official: address, 5 min from Kintetsu Ogura, 8 min from JR Ogura, no taxis"
+    checked: 2026-12-23
   - url: https://museum-tickets.nintendo.com/en/
-    title: "Nintendo Museum ticketing site: adult ¥3,300, only official sales channel"
-    checked: 2026-11-12
+    title: "Nintendo Museum ticketing site: adult ¥3,300, only sales channel, first-come sale runs to the day before"
+    checked: 2026-12-23
   - url: https://www.japan-guide.com/e/e3982.html
     title: "japan-guide.com: Kintetsu 20 min ¥360, JR 25 min ¥310; play coins included; hanafuda workshop booked same day"
     checked: 2026-11-12
@@ -71,8 +81,8 @@ sources:
     title: "Kyoto (Wikipedia): climate table, January normals"
     checked: 2026-11-12
 confidence: medium
-confidence_note: "Prices, hours, closures and the ticket schedule are from the official sites (12 Nov 2026). Whether any late-January first-come slots are still left, and whether you win the February drawing, can't be known in advance. The price of extra play coins and the café menu were not published in what I read, so they are left out."
-last_updated: 2026-11-12
+confidence_note: "Tickets, prices, hours and closures: official sites, 23 Dec 2026. No official page says when or at what hour cancelled tickets return, or how often. We saw one: the calendar feed listed 25 Dec as on sale, and minutes later as sold out. Train fares, the Nintendo KYOTO store and the weather were last checked 12 Nov."
+last_updated: 2026-12-23
 
 blocks:
   - type: hero
@@ -86,7 +96,7 @@ blocks:
     extra:
       - label: Tickets
         value: Online only, in your name
-        detail: "Drawing 3 months ahead, then first-come leftovers"
+        detail: "Your dates: cancelled tickets only"
       - label: From Kyoto
         value: "20 min, ¥360"
         detail: "Kintetsu Kyoto Line to Ogura, then a 5 min walk"
@@ -106,9 +116,11 @@ blocks:
     title: Why a museum clears the bar
     dropcap: true
     text: |-
-      You said museums aren't worth a day unless they're in the Louvre league. For a gamer this one is: it is Nintendo's own museum, run by a Kyoto-based company in its home prefecture on the site of its own factory, and you can't get in without winning or grabbing a ticket weeks ahead.
+      You said museums aren't worth a day unless they're in the Louvre league. For a gamer this one is: it is Nintendo's own museum, run by a Kyoto-based company in its home prefecture on the site of its own factory, and you can't get in without a ticket bought online before the day.
 
-      The catch is the booking, not the trip. Uji is a short train ride from Kyoto, but tickets are only sold on the official site, first by monthly drawing and then, if seats are left, first-come. As of 12 November 2026, **January 2027** tickets are on sale first-come and the **February 2027** drawing is open until 30 November.
+      The catch is the booking, not the trip. The February drawing is over, and on **23 December 2026** the official calendar showed **every open day in January and February 2027 sold out**. What is left is luck: tickets that other people cancel go back on sale first-come, up to the day before the visit. Nintendo gives no release hour.
+
+      If none turns up, the best gaming stand-in is the **Dai Capcom Exhibition** at Sagawa Art Museum, half a day from Kyoto and open Wed 3 and Thu 4 Feb. For old Nintendo hardware, go to Osaka's **Den Den Town** retro shops, which need no ticket.
   - type: gallery
     images:
       - { file: atrium-floor, caption: "The atrium with its question-block pillars and interactive floor" }
@@ -116,10 +128,12 @@ blocks:
       - { file: signpost, caption: "The museum's signpost on the walk from Ogura Station" }
   - type: book_ahead
     steps:
-      - days_before: 70
-        text: "**Today (Nov 2026):** make a free Nintendo Account. For 20–31 Jan, buy first-come on the ticketing site now. For 1–4 Feb, enter the drawing **before 23:59 JST on 30 Nov**."
-      - days_before: 62
-        text: "1 Dec: drawing results arrive by email. If you win, pay by card by **23:59 JST on 7 Dec** or the ticket is cancelled."
+      - days_before: 40
+        text: "Make a free **Nintendo Account** and have a **3-D Secure** card ready, so you can pay as soon as a date opens."
+      - days_before: 39
+        text: "Look at the ticket calendar **every day**, a few times if you can. Buy any **○** on 29 Jan – 1 Feb (from Osaka) or 3–4 Feb (from Kyoto). Fri 5 Feb doesn't work with your 13:30 flight."
+      - days_before: 7
+        text: "No ticket yet? Plan the day around the **Dai Capcom Exhibition** and keep checking. The last day to buy is the day before: **Tue 2 Feb** for Wed 3, **Wed 3 Feb** for Thu 4."
       - days_before: 1
         text: "From **14:00** the day before, issue your QR code on the ticketing site (after that it can't be cancelled)."
       - days_before: 0
@@ -144,7 +158,8 @@ blocks:
     variant: pitfalls
     items:
       - "Tuesdays are closed: during your trip that is **26 Jan and 2 Feb**."
-      - "Only cards registered for **3-D Secure** work for payment; check yours before the payment deadline."
+      - "The drawing open until 31 Dec is for **March 2027**: entering it does nothing for your dates."
+      - "Only cards registered for **3-D Secure** work for payment; a cancelled ticket can be gone in minutes, so check yours first."
   - type: weather
     temp_low_c: 1
     temp_high_c: 9
@@ -153,5 +168,9 @@ blocks:
     wear: Warm jacket, layers you can take off inside
   - type: pairs_well
     items:
+      - id: dai-capcom-exhibition-sagawa
+        note: "No ticket? The best gaming museum day from Kyoto instead"
+      - id: den-den-town-retro-games
+        note: "Retro consoles and games in Osaka, no ticket needed"
       - id: kiyomizu-dera
         note: "Back in Kyoto: the classic temple for the same day"

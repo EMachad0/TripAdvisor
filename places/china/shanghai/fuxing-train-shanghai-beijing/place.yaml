@@ -23,7 +23,7 @@ best_time: "G8 (08:00) or G10 (09:00): daylight all the way"
 book_ahead:
   required: recommended
   lead_days: 14
-  lead_time: "For a Dec 13 ride: on sale Sun Nov 29, 13:45 Beijing time (15-day window)"
+  lead_time: "Sales open 15 days ahead (for Dec 13 they opened Nov 29, 13:45 UTC+8)"
   method: passport-registered
   passport: true
   links:
@@ -159,7 +159,7 @@ blocks:
       - days_before: 20
         text: "Open a **12306** account on the English site or app and add your passport. It verifies automatically, or you upload the photo page. If it fails, a station ticket counter can verify you."
       - days_before: 14
-        text: "**Sun Nov 29, 13:45 Beijing time** (02:45 in Brazil): Dec 13 goes on sale. Book G8 or G10, tick the quiet-carriage option, pick seat **A or F**."
+        text: "**Sun Nov 29, 13:45 Beijing time** (02:45 in Brazil): Dec 13 went on sale. Book G8 or G10, tick the quiet-carriage option, pick seat **A or F**."
       - days_before: 0
         text: "Be at Hongqiao **30+ min** before departure for the X-ray and body check. Boarding opens about 30 min before. Scan your passport at the gate."
     passport_note: "Your **passport is the ticket**. Book and travel with the same passport; there's no paper ticket."

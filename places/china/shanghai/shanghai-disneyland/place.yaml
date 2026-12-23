@@ -15,7 +15,7 @@ cost:
   local: 495
   currency: CNY
   brl: 440.15
-  note: "¥475 ticket for Mon 7 Dec (the one with a free ¥88 dinner coupon) + metro. Early bird ¥425 if bought by 27 Nov"
+  note: "¥475 ticket for Mon 7 Dec (the one with a free ¥88 dinner coupon) + metro. Early bird was ¥425, sold until 27 Nov"
 fx: { rate: 0.8892, date: 2026-11-20, source: "frankfurter.dev (ECB reference rate)" }
 
 time_needed: "Full day, 08:30 to the night show"
@@ -23,8 +23,8 @@ best_time: "Mon 7 Dec, at the gate by 08:00 UTC+8"
 
 book_ahead:
   required: recommended
-  deadline: 2026-11-27
-  lead_time: "¥425 early-bird price for Mon 7 Dec ends Fri 27 Nov; ¥475 after"
+  lead_days: 10
+  lead_time: "Early bird sells only 10+ days ahead (¥425 for 7–9 Dec); ¥475 after that"
   method: passport-registered
   links:
     - label: Official site, ticket + ¥88 dinner
@@ -187,7 +187,7 @@ blocks:
       **Three tickets for 7 Dec.** The **¥475 ticket with a free ¥88 dinner coupon** (one combo meal after 16:00 UTC+8 at selected counters): no refund, but two date changes. This is the pick: you will eat dinner in the park anyway. The **¥425 Early Bird**: buy by 27 Nov, never refunded or moved. The plain **¥475 ticket**: free refund online until 23:59 UTC+8 on 30 Nov (21:00 UTC+8 by phone), ¥80 fee after, none on the day.
   - type: book_ahead
     steps:
-      - { days_before: 10, text: "**Fri 27 Nov** is the last day to buy the ¥425 Early Bird ticket for Mon 7 Dec (official site, passport number, no refunds)." }
+      - { days_before: 10, text: "Last day for the Early Bird ticket (official site, passport number, no refunds). For Mon 7 Dec it was ¥425 and **closed on Fri 27 Nov**." }
       - { days_before: 7, text: "Or buy the ¥475 ticket with the free **¥88 dinner coupon** (two date changes, no refund) any time before the day." }
       - { days_before: 1, text: "Install the **Shanghai Disney Resort app** and add your ticket: wait times, show times and Premier Access are all in it." }
       - { days_before: 0, text: "Take Line 11 to Disney Resort, show the **original passport** at the manual turnstile, and let them take your entry photo; refusing it blocks Premier Access and re-entry." }
