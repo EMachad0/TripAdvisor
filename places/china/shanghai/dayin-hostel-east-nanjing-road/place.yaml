@@ -21,7 +21,7 @@ fx: { rate: 0.8267, date: 2026-11-09, source: "frankfurter.dev (ECB reference ra
 book_ahead:
   required: recommended
   lead_days: 4
-  lead_time: "Book before Dec 2 to keep free cancellation"
+  lead_time: "Book 4+ days ahead: free cancellation ends 3 days before arrival"
   method: website
   links:
     - label: Hostelworld (Dec 6–7 search)
