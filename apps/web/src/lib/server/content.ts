@@ -1,7 +1,7 @@
 // Git content for the app (plan section 2): places/, areas/, answers/ and config/ read through @atr/platform from
 // the content root (ATR_ROOT, the repo by default), turned into the typed content model (#lib/content/types.ts) and
-// the content index Convex validates ids against. Cached per process; the cache is checked against a fingerprint of
-// the content files at most every `recheckMs`, so a curator's new card shows up without a restart (the old server
+// the content index Convex validates ids against. Cached per process; the cache is checked against the stat
+// signature of the content files at most every `recheckMs`, so a curator's new card shows up without a restart (the old server
 // re-read everything on every request).
 //
 // Node only. Imports are relative with .ts extensions (no #lib, no $app) so scripts can run this file with plain
@@ -47,7 +47,7 @@ export interface ContentSource {
 }
 
 export interface LoadedContent {
-	/** Fingerprint of the content files (changes whenever one changes). */
+	/** Hash of the content files (contentFingerprint): the same content has the same version in every deploy. */
 	version: string;
 	/** The content model (isNew false everywhere: the layout derives it from feedback). */
 	payload: ContentPayload;
@@ -86,8 +86,8 @@ function isDir(p: string): boolean {
 	}
 }
 
-/** A fingerprint of every content file (path, size, mtime): cheap to recompute, changes on any edit. */
-export function contentFingerprint(source: ContentSource): string {
+/** Hash every content file's relative path with what `describe` says about the file. */
+function hashFiles(source: ContentSource, describe: (file: string) => string): string {
 	const files: string[] = [];
 	for (const d of CONTENT_DIRS) walk(path.join(source.root, d), files);
 	files.sort();
@@ -95,13 +95,30 @@ export function contentFingerprint(source: ContentSource): string {
 	h.update(source.includeFixtures ? 'fx\n' : 'real\n');
 	for (const f of files) {
 		try {
-			const st = fs.statSync(f);
-			h.update(`${path.relative(source.root, f)}\t${String(st.size)}\t${String(st.mtimeMs)}\n`);
+			h.update(`${path.relative(source.root, f)}\t${describe(f)}\n`);
 		} catch {
-			// a file removed mid-walk changes the fingerprint on the next check anyway
+			// a file removed mid-walk changes the signature on the next check anyway
 		}
 	}
 	return h.digest('hex').slice(0, 16);
+}
+
+/** Path, size and mtime of every content file: cheap, and only good for deciding whether to read them again. */
+export function contentSignature(source: ContentSource): string {
+	return hashFiles(source, (f) => {
+		const st = fs.statSync(f);
+		return `${String(st.size)}\t${String(st.mtimeMs)}`;
+	});
+}
+
+/**
+ * The content version: path and contents of every content file. Every deploy is a fresh clone with new mtimes, so
+ * only the contents say whether the content changed.
+ */
+export function contentFingerprint(source: ContentSource): string {
+	return hashFiles(source, (f) =>
+		crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),
+	);
 }
 
 /** The YYYY-MM-DD part of a config date (the old String(c.from).slice(0, 10)). */
@@ -371,9 +388,13 @@ export function readContent(
 
 type Listener = (content: LoadedContent) => void;
 
-/** A per-process content cache: re-reads only when the fingerprint changes, checked at most every recheckMs. */
+/**
+ * A per-process content cache. At most every recheckMs it compares the files' stat signature; when that moved it
+ * hashes the contents, and only a new version is read again and announced.
+ */
 export class ContentCache {
 	private current: LoadedContent | null = null;
+	private signature = '';
 	private checkedAt = 0;
 	private readonly listeners = new Set<Listener>();
 	private readonly source: ContentSource;
@@ -391,10 +412,18 @@ export class ContentCache {
 		const t = this.now();
 		if (this.current !== null && t - this.checkedAt < this.recheckMs) return this.current;
 		this.checkedAt = t;
+		// Taken before the contents are read: an edit made meanwhile moves the signature again on the next check.
+		const signature = contentSignature(this.source);
+		if (this.current !== null && signature === this.signature) return this.current;
 		const version = contentFingerprint(this.source);
-		if (this.current?.version === version) return this.current;
+		if (this.current?.version === version) {
+			this.signature = signature;
+			return this.current;
+		}
 		const changed = this.current !== null;
 		this.current = readContent(this.source, version);
+		// Only once the read worked: content that fails to load is tried again on the next check.
+		this.signature = signature;
 		if (changed) for (const l of this.listeners) l(this.current);
 		return this.current;
 	}

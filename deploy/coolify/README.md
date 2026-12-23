@@ -37,7 +37,10 @@ Limits in the compose file: backend `mem_limit: 1g`, dashboard `256m`; both log 
 
 - Build pack: Dockerfile; Dockerfile location `/apps/web/Dockerfile`; base directory `/` (the build needs the whole
   workspace; `apps/web/Dockerfile.dockerignore` keeps the context to what the build reads, about 380 MB of content).
-- Build argument: `GIT_SHA=$SOURCE_COMMIT` (Coolify provides `SOURCE_COMMIT`); `/healthz` reports it.
+- Commit: the runtime env `GIT_SHA=$SOURCE_COMMIT` (Coolify provides `SOURCE_COMMIT`); `/healthz` reports it, falls
+  back to `SOURCE_COMMIT` itself, and answers `"sha": null` with a `shaError` when neither is a full sha. Do not pass
+  the commit to the build: nothing there reads it, and a build argument or env that changes with every commit makes a
+  content-only deploy rebuild the app. In the Dockerfile `ARG GIT_SHA` comes after every build step for that reason.
 - Custom Docker options (Coolify → Advanced): `--memory=512m --log-opt max-size=10m --log-opt max-file=3`. At idle
   the app uses about 140 MB.
 - Health check: the image has a `HEALTHCHECK` on `/healthz` (node `fetch`, no curl in the image). Leave Coolify's own

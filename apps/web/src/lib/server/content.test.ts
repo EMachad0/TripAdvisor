@@ -4,7 +4,7 @@ import path from 'node:path';
 import { validate } from 'convex-helpers/validators';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { contentIndex } from '../../convex/tables/app';
-import { ContentCache, contentFingerprint, readContent } from './content';
+import { ContentCache, contentFingerprint, contentSignature, readContent } from './content';
 import { publishContentIndex, PublishError, startContentPublisher } from './content-publish';
 
 const ROOT = path.resolve(import.meta.dirname, '../../../../..');
@@ -138,6 +138,37 @@ describe('ContentCache', () => {
 		expect(changes).toEqual([second.version]);
 		t = 3000;
 		expect(cache.get()).toBe(second);
+	});
+
+	test('a touched but identical file keeps the content and its version', () => {
+		const root = scratchRoot();
+		let t = 0;
+		const cache = new ContentCache({ root, includeFixtures: false }, 1000, () => t);
+		const changes: string[] = [];
+		cache.onChange((c) => changes.push(c.version));
+		const first = cache.get();
+		const before = contentSignature({ root, includeFixtures: false });
+		fs.utimesSync(path.join(root, 'areas/china/shanghai.yaml'), 1000, 1000);
+		expect(contentSignature({ root, includeFixtures: false })).not.toBe(before);
+		t = 1500;
+		expect(cache.get()).toBe(first);
+		// an edit after the touch is still seen
+		fs.appendFileSync(path.join(root, 'areas/china/shanghai.yaml'), 'why: More text.\n');
+		t = 3000;
+		expect(cache.get().version).not.toBe(first.version);
+		expect(changes).toHaveLength(1);
+	});
+
+	test('the version is the same for the same files in another clone', () => {
+		const [a, b] = [scratchRoot(), scratchRoot()];
+		fs.utimesSync(path.join(b, 'config/trip.yaml'), 1000, 1000);
+		const version = contentFingerprint({ root: a, includeFixtures: false });
+		expect(contentFingerprint({ root: b, includeFixtures: false })).toBe(version);
+		fs.renameSync(
+			path.join(b, 'areas/china/shanghai.yaml'),
+			path.join(b, 'areas/china/shanghai-2.yaml'),
+		);
+		expect(contentFingerprint({ root: b, includeFixtures: false })).not.toBe(version);
 	});
 
 	test('the fingerprint follows file edits', () => {

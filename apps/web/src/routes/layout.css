@@ -6,7 +6,11 @@
  * Dark mode: the system preference unless <html data-theme="light">, or an explicit data-theme="dark"
  * (same rule and same localStorage['atr-theme'] key as the old site; see src/app.html).
  */
-@import 'tailwindcss';
+/* Classes come from src/ alone, tests aside: by default Tailwind also reads e2e/, scripts/ and old build output, and
+ * the CSS would then change with files the version hash leaves out (scripts/build-version.ts). */
+@import 'tailwindcss' source('../');
+@source not '../**/*.test.ts';
+@source not '../**/test.*.ts';
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
 

@@ -25,9 +25,14 @@ export const variables = defineEnvVars({
 			value === undefined || value === '' ? undefined : value,
 	},
 	GIT_SHA: {
-		description: 'Commit this build runs (GET /healthz); defaults to the build-time version name',
-		schema: (value: string | undefined) =>
-			value === undefined || value === '' ? undefined : value,
+		description:
+			'The deployed commit (GET /healthz); Coolify sets it at run time to $SOURCE_COMMIT',
+		schema: (value: string | undefined) => value,
+	},
+	SOURCE_COMMIT: {
+		description:
+			'The commit Coolify gives every container; GET /healthz reads it when GIT_SHA is unset',
+		schema: (value: string | undefined) => value,
 	},
 	PUBLIC_SITE_URL: {
 		public: true,
