@@ -198,11 +198,10 @@
 								<Input
 									id={fid}
 									name={f.key}
-									type="number"
-									min="0"
-									step="any"
+									type="text"
 									inputmode="decimal"
-									bind:value={() => values[f.key] ?? '', (v) => (values[f.key] = String(v ?? ''))}
+									autocomplete="off"
+									bind:value={values[f.key]}
 								/>
 							{:else}
 								<Input

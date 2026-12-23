@@ -12,6 +12,7 @@ import {
 	RATES,
 	weekday,
 } from '@atr/shared/trip';
+import { parseAmount } from '../../amount.ts';
 import type { BookingCost, BookingMoney, Leg, MoneyTotals } from '@atr/shared/trip';
 import type { ContentCountry } from '#lib/content/types.js';
 import { fmtMoney as fmtAmount } from '../trip/format.ts';
@@ -394,7 +395,7 @@ export interface CheckVerdict {
 /** The booking check's verdict line (old verdictHtml), word for word. */
 export function checkVerdict(rows: readonly BudgetRow[], input: CheckInput): CheckVerdict {
 	const b = rows.find((x) => x.country === input.country);
-	const price = parseFloat(input.price.replace(',', '.'));
+	const price = parseAmount(input.price);
 	const r = priceCheck(b, input.kind, price, input.cur);
 	const what = CHECK_WHAT[input.kind];
 	const brl = 'brl' in r ? r.brl : 0;

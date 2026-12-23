@@ -3,6 +3,7 @@
 // makes. The rest of the old form shaping (done mirrors status, bag qty and packed, order, amountBRL) runs in the
 // trip.write mutation (convex/lib/logic/trip.ts normalizeTripFields).
 import { RATES } from '@atr/shared/trip';
+import { parseAmount } from '../../../amount.ts';
 import type { ContentCountry } from '#lib/content/types.js';
 import type { TripDoc, TripValue } from '../trip-docs.ts';
 
@@ -216,8 +217,8 @@ export type SubmitResult =
 	| { ok: true; data: Record<string, string | number> };
 
 /**
- * The fields a submit writes (old submitEdit): strings trimmed, numbers from text ('' is 0), the required field
- * checked. A new document sends every field; an edit sends only the fields that changed (plan section 11: last
+ * The fields a submit writes (old submitEdit): strings trimmed, numbers from text as typed, with a comma or a dot
+ * ('' is 0), the required field checked. A new document sends every field; an edit sends only the fields that changed (plan section 11: last
  * write wins, changed fields only).
  */
 export function submitData(
@@ -228,20 +229,18 @@ export function submitData(
 	const data: Record<string, string | number> = {};
 	for (const f of schema.fields) {
 		const text = (values[f.key] ?? '').trim();
-		data[f.key] = f.type === 'number' ? (text === '' ? 0 : Number(text)) : text;
-	}
-	const req = schema.required;
-	if (req !== null) {
-		const v = data[req.key];
-		if (v === undefined || v === '' || v === 0 || Number.isNaN(v)) {
-			return { ok: false, message: req.message };
-		}
+		data[f.key] = f.type === 'number' ? (text === '' ? 0 : parseAmount(text)) : text;
 	}
 	for (const f of schema.fields) {
 		const v = data[f.key];
 		if (typeof v === 'number' && !Number.isFinite(v)) {
-			return { ok: false, message: `${f.label}: enter a number.` };
+			return { ok: false, message: `${f.label}: enter a number, like 12.50.` };
 		}
+	}
+	const req = schema.required;
+	if (req !== null) {
+		const v = data[req.key];
+		if (v === undefined || v === '' || v === 0) return { ok: false, message: req.message };
 	}
 	if (initial === null) return { ok: true, data };
 	const changed: Record<string, string | number> = {};

@@ -1,6 +1,6 @@
 // Formatting and small parsers shared by the Itinerary, the Calendar and the trip forms. Ports of the helpers at
 // the top of game/public/trip.js (fmtDay, fmtShort, plural, legStatus, parsePlan, linkify, the map and Uber links).
-import { bookingCost, bookingFacts, dayKey, weekday, type Leg } from '@atr/shared/trip';
+import { bookingCost, bookingFacts, dayKey, timeOf, weekday, type Leg } from '@atr/shared/trip';
 
 export const MON = [
 	'Jan',
@@ -130,6 +130,10 @@ export function linkParts(s: string | null | undefined): LinkPart[] {
 	return out;
 }
 
+/** A timed ride (a train): its start is the departure and its end the arrival, not "Leave by". */
+export const isTimedRide = (l: { start?: string | null; end?: string | null }): boolean =>
+	timeOf(l.start) !== '' && timeOf(l.end) !== '';
+
 const enc = encodeURIComponent;
 export const gmaps = (q: string): string =>
 	`https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
@@ -139,14 +143,16 @@ export const amapSearch = (q: string): string =>
 	`https://uri.amap.com/search?keyword=${enc(q)}&src=atr&callnative=1`;
 /**
  * The map buttons for an address: in mainland China (`country` "china") only Amap, since Google Maps is blocked
- * there; anywhere else, or when the country is not known, Google Maps and Apple Maps.
+ * there; anywhere else, or when the country is not known, Google Maps and Apple Maps. `listing` is the Amap link of
+ * the card the address belongs to (it opens the place's own page); without one, Amap searches the address.
  */
 export function addressMaps(
 	address: string,
 	country?: string | null,
+	listing?: string,
 ): { label: string; href: string }[] {
 	return country === 'china'
-		? [{ label: 'Amap 高德', href: amapSearch(address) }]
+		? [{ label: 'Amap 高德', href: listing ?? amapSearch(address) }]
 		: [
 				{ label: 'Google Maps', href: gmaps(address) },
 				{ label: 'Apple Maps', href: appleMaps(address) },

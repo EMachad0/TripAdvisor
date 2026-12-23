@@ -16,10 +16,12 @@
 		label?: string;
 		/** The country id the address is in (a stay's `country`); "china" swaps Google and Apple for Amap. */
 		country?: string | undefined;
+		/** The Amap link of the card this address belongs to, when there is one. */
+		amap?: string | undefined;
 	}
 
-	let { address, label = 'Address', country }: Props = $props();
-	const maps = $derived(addressMaps(address, country));
+	let { address, label = 'Address', country, amap }: Props = $props();
+	const maps = $derived(addressMaps(address, country, amap));
 </script>
 
 <div class="flex flex-col gap-2.5">
