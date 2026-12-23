@@ -18,6 +18,11 @@ function memoryStore(rows: MirrorRow[] = []): MirrorStore & { rows: MirrorRow[] 
 			rows.push(row);
 			return Promise.resolve();
 		},
+		delete: (key) => {
+			const at = rows.findIndex((r) => r.key === key);
+			if (at >= 0) rows.splice(at, 1);
+			return Promise.resolve();
+		},
 	};
 }
 

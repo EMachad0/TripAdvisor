@@ -11,6 +11,8 @@ import { getFunctionName, type FunctionReference } from 'convex/server';
 import { convexToJson, type Value } from 'convex/values';
 import { openSyncDB, type MirrorRow, type SyncDatabase } from './db';
 
+export { ME_KEY } from './db';
+
 /** `trip:all|{}`: the query name and its arguments as Convex JSON. */
 export function mirrorKey(name: string, args: Record<string, Value> | undefined): string {
 	return `${name}|${JSON.stringify(convexToJson(args ?? {}))}`;
@@ -20,6 +22,7 @@ export function mirrorKey(name: string, args: Record<string, Value> | undefined)
 export interface MirrorStore {
 	all(): Promise<MirrorRow[]>;
 	put(row: MirrorRow): Promise<void>;
+	delete(key: string): Promise<void>;
 }
 
 export function idbMirrorStore(db: SyncDatabase): MirrorStore {
@@ -27,6 +30,9 @@ export function idbMirrorStore(db: SyncDatabase): MirrorStore {
 		all: () => db.getAll('mirror'),
 		put: async (row) => {
 			await db.put('mirror', row);
+		},
+		delete: async (key) => {
+			await db.delete('mirror', key);
 		},
 	};
 }
@@ -70,6 +76,16 @@ export class Mirror {
 			.catch((error: unknown) => {
 				console.warn('sync: could not mirror a query result', error);
 			});
+	}
+
+	/** Drop one result, here and in IndexedDB (never rejects). */
+	async forget(key: string): Promise<void> {
+		this.#rows.delete(key);
+		try {
+			await (await this.#store)?.delete(key);
+		} catch (error) {
+			console.warn('sync: could not forget a query result', error);
+		}
 	}
 
 	/** ISO time of the newest live result ever received (stored ones included). */
