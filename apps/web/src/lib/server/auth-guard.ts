@@ -15,7 +15,7 @@ const PUBLIC_PREFIXES = [
 ];
 
 /** Endpoints the app reads with fetch: signed out, they answer 401 instead of redirecting to the sign-in page. */
-const ANSWERS_401 = ['/api/content', '/api/session'];
+const ANSWERS_401 = ['/api/content', '/api/offline', '/api/session'];
 
 export const answers401 = (pathname: string): boolean =>
 	ANSWERS_401.some((p) => pathname === p || pathname.startsWith(`${p}/`));

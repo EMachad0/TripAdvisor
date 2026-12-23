@@ -2,5 +2,9 @@
 import { pageResponse, placePageHtml } from '../pages.server.js';
 import type { RequestHandler } from './$types';
 
-export const GET: RequestHandler = async ({ params, url }) =>
-	pageResponse('place', await placePageHtml(params.id, url.searchParams.get('embed') === '1'));
+export const GET: RequestHandler = async ({ params, url, request }) =>
+	pageResponse(
+		'place',
+		await placePageHtml(params.id, url.searchParams.get('embed') === '1'),
+		request.headers.get('accept-encoding'),
+	);

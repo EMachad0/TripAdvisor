@@ -235,7 +235,7 @@ test.describe('owner', () => {
 			release = r;
 		});
 		// On the context, not the page: the service worker makes this request once it controls the page.
-		await page.context().route(/\/place\/shibuya-sky\?embed=1/, async (route) => {
+		await page.context().route(/\/place\/shibuya-sky(\?|$)/, async (route) => {
 			await gate;
 			await route.continue();
 		});
@@ -253,7 +253,7 @@ test.describe('owner', () => {
 		page,
 	}) => {
 		let dead = true;
-		await page.context().route(/\/place\/shibuya-sky\?embed=1/, async (route) => {
+		await page.context().route(/\/place\/shibuya-sky(\?|$)/, async (route) => {
 			if (dead) return; // never answered
 			await route.continue();
 		});
@@ -273,7 +273,7 @@ test.describe('owner', () => {
 		page,
 	}) => {
 		let dead = true;
-		await page.context().route(/\/place\/shibuya-sky\?embed=1/, async (route) => {
+		await page.context().route(/\/place\/shibuya-sky(\?|$)/, async (route) => {
 			if (dead) await route.fulfill({ status: 503, contentType: 'text/html', body: 'Bad gateway' });
 			else await route.continue();
 		});

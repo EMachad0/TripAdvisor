@@ -5,7 +5,14 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { readContent } from '#lib/server/content.js';
 import { encodingFor, sectionsOf } from '#lib/server/content-sections.js';
 import { brotliDecompressSync, gunzipSync } from 'node:zlib';
-import { contentOnDisk, memoryContent, openSavedContent, type SavedContent } from './saved';
+import { openDB } from 'idb';
+import {
+	CONTENT_DB,
+	contentOnDisk,
+	memoryContent,
+	openSavedContent,
+	type SavedContent,
+} from './saved';
 import { isManifest, isSection, joinContent, splitContent } from './sections';
 import type { ContentPayload } from './types';
 import { updateContent } from './update';
@@ -229,5 +236,46 @@ describe('a device that cannot read or store', () => {
 		expect(await saved.load()).toBeNull();
 		expect(await updateContent(saved, FAST)).toBe('updated');
 		expect(await saved.load()).toEqual(first);
+	});
+});
+
+describe('format numbers', () => {
+	const put = async (store: 'current' | 'sections', edit: (row: object) => unknown) => {
+		const db = await openDB(CONTENT_DB);
+		for (const key of await db.getAllKeys(store)) {
+			const row = edit((await db.get(store, key)) as object);
+			await (store === 'current' ? db.put(store, row, key) : db.put(store, row));
+		}
+		db.close();
+	};
+	const withoutFormat = (row: object) =>
+		Object.fromEntries(Object.entries(row).filter(([k]) => k !== 'format'));
+
+	test('content saved before formats opens as it is, with nothing to fetch', async () => {
+		const disk = contentOnDisk();
+		await updateContent(disk, FAST);
+		await put('current', withoutFormat);
+		await put('sections', withoutFormat);
+		asked = [];
+		const saved = openSavedContent();
+		expect(await saved.load()).toEqual(first);
+		expect(await updateContent(saved, FAST)).toBe('same');
+		expect(asked).toEqual(['/api/content']);
+	});
+
+	test.each([
+		['another format', (row: object) => ({ ...row, format: 99 })],
+		['a damaged one', () => ({ key: 'x', format: 1 })],
+	])('%s is fetched again, by the page and by the worker', async (_, edit) => {
+		for (const open of [openSavedContent, contentOnDisk]) {
+			await updateContent(contentOnDisk(), FAST);
+			await put('current', edit);
+			if (_ === 'another format') await put('sections', edit);
+			const saved = open();
+			expect(await saved.load()).toBeNull();
+			expect(await saved.manifest()).toBeNull();
+			expect(await updateContent(saved, FAST)).toBe('updated');
+			expect(await contentOnDisk().load()).toEqual(first);
+		}
 	});
 });

@@ -26,6 +26,9 @@ export interface BadNetOptions {
 	trickleBytes?: number;
 }
 
+/** `slow`: bytes one connection may have on the way. */
+const WINDOW = 32_000;
+
 export class BadNet {
 	mode: NetMode = 'good';
 	/** Bytes sent towards the browser since the last `resetCounters`. */
@@ -83,6 +86,35 @@ export class BadNet {
 		this.connections++;
 		const server = net.connect(this.#opts.target, '127.0.0.1');
 		let trickled = 0;
+		/** Bytes on the way to the browser, and what the server still holds back. */
+		let queued = 0;
+		const held: Buffer[] = [];
+		// Sent in order whichever timer comes first: on a fast link their delays differ by less than a millisecond.
+		const flying: Buffer[] = [];
+		// One queue for the whole link: a background download slows the page down, as it does for real. A server only
+		// has WINDOW bytes on the way per connection (TCP's window), so a request given up frees the link soon.
+		const pump = (): void => {
+			while (queued < WINDOW && !client.destroyed) {
+				const chunk = held.shift();
+				if (chunk === undefined) {
+					server.resume();
+					return;
+				}
+				const part = chunk.subarray(0, 1400);
+				if (chunk.length > part.length) held.unshift(chunk.subarray(part.length));
+				queued += part.length;
+				flying.push(part);
+				const start = Math.max(Date.now(), this.#freeAt);
+				this.#freeAt = start + (part.length / this.#opts.bytesPerSec) * 1000;
+				this.#later(this.#freeAt - Date.now() + this.#opts.rttMs / 2, () => {
+					const next = flying.shift();
+					if (next === undefined) return;
+					queued -= next.length;
+					if (this.mode !== 'stall') this.#send(client, next);
+					pump();
+				});
+			}
+		};
 		for (const s of [client, server]) {
 			this.#sockets.add(s);
 			s.setNoDelay(true);
@@ -112,15 +144,9 @@ export class BadNet {
 				this.#send(client, chunk);
 				return;
 			}
-			// One queue for the whole link: a background download slows the page down, as it does for real.
-			for (let i = 0; i < chunk.length; i += 1400) {
-				const part = chunk.subarray(i, i + 1400);
-				const start = Math.max(Date.now(), this.#freeAt);
-				this.#freeAt = start + (part.length / this.#opts.bytesPerSec) * 1000;
-				this.#later(this.#freeAt - Date.now() + this.#opts.rttMs / 2, () => {
-					if (this.mode !== 'stall') this.#send(client, part);
-				});
-			}
+			held.push(chunk);
+			server.pause();
+			pump();
 		});
 	}
 

@@ -11,6 +11,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import { inTime, NoAnswer } from '#lib/sync/in-time.js';
 import {
+	isManifest,
 	joinContent,
 	SECTIONS,
 	type ContentManifest,
@@ -23,7 +24,23 @@ export const CONTENT_DB = 'atr-content';
 /** Opening takes milliseconds; past this the browser is not going to answer. */
 const OPEN_MS = 5000;
 
-interface SectionRow {
+/**
+ * The shape of what is saved here (the manifest and the sections' data). Raise it when a build could not show data
+ * saved by the one before: rows of another format are then as good as not there, fetched again and written over.
+ */
+export const CONTENT_FORMAT = 1;
+
+/** Rows written before formats have none: they are of the first one. */
+interface Formatted {
+	format?: number;
+}
+const readable = <T extends Formatted>(row: T | undefined): T | undefined =>
+	(row?.format ?? 1) === CONTENT_FORMAT ? row : undefined;
+/** The saved manifest; undefined when there is none, or none this build can read: then it is fetched again. */
+const readableManifest = (row: unknown): ContentManifest | undefined =>
+	isManifest(row) && readable(row as Formatted) !== undefined ? row : undefined;
+
+interface SectionRow extends Formatted {
 	/** `<section>/<hash>` */
 	key: string;
 	data: unknown;
@@ -31,7 +48,7 @@ interface SectionRow {
 
 interface ContentDB extends DBSchema {
 	sections: { key: string; value: SectionRow };
-	current: { key: string; value: ContentManifest };
+	current: { key: string; value: ContentManifest & Formatted };
 }
 
 /** Where content is kept between starts. */
@@ -47,6 +64,12 @@ export interface SavedContent {
 	/** Make `manifest` the saved content and drop the sections it does not use. Rejects with Incomplete. */
 	commit(manifest: ContentManifest): Promise<void>;
 	clear(): Promise<void>;
+}
+
+/** Saved content that knows whether the disk took it. */
+export interface DeviceContent extends SavedContent {
+	/** Whether the content of this version is on the device, and not only in memory. */
+	onDevice(version: string): boolean;
 }
 
 /** A manifest cannot be committed: one of its sections is not saved (an update in another tab dropped it). */
@@ -111,30 +134,33 @@ export function contentOnDisk(): SavedContent {
 		load: () =>
 			using(async (db) => {
 				const tx = db.transaction(['current', 'sections']);
-				const manifest = await tx.objectStore('current').get(CURRENT);
+				const manifest = readableManifest(await tx.objectStore('current').get(CURRENT));
 				if (manifest === undefined) return null;
 				const rows = await Promise.all(
 					keysOf(manifest).map((key) => tx.objectStore('sections').get(key)),
 				);
 				return join(
 					manifest,
-					rows.map((r) => r?.data),
+					rows.map((r) => readable(r)?.data),
 				);
 			}),
 		manifest: () =>
 			using(async (db) => {
 				const tx = db.transaction(['current', 'sections']);
-				const manifest = await tx.objectStore('current').get(CURRENT);
+				const manifest = readableManifest(await tx.objectStore('current').get(CURRENT));
 				if (manifest === undefined) return null;
+				// Their keys only (this runs on every look for new content): `commit` made sure of their format.
 				const saved = await tx.objectStore('sections').getAllKeys();
-				return keysOf(manifest).every((key) => saved.includes(key)) ? manifest : null;
+				if (!keysOf(manifest).every((key) => saved.includes(key))) return null;
+				return { version: manifest.version, sections: manifest.sections };
 			}),
 		has: (name, hash) =>
-			using(async (db) => (await db.getKey('sections', keyOf(name, hash))) !== undefined),
-		get: (name, hash) => using(async (db) => (await db.get('sections', keyOf(name, hash)))?.data),
+			using(async (db) => readable(await db.get('sections', keyOf(name, hash))) !== undefined),
+		get: (name, hash) =>
+			using(async (db) => readable(await db.get('sections', keyOf(name, hash)))?.data),
 		put: (name, hash, data) =>
 			using(async (db) => {
-				await db.put('sections', { key: keyOf(name, hash), data });
+				await db.put('sections', { key: keyOf(name, hash), data, format: CONTENT_FORMAT });
 			}),
 		commit: (manifest) =>
 			using(async (db) => {
@@ -147,7 +173,7 @@ export function contentOnDisk(): SavedContent {
 					throw new Incomplete(manifest.version);
 				}
 				for (const key of saved) if (!used.includes(key)) await sections.delete(key);
-				await tx.objectStore('current').put(manifest, CURRENT);
+				await tx.objectStore('current').put({ ...manifest, format: CONTENT_FORMAT }, CURRENT);
 				await tx.done;
 			}),
 		clear: () =>
@@ -202,10 +228,12 @@ export function memoryContent(): SavedContent {
  * a download, never the app: what cannot be read is fetched again (and written over what was damaged), what cannot be
  * stored is shown all the same. Only `commit` can reject, with Incomplete.
  */
-export function openSavedContent(disk: SavedContent = contentOnDisk()): SavedContent {
+export function openSavedContent(disk: SavedContent = contentOnDisk()): DeviceContent {
 	const memory = memoryContent();
 	/** The disk failed to read, or did not take the last update: memory is what counts. */
 	let faulty = false;
+	/** The version last read from the disk or stored on it. */
+	let stored: string | null = null;
 	const orMemory = async <T>(onDisk: () => Promise<T>, inMemory: () => Promise<T>): Promise<T> => {
 		if (!faulty) {
 			try {
@@ -213,6 +241,7 @@ export function openSavedContent(disk: SavedContent = contentOnDisk()): SavedCon
 			} catch (error) {
 				console.warn('content: could not read the saved copy', error);
 				faulty = true;
+				stored = null;
 			}
 		}
 		return inMemory();
@@ -228,9 +257,14 @@ export function openSavedContent(disk: SavedContent = contentOnDisk()): SavedCon
 		await disk.commit(manifest);
 	};
 	return {
+		onDevice: (version) => stored === version,
 		load: () =>
 			orMemory(
-				() => disk.load(),
+				async () => {
+					const content = await disk.load();
+					stored = content?.version ?? null;
+					return content;
+				},
 				() => memory.load(),
 			),
 		manifest: () =>
@@ -259,6 +293,7 @@ export function openSavedContent(disk: SavedContent = contentOnDisk()): SavedCon
 			try {
 				await store(manifest);
 				faulty = false;
+				stored = manifest.version;
 				// All of it at hand (a first download, a repair): keep it, in case the disk still cannot read it back.
 				await memory.commit(manifest).catch(() => memory.clear());
 			} catch (error) {
@@ -271,11 +306,13 @@ export function openSavedContent(disk: SavedContent = contentOnDisk()): SavedCon
 					if (data !== undefined) await memory.put(s, hash, data);
 				}
 				faulty = true;
+				stored = null;
 				await memory.commit(manifest);
 			}
 		},
 		async clear() {
 			faulty = false;
+			stored = null;
 			await memory.clear();
 			await disk.clear();
 		},

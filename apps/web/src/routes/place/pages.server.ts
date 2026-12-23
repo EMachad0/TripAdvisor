@@ -18,7 +18,11 @@ import type {
 	SiteAnswer,
 	TripConfig,
 } from '#lib/server/platform.js';
+import zlib from 'node:zlib';
 import { TZ_OFFSET } from '@atr/shared/trip';
+import { encodingFor } from '#lib/server/content-sections.js';
+import { tagOf } from '#lib/server/tag.js';
+import { TAG_HEADER } from '../../service-worker/strategy.js';
 
 type MediaUrl = (name: string, width: number) => string;
 type PlaceUrl = (o: PlaceFile) => string;
@@ -199,9 +203,26 @@ export function notFoundHtml(kind: Kind): string {
 
 const HTML_HEADERS = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' };
 
-/** The response of GET /place/:id or /area/:id (the old server sent both with Cache-Control: no-store). */
-export function pageResponse(kind: Kind, html: string | null): Response {
-	return html === null
-		? new Response(notFoundHtml(kind), { status: 404, headers: HTML_HEADERS })
-		: new Response(html, { status: 200, headers: HTML_HEADERS });
+/**
+ * The response of GET /place/:id or /area/:id (the old server sent both with Cache-Control: no-store), with the tag of
+ * its HTML, compressed when the browser takes it (`accept`: its Accept-Encoding).
+ */
+export function pageResponse(
+	kind: Kind,
+	html: string | null,
+	accept: string | null = null,
+): Response {
+	if (html === null)
+		return new Response(notFoundHtml(kind), { status: 404, headers: HTML_HEADERS });
+	const headers = { ...HTML_HEADERS, [TAG_HEADER]: tagOf(html), vary: 'accept-encoding' };
+	const encoding = encodingFor(accept);
+	if (encoding === 'identity') return new Response(html, { status: 200, headers });
+	const body =
+		encoding === 'gzip'
+			? zlib.gzipSync(html)
+			: zlib.brotliCompressSync(html, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } });
+	return new Response(new Uint8Array(body), {
+		status: 200,
+		headers: { ...headers, 'content-encoding': encoding },
+	});
 }

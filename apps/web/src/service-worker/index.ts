@@ -23,8 +23,10 @@ import {
 	cacheable,
 	goodLink,
 	isLeftover,
+	isSheet,
 	offlineHtml,
 	offlineKey,
+	oldSheetKey,
 	OFFLINE_CACHE,
 	OFFLINE_META_PATH,
 	PAGE_IDLE_MS,
@@ -35,10 +37,14 @@ import {
 	requestedWidth,
 	RUNTIME_CACHE,
 	RUNTIME_MAX_ENTRIES,
+	sheetHtml,
 	SHELL_PATH,
 	strategyOf,
+	TAG_HEADER,
+	WAITING_CHANNEL,
 	WIDTH_HEADER,
 	type LinkFacts,
+	type WaitNote,
 } from './strategy';
 
 const PRECACHE = `${PRECACHE_PREFIX}${version}`;
@@ -165,6 +171,19 @@ self.addEventListener('activate', (event) => {
 
 // ---- fetch
 
+const line = new BroadcastChannel(WAITING_CHANNEL);
+/**
+ * Say that somebody waits for the network, so that the offline copy's download gives way (#lib/offline/quiet.ts).
+ * Returns what to call when it is over.
+ */
+function waiting(): () => void {
+	const id = crypto.randomUUID();
+	line.postMessage({ id, waiting: true } satisfies WaitNote);
+	return () => {
+		line.postMessage({ id, waiting: false } satisfies WaitNote);
+	};
+}
+
 /** The offline copy of a request (any width of a photo), if it was saved. */
 async function offlineCopy(url: URL): Promise<Response | undefined> {
 	if (url.pathname === OFFLINE_META_PATH || !(await caches.has(OFFLINE_CACHE))) return undefined;
@@ -202,6 +221,7 @@ async function appShell(event: FetchEvent): Promise<Response> {
 
 /** A page from the network, whole or not at all: a body that stops half way would leave a page loading for ever. */
 async function wholePage(req: Request, save?: (res: Response) => Promise<void>): Promise<Response> {
+	const over = waiting();
 	try {
 		const whole = await fetchWhole(req, {}, PAGE_IDLE_MS);
 		// A navigation's redirect (to /login) must go back to the browser as it is.
@@ -211,6 +231,8 @@ async function wholePage(req: Request, save?: (res: Response) => Promise<void>):
 		return res;
 	} catch {
 		return offlinePage();
+	} finally {
+		over();
 	}
 }
 
@@ -240,21 +262,59 @@ async function refreshBehind(
 	}
 }
 
-/** A place or area page. It lives in one place: the offline copy when that has it, else the visited pages. */
+/** The saved page as the sheet shows it. */
+async function asSheet(page: Response): Promise<Response> {
+	const headers = new Headers(page.headers);
+	// The tag is of the page as it opens on its own.
+	headers.delete(TAG_HEADER);
+	return new Response(sheetHtml(await page.text()), { status: page.status, headers });
+}
+
+/**
+ * A place or area page. It is saved once, as it opens on its own, and lives in one place: the offline copy when that
+ * has it, else the visited pages. The sheet's form is made from it. Builds up to December 2026 saved the sheet's form
+ * apart; it answers the sheet until the plain page is here.
+ */
 async function cardPage(event: FetchEvent): Promise<Response> {
 	const url = new URL(event.request.url);
+	const sheet = isSheet(url);
 	const key = urlOf(offlineKey(url));
-	const copied = await offlineCopy(url);
-	const cache = await caches.open(copied === undefined ? PAGES_CACHE : OFFLINE_CACHE);
-	const saved = copied ?? (await cache.match(key));
-	const save = (res: Response): Promise<void> => cache.put(key, res);
-	if (saved === undefined) return wholePage(event.request, save);
+	const oldKey = urlOf(oldSheetKey(url));
+	const names = (await caches.has(OFFLINE_CACHE)) ? [OFFLINE_CACHE, PAGES_CACHE] : [PAGES_CACHE];
+	let home = PAGES_CACHE;
+	let saved: Response | undefined;
+	let old: Response | undefined;
+	for (const name of names) {
+		const cache = await caches.open(name);
+		saved = await cache.match(key);
+		if (saved !== undefined) {
+			home = name;
+			break;
+		}
+		if (!sheet || old !== undefined) continue;
+		old = await cache.match(oldKey);
+		if (old !== undefined) home = name;
+	}
+	const cache = await caches.open(home);
+	const save = async (res: Response): Promise<void> => {
+		await cache.put(key, res);
+		for (const name of names) await (await caches.open(name)).delete(oldKey);
+	};
+	if (saved === undefined && old === undefined) {
+		const page = await wholePage(new Request(key, { redirect: 'manual' }), save);
+		return sheet && page.ok ? asSheet(page) : page;
+	}
 	event.waitUntil(
 		refreshBehind(key, save, async () => {
-			await cache.delete(key);
+			for (const name of names) {
+				const c = await caches.open(name);
+				await c.delete(key);
+				await c.delete(oldKey);
+			}
 		}),
 	);
-	return saved;
+	if (saved === undefined) return old ?? offlinePage();
+	return sheet ? asSheet(saved) : saved;
 }
 
 const linkFacts = (): LinkFacts | undefined =>
@@ -272,9 +332,22 @@ async function file(event: FetchEvent): Promise<Response> {
 	const exact = await cache.match(url, { ignoreVary: true });
 	const saved = exact ?? (await offlineCopy(url));
 	if (saved === undefined) {
-		const res = await fetch(req);
-		if (cacheable(res)) event.waitUntil(save(res.clone()).catch(() => undefined));
-		return res;
+		const over = waiting();
+		try {
+			const res = await fetch(req);
+			// Saved means that its last byte is here.
+			if (cacheable(res))
+				event.waitUntil(
+					save(res.clone())
+						.catch(() => undefined)
+						.finally(over),
+				);
+			else over();
+			return res;
+		} catch (error) {
+			over();
+			throw error;
+		}
 	}
 	if (goodLink(linkFacts()) && worthRefreshing(url, exact, saved))
 		event.waitUntil(refreshBehind(url, save));
