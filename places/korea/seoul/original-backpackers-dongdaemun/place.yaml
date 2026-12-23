@@ -127,7 +127,7 @@ blocks:
       - days_before: 24
         text: "**Now:** book **Sat 16 – Wed 20 Jan** with free cancellation, on Booking.com (cheaper) or Hostelworld. Three 6-bed dorm beds were left on 23 Dec."
       - days_before: 23
-        text: "Book another hostel for **Mon 11 – Sat 16 Jan**: Time Travelers Relax (from ₩29,412 a night) and Lazy Cube (from ₩35,010) both sold those five nights on 23 Dec."
+        text: "Book another hostel for **Mon 11 – Sat 16 Jan**. Bunk Guesthouse had 2 mixed-dorm beds left for those nights on 23 Dec (₩153,557 with tax); Time Travelers Relax had more (from ₩29,412 a night)."
       - days_before: 8
         text: "Last day to cancel free for a 16 Jan check-in: **Fri 8 Jan**, 23:59 UTC+9. Later, the hostel charges the full price inside 7 days."
       - days_before: 0
@@ -150,7 +150,7 @@ blocks:
   - type: tips
     variant: pitfalls
     items:
-      - "It can't cover your whole Seoul stay: on 23 Dec it had no beds for 11–16 Jan, so you would change hostels on **Sat 16 Jan**, your free day."
+      - "It can't cover your whole Seoul stay: on 23 Dec it had no beds for 11–16 Jan, so you would change hostels on **Sat 16 Jan**, your free day. **Bunk Guesthouse** covers all nine nights without a move across town."
       - "It is not in a nightlife district (a Mar 2026 guest's one complaint): on club nights, plan the trip back from Hongdae before you go out."
   - type: weather
     temp_low_c: -6

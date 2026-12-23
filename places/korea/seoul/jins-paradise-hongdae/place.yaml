@@ -136,7 +136,7 @@ blocks:
   - type: book_ahead
     steps:
       - days_before: 19
-        text: "**Now:** book a bed elsewhere for 11–20 Jan. On 23 Dec Time Travelers Relax sold the whole stay (from ₩29,412 a night) and so did Lazy Cube (from ₩35,010)."
+        text: "**Now:** book a bed elsewhere for 11–20 Jan. First pick: **Bunk Guesthouse**, in two bookings (see its page). On 23 Dec Time Travelers Relax (from ₩29,412 a night) and Lazy Cube (from ₩35,010) sold the whole stay as one."
       - days_before: 15
         text: "**By Sun 27 Dec:** look at Hostelworld once more. If 11 Jan is on sale, book before 23:59 UTC+9 to keep **free cancellation**, then cancel the other bed. If not, drop this hostel."
       - days_before: 1
@@ -167,6 +167,8 @@ blocks:
         note: "Club Street is a short walk away; go with people from the rooftop"
       - id: t1-base-camp
         note: "The T1 PC bang is also in Hongdae"
+      - id: bunk-guesthouse-hongdae
+        note: "The pick for your Seoul nights: 2 mixed-dorm beds left on 23 Dec"
       - id: lazy-cube-hongdae
         note: "Cleaner capsule alternative nearby, beds on sale for 11–20 Jan (23 Dec)"
       - id: time-travelers-relax-hongdae
