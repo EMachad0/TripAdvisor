@@ -9,6 +9,7 @@
 // Its own database, not a store in `atr-sync`: a tab of an older build holds that one open without letting go, and
 // a version upgrade would wait for the tab to close.
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
+import { inTime, NoAnswer } from '#lib/sync/in-time.js';
 import {
 	joinContent,
 	SECTIONS,
@@ -19,6 +20,8 @@ import {
 import type { ContentPayload } from './types.ts';
 
 export const CONTENT_DB = 'atr-content';
+/** Opening takes milliseconds; past this the browser is not going to answer. */
+const OPEN_MS = 5000;
 
 interface SectionRow {
 	/** `<section>/<hash>` */
@@ -66,20 +69,24 @@ type Database = IDBPDatabase<ContentDB>;
 export function contentOnDisk(): SavedContent {
 	let opened: Promise<Database> | null = null;
 	const open = (): Promise<Database> => {
-		opened ??= openDB<ContentDB>(CONTENT_DB, 1, {
-			upgrade(d) {
-				d.createObjectStore('sections', { keyPath: 'key' });
-				d.createObjectStore('current');
-			},
-			// A later version of the database must not wait for this tab.
-			blocking(_current, _blocked, event) {
-				opened = null;
-				(event.target as IDBDatabase | null)?.close();
-			},
-			terminated() {
-				opened = null;
-			},
-		});
+		opened ??= inTime(
+			openDB<ContentDB>(CONTENT_DB, 1, {
+				upgrade(d) {
+					d.createObjectStore('sections', { keyPath: 'key' });
+					d.createObjectStore('current');
+				},
+				// A later version of the database must not wait for this tab.
+				blocking(_current, _blocked, event) {
+					opened = null;
+					(event.target as IDBDatabase | null)?.close();
+				},
+				terminated() {
+					opened = null;
+				},
+			}),
+			OPEN_MS,
+			'opening the saved content',
+		);
 		return opened;
 	};
 	/** The browser may close a connection at any time, so a task that fails runs once more over a new one. */
@@ -88,7 +95,8 @@ export function contentOnDisk(): SavedContent {
 		try {
 			return await task(await first);
 		} catch (error) {
-			if (error instanceof Incomplete) throw error;
+			// No answer: `opened` stays as it is, so later calls fail at once instead of waiting again.
+			if (error instanceof Incomplete || error instanceof NoAnswer) throw error;
 			if (opened === first) opened = null;
 			first.then(
 				(db) => {
