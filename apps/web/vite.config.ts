@@ -1,20 +1,10 @@
-import { execFileSync } from 'node:child_process';
+import path from 'node:path';
 import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import { slot } from './e2e/slot.ts';
-
-/** The commit this build runs: GIT_SHA or Coolify's SOURCE_COMMIT, else git, else a build timestamp. */
-function buildVersion(): string {
-	const fromEnv = process.env['GIT_SHA'] ?? process.env['SOURCE_COMMIT'];
-	if (fromEnv !== undefined && fromEnv !== '') return fromEnv;
-	try {
-		return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-	} catch {
-		return `build-${String(Date.now())}`;
-	}
-}
+import { buildVersion } from './scripts/build-version.ts';
 
 // Kit validates src/env.ts at startup, also under Vitest. A fresh clone (CI) has no gitignored .env.local, so unit
 // tests get the non-secret local defaults of .env.example; a value already set in the environment wins.
@@ -40,9 +30,13 @@ export default defineConfig({
 			outDir: kitOutDir,
 			// Absolute script URLs: the one saved app shell serves every path, at any depth.
 			paths: { relative: false },
-			// Content pages and maps come from the platform at runtime; poll for new deploys (plan section 8). The
-			// version name is the commit, which GET /healthz reports.
-			version: { name: buildVersion(), pollInterval: 60_000 },
+			// Content pages and maps come from the platform at runtime; poll for new builds (plan section 8). The
+			// version name is a hash of the client's sources, so a content-only deploy is not a new build; the commit is
+			// GET /healthz's.
+			version: {
+				name: buildVersion(path.resolve(import.meta.dirname, '../..')),
+				pollInterval: 60_000,
+			},
 		}),
 	],
 	ssr: {
@@ -60,7 +54,7 @@ export default defineConfig({
 					name: 'unit',
 					environment: 'node',
 					// *.node.test.ts under src/convex read files (sample data) and need Node, not the Convex runtime.
-					include: ['src/**/*.test.ts'],
+					include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
 					exclude: ['src/convex/**/!(*.node).test.ts', 'src/**/*.svelte.test.ts'],
 					// routes/embed imports the embed glue's place.css?raw; Vitest stubs CSS it does not include.
 					css: { include: [/\/embed\/place\.css/] },

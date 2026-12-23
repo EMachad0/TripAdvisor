@@ -44,9 +44,9 @@ RUN --mount=type=cache,id=atr-pnpm-store,target=/pnpm/store \
 COPY platform platform
 COPY packages/shared packages/shared
 COPY apps/web apps/web
-ARG GIT_SHA=
-ENV GIT_SHA=${GIT_SHA} \
-	NODE_OPTIONS=--max-old-space-size=1536
+#    The build never sees the commit: Kit's version is a hash of the sources (scripts/build-version.ts), so a deploy
+#    that only changes content reuses every layer of this stage.
+ENV NODE_OPTIONS=--max-old-space-size=1536
 # Kit validates src/env.ts while it analyses routes, so the build needs syntactically valid origins. They are read
 # at runtime ($app/env, not static), so these placeholders never reach the image; the grep proves it.
 RUN PUBLIC_CONVEX_URL=http://env-at-runtime.invalid \
@@ -77,13 +77,11 @@ RUN mkdir -p /prod/web/src /prod/web/node_modules/@atr/shared && \
 
 # ---------------------------------------------------------------- runtime
 FROM ${NODE_IMAGE} AS runtime
-ARG GIT_SHA=
 ENV NODE_ENV=production \
 	HOST=0.0.0.0 \
 	PORT=3000 \
 	ATR_ROOT=/app/content \
-	ATR_CACHE_DIR=/data/cache \
-	GIT_SHA=${GIT_SHA}
+	ATR_CACHE_DIR=/data/cache
 WORKDIR /app/web
 COPY --from=build --chown=node:node /prod/web /app/web
 # The curator content is baked in (git is the source of truth; a content change is a redeploy).
@@ -100,4 +98,8 @@ USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
 	CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+# The commit GET /healthz reports. Last, so a new commit invalidates nothing above. Coolify passes no build argument
+# and sets GIT_SHA when it starts the container, which overrides this.
+ARG GIT_SHA=
+ENV GIT_SHA=${GIT_SHA}
 CMD ["node", "build"]

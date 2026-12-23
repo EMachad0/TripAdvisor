@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { stampAt, tripClock } from '@atr/shared/trip';
 import type { ContentPlace } from '#lib/content/types.js';
 import type { TripDay, TripLeg } from '../trip/types.ts';
 import {
@@ -14,10 +15,9 @@ import {
 	modelFor,
 	pinnedClock,
 	plainMd,
-	stampAt,
 	todayPlaces,
 	todayTasks,
-	tripClock,
+	stepLines,
 	upcomingWhen,
 	type TodayPlace,
 } from './model.ts';
@@ -154,11 +154,12 @@ describe('small helpers', () => {
 		expect(dayArg(undefined)).toBeNull();
 	});
 
-	it('pinnedClock is the morning of the day', () => {
+	it('pinnedClock is the whole day, from its first minute', () => {
 		expect(pinnedClock(LEGS, '2026-12-22')).toEqual({
 			today: '2026-12-22',
-			now: '2026-12-22T09:00',
+			now: '2026-12-22T00:00',
 			offset: 8,
+			wholeDay: true,
 		});
 	});
 
@@ -260,6 +261,104 @@ describe('head and clocks', () => {
 	});
 });
 
+describe('a travel day', () => {
+	const legs: TripLeg[] = [
+		{
+			id: 'a',
+			type: 'stay',
+			country: 'china',
+			city: 'fenghuang',
+			title: 'Old House · Fenghuang (Bridge)',
+			start: '2026-12-22',
+			end: '2026-12-24',
+			checkOut: '12:00',
+		},
+		{
+			id: 't',
+			type: 'transport',
+			mode: 'Train',
+			title: 'Train G1',
+			toName: 'Chongqing East',
+			start: '2026-12-24T16:38',
+			end: '2026-12-24T20:25',
+		},
+		{
+			id: 'b',
+			type: 'stay',
+			country: 'china',
+			city: 'chongqing',
+			title: 'Some Cafe · Chongqing',
+			start: '2026-12-24',
+			end: '2026-12-28',
+			checkOut: '12:00',
+		},
+		{
+			id: 'c',
+			type: 'stay',
+			country: 'china',
+			city: 'chongqing',
+			title: 'Chongqing',
+			start: '2026-12-28',
+			end: '2027-01-02',
+		},
+	];
+	const must = (id: string, city: string) => place(id, { city, verdict: 'must' });
+	const input = {
+		legs,
+		places: [must('old-town', 'fenghuang'), must('hotpot', 'chongqing')],
+		tasks: [],
+		days: [] as TripDay[],
+		visited: [],
+	};
+	const model = (now: string) => modelFor(input, { today: now.slice(0, 10), now, offset: 8 });
+
+	it('the title, the lede and the Musts follow the train, not the date', () => {
+		const morning = model('2026-12-24T08:30');
+		expect(head(morning, true, COUNTRIES, legs)).toMatchObject({
+			titleStay: 'Fenghuang',
+			lede: 'China. You leave today. Next: Chongqing.',
+		});
+		expect(morning.musts.map((p) => p.id)).toEqual(['old-town']);
+		expect(head(model('2026-12-24T17:00'), true, COUNTRIES, legs)).toMatchObject({
+			titleStay: 'Fenghuang → Chongqing',
+			lede: 'On the way to Chongqing East, arriving 20:25 UTC+8.',
+		});
+		const night = model('2026-12-24T21:00');
+		expect(head(night, true, COUNTRIES, legs)).toMatchObject({
+			titleStay: 'Chongqing',
+			lede: 'China. 4 more nights here, until Mon 28 Dec. Next: another bed in Chongqing.',
+		});
+		expect(night.musts.map((p) => p.id)).toEqual(['hotpot']);
+	});
+
+	it('a picked travel day covers both cities', () => {
+		const m = modelFor(input, pinnedClock(legs, '2026-12-24'));
+		expect(head(m, false, COUNTRIES, legs).titleStay).toBe('Fenghuang → Chongqing');
+		expect(m.musts.map((p) => p.id).sort()).toEqual(['hotpot', 'old-town']);
+	});
+
+	it('a new bed in the same city is a change of bed', () => {
+		expect(head(model('2026-12-28T09:00'), true, COUNTRIES, legs).lede).toBe(
+			'China. You change beds today, in the same city.',
+		);
+	});
+
+	it('one line per step: the checkout time, the train, the bed', () => {
+		expect(
+			stepLines(model('2026-12-24T08:30'), legs).map((x) => [
+				x.by,
+				x.time.slice(-5),
+				x.title,
+				x.detail,
+			]),
+		).toEqual([
+			[true, '12:00', 'Check out of Fenghuang', 'Old House'],
+			[false, '16:38', 'Train G1', 'arrives 20:25 UTC+8'],
+			[false, '', 'Sleep in Chongqing', 'Some Cafe'],
+		]);
+	});
+});
+
 describe('countdown', () => {
 	const fl: TripLeg = {
 		id: 'pvg-nrt',
@@ -281,6 +380,13 @@ describe('countdown', () => {
 		expect(countdown(fl, LEGS, clock('2027-01-10'), false, at('2027-01-10T03:00:00Z'))).toBe(
 			'today',
 		);
+	});
+
+	it('a red-eye after midnight counts in hours the evening before', () => {
+		const red: TripLeg = { ...fl, id: 'red', start: '2027-01-11T01:10', end: '2027-01-11T08:40' };
+		const evening = clock('2027-01-10', '2027-01-10T23:30');
+		expect(countdown(red, [red], evening, false, at('2027-01-10T15:30:00Z'))).toBe('in 1 h 40 min');
+		expect(countdown(red, [red], evening, true, at('2027-01-10T15:30:00Z'))).toBe('tomorrow');
 	});
 
 	it('a picked day says today, not hours', () => {

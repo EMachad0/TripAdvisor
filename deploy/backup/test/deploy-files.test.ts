@@ -72,7 +72,11 @@ void test('the web image: non-root, HEALTHCHECK on /healthz, GIT_SHA build arg, 
 	const runtime = df.slice(df.indexOf('AS runtime'));
 	assert.match(runtime, /^USER node$/m);
 	assert.match(runtime, /^HEALTHCHECK .*\n?.*\/healthz/m);
-	assert.match(df, /^ARG GIT_SHA=/m);
+	// The commit comes after every build step: before one, each deploy would rebuild the app (a content-only one too).
+	const [before = '', after = ''] = df.split(/^ARG GIT_SHA=$/m);
+	assert.match(after, /^\nENV GIT_SHA=\$\{GIT_SHA\}$/m);
+	assert.doesNotMatch(after, /^(FROM|RUN|COPY) /m);
+	assert.doesNotMatch(before, /^\s*(ARG|ENV)?\s*GIT_SHA=/m);
 	for (const dir of ['places', 'areas', 'answers', 'config']) {
 		assert.match(runtime, new RegExp(`^COPY --chown=node:node ${dir} /app/content/${dir}$`, 'm'));
 	}

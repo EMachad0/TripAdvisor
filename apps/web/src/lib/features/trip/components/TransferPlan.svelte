@@ -7,9 +7,10 @@
 	import TimeTz from '#lib/components/shell/TimeTz.svelte';
 	import TzText from './TzLine.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import RichText from '#lib/features/money/RichText.svelte';
 	import { cn } from '#lib/utils.js';
 	import { copyText } from '../actions.ts';
-	import { gdirections, parsePlan, uberTo } from '../format.ts';
+	import { gdirections, isTimedRide, parsePlan, uberTo } from '../format.ts';
 	import type { TripLeg } from '../types.ts';
 	import Label from './Label.svelte';
 	import LinkedText from './LinkedText.svelte';
@@ -32,7 +33,7 @@
 	<div class="flex items-center gap-3.5">
 		{#if timeOf(l.start) !== ''}
 			<div class="shrink-0 rounded-xl bg-seal/10 px-3.5 py-2.5 text-center">
-				<Label tone="seal">Leave by</Label>
+				<Label tone="seal">{isTimedRide(l) ? 'Departs' : 'Leave by'}</Label>
 				<b class="font-serif text-2xl leading-none font-semibold text-seal nums"
 					><TimeTz time={l.start ?? ''} offset={off} /></b
 				>
@@ -79,9 +80,9 @@
 	{/if}
 
 	{#if l.note}
-		<div class="rounded-xl bg-muted/60 px-4 py-3.5 text-sm leading-relaxed wrap-anywhere whitespace-pre-line">
+		<div class="rounded-xl bg-muted/60 px-4 py-3.5 text-sm leading-relaxed wrap-anywhere">
 			<Label>Good to know</Label>
-			<LinkedText text={l.note} offset={off} />
+			<RichText text={l.note} offset={off} />
 		</div>
 	{/if}
 

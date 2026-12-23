@@ -215,6 +215,19 @@ describe('placeItems', () => {
 		]);
 	});
 
+	it('a stay card is due from the first night without a bed, not from the booked nights before it', () => {
+		const legs = [
+			stay('first', '2026-12-24', '2026-12-28', 'booked', { city: 'chongqing', place: 'cafe' }),
+			stay('second', '2026-12-28', '2027-01-02', 'planned', { city: 'chongqing' }),
+		];
+		const other = place('other-hostel', { category: 'stay', city: 'chongqing' });
+		expect(placeItems([other], legs, '2026-12-23')).toMatchObject([
+			{ legId: 'second', on: '2026-12-28', by: '2026-12-25' },
+		]);
+		// already in the nights without one: from today
+		expect(placeItems([other], legs, '2026-12-29')[0]?.on).toBe('2026-12-29');
+	});
+
 	// The owner: "Things that are skipped should not appear in Book ahead, and that should be automatic if I change
 	// the state on the cards." The list is computed from the calls the cards write (the latest swipe per card), with
 	// no copy of its own, so a call changed on a card changes the list.

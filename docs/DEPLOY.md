@@ -42,7 +42,21 @@ workflows; restoring is `docs/migration/runbook-restore.md`.
    [`deploy/coolify/README.md`](../deploy/coolify/README.md).
 4. Check it: `curl -s https://trip.187.53.115.237.sslip.io/healthz` reports `{"ok":true,"sha":"<deployed commit>"}`;
    on the VPS, `/var/lib/atr-convex-deploy/deployed-sha` holds the same sha once the functions are deployed
-   (`journalctl -u atr-convex-deploy.service` shows the deploy).
+   (`journalctl -u atr-convex-deploy.service` shows the deploy). `"sha":null` with a `shaError` means the container
+   got no commit from Coolify (`GIT_SHA`, else `SOURCE_COMMIT`, both set at run time); the site itself still works.
+
+Three different values say what is live:
+
+| Value | Where | Changes when |
+|---|---|---|
+| Commit | `/healthz` | Every deploy |
+| App version, `src-<hash>` | `/_app/version.json`, the service worker | The client's sources, static files, bundled packages, lockfile or patches change (`apps/web/scripts/build-version.ts`) |
+| Content version | `content.version` in the app's data | The contents of a file in `places/`, `areas/`, `answers/` or `config/` change (`contentFingerprint` in `apps/web/src/lib/server/content.ts`) |
+
+So a deploy that only adds a card leaves the app version, every hashed file and the service worker as they were: open
+tabs do not reload and the worker does not reinstall. A change only in `platform/` moves neither version, because the
+server runs the platform and the client never loads it: pages opened online show it at once, while pages already in an
+offline copy keep the old rendering until the next app or content change.
 
 Answer cards (`answers/*.md`) ship with `./atr answers publish <file>`: it opens a pull request from a temporary
 worktree, merges it and waits until `/healthz` reports the merge commit. The site URL it uses is in
@@ -55,6 +69,8 @@ Pages need a sign-in, so `curl` only ever gets the login form. Agents read a pag
 ```bash
 docker build -f apps/web/Dockerfile --build-arg GIT_SHA="$(git rev-parse HEAD)" -t trip-web .
 ```
+
+`GIT_SHA` is the last thing in the Dockerfile and only feeds `/healthz`; the build itself never reads the commit.
 
 The image needs a Convex backend and its env (`deploy/coolify/env/trip-web.env.template`); for local work use the dev
 setup in `docs/migration/DEV.md` instead.

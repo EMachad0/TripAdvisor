@@ -208,7 +208,11 @@ test.describe('owner @readonly', () => {
 	test('the checkout day with a holiday and its day status', async ({ page }) => {
 		await open(page, '/today/2026-12-24');
 		await expect(page.getByTestId('lede')).toHaveText('China. You leave today. Next: Kansai base.');
-		const status = block(page, 'where').getByTestId('day-status');
+		// A travel day leads with the day in order: here only the checkout, with nothing booked after it.
+		await expect(title(page, 'day-plan')).toHaveText('That day, in order');
+		await expect(block(page, 'leave').locator('[data-leg="stay-harbin"]')).toBeVisible();
+		await expect(block(page, 'leave').getByTestId('here-chip')).toHaveCount(0);
+		const status = block(page, 'day-plan').getByTestId('day-status');
 		await expect(status).toContainText('Vacation');
 		await expect(status).toContainText('Christmas Eve');
 		await expect(status).toContainText('holiday in Brazil');
@@ -314,6 +318,100 @@ test.describe('owner, dated cards @write', () => {
 		await expect(row.getByRole('checkbox', { name: 'Mark done: Buy an eSIM' })).toBeVisible();
 		await open(page, '/today/2027-02-06');
 		await expect(title(page, 'tasks')).toHaveText(/2 open of 3/);
+	});
+});
+
+// A checkout, a train and a new bed on 24 Dec, after the fixtures' Harbin stay.
+const TRAVEL = [
+	{
+		col: 'legs',
+		op: 'set',
+		id: 'e2e-today-train',
+		data: {
+			type: 'transport',
+			mode: 'Train',
+			title: 'Train to Chongqing',
+			fromName: 'Harbin West',
+			toName: 'Chongqing East',
+			start: '2026-12-24T16:38',
+			end: '2026-12-24T20:25',
+			status: 'booked',
+			note: '- Bring the **passport**.',
+		},
+	},
+	{
+		col: 'legs',
+		op: 'set',
+		id: 'e2e-today-bed',
+		data: {
+			type: 'stay',
+			country: 'china',
+			city: 'chongqing',
+			title: 'Test Hostel · Chongqing',
+			start: '2026-12-24',
+			end: '2026-12-28',
+			status: 'booked',
+			address: '1 Test Road',
+		},
+	},
+] as const satisfies TripWrite[];
+
+test.describe('owner, a travel day @write @tz', () => {
+	test.use({ storageState: STORAGE.owner, timezoneId: 'America/Sao_Paulo' });
+
+	test.beforeAll(async ({ request }) => {
+		for (const leg of TRAVEL) await ownerWrite(request, leg);
+	});
+	test.afterAll(async ({ request }) => {
+		for (const leg of TRAVEL) await ownerWrite(request, { col: 'legs', op: 'delete', id: leg.id });
+	});
+
+	const steps = (page: Page) => block(page, 'day-plan').locator('[data-step]');
+
+	test('leave, train, bed in order; the city changes when the train arrives', async ({ page }) => {
+		await page.clock.setFixedTime(new Date('2026-12-24T08:30:00+08:00'));
+		await open(page, '/');
+		await expect(h1(page)).toHaveText(/· Harbin hostel$/);
+		await expect(page.getByTestId('lede')).toHaveText('China. You leave today. Next: Chongqing.');
+		await expect(steps(page)).toHaveText([/by\s+12:00/, /16:38/, /Sleep in Chongqing/]);
+		await expect(block(page, 'leave').getByTestId('here-chip')).toBeVisible();
+		await expect(block(page, 'tonight')).toContainText('1 Test Road');
+		await expect(title(page, 'musts')).toHaveText('Still to do in Harbin hostel');
+
+		await page.clock.setFixedTime(new Date('2026-12-24T17:00:00+08:00'));
+		await open(page, '/');
+		await expect(page.getByTestId('lede')).toHaveText(
+			'On the way to Chongqing East, arriving 20:25 UTC+8.',
+		);
+		await expect(steps(page).first()).toHaveAttribute('data-state', 'done');
+		await expect(steps(page).nth(1)).toHaveAttribute('data-state', 'now');
+		await expect(block(page, 'earlier').locator('[data-leg="stay-harbin"]')).toBeVisible();
+
+		await page.clock.setFixedTime(new Date('2026-12-24T21:00:00+08:00'));
+		await open(page, '/');
+		await expect(h1(page)).toHaveText(/· Chongqing$/);
+		await expect(block(page, 'day-plan')).toHaveCount(0);
+		const where = block(page, 'where').locator('[data-leg="e2e-today-bed"]');
+		await expect(where.getByTestId('here-chip')).toBeVisible();
+		await expect(block(page, 'earlier').locator('[data-leg="e2e-today-train"]')).toBeVisible();
+	});
+
+	test('the Itinerary and the Calendar use the trip’s day; a note shows no raw marks', async ({
+		page,
+	}) => {
+		// 21:30 on the 23rd in São Paulo, the device's zone; 08:30 on the 24th in Harbin.
+		await page.clock.setFixedTime(new Date('2026-12-24T08:30:00+08:00'));
+		await page.goto('/trip/calendar');
+		await expect(page.locator('[data-date="2026-12-24"]')).toHaveAttribute('aria-current', 'date');
+		await page.goto('/trip/itinerary');
+		await expect(page.locator('[data-leg="stay-harbin"]').getByTestId('here-chip')).toBeVisible();
+		await page
+			.locator('[data-leg="e2e-today-train"]')
+			.getByRole('button', { name: /See the plan/ })
+			.click();
+		const plan = page.getByTestId('transfer-plan');
+		await expect(plan.locator('strong')).toHaveText('passport');
+		await expect(plan).not.toContainText('**');
 	});
 });
 

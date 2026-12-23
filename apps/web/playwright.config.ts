@@ -74,6 +74,8 @@ export default defineConfig({
 				PUBLIC_CONVEX_URL: CONVEX_URL,
 				PUBLIC_CONVEX_SITE_URL: CONVEX_SITE_URL,
 				PUBLIC_SITE_URL: BASE_URL,
+				// Coolify sets the commit at run time; any full sha will do here (GET /healthz).
+				GIT_SHA: '0123456789abcdef0123456789abcdef01234567',
 				// Test content, published to the slot's backend at boot with the slot's content token.
 				ATR_ROOT: CONTENT_ROOT,
 				ATR_CONTENT_FIXTURES: '1',

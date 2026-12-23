@@ -10,6 +10,7 @@ import {
 	countryName,
 	fmtDay,
 	fmtShort,
+	isTimedRide,
 	legStatus,
 	linkParts,
 	or,
@@ -127,6 +128,11 @@ describe('format', () => {
 				href: `https://uri.amap.com/search?keyword=${encodeURIComponent('哈尔滨 中央大街 1号')}&src=atr&callnative=1`,
 			},
 		]);
+		// The card's own listing wins over a search of the address.
+		const listing = 'https://uri.amap.com/poidetail?poiid=B0TEST&src=atr&callnative=1';
+		expect(addressMaps('哈尔滨 中央大街 1号', 'china', listing)).toEqual([
+			{ label: 'Amap 高德', href: listing },
+		]);
 		expect(addressMaps('1 Main St', 'japan').map((m) => m.label)).toEqual([
 			'Google Maps',
 			'Apple Maps',
@@ -136,6 +142,12 @@ describe('format', () => {
 			'https://www.google.com/maps/search/?api=1&query=1%20Main%20St',
 			'https://maps.apple.com/?q=1%20Main%20St',
 		]);
+	});
+
+	it('tells a train with its times from a transfer to leave for', () => {
+		expect(isTimedRide({ start: '2026-12-24T16:38', end: '2026-12-24T20:25' })).toBe(true);
+		expect(isTimedRide({ start: '2026-12-24T09:30' })).toBe(false);
+		expect(isTimedRide({ start: '2026-12-24', end: '2026-12-24' })).toBe(false);
 	});
 
 	it('writes a booked leg as one line: local price, R$, the day booked and where', () => {
@@ -182,7 +194,12 @@ describe('itineraryModel', () => {
 	});
 
 	it('draws the Today line and marks the stay you are in', () => {
-		const m = itineraryModel(LEGS, '2026-12-07', fmtDay);
+		const m = itineraryModel(
+			LEGS,
+			'2026-12-07',
+			fmtDay,
+			LEGS.find((l) => l.id === 'stay-sh') ?? null,
+		);
 		const kinds = m.items.map((i) => (i.kind === 'leg' ? i.leg.id : i.kind));
 		expect(kinds.indexOf('today')).toBe(kinds.indexOf('stay-kyoto') - 1);
 		const now = m.items.find((i) => i.kind === 'leg' && i.isNow);

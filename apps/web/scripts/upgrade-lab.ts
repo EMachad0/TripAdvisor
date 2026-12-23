@@ -4,7 +4,7 @@
 //
 //   ATR_SLOT=1 node apps/web/scripts/upgrade-lab.ts --old build-old --new build-s1 [--modes good,slow,stall,cut]
 //
-// Needs the slot's seeded backend, and two builds of different versions (GIT_SHA at build time). `cut` breaks the
+// Needs the slot's seeded backend, and two builds of different versions (scripts/build-version.ts). `cut` breaks the
 // link in the middle of the new build's install.
 import { spawn, type ChildProcess } from 'node:child_process';
 import fs from 'node:fs';

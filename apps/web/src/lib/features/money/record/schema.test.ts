@@ -64,6 +64,18 @@ describe('initialValues', () => {
 });
 
 describe('submitData', () => {
+	it('reads amounts typed with a comma or a dot, and refuses what is not a number', () => {
+		const s = recordSchema('fixed', COUNTRIES);
+		const typed = (amount: string) =>
+			submitData(s, { title: 'Bus', amount, status: 'paid', note: '' }, null);
+		expect(typed('12,50')).toMatchObject({ ok: true, data: { amount: 12.5 } });
+		expect(typed('12.50')).toMatchObject({ ok: true, data: { amount: 12.5 } });
+		expect(typed('12abc')).toEqual({
+			ok: false,
+			message: 'Amount (R$): enter a number, like 12.50.',
+		});
+	});
+
 	it('trims text, reads numbers and sends every field of a new document', () => {
 		const s = recordSchema('bag', COUNTRIES);
 		expect(

@@ -18,7 +18,7 @@
 	import XIcon from '@lucide/svelte/icons/x';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { resolve } from '$app/paths';
-	import { hereOn, localKey, type Show } from '@atr/shared/trip';
+	import { positionAt, type Show } from '@atr/shared/trip';
 	import PlaceSheet from '#lib/components/shared/PlaceSheet.svelte';
 	import type { SheetTarget } from '#lib/components/shared/PlaceSheet.types.js';
 	import PageHeader from '#lib/components/shell/PageHeader.svelte';
@@ -85,7 +85,7 @@
 	// First visit: start in the city you are in (once the legs have loaded).
 	$effect(() => {
 		if (F.touched || trip.loading || arg !== undefined) return;
-		F.city = startCities(hereOn(trip.legs, localKey()), cities);
+		F.city = startCities(positionAt(trip.legs, Date.now()).stay, cities);
 		F.touched = true;
 	});
 

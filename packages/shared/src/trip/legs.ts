@@ -1,6 +1,6 @@
 // Legs of the itinerary: flights, stays, transfers and notes.
 import { orStr } from '../util.ts';
-import { dayKey, diffDays, localStamp, timeOf } from './dates.ts';
+import { dayKey, diffDays } from './dates.ts';
 import type { Leg } from './types.ts';
 
 /** The end of a leg, or its start when it has none. */
@@ -49,7 +49,10 @@ export function stayOn<L extends Leg>(legs: readonly L[] = [], day: string): L |
 	);
 }
 
-/** Where you are on `day`: the night's stay, or the stay you check out of that day. */
+/**
+ * The stay a calendar day belongs to: the night's stay, or the stay you check out of that day. Where you are at a
+ * given moment is positionAt (position.ts): on a travel day this is already the next city.
+ */
 export function hereOn<L extends Leg>(legs: readonly L[] = [], day: string): L | null {
 	return (
 		stayOn(legs, day) ??
@@ -81,16 +84,26 @@ export function stayCities(stay: Leg | null | undefined): readonly string[] {
 	return stay.city !== undefined && stay.city !== '' ? [stay.city] : [];
 }
 
-/** Short name of a stay for calendar cells: "Shanghai" from "Shanghai · Dayin hostel". */
-export const stayName = (stay: Leg | null | undefined): string =>
-	orStr((stay?.title ?? '').split(' · ')[0]?.trim(), 'Stay');
+/** Lower case words of a name joined by dashes, as city ids are written: "xian" from "Xi'an". */
+const slug = (s: string): string =>
+	s
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f'’]/g, '')
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '');
 
-/** The next flight that hasn't left yet. A flight with no time counts until its day is over. */
-export function nextFlight<L extends Leg>(legs: readonly L[] = [], now: string = localStamp()): L | null {
-	return (
-		legsSorted(legs).find((l) => {
-			if (l.type !== 'flight' || dayKey(l.start) === '') return false;
-			return timeOf(l.start) !== '' ? String(l.start) > now : dayKey(l.start) >= dayKey(now);
-		}) ?? null
-	);
+/** True when a name ("Chongqing East", "São Paulo (GRU)") contains the city with this id as whole words. */
+export const namesCity = (name: string | null | undefined, city: string): boolean =>
+	city !== '' && `-${slug(name ?? '')}-`.includes(`-${city}-`);
+
+/**
+ * Where a stay is, in a word or two: "Shanghai" from "Shanghai · Dayin hostel" and from "Dayin hostel · Shanghai (East
+ * Road)". The part of the title that is the stay's city; with none, the first part.
+ */
+export function stayName(stay: Leg | null | undefined): string {
+	const parts = (stay?.title ?? '').split(' · ').map((x) => x.trim());
+	const bare = parts.map((x) => x.replace(/\s*\([^)]*\)\s*$/, ''));
+	const cities = stayCities(stay);
+	return bare.find((x) => cities.includes(slug(x))) ?? orStr(parts[0], 'Stay');
 }

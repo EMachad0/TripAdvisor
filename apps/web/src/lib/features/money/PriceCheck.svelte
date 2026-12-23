@@ -102,14 +102,11 @@
 			<Field.FieldLabel for="chk-price">Price</Field.FieldLabel>
 			<Input
 				id="chk-price"
-				type="number"
-				min="0"
-				step="any"
+				type="text"
 				inputmode="decimal"
+				autocomplete="off"
 				placeholder="e.g. 120"
-				bind:value={
-					() => chk.price, (v) => (chk.price = v === null || v === undefined ? '' : String(v))
-				}
+				bind:value={chk.price}
 			/>
 		</Field.Field>
 		<Field.Field>

@@ -85,6 +85,10 @@ Chengdu is out (dropped Dec 19 for G3376 straight to Chongqing); Xi'an was booke
 
 **Timezones.** Every time is local to where it happens and is shown with its UTC offset ("17:10 UTC−3"). The site adds the label itself: flights from their two airports, stays and place cards from their country, transfers from the flight or stay of that day (`legOffsets` in `packages/shared/src/trip/tz.ts`; a leg can override with `tz`, or `tzStart` / `tzEnd` on a flight). Task notes and flight notes have no place to take a zone from, so write the offset in the text.
 
+**Where the traveler is.** The site changes city when the day's move arrives, not at midnight (`positionAt` in `packages/shared/src/trip/position.ts`), and everything that says "here" or "today" follows it: the day and the clock, "You are here", the Musts, the nights left. Until the arrival it is still the stay you left; on a timed flight or train the move itself is where you are. With several moves in a day each arrival counts. With no timed move it changes at the stay's `checkOut` time, else at midday. So record a train or flight with both `start` and `end` times and a `toName` that has the city in it, and a stay with its `checkOut`. On a day with a checkout or a new bed, Today leads with the day in order: leave, the moves, the next bed.
+
+**Stay titles** can be "City · Hostel" or "Hostel · City (district)": the part that is the stay's `city` is shown where a city name belongs.
+
 The trip page is part of the site (https://trip.187.53.115.237.sslip.io: Today, Trip, Money, Prep). It replaced the Claude artifact on 2026-11-15; the artifact (https://claude.ai/artifact/4E3SGCCdrUzfD5JhsGFNtW) is no longer kept up to date.
 
 - Data: the site's Convex backend, one collection per kind, each a set of documents with an `id`: `tasks`, `legs`, `bag`, `budget`, `fixed`, `spend`, `settings`, `days`, `visited`. Change it on the site or with `./atr trip set|update|delete <collection> …`; read it with `./atr trip pull` (writes `.cache/trip-live/`). The `trip/*.json` files in git are a snapshot from the cutover (2026-11-16) and nothing reads them.
