@@ -249,6 +249,31 @@ test.describe('owner', () => {
 		await expect(page.locator('[data-city-list]').getByText('Leave Wed 9 Dec')).toBeVisible();
 	});
 
+	test('without the street tiles the pins and the list work, one line says why, and the tiles come back', async ({
+		page,
+	}) => {
+		let dead = true;
+		await page.route('**/tiles/**', async (route) => {
+			if (dead) await route.abort();
+			else await route.fulfill({ status: 200, contentType: 'image/png', body: await png() });
+		});
+		await navigate(page, () => page.goto('/trip/map/china/shanghai'));
+		const line = page.getByText('The street map needs a connection.');
+		await expect(line).toBeVisible();
+		await expect(pin(page, /^Shanghai Hongqiao Railway Station,/)).toHaveCount(1);
+		await page
+			.locator('[data-city-list]')
+			.getByRole('button', { name: /Nanxiang Soup Dumplings/ })
+			.click();
+		const sheet = page.getByRole('dialog', { name: 'Nanxiang Soup Dumplings' });
+		await expect(sheet).toBeVisible();
+		await page.keyboard.press('Escape');
+		await expect(sheet).toBeHidden();
+		dead = false;
+		await page.evaluate(() => window.dispatchEvent(new Event('online')));
+		await expect(line).toHaveCount(0);
+	});
+
 	test('the route map links a stop to its city map', async ({ page }) => {
 		await page.route('**/route-map/**', (route) => route.fulfill({ status: 200, body: '' }));
 		await navigate(page, () => page.goto('/trip/map'));

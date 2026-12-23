@@ -109,6 +109,15 @@ Warm paper, ink, and one accent. An editorial travel journal, not a dashboard ki
   "Start over" the next time it opens. Only Cancel drops it at once.
 - **Empty and loading states.** Use `Empty` and `Skeleton` from `components/ui`, sized like the content they stand
   in for, so the page does not jump.
+- **Slow and dead connections.** Whatever comes from the network shows at once that it is loading, says after 4 s
+  (`SLOW_MS`, `components/shared/slow.ts`) that the connection is slow, and offers "Try again" where trying again can
+  help. A failure gets its own words. What the device already knows stays on screen meanwhile: the place sheet shows the
+  card's facts until its page arrives (`SheetPage`, `SheetFacts`). Things that failed try again by themselves when the
+  network is back (`reconnect.ts`). No spinner runs without end.
+- **Photos on screen.** Every photo goes through `components/shared/Photo.svelte` (`CardImage` for an `ImageSet`): a
+  quiet box while it loads, a short fade, and the card's fallback (icon, local name) when it is slow or fails, never the
+  browser's broken image. Lazy by default; pass `eager` for what the first screen shows. The parent gives the size and
+  is `relative`.
 
 ## Rules for changes
 

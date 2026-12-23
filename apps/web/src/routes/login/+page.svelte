@@ -2,18 +2,84 @@
 	The sign-in page, the first thing anyone sees: a calm cover (the trip's title, its dates and route) beside the
 	form. One column on a phone with the form within thumb reach; two halves from the Fold's inner screen up.
 	The form posts without JavaScript too (+page.server.ts), so password managers keep working.
+	On a bad link: after a few seconds it says the connection is slow and the button sends again; a network error or no
+	answer at all keeps the form, with what was typed, and says so. "Wrong username or password" is only ever a real
+	refusal.
 -->
 <script lang="ts">
+	import CloudOff from '@lucide/svelte/icons/cloud-off';
 	import { enhance } from '$app/forms';
+	import { SLOW_MS } from '#lib/components/shared/slow.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Spinner } from '#lib/components/ui/spinner/index.js';
 	import { cn } from '#lib/utils.js';
-	import type { PageProps } from './$types';
+	import type { PageProps, SubmitFunction } from './$types';
 
 	let { form }: PageProps = $props();
-	let pending = $state(false);
+
+	/** Longer than the server waits for the sign-in service, so its answer still gets here. */
+	const GIVE_UP_MS = 25_000;
+
+	/** `opening`: signed in, the app is loading. */
+	let phase = $state<'idle' | 'sending' | 'opening'>('idle');
+	let slow = $state(false);
+	/** The request never came back: nothing was answered, right or wrong. */
+	let lost = $state(false);
+	/** Where the sign-in leads, once accepted. */
+	let next = $state('/');
+	/** Drops the request under way. */
+	let drop: () => void = () => undefined;
+
+	const idle = $derived(phase === 'idle');
+	const refused = $derived(idle && !lost && form?.message !== undefined && !('unanswered' in form));
+	const trouble = $derived.by((): string | null => {
+		if (phase === 'opening') return slow ? 'You are signed in. The app is slow to open.' : null;
+		if (phase === 'sending') return slow ? 'The connection is slow. Still signing in…' : null;
+		if (lost) return 'No answer: the connection failed. Try again.';
+		return form?.message !== undefined && !refused ? form.message : null;
+	});
+
+	const submit: SubmitFunction = ({ controller }) => {
+		drop();
+		phase = 'sending';
+		slow = false;
+		lost = false;
+		const late = (): void => {
+			slow = true;
+		};
+		let slowTimer = setTimeout(late, SLOW_MS);
+		const giveUp = setTimeout(() => {
+			drop();
+			phase = 'idle';
+			lost = true;
+		}, GIVE_UP_MS);
+		drop = () => {
+			clearTimeout(slowTimer);
+			clearTimeout(giveUp);
+			controller.abort();
+		};
+		return async ({ result, update }) => {
+			clearTimeout(slowTimer);
+			clearTimeout(giveUp);
+			slow = false;
+			// `update` would swap the form for the error page.
+			if (result.type === 'error') {
+				phase = 'idle';
+				lost = true;
+				return;
+			}
+			if (result.type === 'redirect') {
+				phase = 'opening';
+				next = result.location;
+				slowTimer = setTimeout(late, SLOW_MS);
+			}
+			await update();
+			clearTimeout(slowTimer);
+			phase = 'idle';
+		};
+	};
 
 	/** The route in trip order, each stop in its country colour. */
 	const ROUTE = [
@@ -94,19 +160,9 @@
 		>
 			<h2 class="font-serif text-2xl font-semibold tracking-tight">Welcome back</h2>
 			<p class="mt-1 text-sm text-muted-foreground">Sign in to plan the trip.</p>
-			<form
-				method="post"
-				class="mt-6"
-				use:enhance={() => {
-					pending = true;
-					return async ({ update }) => {
-						await update();
-						pending = false;
-					};
-				}}
-			>
+			<form method="post" class="mt-6" use:enhance={submit}>
 				<Field.FieldGroup>
-					<Field.Field data-invalid={form?.message !== undefined}>
+					<Field.Field data-invalid={refused}>
 						<Field.FieldLabel for="username">Username</Field.FieldLabel>
 						<Input
 							id="username"
@@ -119,7 +175,7 @@
 							value={form?.username ?? ''}
 						/>
 					</Field.Field>
-					<Field.Field data-invalid={form?.message !== undefined}>
+					<Field.Field data-invalid={refused}>
 						<Field.FieldLabel for="password">Password</Field.FieldLabel>
 						<Input
 							id="password"
@@ -128,16 +184,38 @@
 							class="h-11"
 							autocomplete="current-password"
 							required
-							aria-invalid={form?.message !== undefined}
+							aria-invalid={refused}
 						/>
-						{#if form?.message}
-							<Field.FieldError>{form.message}</Field.FieldError>
+						{#if refused}
+							<Field.FieldError>{form?.message}</Field.FieldError>
 						{/if}
 					</Field.Field>
-					<Button type="submit" size="lg" class="mt-1 h-11 w-full" disabled={pending}>
-						{#if pending}<Spinner data-icon="inline-start" />{/if}
-						Sign in
-					</Button>
+					{#if trouble !== null}
+						<p
+							class="flex items-start gap-2.5 rounded-xl bg-warn/10 px-3.5 py-3 text-sm text-foreground"
+							role={idle ? 'alert' : 'status'}
+						>
+							<CloudOff class="mt-0.5 size-4 shrink-0 text-warn" aria-hidden="true" />{trouble}
+						</p>
+					{/if}
+					{#if phase === 'opening'}
+						<Button
+							size="lg"
+							class="mt-1 h-11 w-full"
+							disabled={!slow}
+							onclick={() => {
+								location.assign(next);
+							}}
+						>
+							{#if !slow}<Spinner data-icon="inline-start" />{/if}
+							{slow ? 'Try again' : 'Opening the trip…'}
+						</Button>
+					{:else}
+						<Button type="submit" size="lg" class="mt-1 h-11 w-full" disabled={!idle && !slow}>
+							{#if !idle && !slow}<Spinner data-icon="inline-start" />{/if}
+							{slow ? 'Try again' : idle ? 'Sign in' : 'Signing in…'}
+						</Button>
+					{/if}
 				</Field.FieldGroup>
 			</form>
 		</div>

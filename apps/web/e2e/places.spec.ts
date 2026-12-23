@@ -235,6 +235,65 @@ test.describe('owner', () => {
 		await expect(skeleton).toHaveCount(0);
 	});
 
+	test('a slow page: the sheet shows what the app knows, says so, and "Try again" brings the page', async ({
+		page,
+	}) => {
+		let dead = true;
+		await page.context().route(/\/place\/shibuya-sky\?embed=1/, async (route) => {
+			if (dead) return; // never answered
+			await route.continue();
+		});
+		await openPlaces(page);
+		await press(row(page, 'shibuya-sky').getByRole('button', { name: /Shibuya Sky/ }));
+		const sheet = page.getByRole('dialog', { name: 'Shibuya Sky' });
+		await expect(sheet.getByText('Cost', { exact: true })).toBeVisible();
+		await expect(sheet.getByRole('link', { name: 'Open in Maps' })).toBeVisible();
+		await expect(sheet.getByText(/The connection is slow/)).toBeVisible({ timeout: 10_000 });
+		dead = false;
+		await sheet.getByRole('button', { name: 'Try again' }).click();
+		await expect(sheet.frameLocator('iframe').locator('h1')).toBeVisible();
+		await expect(sheet.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+	});
+
+	test('a page that fails says so, and comes by itself when the network is back', async ({
+		page,
+	}) => {
+		let dead = true;
+		await page.context().route(/\/place\/shibuya-sky\?embed=1/, async (route) => {
+			if (dead) await route.fulfill({ status: 503, contentType: 'text/html', body: 'Bad gateway' });
+			else await route.continue();
+		});
+		await openPlaces(page);
+		await press(row(page, 'shibuya-sky').getByRole('button', { name: /Shibuya Sky/ }));
+		const sheet = page.getByRole('dialog', { name: 'Shibuya Sky' });
+		await expect(sheet.getByText('The full page did not load.')).toBeVisible();
+		await expect(sheet.getByRole('button', { name: 'Try again' })).toBeVisible();
+		await expect(sheet.getByText('Cost', { exact: true })).toBeVisible();
+		dead = false;
+		await page.evaluate(() => window.dispatchEvent(new Event('online')));
+		await expect(sheet.frameLocator('iframe').locator('h1')).toBeVisible();
+	});
+
+	test('the whole photo: a failure says so and "Try again" loads it', async ({ page }) => {
+		let dead = true;
+		await page.context().route(/\/media\/harbin-ice-world\//, async (route) => {
+			if (dead) await route.abort();
+			else await route.continue();
+		});
+		await openPlaces(page);
+		await press(row(page, 'harbin-ice-world').getByRole('button', { name: /Harbin Ice and Snow World/ }));
+		const sheet = page.getByRole('dialog', { name: 'Harbin Ice and Snow World' });
+		await expect(sheet.frameLocator('iframe').locator('h1')).toBeVisible();
+		await sheet.getByRole('button', { name: 'See the whole photo' }).click();
+		const viewer = page.getByRole('dialog', { name: 'Photo of Harbin Ice and Snow World' });
+		await expect(viewer.getByText('The full photo did not load.')).toBeVisible();
+		dead = false;
+		await viewer.getByRole('button', { name: 'Try again' }).click();
+		await expect(viewer.getByText('The full photo did not load.')).toHaveCount(0);
+		await viewer.getByRole('button', { name: 'Close the photo' }).click();
+		await expect(viewer).toBeHidden();
+	});
+
 	test('ticking "been there" counts it and moves it to Been; unticking undoes it', async ({
 		page,
 	}) => {
