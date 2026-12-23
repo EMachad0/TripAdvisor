@@ -89,8 +89,8 @@ Warm paper, ink, and one accent. An editorial travel journal, not a dashboard ki
   write a hex colour in a component. The accent (`cat`) follows `data-cat` on any ancestor, so a food card turns
   amber without extra code. Tints are made with `color-mix` or an opacity (`bg-cat/12`).
 - **Surfaces.** Three levels. The page (`bg-background`, with the soft washes on `body`). The panel: class `panel`
-  (card colour, hairline border, radius 2xl, the flat shadow). Floating chrome: class `glass` (see-through and
-  blurred; the phone tab bar, sticky bars over content). A panel that is one big link or button also gets
+  (card colour, hairline border, radius 2xl, the flat shadow). Floating chrome: class `glass` (nearly opaque and
+  blurred, readable without the blur; the phone tab bar, sticky bars over content). A panel that is one big link or button also gets
   `panel-lift`. Do not nest a panel in a panel: inside a panel, group with `bg-muted/60 rounded-xl` or a hairline.
 - **Shape.** Radius: `rounded-2xl` for panels, `rounded-xl` for things inside them, `rounded-full` for chips, pills
   and segmented controls. Shadows: `shadow-flat` at rest, `shadow-soft` when raised or hovered, `shadow-big` only for

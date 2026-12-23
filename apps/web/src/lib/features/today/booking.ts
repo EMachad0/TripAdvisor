@@ -71,6 +71,10 @@ export interface BookItem {
 	tone: BookTone;
 	/** Booking is only recommended (a card), not required. */
 	optional: boolean;
+	/** `by` is a fixed closing day of the card (a lottery, an early price), not a rule of thumb. */
+	fixed: boolean;
+	/** The curator's booking hint of a card; '' when there is none. */
+	hint: string;
 }
 
 const isYmd = (s: string | undefined): s is string =>
@@ -144,6 +148,8 @@ export function legItems(legs: readonly TripLeg[], today: string): BookItem[] {
 				by,
 				...labelOf('bed', today, on, by),
 				optional: false,
+				fixed: false,
+				hint: '',
 			});
 		} else if (l.type === 'flight') {
 			if (start < today) continue;
@@ -159,6 +165,8 @@ export function legItems(legs: readonly TripLeg[], today: string): BookItem[] {
 				by,
 				...labelOf('flight', today, start, by),
 				optional: false,
+				fixed: false,
+				hint: '',
 			});
 		} else if ((l.type === 'transport' || l.type === 'ticket') && TO_BOOK.has(l.status ?? '')) {
 			if (start < today) continue;
@@ -173,6 +181,8 @@ export function legItems(legs: readonly TripLeg[], today: string): BookItem[] {
 				by,
 				...labelOf('move', today, start, by),
 				optional: false,
+				fixed: false,
+				hint: '',
 			});
 		}
 	}
@@ -260,6 +270,8 @@ export function placeItems(
 			by,
 			...labelOf('place', today, visit, by),
 			optional: b.level === 'recommended',
+			fixed: hard !== null,
+			hint,
 		});
 	}
 	return out;
@@ -287,6 +299,49 @@ export function bookingList(
 			a.on.localeCompare(b.on),
 	);
 }
+
+/** A row of the list: a thing to book and, for a missing bed, the hostels picked for it. */
+export interface BookRow extends BookItem {
+	options: BookItem[];
+	/** It cannot wait: it is used within a week, or its fixed closing day is within a week. */
+	pressing: boolean;
+}
+
+/** Rows shown on a phone before "See all". */
+export const FIRST_ROWS = 3;
+
+/**
+ * bookingList as Today shows it: one row per missing bed with its candidate stays folded inside, the most urgent
+ * first (what cannot wait, then required before recommended, then by book-by day; "later" rows by day alone). A
+ * candidate whose own fixed
+ * closing day is within a week keeps its row, so it is never folded away.
+ */
+export function bookingRows(items: readonly BookItem[], today: string): BookRow[] {
+	const week = addDays(today, SOON_DAYS);
+	const closing = (x: BookItem): boolean => x.fixed && today <= x.by && x.by <= week;
+	const beds = new Set(items.flatMap((x) => (x.kind === 'bed' ? [x.id] : [])));
+	const bedOf = (x: BookItem): string | null =>
+		x.kind === 'place' && x.legId !== null && beds.has(x.legId) && !closing(x) ? x.legId : null;
+	return items
+		.filter((x) => bedOf(x) === null)
+		.map((x) => ({
+			...x,
+			options: x.kind === 'bed' ? items.filter((y) => bedOf(y) === x.id) : [],
+			pressing: closing(x) || (!x.optional && x.on <= week),
+		}))
+		.sort(
+			(a, b) =>
+				Number(b.pressing) - Number(a.pressing) ||
+				Number(a.tone === 'later') - Number(b.tone === 'later') ||
+				(a.tone === 'later' ? 0 : Number(a.optional) - Number(b.optional)) ||
+				a.by.localeCompare(b.by) ||
+				a.on.localeCompare(b.on),
+		);
+}
+
+/** How many of the due rows a phone shows before "See all": three, or every one that cannot wait. */
+export const firstRows = (due: readonly BookRow[]): number =>
+	Math.max(FIRST_ROWS, due.filter((x) => x.pressing).length);
 
 /** City ids whose city card is called Skip (the area round of the calls). */
 export function skippedCityIds(

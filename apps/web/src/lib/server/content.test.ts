@@ -40,6 +40,17 @@ function scratchRoot(): string {
 }
 
 describe('readContent', () => {
+	test('a card carries its address, local script and English, only when it has them', () => {
+		const root = scratchRoot();
+		const read = () => readContent({ root, includeFixtures: false }).payload.places[0];
+		expect(read()).not.toHaveProperty('address_local');
+		fs.appendFileSync(
+			path.join(root, 'places/china/shanghai/yu-garden/place.yaml'),
+			'location:\n  address: 1 Test Road\n  address_local: 测试路1号\n',
+		);
+		expect(read()).toMatchObject({ address: '1 Test Road', address_local: '测试路1号' });
+	});
+
 	test('the e2e root: every place and area, answers, and an index Convex accepts', () => {
 		const { payload, index } = readContent(source);
 		expect(payload.places.length).toBe(21);
