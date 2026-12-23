@@ -34,7 +34,11 @@ export type LegStop = PlannedStop<RouteModelStop> & {
 };
 
 /** A city of the leg's country that is not on the route. */
-export type OtherCity = RouteCity & { key: string };
+export type OtherCity = RouteCity & {
+	key: string;
+	/** The itinerary has a stay there, so the plan misses nothing by leaving it out. */
+	slept?: boolean;
+};
 
 /** Stops of one country in a row. */
 export interface Leg {
@@ -59,8 +63,14 @@ export interface PlanLeg extends Leg {
 
 const isNum = (v: unknown): v is number => typeof v === 'number';
 
-/** Legs with dates per stop, a trip-wide stop number and the cities to show on the map (old routeLegs). */
-export function routeLegs(countries: readonly RouteModelLeg[]): PlanLeg[] {
+/**
+ * Legs with dates per stop, a trip-wide stop number and the cities to show on the map (old routeLegs). `slept` says
+ * which areas the itinerary has a stay in.
+ */
+export function routeLegs(
+	countries: readonly RouteModelLeg[],
+	slept: (country: string, area: string) => boolean = () => false,
+): PlanLeg[] {
 	let n = 0;
 	return countries.map((c) => {
 		const plan = legPlan({ from: c.from, nights: c.nights, stops: c.stops });
@@ -78,17 +88,20 @@ export function routeLegs(countries: readonly RouteModelLeg[]): PlanLeg[] {
 		const inRoute = new Set(stops.map((s) => s.area));
 		const others = c.cities
 			.filter((x) => !inRoute.has(x.area))
-			.map((x) => ({ ...x, key: `${c.id}/${x.area}` }));
+			.map((x) => ({ ...x, key: `${c.id}/${x.area}`, slept: slept(c.id, x.area) }));
 		const { id, n: at, from, to, nights } = c;
 		return { id, n: at, c, from, to, nights, open: nights, plan, stops, others };
 	});
 }
 
+/** A Must with no place on the route and no stay in the itinerary. */
+export const isMissing = (x: OtherCity): boolean => x.verdict === 'must' && x.slept !== true;
+
 /** Stops placed across the plan, and Must cities not placed yet (the header line while editing). */
 export function routeTotals(legs: readonly Leg[]): { placed: number; unplaced: number } {
 	return {
 		placed: legs.reduce((n, l) => n + l.stops.length, 0),
-		unplaced: legs.reduce((n, l) => n + l.others.filter((x) => x.verdict === 'must').length, 0),
+		unplaced: legs.reduce((n, l) => n + l.others.filter(isMissing).length, 0),
 	};
 }
 
@@ -229,13 +242,15 @@ export function cityCard(legs: readonly Leg[], key: string): CityCard | null {
 	const { area, verdict: v } = x;
 	const status = stop
 		? `Stop ${String(stop.i + 1)} of ${String(l.stops.length)} in ${l.c.name}${stopNote(stop)}`
-		: v === 'must'
-			? 'Must · not placed yet'
-			: v === 'maybe'
-				? 'Maybe · not placed'
-				: v === 'skip'
-					? 'Skipped · not placed'
-					: 'Not swiped yet';
+		: 'slept' in x && x.slept
+			? 'In the itinerary · not in the plan'
+			: v === 'must'
+				? 'Must · not placed yet'
+				: v === 'maybe'
+					? 'Maybe · not placed'
+					: v === 'skip'
+						? 'Skipped · not placed'
+						: 'Not swiped yet';
 	let when: string;
 	if (stop === null) when = `${l.c.name} leg: ${fmtDate(l.from)} – ${fmtDate(l.to)}`;
 	else if (stop.nights === 0 && stop.start !== null)

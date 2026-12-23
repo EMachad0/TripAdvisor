@@ -35,6 +35,7 @@
 	import LegCard from './LegCard.svelte';
 	import RouteMap from './RouteMap.svelte';
 	import TripCountry from './TripCountry.svelte';
+	import { areaOf } from './cities.ts';
 	import { rideShare, tripJourney, tripLegs, tripLongHaul } from './trip-legs.ts';
 	import {
 		WHOLE_TRIP,
@@ -68,8 +69,18 @@
 
 	// The plan, with any unsaved edits; and the trip, which reads the plan where the itinerary has no stay yet.
 	const countries = $derived(editor.apply(app.route.countries));
-	const planLegs = $derived(routeLegs(countries));
 	const journey = $derived(tripJourney(trip.legs, countries, app.content, now.ms));
+	const stays = $derived(journey.stops.filter((s) => s.source === 'stay'));
+	const planLegs = $derived(
+		routeLegs(countries, (country, area) =>
+			stays.some(
+				(s) =>
+					s.country === country &&
+					(s.cities.includes(area) ||
+						s.cities.some((c) => areaOf(app.content.areas, country, c)?.id === area)),
+			),
+		),
+	);
 	const legs: Leg[] = $derived(edit ? planLegs : tripLegs(journey, countries, app.content));
 	const totals = $derived(routeTotals(legs));
 	const moving = $derived.by(() => {
@@ -268,6 +279,8 @@
 		editing = !editing;
 		closePop();
 		editor.edits.flush();
+		// the plan can have other cities than the trip: fit them
+		zoomTo(view);
 	}
 
 	function popAdd(key: string): void {
@@ -312,7 +325,7 @@
 	const legend = $derived.by(() => {
 		const has = (f: (s: LegStop) => boolean): boolean => legs.some((l) => l.stops.some(f));
 		const off = (v: string): boolean =>
-			legs.some((l) => l.others.some((x) => x.verdict === v && onMap(l, x, skipped)));
+			legs.some((l) => l.others.some((x) => x.verdict === v && !x.slept && onMap(l, x, skipped)));
 		return [
 			...(edit
 				? []

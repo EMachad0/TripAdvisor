@@ -414,6 +414,13 @@ describe('map view and overlay', () => {
 		expect(run(false).pins.some((p) => p.key === 'china/shanghai')).toBe(false);
 		expect(run(true).pins.find((p) => p.key === 'china/shanghai')?.kind).toBe('skip');
 		expect(routeTotals(edited).unplaced).toBe(1);
+		// a city with a stay is not missing, whatever the plan says
+		const slept = routeLegs(
+			edited.map((l) => l.c),
+			(_, area) => area === 'harbin',
+		);
+		expect(routeTotals(slept).unplaced).toBe(0);
+		expect(cityCard(slept, 'china/harbin')?.status).toBe('In the itinerary · not in the plan');
 	});
 });
 

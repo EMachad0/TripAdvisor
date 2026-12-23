@@ -16,6 +16,7 @@ import type { LongHaul } from '@atr/shared/routemodel';
 import type { RideKind } from '@atr/shared/trip';
 import { onMap } from './view.ts';
 import {
+	isMissing,
 	WHOLE_TRIP,
 	fmtDate,
 	fmtWeek,
@@ -389,16 +390,24 @@ export function computeOverlay(input: OverlayInput): Overlay {
 	for (const x of others) {
 		const p = P(x);
 		if (!inView(p)) continue;
-		const kind: PinKind = x.verdict === 'must' ? 'must' : x.verdict === 'maybe' ? 'maybe' : 'skip';
+		const kind: PinKind = isMissing(x)
+			? 'must'
+			: x.slept === true
+				? 'maybe'
+				: x.verdict === 'maybe'
+					? 'maybe'
+					: 'skip';
 		const r = radius(x, false);
 		const state =
-			kind === 'must'
-				? 'Must, not placed yet'
-				: kind === 'maybe'
-					? 'Maybe'
-					: x.verdict === 'skip'
-						? 'Skip'
-						: 'not swiped';
+			x.slept === true
+				? 'in the itinerary'
+				: kind === 'must'
+					? 'Must, not placed yet'
+					: kind === 'maybe'
+						? 'Maybe'
+						: x.verdict === 'skip'
+							? 'Skip'
+							: 'not swiped';
 		pins.push({
 			key: x.key,
 			kind,

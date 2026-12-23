@@ -326,20 +326,20 @@ test.describe('owner', () => {
 		await expect(stopNames(page, 'japan')).toHaveText(['Kyoto']);
 		await expect(japan.getByRole('spinbutton', { name: 'Nights in Kyoto' })).toBeFocused();
 
-		// a Must city taken off the route shows as "not placed", on the map and in the header (China is back on
+		// a city taken off the plan that has a stay reads as in the itinerary, never as not placed (China is back on
 		// its six seed stops after the Reset above)
 		const china = legCard(page, 'china');
 		await expect(sum(page)).toHaveText('12 stops in order');
 		await press(page, china.getByRole('button', { name: 'Remove Harbin from the route' }));
-		await expect(sum(page)).toContainText('1 must city not placed');
+		await expect(sum(page)).toHaveText('11 stops in order');
 		await press(
 			page,
 			page.getByRole('navigation', { name: 'Zoom the map' }).getByRole('button', { name: /China/ }),
 		);
 		await expect(page.locator('[data-route-map]:not([data-animating])')).toBeVisible();
-		await tapPin(page, 'Harbin: Must, not placed yet');
+		await tapPin(page, 'Harbin: in the itinerary');
 		const card = page.getByRole('dialog', { name: 'Harbin' });
-		await expect(card.locator('[data-card-status]')).toContainText('Must · not placed yet');
+		await expect(card.locator('[data-card-status]')).toContainText('In the itinerary');
 		await press(page, card.getByRole('button', { name: 'Add to China route' }));
 		await expect(card.getByRole('button', { name: 'Remove from route' })).toBeVisible();
 		await expect(sum(page)).toHaveText('12 stops in order');
@@ -357,7 +357,7 @@ test.describe('owner', () => {
 			'Chengdu',
 			'Chongqing',
 		]);
-		await expect(sum(page)).toContainText('1 must city not placed');
+		await expect(sum(page)).toHaveText('11 stops in order');
 	});
 
 	test('GET /route-map/<key>.webp: the cached image with max-age=86400; unknown keys are a JSON 404', async ({

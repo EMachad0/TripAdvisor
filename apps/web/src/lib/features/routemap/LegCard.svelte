@@ -18,6 +18,7 @@
 		VERDICT_LABEL,
 		canReset,
 		fmtWeek,
+		isMissing,
 		meter,
 		nightSegments,
 		normalizeNights,
@@ -51,8 +52,11 @@
 			return out;
 		});
 	});
-	const musts = $derived(leg.others.filter((x) => x.verdict === 'must'));
-	const maybes = $derived(leg.others.filter((x) => x.verdict === 'maybe'));
+	const musts = $derived(leg.others.filter(isMissing));
+	const maybes = $derived(leg.others.filter((x) => x.verdict === 'maybe' && !x.slept));
+	const slept = $derived(
+		leg.others.filter((x) => x.slept && (x.verdict === 'must' || x.verdict === 'maybe')),
+	);
 	const areasHref = resolve('/(app)/decide/areas');
 	/** A separator that keeps its spaces at the start of an {#if} block (Svelte trims literal ones there). */
 	const SEP = ' · ';
@@ -304,9 +308,9 @@
 		</p>
 	{/if}
 
-	{#if musts.length > 0 || maybes.length > 0}
+	{#if musts.length > 0 || maybes.length > 0 || slept.length > 0}
 		<div class="mt-3.5 grid gap-1.5 border-t border-border/70 pt-3">
-			{#each [{ h: 'Must, not placed yet', xs: musts }, { h: 'Maybe', xs: maybes }] as group (group.h)}
+			{#each [{ h: 'Must, not placed yet', xs: musts }, { h: 'Maybe', xs: maybes }, { h: 'In the itinerary already', xs: slept }] as group (group.h)}
 				{#if group.xs.length > 0}
 					<p class="mt-0.5 eyebrow">{group.h}</p>
 					<div class="flex flex-wrap gap-1.5">
@@ -315,7 +319,7 @@
 								type="button"
 								class={cn(
 									'inline-flex min-h-9.5 items-center gap-1 rounded-full border border-border bg-card py-0 pr-3.5 pl-2.5 text-sm font-semibold transition-colors hover:border-cat hover:bg-cat/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-note active:scale-97 pointer-coarse:min-h-11',
-									x.verdict === 'must' ? 'border-dashed border-cat/60' : 'text-muted-foreground',
+									isMissing(x) ? 'border-dashed border-cat/60' : 'text-muted-foreground',
 								)}
 								aria-label="Add {x.name} to the {c.name} route"
 								data-add={x.area}
