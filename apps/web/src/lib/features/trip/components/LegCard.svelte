@@ -21,6 +21,7 @@
 	import TzText from './TzLine.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import type { ContentCountry } from '#lib/content/types.js';
+	import RichText from '#lib/features/money/RichText.svelte';
 	import { cn } from '#lib/utils.js';
 	import { copyText } from '../actions.ts';
 	import {
@@ -41,7 +42,6 @@
 	import AddressBlock from './AddressBlock.svelte';
 	import Chip from './Chip.svelte';
 	import Label from './Label.svelte';
-	import LinkedText from './LinkedText.svelte';
 
 	interface Props {
 		leg: TripLeg;
@@ -175,9 +175,11 @@
 
 {#snippet note(offset: number | null)}
 	{#if l.note}
-		<p class="max-w-prose text-sm leading-relaxed wrap-anywhere whitespace-pre-line text-ink-2">
-			<LinkedText text={l.note} {offset} />
-		</p>
+		<RichText
+			text={l.note}
+			{offset}
+			class="max-w-prose text-sm leading-relaxed wrap-anywhere text-ink-2"
+		/>
 	{/if}
 {/snippet}
 

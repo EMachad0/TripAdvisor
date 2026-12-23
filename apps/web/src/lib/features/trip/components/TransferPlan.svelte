@@ -7,6 +7,7 @@
 	import TimeTz from '#lib/components/shell/TimeTz.svelte';
 	import TzText from './TzLine.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import RichText from '#lib/features/money/RichText.svelte';
 	import { cn } from '#lib/utils.js';
 	import { copyText } from '../actions.ts';
 	import { gdirections, isTimedRide, parsePlan, uberTo } from '../format.ts';
@@ -79,9 +80,9 @@
 	{/if}
 
 	{#if l.note}
-		<div class="rounded-xl bg-muted/60 px-4 py-3.5 text-sm leading-relaxed wrap-anywhere whitespace-pre-line">
+		<div class="rounded-xl bg-muted/60 px-4 py-3.5 text-sm leading-relaxed wrap-anywhere">
 			<Label>Good to know</Label>
-			<LinkedText text={l.note} offset={off} />
+			<RichText text={l.note} offset={off} />
 		</div>
 	{/if}
 

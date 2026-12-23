@@ -53,11 +53,11 @@ describe('trip maths', () => {
 	});
 
 	test('next flight: by time when it has one, by day when it does not', () => {
-		expect(nextFlight(LEGS, '2026-11-15T10:00')?.id).toBe('f1');
-		expect(nextFlight(LEGS, '2026-12-04T17:09')?.id).toBe('f1');
-		expect(nextFlight(LEGS, '2026-12-04T17:11')?.id).toBe('f2');
-		expect(nextFlight(LEGS, '2026-12-16T23:00')?.id).toBe('f3');
-		expect(nextFlight(LEGS, '2026-12-17T00:01')).toBeNull();
+		expect(nextFlight(LEGS, instantOf('2026-11-15T10:00', -3))?.id).toBe('f1');
+		expect(nextFlight(LEGS, instantOf('2026-12-04T17:09', -3))?.id).toBe('f1');
+		expect(nextFlight(LEGS, instantOf('2026-12-04T17:11', -3))?.id).toBe('f2');
+		expect(nextFlight(LEGS, instantOf('2026-12-16T23:00', 8))?.id).toBe('f3');
+		expect(nextFlight(LEGS, instantOf('2026-12-17T00:01', 8))).toBeNull();
 		expect(inDays('2026-12-01', '2026-12-01')).toBe('today');
 		expect(inDays('2026-12-01', '2026-12-02')).toBe('tomorrow');
 		expect(inDays('2026-12-01', '2026-12-15')).toBe('in 14 days');
@@ -119,6 +119,7 @@ describe('trip maths', () => {
 			days,
 			today: '2026-11-15',
 			now: '2026-11-15T10:00',
+			offset: -3,
 		});
 		expect([before.phase, before.toDeparture, before.stay, before.flight?.id]).toEqual([
 			'before',
@@ -136,6 +137,7 @@ describe('trip maths', () => {
 			visited: [],
 			today: '2026-12-07',
 			now: '2026-12-07T09:00',
+			offset: 8,
 		});
 		expect([during.phase, during.dayNumber, during.stay?.id, during.country]).toEqual([
 			'during',
@@ -157,6 +159,7 @@ describe('trip maths', () => {
 			visited: [{ id: 'winter-season' }],
 			today: '2026-12-07',
 			now: '2026-12-07T09:00',
+			offset: 8,
 		});
 		expect(ticked.musts).toHaveLength(0);
 
@@ -165,8 +168,11 @@ describe('trip maths', () => {
 			places: PLACES,
 			today: '2026-12-12',
 			now: '2026-12-12T08:00',
+			offset: 8,
 		});
-		expect(moveDay.stay?.id).toBe('s3');
+		// the flight leaves at 10:00: until it lands you are still in the city you leave
+		expect(moveDay.stay?.id).toBe('s2');
+		expect(moveDay.nextStay?.id).toBe('s3');
 		expect(moveDay.moves.map((l) => l.id)).toEqual(['f2']);
 		expect(todayModel({ legs: LEGS, today: '2026-12-20', now: '2026-12-20T08:00' }).phase).toBe(
 			'after',

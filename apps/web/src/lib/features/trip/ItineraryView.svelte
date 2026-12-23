@@ -14,7 +14,7 @@
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import { tick, untrack } from 'svelte';
 	import { page } from '$app/state';
-	import { dayKey, diffDays, localKey } from '@atr/shared/trip';
+	import { dayKey, diffDays, positionAt, tripClock } from '@atr/shared/trip';
 	import PlaceSheet from '#lib/components/shared/PlaceSheet.svelte';
 	import type { SheetTarget } from '#lib/components/shared/PlaceSheet.types.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -26,6 +26,7 @@
 	import { countryFlag, countryName, fmtDay, fmtShort, or, plural } from './format.ts';
 	import { itineraryModel, layoverLabel } from './itinerary.ts';
 	import { legFromHash } from './links.ts';
+	import { Now } from './now.svelte.ts';
 	import { TripData } from './trip-data.svelte.ts';
 	import LegCard from './components/LegCard.svelte';
 	import TransferPlan from './components/TransferPlan.svelte';
@@ -39,8 +40,14 @@
 	const countries = $derived(app.content.countries);
 	const canEdit = $derived(!app.isGuest);
 
-	const today = localKey();
-	const m = $derived(itineraryModel(trip.legs, today, fmtDay));
+	const now = new Now();
+	const today = $derived(tripClock(trip.legs, now.ms).today);
+	/** The leg you are at: the train you are on, else the stay you are in. */
+	const here = $derived.by(() => {
+		const p = positionAt(trip.legs, now.ms);
+		return p.underway ?? p.stay;
+	});
+	const m = $derived(itineraryModel(trip.legs, today, fmtDay, here));
 	const keys = $derived(calendarBase(trip.legs).keys);
 
 	/** The countries in trip order, each with its calendar colour and the days until the next one. */

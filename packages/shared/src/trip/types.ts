@@ -18,6 +18,10 @@ export interface Leg {
 	readonly tzStart?: number | string | undefined;
 	readonly tzEnd?: number | string | undefined;
 	readonly order?: number | undefined;
+	/** A stay's checkout time, "HH:MM". */
+	readonly checkOut?: string | undefined;
+	/** How a transfer goes: "Train", "Uber". */
+	readonly mode?: string | undefined;
 	readonly flight?: string | undefined;
 	readonly fromName?: string | undefined;
 	readonly toName?: string | undefined;

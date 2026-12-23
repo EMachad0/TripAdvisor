@@ -1,30 +1,31 @@
 // The Today screen's view model (port of game/public/trip.js viewToday, countdown, answerRow and the clocks).
 // Pure: the day and the instant come in as arguments, so tests pin "today" without touching the clock. The maths
-// itself is @atr/shared's todayModel; this file only adds which day "today" is, and the text the old page wrote.
+// itself is @atr/shared's todayModel (and which day and place "now" is: positionAt, tripClock); this file adds the text.
 import {
 	dayKey,
+	dayStart,
 	diffDays,
 	inDays,
 	instantOf,
 	legOffsets,
-	localKey,
-	localStamp,
-	offsetOn,
 	pad,
+	stayCities,
 	stayName,
 	timeOf,
 	todayModel,
-	tripSpan,
 	TZ_OFFSET,
+	tzLabel,
 	type OnDay,
+	type DayStep,
 	type TodayModel,
+	type TripClock,
 	type Upcoming,
 } from '@atr/shared/trip';
 import type { Rating } from '@atr/shared/elo';
 import type { Answer, ContentCountry, ContentPlace } from '#lib/content/types.js';
 import { taskStatus } from '../money/record/schema.ts';
 import { flag, num, str } from '../money/trip-docs.ts';
-import { countryName, fmtDay, fmtShort, plural } from '../trip/format.ts';
+import { countryName, fmtDay, fmtShort, or, plural } from '../trip/format.ts';
 import type { TripDay, TripDoc, TripLeg } from '../trip/types.ts';
 
 /** A place as Today reads it: the content card plus the traveler's call, note and game rating. */
@@ -96,55 +97,16 @@ export function modelFor(
 	},
 	clock: TripClock,
 ): Model {
-	return todayModel({ ...input, today: clock.today, now: clock.now });
+	return todayModel({ ...input, ...clock });
 }
 
-/** "YYYY-MM-DDTHH:MM", the wall clock at `offset` hours from UTC at instant `ms`. */
-export function stampAt(ms: number, offset: number): string {
-	const d = new Date(ms + offset * 36e5);
-	return `${String(d.getUTCFullYear())}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
-}
-
-export interface TripClock {
-	/** YYYY-MM-DD */
-	today: string;
-	/** "YYYY-MM-DDTHH:MM", local to `today`'s place. */
-	now: string;
-	/** The UTC offset `today` and `now` are in; null: the device's own zone. */
-	offset: number | null;
-}
-
-/**
- * Which day it is for the traveler. During the trip that is the date where the current leg is (the stay of that
- * day, else the last one before it: offsetOn), whatever zone the phone is set to. Before and after the trip, and
- * with no dated legs, it is the device's own date, as on the old page. `device` is the device's local date and
- * stamp at `ms` (passed in so tests do not depend on the machine's zone).
- */
-export function tripClock(
-	legs: readonly TripLeg[],
-	ms: number,
-	device: { day: string; stamp: string } = {
-		day: localKey(new Date(ms)),
-		stamp: localStamp(new Date(ms)),
-	},
-): TripClock {
-	const own: TripClock = { today: device.day, now: device.stamp, offset: null };
-	const span = tripSpan(legs);
-	if (span === null) return own;
-	const first = offsetOn(legs, device.day);
-	if (first === null) return own;
-	const guess = dayKey(stampAt(ms, first));
-	if (guess < span.first || guess > span.last) return own;
-	// The guessed day can sit in another stay (crossing midnight while changing zones): read its offset again.
-	const offset = offsetOn(legs, guess) ?? first;
-	const now = stampAt(ms, offset);
-	return { today: dayKey(now), now, offset };
-}
-
-/** A day picked on the page (/today/<date>): its morning, as the old T.day did ("09:00" for the next flight). */
-export function pinnedClock(legs: readonly TripLeg[], day: string): TripClock {
-	return { today: day, now: `${day}T09:00`, offset: offsetOn(legs, day) };
-}
+/** A day picked on the page (/today/<date>), shown whole: from its first minute, where the traveler wakes up. */
+export const pinnedClock = (legs: readonly TripLeg[], day: string): TripClock => ({
+	today: day,
+	now: `${day}T00:00`,
+	offset: dayStart(legs, day).offset,
+	wholeDay: true,
+});
 
 /** A YYYY-MM-DD that is a real date, else null (the /today/<date> argument). */
 export function dayArg(raw: string | undefined): string | null {
@@ -226,8 +188,42 @@ export interface Head {
 	lede: string;
 }
 
-/** The header of the page (old head() call in viewToday). */
-export function head(m: Model, isReal: boolean, countries: readonly ContentCountry[]): Head {
+/** Two stays in the same city: changing between them is a change of bed, not of city. */
+export const sameCity = (a: TripLeg, b: TripLeg): boolean =>
+	stayCities(a).some((c) => stayCities(b).includes(c));
+
+/** "On the way to Chongqing East, arriving 20:25 UTC+8." */
+function onTheWay(m: Model, move: TripLeg, legs: readonly TripLeg[]): string {
+	const to = or(move.toName, or(move.to, m.nextStay ? stayName(m.nextStay) : 'the next stop'));
+	const day = dayKey(move.end) === m.today ? '' : `${fmtDay(move.end)} `;
+	const zone = tzLabel(legOffsets(move, legs).end);
+	return `On the way to ${to}, arriving ${day}${timeOf(move.end)}${zone === '' ? '' : ` ${zone}`}.`;
+}
+
+/** What is said of the stay you are in: nights left, a layover, or that you leave it. */
+function stayLine(m: Model, stay: TripLeg): string {
+	const next = m.nextStay;
+	const leaving =
+		m.steps.some((s) => s.kind === 'leave' && s.leg === stay) ||
+		dayKey(or(stay.end, stay.start ?? '')) < m.today;
+	if (leaving && next && dayKey(next.start) <= m.today && sameCity(stay, next))
+		return 'You change beds today, in the same city.';
+	const then = next
+		? ` Next: ${sameCity(stay, next) ? 'another bed in ' : ''}${stayName(next)}.`
+		: '';
+	if (leaving) return `You leave today.${then}`;
+	const left = diffDays(m.today, dayKey(or(stay.end, stay.start ?? '')));
+	if (left > 0) return `${plural(left, 'more night')} here, until ${fmtDay(stay.end)}.${then}`;
+	return `${dayKey(stay.start) === m.today ? 'Just for today.' : 'You leave today.'}${then}`;
+}
+
+/** The header of the page. `legs` gives the arrival its zone while you are on a train. */
+export function head(
+	m: Model,
+	isReal: boolean,
+	countries: readonly ContentCountry[],
+	legs: readonly TripLeg[] = [],
+): Head {
 	const k = m.today;
 	const eyebrow = `${fmtDay(k)} ${k.slice(0, 4)}${isReal ? '' : ' · not today'}`;
 	let title = 'No trip dates yet',
@@ -239,19 +235,98 @@ export function head(m: Model, isReal: boolean, countries: readonly ContentCount
 		lede = `The trip runs ${fmtDay(m.span.first)} → ${fmtDay(m.span.last)}, ${String(m.span.days)} days.`;
 	} else if (m.phase === 'during' && m.span) {
 		title = `Day ${String(m.dayNumber ?? 0)} of ${String(m.span.days)}`;
-		if (m.stay) {
-			titleStay = stayName(m.stay);
-			const left = diffDays(k, dayKey(m.stay.end ?? m.stay.start));
-			const where =
-				left > 0
-					? `${plural(left, 'more night')} here, until ${fmtDay(m.stay.end)}.`
-					: left === 0 && dayKey(m.stay.start) !== k
-						? 'You leave today.'
-						: 'Just for today.';
-			lede = `${countryName(m.country, countries)}. ${where}${m.nextStay ? ` Next: ${stayName(m.nextStay)}.` : ''}`;
-		} else lede = 'Between stays today.';
+		const names = m.stays.map((s) => stayName(s));
+		if (m.underway && m.nextStay) names.push(stayName(m.nextStay));
+		titleStay = [...new Set(names)].join(' → ') || m.place;
+		if (m.underway) lede = onTheWay(m, m.underway, legs);
+		else if (m.stay) lede = `${countryName(m.country, countries)}. ${stayLine(m, m.stay)}`;
+		else if (m.place !== '' && m.nextStay) lede = `Between stays. Next: ${stayName(m.nextStay)}.`;
+		else lede = 'Between stays today.';
 	} else if (m.phase === 'after') title = 'Back home';
 	return { eyebrow, title, titleStay, lede };
+}
+
+/** The bed's own name: "Dayin hostel" from "Dayin hostel · Shanghai (East Road)"; '' when the title is just the city. */
+const bedName = (stay: TripLeg): string =>
+	or(stay.title, '')
+		.split(' · ')
+		.filter((x) => x.replace(/\s*\([^)]*\)\s*$/, '').trim() !== stayName(stay))
+		.join(' · ');
+
+/** A step of the day as one line of the list at the top of a travel day. */
+export interface StepLine {
+	id: string;
+	kind: DayStep<TripLeg>['kind'];
+	state: DayStep<TripLeg>['state'];
+	/** Clock time or stamp, '' when there is none; `by`: it is the latest time, not the time. */
+	time: string;
+	by: boolean;
+	/** A flight or a transfer (not a ticket or a note). */
+	moving: boolean;
+	offset: number | null;
+	title: string;
+	detail: string;
+}
+
+/** The day in order, one line each: "by 12:00 Check out", "16:38 Train", "Tonight: the hostel". */
+export function stepLines(m: Model, legs: readonly TripLeg[]): StepLine[] {
+	const left = m.steps.find((s) => s.kind === 'leave')?.leg;
+	const bed = m.steps.find((s) => s.kind === 'bed')?.leg;
+	const newBedOnly = left !== undefined && bed !== undefined && sameCity(left, bed);
+	return m.steps.map(({ kind, leg, state, day }) => {
+		const off = legOffsets(leg, legs);
+		const moving = leg.type === 'flight' || leg.type === 'transport';
+		const base = { id: leg.id, kind, state, moving };
+		if (kind === 'leave') {
+			const ends = dayKey(or(leg.end, leg.start ?? '')) === m.today;
+			return {
+				...base,
+				time: ends ? or(leg.checkOut, '') : '',
+				by: true,
+				offset: off.start,
+				title: newBedOnly
+					? 'Check out'
+					: dayKey(leg.start) === dayKey(leg.end ?? leg.start)
+						? `Leave ${stayName(leg)}`
+						: `Check out of ${stayName(leg)}`,
+				detail: bedName(leg),
+			};
+		}
+		if (kind === 'bed') {
+			const noBed = dayKey(leg.start) === dayKey(leg.end ?? leg.start);
+			return {
+				...base,
+				time: '',
+				by: false,
+				offset: off.start,
+				title: noBed
+					? `Stop in ${stayName(leg)}, no bed`
+					: `${day === m.today ? 'Sleep' : `Next bed, ${fmtDay(day)},`} in ${stayName(leg)}`,
+				detail: bedName(leg),
+			};
+		}
+		const zone = tzLabel(off.end);
+		const arrives =
+			timeOf(leg.end) === '' || leg.type === 'ticket'
+				? ''
+				: `arrives ${dayKey(leg.end) === dayKey(leg.start) ? '' : `${fmtDay(leg.end)} `}${timeOf(leg.end)}${zone === '' ? '' : ` ${zone}`}`;
+		const route = [leg.fromName, leg.toName].filter((x) => (x ?? '') !== '').join(' → ');
+		const name =
+			leg.type === 'flight'
+				? `Flight ${or(leg.flight, '')}`.trim()
+				: or(leg.title, or(leg.mode, 'Transfer'));
+		return {
+			...base,
+			// the clock of a move that left yesterday would read as today's
+			time: dayKey(leg.start) === m.today ? timeOf(leg.start) : '',
+			by: false,
+			offset: off.start,
+			title: name,
+			detail: [leg.type === 'flight' || (leg.title ?? '') === '' ? route : '', arrives]
+				.filter((x) => x !== '')
+				.join(' · '),
+		};
+	});
 }
 
 /** The Next flight chip: "in 15 days", "tomorrow", "in 3 h 05 min" or "today" (old countdown()). */
@@ -263,12 +338,14 @@ export function countdown(
 	ms: number,
 ): string {
 	const n = diffDays(clock.today, dayKey(fl.start));
-	if (n > 1) return `in ${String(n)} days`;
-	if (n === 1) return 'tomorrow';
 	const t = timeOf(fl.start);
-	if (t === '' || pinned) return 'today';
 	// the real instant, so it is right whatever zone this device is in
 	const at = instantOf(fl.start, legOffsets(fl, legs).start);
+	const soon = !pinned && at > ms && at - ms < 12 * 36e5;
+	if (n > 1) return `in ${String(n)} days`;
+	// a red-eye after midnight is hours away, not "tomorrow"
+	if (n === 1 && !soon) return 'tomorrow';
+	if (t === '' || pinned) return 'today';
 	const mins = Number.isFinite(at)
 		? Math.round((at - ms) / 6e4)
 		: Number(t.slice(0, 2)) * 60 +

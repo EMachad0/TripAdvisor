@@ -9,7 +9,7 @@
 	import PlaneIcon from '@lucide/svelte/icons/plane';
 	import StarIcon from '@lucide/svelte/icons/star';
 	import SunIcon from '@lucide/svelte/icons/sun';
-	import { localKey } from '@atr/shared/trip';
+	import { tripClock } from '@atr/shared/trip';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import PlaceSheet from '#lib/components/shared/PlaceSheet.svelte';
@@ -19,6 +19,7 @@
 	import { cn } from '#lib/utils.js';
 	import { calendarModel, type ColorSlot } from './calendar.ts';
 	import { countryName, fmtDay, fmtShort, or, plural } from './format.ts';
+	import { Now } from './now.svelte.ts';
 	import { TripData } from './trip-data.svelte.ts';
 	import DaySheet from './components/DaySheet.svelte';
 	import TransferPlan from './components/TransferPlan.svelte';
@@ -39,7 +40,8 @@
 	const trip = new TripData(app);
 	const countries = $derived(app.content.countries);
 	const canEdit = $derived(!app.isGuest);
-	const today = localKey();
+	const now = new Now();
+	const today = $derived(tripClock(trip.legs, now.ms).today);
 	const m = $derived(calendarModel(trip.legs, trip.days, trip.places, today));
 
 	let form: FormTarget | null = $state(null);
