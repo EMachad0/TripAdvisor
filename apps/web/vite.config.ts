@@ -38,6 +38,8 @@ export default defineConfig({
 			},
 			adapter: adapter({ out: buildDir }),
 			outDir: kitOutDir,
+			// Absolute script URLs: the one saved app shell serves every path, at any depth.
+			paths: { relative: false },
 			// Content pages and maps come from the platform at runtime; poll for new deploys (plan section 8). The
 			// version name is the commit, which GET /healthz reports.
 			version: { name: buildVersion(), pollInterval: 60_000 },

@@ -1,67 +1,44 @@
+<!--
+	Opens the app from the device: the saved content and the last known member, with no network. Until both are there
+	the boot frame of the HTML stays on screen; when there is nothing saved and it cannot be fetched, this says so.
+-->
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { goto } from '$app/navigation';
-	import AppShell from '#lib/components/shell/AppShell.svelte';
-	import { useContentRefresh } from '#lib/components/shell/refresh.svelte.js';
-	import { setAppData } from '#lib/content/app-data.svelte.js';
-	import { contentKeys, keysToTrack } from '#lib/content/derive.js';
-	import { hashTarget } from '#lib/components/shell/hash-links.js';
-	import { DecideData } from '#lib/features/decide/data.svelte.js';
-	import { useTrip } from '#lib/features/money/trip-query.svelte.js';
-	import { openTasks } from '#lib/features/prep/model.js';
-	import { offlineCopy } from '#lib/offline/download.svelte.js';
-	import OfflineIndicator from '#lib/offline/OfflineIndicator.svelte';
-	import { setWriterRole, write } from '#lib/sync/write.js';
+	import AppRoot from '#lib/components/shell/AppRoot.svelte';
+	import AppUnreachable from '#lib/components/shell/AppUnreachable.svelte';
+	import { bootDone } from '#lib/components/shell/boot.js';
+	import { refreshFree } from '#lib/components/shell/refresh.svelte.js';
+	import { contentStore } from '#lib/content/store.svelte.js';
+	import { session } from '#lib/sync/session.svelte.js';
+	import { queryMirror } from '#lib/sync/write.js';
 	import type { LayoutProps } from './$types';
 
-	let { children, data }: LayoutProps = $props();
+	let { children }: LayoutProps = $props();
 
-	const app = setAppData(() => data);
-	$effect.pre(() => {
-		setWriterRole(data.me.role);
-	});
-	useContentRefresh(() => contentKeys(app.content));
+	contentStore.connect({ signedOut: () => void session.end(), free: refreshFree });
+	contentStore.start();
+	session.start(queryMirror());
 
-	// Old hash links (#/calendar/<d>, #/places/<a+b>, #/home ...) open the new path; plan section 8.
-	onMount(() => {
-		const target = hashTarget(location.hash);
-		// eslint-disable-next-line svelte/no-navigation-without-resolve -- hashTarget builds paths of existing routes from the old hash
-		if (target !== null) void goto(target, { replaceState: true });
-	});
+	const me = $derived(session.me);
+	const content = $derived(contentStore.payload);
+	const ready = $derived(me !== null && content !== null);
+	const unreachable = $derived(contentStore.missing || session.unreachable);
 
-	// The offline copy keeps itself up to date: on start, back online, back to the front, and on new content.
-	onMount(() => {
-		offlineCopy.start(() => data.content.version);
-	});
 	$effect(() => {
-		offlineCopy.auto(data.content.version);
+		if (ready || unreachable) bootDone();
 	});
 
-	// Section badges (old secBadge): Decide counts what is left to call, Prep the open tasks.
-	const decide = new DecideData();
-	const trip = useTrip();
-	const badges = $derived({
-		'/decide': decide.counts.areasLeft + decide.counts.placesLeft + decide.counts.holidayOpen,
-		'/prep': openTasks(trip.data),
-	});
-
-	// First-seen bookkeeping (the old GET /api/state wrote it on read): once feedback has loaded, the owner's
-	// client records keys it has not seen yet. Guests never write. One call per content version.
-	let trackedVersion: string | null = null;
-	$effect(() => {
-		const feedback = app.feedback;
-		if (app.isGuest || feedback === undefined || trackedVersion === data.content.version) return;
-		trackedVersion = data.content.version;
-		const keys = keysToTrack(data.content, feedback);
-		if (keys.length > 0 || feedback.firstRun === null) {
-			void write('feedback.trackSeen', { keys }, { quiet: true });
-		}
-	});
+	async function retry(): Promise<void> {
+		await Promise.all([
+			session.me === null ? session.ask() : undefined,
+			contentStore.payload === null ? contentStore.refresh() : undefined,
+		]);
+	}
 </script>
 
-<AppShell role={data.me.role} username={data.me.username} {badges}>
-	{#snippet status()}
-		<OfflineIndicator contentVersion={data.content.version} />
-	{/snippet}
-	{@render children()}
-</AppShell>
+{#if me !== null && content !== null}
+	<AppRoot {me} {content} now={contentStore.loadedAt}>
+		{@render children()}
+	</AppRoot>
+{:else if unreachable}
+	<AppUnreachable onretry={retry} />
+{/if}
