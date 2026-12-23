@@ -9,7 +9,7 @@
 	inner screen; on a laptop or monitor they stay in a sticky column on the right while the lists scroll.
 -->
 <script lang="ts">
-	import { localKey } from '@atr/shared/trip';
+	import { tripClock } from '@atr/shared/trip';
 	import LightbulbIcon from '@lucide/svelte/icons/lightbulb';
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import ReceiptIcon from '@lucide/svelte/icons/receipt';
@@ -45,6 +45,7 @@
 		spentIn,
 		summary,
 	} from './model.ts';
+	import { asLeg } from '../trip/types.ts';
 	import type { TripData } from './trip-docs.ts';
 
 	interface Props {
@@ -55,7 +56,7 @@
 
 	let { trip, countries, canEdit }: Props = $props();
 
-	const today = localKey();
+	const today = $derived(tripClock(trip.legs.map(asLeg), Date.now()).today);
 	const rows = $derived(budgetRows(trip, countries));
 	const fixed = $derived(fixedRows(trip));
 	const spend = $derived(spendRows(trip));

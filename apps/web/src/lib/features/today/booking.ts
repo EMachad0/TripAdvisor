@@ -243,7 +243,9 @@ export function placeItems(
 		if (p.verdict === null && (hard === null || skippedCities.has(p.city))) continue;
 		const bed = p.category === 'stay' ? openStay(p.city) : null;
 		if (p.category === 'stay' && bed === null) continue;
-		const visit = visitOf(p, stays, today);
+		// a bed is needed from the first night without one, not from the first stay in the city
+		const bedDay = dayKey(bed?.start);
+		const visit = bed !== null ? (bedDay > today ? bedDay : today) : visitOf(p, stays, today);
 		if (visit === null) continue;
 		const by = hard ?? addDays(visit, -(b.lead_days ?? 0));
 		const hint = b.lead_time ?? '';

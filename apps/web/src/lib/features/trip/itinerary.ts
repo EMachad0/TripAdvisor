@@ -1,6 +1,6 @@
 // The Itinerary timeline as data (game/public/trip.js viewItinerary): legs in date order, the date column, the
 // "Today" line, layovers between connecting flights, the country jump chips and the header counts.
-import { dayKey, hereOn, legsSorted, timeOf, tripSpan, weekday } from '@atr/shared/trip';
+import { dayKey, legsSorted, timeOf, tripSpan, weekday } from '@atr/shared/trip';
 import { MON, WD, plural } from './format.ts';
 import type { TripLeg } from './types.ts';
 
@@ -18,7 +18,7 @@ export type TimelineItem =
 			leg: TripLeg;
 			/** The date column: day number, "Dec · Sun"; null when the previous leg is on the same day. */
 			when: { day: string; label: string } | 'nodate' | null;
-			/** The stay you are in today. */
+			/** Where you are: the stay you are in, or the flight or train you are on. */
 			isNow: boolean;
 	  };
 
@@ -41,6 +41,8 @@ export function itineraryModel(
 	rawLegs: readonly TripLeg[],
 	today: string,
 	fmtDay: (s: string) => string,
+	/** The stay you are in, or the flight or train you are on (positionAt); null: none. */
+	here: TripLeg | null = null,
 ): ItineraryModel {
 	const legs = legsSorted(rawLegs);
 	const span = tripSpan(legs);
@@ -70,7 +72,6 @@ export function itineraryModel(
 		}
 	}
 
-	const here = hereOn(legs, today);
 	const items: TimelineItem[] = [];
 	let todayDrawn = false;
 	let prev: TripLeg | null = null;
@@ -108,12 +109,7 @@ export function itineraryModel(
 		const noBed = l.type === 'stay' && dayKey(l.start) === dayKey(l.end ?? l.start);
 		if (l.type === 'flight') prevFlight = l;
 		else if (!noBed) prevFlight = null;
-		const isNow =
-			l.type === 'stay' &&
-			d !== '' &&
-			d <= today &&
-			today <= dayKey(l.end !== undefined && l.end !== '' ? l.end : l.start) &&
-			here === l;
+		const isNow = here === l;
 		const same = prev !== null && dayKey(prev.start) === d;
 		const when =
 			d === ''

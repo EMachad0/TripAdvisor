@@ -3,21 +3,35 @@
 	Paulo, the day's status, today's moves and the next flight, dated cards on today or ending soon, the next events
 	you could go to, the Musts still to do here, open tasks and the latest answers. "Look at another day" opens
 	/today/<date> (a link you can keep); "Back to today" returns to /.
-	"Today" is the date where the current leg is (tripClock), so a phone still on São Paulo time shows the right day.
+	"Today" is the date where the traveler is (tripClock), so a phone still on São Paulo time shows the right day; the
+	place changes when the day's flight or train arrives, not at midnight.
+	A travel day (a checkout, or a new bed) leads with the day in order: leave, the moves, the next bed. What is done
+	drops to "Earlier today"; once the traveler has arrived the page is an ordinary day again.
 	The guest sees everything; the ticks are disabled and the edit buttons hidden.
 -->
 <script lang="ts">
 	import CalendarClockIcon from '@lucide/svelte/icons/calendar-clock';
 	import CalendarDaysIcon from '@lucide/svelte/icons/calendar-days';
+	import BedDoubleIcon from '@lucide/svelte/icons/bed-double';
+	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
 	import CircleDashedIcon from '@lucide/svelte/icons/circle-dashed';
 	import HourglassIcon from '@lucide/svelte/icons/hourglass';
 	import ListChecksIcon from '@lucide/svelte/icons/list-checks';
+	import LogOutIcon from '@lucide/svelte/icons/log-out';
 	import MapPinnedIcon from '@lucide/svelte/icons/map-pinned';
 	import MessageCircleQuestionIcon from '@lucide/svelte/icons/message-circle-question-mark';
 	import PlaneIcon from '@lucide/svelte/icons/plane';
 	import RouteIcon from '@lucide/svelte/icons/route';
 	import StarIcon from '@lucide/svelte/icons/star';
-	import { addDays, offsetOn, stayName, stepsOf, taskDates } from '@atr/shared/trip';
+	import {
+		addDays,
+		dayKey,
+		offsetOn,
+		stayName,
+		stepsOf,
+		taskDates,
+		tripClock,
+	} from '@atr/shared/trip';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import PlaceRow from '#lib/components/shared/PlaceRow.svelte';
@@ -41,7 +55,9 @@
 	import type { FormTarget } from '#lib/features/trip/forms.js';
 	import { legHref } from '#lib/features/trip/links.js';
 	import { countryName, fmtDay, or, plural } from '#lib/features/trip/format.js';
+	import { Now } from '#lib/features/trip/now.svelte.js';
 	import { TripData } from '#lib/features/trip/trip-data.svelte.js';
+	import type { TripLeg } from '#lib/features/trip/types.js';
 	import { write } from '#lib/sync/write.js';
 	import { cn } from '#lib/utils.js';
 	import AnswerRow from './AnswerRow.svelte';
@@ -49,6 +65,7 @@
 	import { bookingList, bookingTarget, skippedCityIds, type BookItem } from './booking.ts';
 	import Block from './Block.svelte';
 	import CardLink from './CardLink.svelte';
+	import DayPlan from './DayPlan.svelte';
 	import TodayHero from './TodayHero.svelte';
 	import {
 		cityCards,
@@ -61,8 +78,8 @@
 		modelFor,
 		pinnedClock,
 		todayPlaces,
+		stepLines,
 		todayTasks,
-		tripClock,
 		upcomingWhen,
 		type TodayTask,
 	} from './model.ts';
@@ -79,16 +96,9 @@
 	const countries = $derived(app.content.countries);
 	const canEdit = $derived(!app.isGuest);
 
-	// The clock ticks every 30 s, so the clocks row, the countdown and the day roll over on their own.
-	let ms = $state(Date.now());
-	$effect(() => {
-		const timer = setInterval(() => {
-			ms = Date.now();
-		}, 30_000);
-		return () => {
-			clearInterval(timer);
-		};
-	});
+	// The clock ticks every 30 s, so the clocks row, the countdown, the place and the day roll over on their own.
+	const now = new Now();
+	const ms = $derived(now.ms);
 
 	const legs = $derived(trip.legs);
 	const real = $derived(tripClock(legs, ms));
@@ -107,7 +117,7 @@
 	const m = $derived(
 		modelFor({ legs, places, tasks, days: trip.days, visited: trip.col('visited') }, clock),
 	);
-	const h = $derived(head(m, !pinned, countries));
+	const h = $derived(head(m, !pinned, countries, legs));
 	// What is left to book, from the real today (a picked day does not move the deadlines). Booked comes from the
 	// legs and Skip from the live calls, so recording a booking or changing a call updates the list by itself.
 	const skippedCities = $derived(skippedCityIds(verdictsOf(app.feedback).area));
@@ -119,7 +129,39 @@
 	const dueBooks = $derived(toBook.filter((x) => x.tone !== 'later').length);
 	const zones = $derived(clocks(m, ms, countries));
 	const k = $derived(m.today);
-	const moves = $derived(m.moves.filter((l) => l !== m.flight));
+	/** Still to leave or to arrive: the day in order leads the page. */
+	const travel = $derived(m.steps.some((s) => s.kind !== 'move' && s.state !== 'done'));
+	const done = $derived(
+		m.steps.flatMap((s) =>
+			s.state === 'done' && s.kind !== 'bed' && (travel || s.leg !== m.stay) ? [s.leg] : [],
+		),
+	);
+	const moves = $derived(m.moves.filter((l) => l !== m.flight && !done.includes(l)));
+	type Group =
+		| { kind: 'leave' | 'bed'; key: string; leg: TripLeg; day: string }
+		| { kind: 'flight'; key: string }
+		| { kind: 'moves'; key: string; legs: TripLeg[] };
+	/** What is ahead on a travel day, in order, with moves that follow each other in one block. */
+	const ahead = $derived.by(() => {
+		const out: Group[] = [];
+		for (const s of travel ? m.steps : []) {
+			const key = `${s.kind}-${s.leg.id}`;
+			const last = out.at(-1);
+			if (s.state === 'done') continue;
+			if (s.kind !== 'move') out.push({ kind: s.kind, key, leg: s.leg, day: s.day });
+			else if (s.leg === m.flight) out.push({ kind: 'flight', key });
+			else if (last?.kind === 'moves') last.legs.push(s.leg);
+			else out.push({ kind: 'moves', key, legs: [s.leg] });
+		}
+		return out;
+	});
+	const flightInPlan = $derived(ahead.some((g) => g.kind === 'flight'));
+	const bedTitle = (leg: TripLeg, day: string): string =>
+		dayKey(leg.start) === dayKey(leg.end ?? leg.start)
+			? `Then: ${stayName(leg)}`
+			: day === k
+				? `${pinned ? 'That night' : 'Tonight'}: ${stayName(leg)}`
+				: `Next bed: ${stayName(leg)}, ${fmtDay(day)}`;
 	// The next flight leads the page before the trip, and during it from the day before it leaves.
 	const flightFirst = $derived(
 		m.flight !== null &&
@@ -127,7 +169,9 @@
 	);
 	const happening = $derived([...m.onlyToday, ...m.endingSoon]);
 	const here = $derived(cityCards(places, m.cities));
-	const stayLabel = $derived(stayName(m.stay));
+	const stayLabel = $derived([...new Set(m.stays.map((x) => stayName(x)))].join(' and '));
+	/** A night shift starts in the evening, so it is told in the clock of the night's stay. */
+	const nightCountry = $derived((m.tonight ?? m.stay)?.country ?? m.country ?? undefined);
 	const answers = $derived(app.content.answers);
 	const hasBook = $derived(m.phase === 'before' || m.phase === 'during');
 	// The places group (dated cards, Musts) shows during the trip, or before it when something dated is ahead.
@@ -245,7 +289,7 @@
 		{/if}
 
 		<!--
-			Five groups: now (next flight, where you are, today's moves), to do, book ahead, places (dated cards and
+			Five groups: now (next flight, where you are, today's moves; on a travel day the day in order), to do, book ahead, places (dated cards and
 			the Musts here) and the latest answers. The next flight leads before the trip and from the day before it
 			leaves; on other trip days where you are leads.
 			Phone: one column (now, book ahead, places, to do, answers). Fold: the same, to do and answers side by side.
@@ -274,6 +318,29 @@
 			</Block>
 		{/snippet}
 
+		{#snippet moveCards(
+			title: string,
+			testid: string,
+			icon: typeof RouteIcon,
+			xs: readonly TripLeg[],
+		)}
+			<Block {title} {testid} {icon}>
+				<div class="flex flex-col gap-3">
+					{#each xs as l (l.id)}
+						<LegCard
+							leg={l}
+							{legs}
+							{countries}
+							{places}
+							now={l === m.underway}
+							{onedit}
+							{ondetail}
+						/>
+					{/each}
+				</div>
+			</Block>
+		{/snippet}
+
 		<div
 			class="grid gap-x-8 gap-y-10 md:grid-cols-2 md:items-start xl:rows-top xl:gap-x-10 3xl:grid-cols-3 3xl:gap-x-12"
 		>
@@ -281,42 +348,86 @@
 				class="contents xl:col-start-1 xl:row-start-1 xl:flex xl:min-w-0 xl:flex-col xl:gap-10 3xl:row-span-2"
 			>
 				<div class="order-1 flex min-w-0 flex-col gap-10 md:col-span-2 xl:order-none">
-					{#if flightFirst}{@render flight()}{/if}
-					{#if m.stay}
-						<Block title="Where you are" testid="where" icon={MapPinnedIcon}>
-							<DayStatus
-								day={m.day}
-								country={m.country ?? undefined}
-								fallbackOffset={offsetOn(legs, k)}
-							/>
-							<LegCard leg={m.stay} {legs} {countries} {places} now {onedit} {ondetail} />
-						</Block>
-					{:else if m.day}
-						<Block title={pinned ? fmtDay(k) : 'Today'} testid="where" icon={MapPinnedIcon}>
-							<div class="panel px-4 py-4">
-								<DayStatus
-									day={m.day}
-									country={m.country ?? undefined}
-									fallbackOffset={offsetOn(legs, k)}
-								/>
-							</div>
-						</Block>
-					{/if}
-
-					{#if moves.length > 0}
+					{#if travel}
 						<Block
-							title={`${pinned ? 'That day' : 'Today'}: moves`}
-							testid="moves"
+							title={pinned ? 'That day, in order' : 'Today, in order'}
+							testid="day-plan"
 							icon={RouteIcon}
 						>
-							<div class="flex flex-col gap-3">
-								{#each moves as l (l.id)}
-									<LegCard leg={l} {legs} {countries} {places} {onedit} {ondetail} />
-								{/each}
-							</div>
+							<DayStatus day={m.day} country={nightCountry} fallbackOffset={offsetOn(legs, k)} />
+							<DayPlan steps={stepLines(m, legs)} />
 						</Block>
+						{#each ahead as g (g.key)}
+							{#if g.kind === 'flight'}
+								{@render flight()}
+							{:else if g.kind === 'moves'}
+								{@render moveCards(
+									`${pinned ? 'That day' : 'Today'}: moves`,
+									'moves',
+									RouteIcon,
+									g.legs,
+								)}
+							{:else if g.kind === 'leave'}
+								<Block title={`Leave ${stayName(g.leg)}`} testid="leave" icon={LogOutIcon}>
+									<LegCard
+										leg={g.leg}
+										{legs}
+										{countries}
+										{places}
+										now={!pinned && g.leg === m.stay}
+										{onedit}
+										{ondetail}
+									/>
+								</Block>
+							{:else}
+								<Block title={bedTitle(g.leg, g.day)} testid="tonight" icon={BedDoubleIcon}>
+									<LegCard leg={g.leg} {legs} {countries} {places} {onedit} {ondetail} />
+								</Block>
+							{/if}
+						{/each}
+						{#if done.length > 0}
+							{@render moveCards('Earlier today', 'earlier', CircleCheckIcon, done)}
+						{/if}
+						{#if !flightInPlan}{@render flight()}{/if}
+					{:else}
+						{#if flightFirst}{@render flight()}{/if}
+						{#if m.stay}
+							<Block title="Where you are" testid="where" icon={MapPinnedIcon}>
+								<DayStatus day={m.day} country={nightCountry} fallbackOffset={offsetOn(legs, k)} />
+								<LegCard
+									leg={m.stay}
+									{legs}
+									{countries}
+									{places}
+									now={!pinned}
+									{onedit}
+									{ondetail}
+								/>
+							</Block>
+						{:else if m.day}
+							<Block title={pinned ? fmtDay(k) : 'Today'} testid="where" icon={MapPinnedIcon}>
+								<div class="panel px-4 py-4">
+									<DayStatus
+										day={m.day}
+										country={nightCountry}
+										fallbackOffset={offsetOn(legs, k)}
+									/>
+								</div>
+							</Block>
+						{/if}
+						{#if moves.length > 0}
+							{@render moveCards(
+								`${pinned ? 'That day' : 'Today'}: moves`,
+								'moves',
+								RouteIcon,
+								moves,
+							)}
+						{/if}
+						{#if done.length > 0}
+							{@render moveCards('Earlier today', 'earlier', CircleCheckIcon, done)}
+						{/if}
+						{#if !flightFirst}{@render flight()}{/if}
 					{/if}
-					{#if !flightFirst}{@render flight()}{/if}
 				</div>
 
 				{#if m.tasksTotal > 0}

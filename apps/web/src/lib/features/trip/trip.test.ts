@@ -194,7 +194,12 @@ describe('itineraryModel', () => {
 	});
 
 	it('draws the Today line and marks the stay you are in', () => {
-		const m = itineraryModel(LEGS, '2026-12-07', fmtDay);
+		const m = itineraryModel(
+			LEGS,
+			'2026-12-07',
+			fmtDay,
+			LEGS.find((l) => l.id === 'stay-sh') ?? null,
+		);
 		const kinds = m.items.map((i) => (i.kind === 'leg' ? i.leg.id : i.kind));
 		expect(kinds.indexOf('today')).toBe(kinds.indexOf('stay-kyoto') - 1);
 		const now = m.items.find((i) => i.kind === 'leg' && i.isNow);
