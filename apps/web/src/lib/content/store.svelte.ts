@@ -2,7 +2,7 @@
 // date behind the screen; `payload` changes in one step, so no screen ever sees half an update.
 import { browser } from '$app/env';
 import { isoNow } from './derive.ts';
-import { openSavedContent, type SavedContent } from './saved.ts';
+import { memoryContent, openSavedContent, type SavedContent } from './saved.ts';
 import type { ContentPayload } from './types.ts';
 import { updateContent, type UpdateResult } from './update.ts';
 
@@ -76,14 +76,20 @@ export class ContentStore {
 			this.#hooks.signedOut();
 			return;
 		}
-		// `same` still loads when another tab saved this content while this one showed an older one.
-		const current = await saved.manifest();
-		if (current !== null && current.version !== this.payload?.version) {
-			const next = await saved.load();
-			if (next !== null) {
-				if (this.payload !== null) await this.#hooks.free();
-				this.#show(next);
+		try {
+			// `same` still loads when another tab saved this content while this one showed an older one.
+			const current = await saved.manifest();
+			if (current !== null && current.version !== this.payload?.version) {
+				const next = await saved.load();
+				if (next !== null) {
+					if (this.payload !== null) await this.#hooks.free();
+					this.#show(next);
+				}
 			}
+		} catch (error) {
+			// The browser dropped the database under us: carry on in memory, so the next look can still show something.
+			console.warn('content: could not read the saved copy', error);
+			this.#saved = Promise.resolve(memoryContent());
 		}
 		if (this.payload === null) {
 			this.missing = true;
