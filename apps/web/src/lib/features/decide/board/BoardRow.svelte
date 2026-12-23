@@ -4,6 +4,7 @@
 	attraction budget leaves out). Below the cut line it is faded. A tap opens the place sheet.
 -->
 <script lang="ts">
+	import Photo from '#lib/components/shared/Photo.svelte';
 	import NoteSnip from '#lib/features/cards/NoteSnip.svelte';
 	import { VERDICT_LABEL } from '#lib/features/cards/model.js';
 	import { cn } from '#lib/utils.js';
@@ -39,13 +40,11 @@
 		>{i + 1}</span
 	>
 	<span
-		class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-cat/15 text-lg"
+		class="relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-cat/15 text-lg"
 	>
-		{#if place.thumb !== null}
-			<img src={place.thumb} alt="" loading="lazy" class="size-full object-cover" />
-		{:else}
-			<span aria-hidden="true">{category.icon}</span>
-		{/if}
+		<Photo src={place.thumb} eager={i < 6}>
+			{#snippet fallback()}<span aria-hidden="true">{category.icon}</span>{/snippet}
+		</Photo>
 	</span>
 	<span class="flex min-w-0 flex-1 flex-col gap-0.5">
 		<span class="flex items-baseline gap-2">

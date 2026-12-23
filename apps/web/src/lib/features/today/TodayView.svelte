@@ -539,8 +539,9 @@
 								<Block title="Only today, or ending soon" testid="only-today" icon={HourglassIcon}>
 									{#if happening.length > 0}
 										<ul class="flex flex-col gap-0.5 panel p-1.5">
-											{#each happening as x (x.place.id)}
+											{#each happening as x, i (x.place.id)}
 												<PlaceRow
+													eager={i < 6}
 													place={x.place}
 													visited={visited.has(x.place.id)}
 													verdict={x.place.verdict}
@@ -605,6 +606,7 @@
 											<ul class="flex flex-col gap-0.5">
 												{#each m.musts.slice(0, 6) as p (p.id)}
 													<PlaceRow
+														eager
 														place={p}
 														visited={visited.has(p.id)}
 														verdict={p.verdict}

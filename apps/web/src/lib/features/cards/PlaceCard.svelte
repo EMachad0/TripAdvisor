@@ -17,9 +17,11 @@
 		/** The traveler wrote a note on it. */
 		noted?: boolean;
 		fill?: boolean;
+		/** On the first screen: the photo loads at once. */
+		eager?: boolean;
 	}
 
-	let { place, noted = false, fill = false }: Props = $props();
+	let { place, noted = false, fill = false, eager = false }: Props = $props();
 	const card = $derived(place.card);
 	const booking = $derived(place.booking);
 </script>
@@ -38,7 +40,7 @@
 			fill ? 'h-1/2 md:h-auto md:w-1/2' : 'aspect-4/3',
 		)}
 	>
-		<CardImage image={card.cover} sizes="(max-width: 420px) 100vw, 380px">
+		<CardImage image={card.cover} sizes="(max-width: 420px) 100vw, 380px" {eager}>
 			{#snippet fallback()}
 				<span
 					aria-hidden="true"

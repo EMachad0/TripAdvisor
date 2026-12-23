@@ -17,8 +17,10 @@ test.describe('signed out', () => {
 			await expect(page).toHaveURL(/\/login/);
 			await expect(page.getByLabel('Username')).toBeVisible();
 		}
+		// By now the service worker answers with the app shell: the app goes on to the section's first page, then asks the
+		// server who is signed in, and the sign-in page keeps the way back.
 		await page.goto('/trip');
-		expect(new URL(page.url()).searchParams.get('redirectTo')).toBe('/trip');
+		await expect(page).toHaveURL(/\/login\?redirectTo=%2Ftrip(%2Fitinerary)?$/);
 	});
 
 	test('the owner signs in through the form and sees the shell', async ({ page }, testInfo) => {
@@ -41,6 +43,19 @@ test.describe('signed out', () => {
 		await page.getByRole('button', { name: 'Sign in' }).click();
 		await expect(page.getByText('Wrong username or password.')).toBeVisible();
 		await expect(page).toHaveURL(/\/login/);
+	});
+
+	test('a dead connection keeps the form and does not blame the password', async ({ page }) => {
+		await page.goto('/login');
+		await page.route('**/login*', (route) => route.abort());
+		await page.getByLabel('Username').fill('someone');
+		await page.getByLabel('Password').fill('a-password');
+		await page.getByRole('button', { name: 'Sign in' }).click();
+		await expect(page.getByRole('alert')).toContainText('the connection failed');
+		await expect(page.getByText('Wrong username or password.')).toHaveCount(0);
+		await expect(page.getByLabel('Username')).toHaveValue('someone');
+		await expect(page.getByLabel('Password')).toHaveValue('a-password');
+		await expect(page.getByRole('button', { name: 'Sign in' })).toBeEnabled();
 	});
 });
 

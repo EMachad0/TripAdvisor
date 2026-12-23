@@ -14,7 +14,9 @@
 	  fits every pin shown, "Recenter" goes back to the first view.
 	- The popup of a hub or of a booked stay without a card sits at the top of the map; the pan that opens it puts
 	  the target in the free part of the map, not under the popup.
-	- If Leaflet or the tiles fail, the map says so; the page's list keeps working.
+	- The street tiles always need the network (never part of the offline copy). Without them the pins and the list stay
+	  usable and one line says so; the missing tiles are asked for again by themselves (tile-watch.ts). If Leaflet itself
+	  does not load, the map says so with "Try again".
 -->
 <script lang="ts">
 	import 'leaflet/dist/leaflet.css';
@@ -26,6 +28,8 @@
 	import type * as Leaflet from 'leaflet';
 	import { untrack } from 'svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import { onReconnect } from '#lib/components/shared/reconnect.js';
+	import { SLOW_MS } from '#lib/components/shared/slow.js';
 	import { Skeleton } from '#lib/components/ui/skeleton/index.js';
 	import { cn } from '#lib/utils.js';
 	import {
@@ -38,6 +42,7 @@
 	} from './model.ts';
 	import { labelHtml, pinHtml, stackHtml } from './pin-html.ts';
 	import type { MapPin, MapPopup } from './pins.ts';
+	import { watchTiles, type TileWatch } from './tile-watch.ts';
 
 	interface Props {
 		pins: readonly MapPin[];
@@ -70,8 +75,12 @@
 	let L: typeof Leaflet | null = null;
 	let map = $state<Leaflet.Map | null>(null);
 	let status = $state<'loading' | 'ready' | 'failed'>('loading');
-	let tilesOk = $state(0);
-	let tilesBad = $state(0);
+	/** Bumped to load Leaflet again after a failure. */
+	let attempt = $state(0);
+	/** Leaflet, or the trip legs, have taken more than a few seconds. */
+	let slow = $state(false);
+	/** A good part of the street tiles in view is missing. */
+	let noTiles = $state(false);
 	let home: { center: Leaflet.LatLng; zoom: number } | null = null;
 	/** The map has a view (Leaflet throws on bounds and points before one is set). */
 	let fitted = $state(false);
@@ -93,8 +102,13 @@
 
 	$effect(() => {
 		const el = box;
-		if (el === null) return;
+		// attempt < 0 never holds: reading it runs this again for a new try
+		if (el === null || attempt < 0) return;
 		let dead = false;
+		let tiles: TileWatch | null = null;
+		const slowTimer = setTimeout(() => {
+			slow = true;
+		}, SLOW_MS);
 		let ro: ResizeObserver | null = null;
 		let made: Leaflet.Map | null = null;
 		const onKey = (e: KeyboardEvent): void => {
@@ -104,6 +118,10 @@
 			}
 		};
 		el.addEventListener('keydown', onKey);
+		const stopReconnect = onReconnect((why) => {
+			if (why === 'online') tiles?.retry();
+			if (status === 'failed') retry();
+		});
 		import('leaflet')
 			.then((mod) => {
 				if (dead) return;
@@ -120,21 +138,17 @@
 				});
 				m.attributionControl.setPrefix(false);
 				m.createPane('cm-labels');
-				mod
-					.tileLayer('/tiles/{z}/{x}/{y}.png', {
-						minZoom: 2,
-						maxZoom: 18,
-						className: 'cm-tiles',
-						attribution:
-							'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
-					})
-					.on('tileload', () => {
-						tilesOk++;
-					})
-					.on('tileerror', () => {
-						tilesBad++;
-					})
-					.addTo(m);
+				const layerOfTiles = mod.tileLayer('/tiles/{z}/{x}/{y}.png', {
+					minZoom: 2,
+					maxZoom: 18,
+					className: 'cm-tiles',
+					attribution:
+						'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+				});
+				tiles = watchTiles(layerOfTiles, (missing) => {
+					noTiles = missing;
+				});
+				layerOfTiles.addTo(m);
 				layer = mod.layerGroup().addTo(m);
 				m.on('move zoomend resize', clampLabels);
 				m.on('zoomstart', () => {
@@ -158,6 +172,9 @@
 			});
 		return () => {
 			dead = true;
+			clearTimeout(slowTimer);
+			stopReconnect();
+			tiles?.stop();
 			el.removeEventListener('keydown', onKey);
 			ro?.disconnect();
 			made?.remove();
@@ -170,8 +187,11 @@
 		};
 	});
 
-	/** The tiles are failing (offline, server down): say so once a few have failed and none loaded. */
-	const tilesFailed = $derived(tilesBad >= 4 && tilesOk === 0);
+	function retry(): void {
+		status = 'loading';
+		slow = false;
+		attempt++;
+	}
 
 	// ---------------------------------------------------------------- markers
 
@@ -495,7 +515,8 @@
 		const m = map;
 		// Everything filtered out: fit the hidden pins, so the map still has a view.
 		const f = focus.length > 0 ? focus : pins.map((p) => p.at);
-		if (m === null || !ready || home !== null || f.length === 0) return;
+		// The legs may never come on a dead link: after a few seconds the map opens on the pins it has.
+		if (m === null || (!ready && !slow) || home !== null || f.length === 0) return;
 		untrack(() => {
 			fit(f, false);
 			home = { center: m.getCenter(), zoom: m.getZoom() };
@@ -558,21 +579,23 @@
 
 	{#if status === 'loading' || (status === 'ready' && !fitted)}
 		<div class="absolute inset-0 z-10"><Skeleton class="size-full" /></div>
+		{#if slow}
+			{@render trouble(
+				'The connection is slow. The map is still loading; every place is in the list.',
+				false,
+			)}
+		{/if}
 	{:else if status === 'failed'}
-		<p
-			class="absolute inset-0 z-10 grid place-items-center bg-muted p-6 text-center text-sm text-muted-foreground"
-			role="status"
-		>
-			The map could not load. Everything is in the list.
-		</p>
+		<div class="absolute inset-0 z-10 bg-muted"></div>
+		{@render trouble('The map did not load. Every place is in the list.', true)}
 	{/if}
-	{#if tilesFailed}
+	{#if noTiles && status === 'ready' && fitted}
 		<p
-			class="absolute inset-x-3 top-3 z-20 mr-14 rounded-xl px-3 py-2 text-xs text-foreground shadow-soft glass"
+			class="absolute top-3 left-3 z-20 mr-16 max-w-sm rounded-xl px-3 py-2 text-xs text-foreground shadow-soft glass"
 			role="status"
 			data-tiles-failed
 		>
-			Map tiles are not loading (offline?). The pins and the list still work.
+			The street map needs a connection. The pins and the list work without it.
 		</p>
 	{/if}
 
@@ -637,6 +660,17 @@
 		</div>
 	{/if}
 </div>
+
+{#snippet trouble(text: string, again: boolean)}
+	<div
+		class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 p-6 text-center text-sm text-ink-2"
+	>
+		<p class="max-w-xs" role="status">{text}</p>
+		{#if again}
+			<Button variant="outline" class="h-11 xl:h-9" onclick={retry}>Try again</Button>
+		{/if}
+	</div>
+{/snippet}
 
 <style>
 	/*

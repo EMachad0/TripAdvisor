@@ -13,6 +13,8 @@
 	import { untrack } from 'svelte';
 	import { lerpView, project, type Rect } from '@atr/shared/routemap';
 	import type { LongHaul, RouteFrame } from '@atr/shared/routemodel';
+	import { onReconnect } from '#lib/components/shared/reconnect.js';
+	import { SLOW_MS } from '#lib/components/shared/slow.js';
 	import { cn } from '#lib/utils.js';
 	import CityPopup from './CityPopup.svelte';
 	import { WHOLE_TRIP, type CityCard, type Leg, type MapView } from './model.ts';
@@ -126,6 +128,23 @@
 	const overview = $derived(frames['overview'] ?? null);
 	const bare = $derived(overview === null || failed[overview.url] === true);
 	const waiting = $derived(!bare && overview !== null && loaded[overview.url] !== true);
+	let slow = $state(false);
+	$effect(() => {
+		if (!waiting) return;
+		const timer = setTimeout(() => {
+			slow = true;
+		}, SLOW_MS);
+		return () => {
+			clearTimeout(timer);
+			slow = false;
+		};
+	});
+	// A base image that failed is asked for again when the network comes back; the pins and the route work without it.
+	$effect(() =>
+		onReconnect(() => {
+			failed = {};
+		}),
+	);
 	/**
 	 * Where the map is wider or taller than the overview image (the monitor), its edges fade into the map's own
 	 * background instead of ending on a hard line.
@@ -416,10 +435,15 @@
 	<span
 		class={cn(
 			'pointer-events-none absolute top-3.5 left-1/2 -translate-x-1/2 rounded-full border border-border bg-card/90 px-3 py-1.5 text-xs font-semibold text-muted-foreground opacity-0 shadow-soft backdrop-blur-md transition-opacity',
-			waiting && 'opacity-100',
+			(waiting || (bare && overview !== null)) && 'opacity-100',
 		)}
 		aria-hidden="true"
-		data-map-wait>Drawing the map…</span
+		data-map-wait
+		>{bare
+			? 'The base map needs a connection'
+			: slow
+				? 'Slow connection: the base map is on its way'
+				: 'Drawing the map…'}</span
 	>
 	{#if view !== WHOLE_TRIP}
 		<button
