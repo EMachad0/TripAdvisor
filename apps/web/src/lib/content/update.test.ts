@@ -211,6 +211,18 @@ describe('a device that cannot read or store', () => {
 		expect(await disk.load()).toEqual(first);
 	});
 
+	test('a database that never opens: the app goes on without it', async () => {
+		vi.useFakeTimers();
+		vi.spyOn(indexedDB, 'open').mockReturnValue(new EventTarget() as IDBOpenDBRequest);
+		const saved = openSavedContent();
+		const loading = saved.load();
+		await vi.advanceTimersByTimeAsync(5100);
+		vi.useRealTimers();
+		expect(await loading).toBeNull();
+		expect(await updateContent(saved, FAST)).toBe('updated');
+		expect(await saved.load()).toEqual(first);
+	});
+
 	test('no storage at all', async () => {
 		const none = Object.fromEntries(Object.keys(disk).map((k) => [k, broken]));
 		const saved = openSavedContent(none as unknown as SavedContent);
