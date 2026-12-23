@@ -318,17 +318,38 @@ export function tripClock(
 	return { today: device.day, now: device.stamp, offset: null };
 }
 
-/** The next flight that has not left at instant `ms`. A flight with no time counts until its day is over there. */
-export function nextFlight<L extends Leg>(legs: readonly L[] = [], ms: number = Date.now()): L | null {
+/** A flight, train or bus: it takes you somewhere else. A taxi, a walk or the metro does not. */
+export const isMove = (l: Leg): boolean =>
+	l.type === 'flight' || (l.type === 'transport' && !LOCAL_MODE.test(l.mode ?? ''));
+
+/** The first of the moves `counts` accepts to leave after `ms`. One with no time counts until its day is over there. */
+function nextToLeave<L extends Leg>(
+	legs: readonly L[],
+	ms: number,
+	counts: (l: L) => boolean,
+): L | null {
 	const sorted = legsSorted(legs);
-	return (
-		sorted.find((l) => {
-			const day = dayKey(l.start);
-			if (l.type !== 'flight' || day === '') return false;
-			const offset = legOffsets(l, sorted).start ?? positionAt(sorted, ms).offset;
-			return timeOf(l.start) === ''
-				? wall(addDays(day, 1), '00:00', offset) > ms
-				: instantOf(l.start, offset) > ms;
-		}) ?? null
-	);
+	let best: { leg: L; at: number } | null = null;
+	for (const leg of sorted) {
+		const day = dayKey(leg.start);
+		if (day === '' || !counts(leg)) continue;
+		const offset = legOffsets(leg, sorted).start ?? positionAt(sorted, ms).offset;
+		const timed = timeOf(leg.start) !== '';
+		const at = timed ? instantOf(leg.start, offset) : wall(day, '00:00', offset);
+		const gone = timed ? at <= ms : wall(addDays(day, 1), '00:00', offset) <= ms;
+		if (!gone && (best === null || at < best.at)) best = { leg, at };
+	}
+	return best?.leg ?? null;
 }
+
+/** The next flight that has not left at instant `ms`. */
+export const nextFlight = <L extends Leg>(
+	legs: readonly L[] = [],
+	ms: number = Date.now(),
+): L | null => nextToLeave(legs, ms, (l) => l.type === 'flight');
+
+/** The next flight, train or bus that has not left at instant `ms`. */
+export const nextMove = <L extends Leg>(
+	legs: readonly L[] = [],
+	ms: number = Date.now(),
+): L | null => nextToLeave(legs, ms, isMove);

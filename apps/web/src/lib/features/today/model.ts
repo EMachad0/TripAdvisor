@@ -329,7 +329,20 @@ export function stepLines(m: Model, legs: readonly TripLeg[]): StepLine[] {
 	});
 }
 
-/** The Next flight chip: "in 15 days", "tomorrow", "in 3 h 05 min" or "today" (old countdown()). */
+/** "Next flight", "Next train", "Next bus": what the block at the top of Today is called. */
+export function moveTitle(l: TripLeg): string {
+	if (l.type === 'flight') return 'Next flight';
+	const kind = /flight|train|bus/i.exec(l.mode ?? '')?.[0].toLowerCase();
+	return `Next ${kind ?? 'move'}`;
+}
+
+/** "CKG → CNX · Sat 2 Jan", for the line that keeps the next flight in sight under a train. */
+export const flightLine = (l: TripLeg): string =>
+	[l.from && l.to ? `${l.from} → ${l.to}` : or(l.flight, or(l.title, '')), fmtDay(l.start)]
+		.filter((x) => x !== '')
+		.join(' · ');
+
+/** The chip of the next flight, train or bus: "in 15 days", "tomorrow", "in 3 h 05 min" or "today" (old countdown()). */
 export function countdown(
 	fl: TripLeg,
 	legs: readonly TripLeg[],

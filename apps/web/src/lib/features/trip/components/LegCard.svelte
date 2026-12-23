@@ -25,6 +25,7 @@
 	import { cn } from '#lib/utils.js';
 	import { copyText } from '../actions.ts';
 	import {
+		legAddress,
 		countryFlag,
 		countryName,
 		fmtDay,
@@ -85,8 +86,12 @@
 			? (places.find((p) => p.id === l.place) ?? null)
 			: null,
 	);
-	/** The Amap listing of the leg's card, for its address (whether or not the view can open the card). */
-	const amap = $derived((l.place ?? '') === '' ? undefined : places.find((p) => p.id === l.place)?.amap);
+	/** The card this leg names, for its address (whether or not the view can open the card). */
+	const named = $derived(
+		(l.place ?? '') === '' ? null : (places.find((p) => p.id === l.place) ?? null),
+	);
+	const address = $derived(legAddress(l, named));
+
 	const timed = $derived(isTimedRide(l));
 	/** "+1" on a train that arrives the next day. */
 	const arriveDays = $derived(timed && start !== '' && end !== '' ? diffDays(start, end) : 0);
@@ -128,7 +133,7 @@
 		(l.note ?? '') !== '' ||
 			(l.link ?? '') !== '' ||
 			card !== null ||
-			(l.type === 'stay' && ((l.address ?? '') !== '' || (here?.n ?? 0) > 0)),
+			(l.type === 'stay' && (address !== null || (here?.n ?? 0) > 0)),
 	);
 </script>
 
@@ -147,7 +152,7 @@
 				<Button
 					variant="ghost"
 					size="icon-sm"
-					class="-mr-1.5"
+					class="-my-1.5 -mr-3 size-11 xl:my-0 xl:-mr-1.5 xl:size-8"
 					aria-label={`Edit: ${legLabel(l)}`}
 					onclick={() => {
 						onedit(l.id);
@@ -165,6 +170,7 @@
 			<Button
 				variant="outline"
 				size="xs"
+				class="relative max-xl:after:absolute max-xl:after:-inset-x-2 max-xl:after:-inset-y-2.5"
 				onclick={() => {
 					void copyText(l.ref ?? '');
 				}}>Copy</Button
@@ -417,10 +423,10 @@
 			</div>
 			{#if hasSide}
 				<div class="flex min-w-0 flex-col gap-3 @2xl:pt-9">
-					{#if l.address}<AddressBlock
-							address={l.address}
+					{#if address}<AddressBlock
+							{address}
 							country={l.country}
-							{amap}
+							name={named?.name ?? or(l.title, 'The stay')}
 						/>{/if}
 					{@render note(off.start)}
 					{@render bookingLink()}
@@ -447,11 +453,11 @@
 				{or(l.title, 'Untitled')}
 			</h3>
 			{@render bookedLine()}
-			{#if l.address}<AddressBlock
-							address={l.address}
-							country={l.country}
-							{amap}
-						/>{/if}
+			{#if l.address && address}<AddressBlock
+					{address}
+					country={l.country}
+					name={named?.name ?? or(l.title, 'The place')}
+				/>{/if}
 			{@render note(off.start)}
 			{@render bookingLink()}
 		</div>

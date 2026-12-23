@@ -87,6 +87,10 @@ Chengdu is out (dropped Dec 19 for G3376 straight to Chongqing); Xi'an was booke
 
 **Where the traveler is.** The site changes city when the day's move arrives, not at midnight (`positionAt` in `packages/shared/src/trip/position.ts`), and everything that says "here" or "today" follows it: the day and the clock, "You are here", the Musts, the nights left. Until the arrival it is still the stay you left; on a timed flight or train the move itself is where you are. With several moves in a day each arrival counts. With no timed move it changes at the stay's `checkOut` time, else at midday. So record a train or flight with both `start` and `end` times and a `toName` that has the city in it, and a stay with its `checkOut`. On a day with a checkout or a new bed, Today leads with the day in order: leave, the moves, the next bed.
 
+**The next move.** Today leads with the next flight, train or bus from the day before it leaves (`nextMove`; a taxi, a walk or the metro is not a move), with the next flight as one line under it when something else comes first. Give a transfer its `mode` ("Train", "Bus", "Uber") so it is told apart.
+
+**The address to show a driver.** A stay shows the `address_local` of the card its `place` names, large, with the English address under it and the card's Amap listing (`legAddress` in `apps/web/src/lib/features/trip/format.ts`). "Show to driver" opens it full screen, also offline. With no card, an `address` typed in the local script does the same; an English one gets no such button. So set `place` on every booked stay.
+
 **Stay titles** can be "City · Hostel" or "Hostel · City (district)": the part that is the stay's `city` is shown where a city name belongs.
 
 The trip page is part of the site (https://trip.187.53.115.237.sslip.io: Today, Trip, Money, Prep). It replaced the Claude artifact on 2026-11-15; the artifact (https://claude.ai/artifact/4E3SGCCdrUzfD5JhsGFNtW) is no longer kept up to date.
@@ -133,6 +137,6 @@ The booking fields of a leg: `status: booked`, `place` (card id), `bookedOn` (`Y
 
 `book` sets the status to booked and `bookedOn` to today unless given; add `--dry-run` first to see the request. `from` / `to` take a hub id from `config/hubs.yaml` (or an airport code), which is what puts "Arrive" and "Leave" on the city map. Give a new leg an `order` between its neighbours' when it has to sit between two legs of the same day; without one it goes after them. It refuses a `ref`. To undo a booking, set the leg back (`./atr trip update legs <id> --data '{"status":"planned"}'`) or delete a leg that only existed for it; the views follow.
 
-**Skip.** A card called Skip is not in Book ahead, and comes back when the call changes; a card nobody has called yet also leaves when its city card is Skip. A stay card leaves once every stay in its city has a bed.
+**Skip.** A card called Skip is not in Book ahead, and comes back when the call changes; a card nobody has called yet also leaves when its city card is Skip. A stay card leaves once every stay in its city has a bed; until then it is folded inside the row of the bed it would fill, unless its own closing day is within a week. Below `xl` the list shows the three most urgent rows, or every one that cannot wait, and "See all".
 
 After recording a booking, update the tables in this file (Booked flights, Booked trains, the route rows).

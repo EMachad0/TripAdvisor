@@ -11,6 +11,7 @@ import {
 	fmtDay,
 	fmtShort,
 	isTimedRide,
+	legAddress,
 	legStatus,
 	linkParts,
 	or,
@@ -142,6 +143,50 @@ describe('format', () => {
 			'https://www.google.com/maps/search/?api=1&query=1%20Main%20St',
 			'https://maps.apple.com/?q=1%20Main%20St',
 		]);
+	});
+
+	it('takes the local-script address from the card, with the English one under it', () => {
+		const card = {
+			name_local: '测试客栈',
+			address_local: '重庆市测试路1号',
+			address: '1 Test Road, Chongqing',
+			amap: 'https://uri.amap.com/poidetail?poiid=B0TEST&src=atr&callnative=1',
+		};
+		expect(legAddress({ country: 'china', address: '1 Test Rd (测试路)' }, card)).toEqual({
+			local: '重庆市测试路1号',
+			lang: 'zh-Hans',
+			latin: '1 Test Rd (测试路)',
+			localName: '测试客栈',
+			amap: card.amap,
+		});
+		// the leg has no address, or only the local one: the card fills in the rest
+		expect(legAddress({ country: 'china' }, card)?.latin).toBe('1 Test Road, Chongqing');
+		expect(legAddress({ country: 'china', address: '测试路1号' }, card)).toMatchObject({
+			local: '重庆市测试路1号',
+			latin: '1 Test Road, Chongqing',
+		});
+	});
+
+	it('knows the local script of each country, and claims none that is not there', () => {
+		const local = (country: string, address: string) => {
+			const a = legAddress({ country, address });
+			return [a?.local, a?.lang];
+		};
+		expect(local('china', '测试路1号')).toEqual(['测试路1号', 'zh-Hans']);
+		expect(local('korea', '서울특별시 시험로 1')).toEqual(['서울특별시 시험로 1', 'ko']);
+		expect(local('japan', '東京都試験町1-2-3')).toEqual(['東京都試験町1-2-3', 'ja']);
+		expect(local('thailand', '1 ถนนทดสอบ')).toEqual(['1 ถนนทดสอบ', 'th']);
+		expect(local('hong-kong', '測試道1號')).toEqual(['測試道1號', 'zh-Hant']);
+		// English with a landmark in brackets, or a card with no local address, is no address for a driver
+		expect(local('china', '1 Test Road, Old Town (测试桥)')[0]).toBe('');
+		expect(
+			legAddress(
+				{ country: 'hong-kong', address: '1 Test Road' },
+				{ name_local: null, address_local: '1 Test Road' },
+			),
+		).toMatchObject({ local: '', latin: '1 Test Road' });
+		expect(legAddress({ country: 'singapore', address: '1 Test Road' })?.local).toBe('');
+		expect(legAddress({ country: 'china' }, null)).toBeNull();
 	});
 
 	it('tells a train with its times from a transfer to leave for', () => {

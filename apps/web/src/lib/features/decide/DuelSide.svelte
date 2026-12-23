@@ -53,6 +53,7 @@
 			<CardImage
 				image={card.cover}
 				sizes="(min-width: 1920px) 40vw, (min-width: 704px) 45vw, 100vw"
+				eager
 			>
 				{#snippet fallback()}
 					<span

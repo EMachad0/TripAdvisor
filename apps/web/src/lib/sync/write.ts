@@ -114,6 +114,8 @@ function memoryOutbox(): Outbox {
 let outbox: Outbox = browser ? durableOutbox() : memoryOutbox();
 /** The tab's query mirror (browser only): optimistic updates read through it after an offline start. */
 let mirror: Mirror | null = null;
+/** The same mirror, for the session (session.svelte.ts). null on the server. */
+export const queryMirror = (): Mirror | null => mirror;
 /** clientOpIds whose mutation is on its way: a replay leaves them to the call that sent them. */
 const inFlight = new Set<string>();
 let role: 'owner' | 'guest' | null = null;
@@ -242,6 +244,8 @@ export async function write<N extends OperationName>(
 		args: { ...(args as Record<string, unknown>) },
 		at: new Date().toISOString(),
 	};
+	// Counted before it is stored: until it is, leaving the page would lose it (beforeunload, the move to a new build).
+	pending.update((n) => n + 1);
 	await outbox.add(entry);
 	await syncPending();
 	return send<N>(entry, options);
