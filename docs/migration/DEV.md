@@ -104,6 +104,21 @@ Playwright runs one project, `desktop` (Desktop Chrome); phones and WebKit are n
 and guest once and saves `apps/web/playwright/.auth/{owner,guest}.json` (gitignored). One spec waits 70 s for the
 60 s test JWT to expire (spike S9).
 
+### Bad networks
+
+Playwright's `setOffline` and throttling miss the requests of a service worker. `apps/web/e2e/badnet.ts` is a proxy in
+front of the app and of Convex that makes the link `slow`, `trickle` (answers start, then stop), `stall` (nothing ever
+answers) or `offline`. `e2e/badnet.spec.ts` uses it, and two scripts do, against a seeded backend of the slot:
+
+```sh
+ATR_SLOT=1 node apps/web/build-s1                         # the built app on the slot's port, for badnet-lab
+ATR_SLOT=1 node apps/web/scripts/badnet-lab.ts            # milliseconds to open, tap, come back, open a card
+ATR_SLOT=1 node apps/web/scripts/upgrade-lab.ts --old <build dir> --new build-s1   # a deploy under an open app
+```
+
+`upgrade-lab.ts` starts the two builds itself. A build's version is `GIT_SHA`, else the commit: two builds of one
+commit need different `GIT_SHA` values (40 hex digits) to count as different.
+
 ## CI
 
 `.github/workflows/ci.yml` aims at under 3 minutes of wall time on 2-core runners, where the e2e specs run three to
@@ -130,6 +145,8 @@ four times slower than on a laptop. `lint` (format, ESLint, typecheck) and `test
 - Auth: `src/convex/auth.ts` (Better Auth), `src/hooks.server.ts` (JWT refresh, redirect), `src/routes/login`,
   `src/routes/logout`, `src/routes/api/auth/[...all]` (proxy + per-IP limiter).
 - Shell: `src/routes/(app)/+layout.*`, `src/lib/components/shell/` (AppShell, TimeTz, TzText, refresh.svelte.ts).
+  App screens render in the browser only, from the device: `src/routes/app-shell`, `src/service-worker/`,
+  `src/lib/content/store.svelte.ts`, `src/lib/sync/session.svelte.ts` (DECISIONS.md, "App shell").
   Design tokens: `src/routes/layout.css`.
 - Frozen layer for the screen slices: content model `src/lib/content/{types,derive,app-data.svelte}.ts`, server
   content `src/lib/server/{content,content-publish,maps}.ts` (platform types in `platform.d.ts`), the write path
