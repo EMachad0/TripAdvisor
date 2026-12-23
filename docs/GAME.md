@@ -25,13 +25,23 @@ Added 2026-11-10 at the traveler's request ("Skip vs maybe vs must does not help
 
 ## Route map
 
-Added 2026-11-12 at the traveler's request ("a map where I can see the route"). The **Route** tab (also linked from Home as "Route map") shows one map of the whole trip with every country leg in order (a chip row above the map gives each leg's dates and nights; tapping one zooms to it, and so does tapping near a country on the map).
+Added 2026-11-12 at the traveler's request ("a map where I can see the route"); since 2026-12-23 it shows the trip as it is. **Trip > Map** is one map of the whole trip, with every country in order (a chip row gives each country's dates and nights; tapping one zooms to it, and so does tapping near a country on the map).
 
-- **On the map:** numbered pins for the stops in travel order joined by a solid line inside a country, dashed arcs for the flights between countries (with the boundary date), and dotted arrows to and from São Paulo leaving the bottom edge ("lands Sun 6 Dec", "~Tue 9 Feb · not booked"). Must cities not placed yet are dashed rings labelled "not placed", Maybe cities are small grey dots, and skipped or unswiped ones are hidden unless "Show skipped" is on. Nothing is joined that the traveler didn't put in order. Tapping a city opens a card with its verdict, its dates and nights when it is on the route, how many of its places are Must or Maybe, a link to its area page and Add/Remove.
-- **The plan, next to the map (below it on a phone):** per country, the ordered stops with up/down/remove buttons and a nights stepper (or type the number), the dates each stop works out to, nights placed against the nights in the leg (flagged when over), and the country's Must and Maybe cities that are not placed yet, one tap to add. The map redraws as you edit.
-- **Saving:** every change saves the whole list for that country to `feedback/route.jsonl` (latest line per country wins). The starting point is `route:` in `config/trip.yaml`; "Reset" goes back to it. The game never edits the config. Curators see the current route in `./atr feedback` and changed legs in `./atr feedback --new`.
+- **Where the stops come from:** the stays in the itinerary decide which cities, in what order and when. The route plan only fills nights ahead that have no stay yet, and those stops say "from the plan, no stay yet". Two stays in one city are one stop, coming back to a city is a new one, and a layover is a stop with no nights. The full rule is at the head of `packages/shared/src/trip/journey.ts`.
+- **Been, now, ahead:** past stops are filled, the city the traveler is in is large with a "now" label, and what is ahead is lighter. On a timed train or flight, a marker sits on the line between the two cities and the header says "On the train to Chongqing".
+- **On the map:** numbered pins in travel order, a solid line overland and a dashed arc for a flight (with its date between countries), and dotted arrows from and to São Paulo. A city without an area card is placed from its places, then its stations and airports, then the stay itself (`features/routemap/cities.ts`). On a phone the whole-trip map names the traveler's own stops first and the others where they fit. Must and Maybe cities that are not on the route show only in countries with open nights, or with "Show other cities" on. Tapping a city opens a card with its dates, its verdict, how many of its places are Must or Maybe and a link to its area page.
+- **Edit route** switches the page to the plan alone, and says so: it changes neither the itinerary nor a booking. Per country, the ordered stops with up/down/remove buttons and a nights stepper, nights placed against the nights in the country (flagged when over), and the Must and Maybe cities not placed yet, one tap to add. A city with a stay in the itinerary never counts as not placed.
+- **Saving:** every change saves the whole list for that country (latest line per country wins). The starting point is `route:` in `config/trip.yaml`; "Reset" goes back to it. The site never edits the config. Curators see the current route in `./atr feedback` and changed legs in `./atr feedback --new`.
 - **Base map:** cached OpenStreetMap tiles stitched by the server (the same code as the area overview maps), with the route drawn on top in the browser. The browser loads no third-party script or tiles.
-- It still is not a day-by-day schedule: it only orders cities and counts nights.
+
+## So far
+
+Added 2026-12-23. **Trip > So far** (`/trip/so-far`, also a link in the Today header) is the page to hand to someone who asks "where have you been, where next?". Code: `apps/web/src/lib/features/sofar/`.
+
+- The first screen answers alone: the headline, where the traveler is, a few totals and a slice of a photo per city. Then a chapter per city slept in, in order: how the traveler got there, a large photo with the dates and nights, and the places ticked as been. The next city closes it, with the rest of the trip in small.
+- It is built from the stays, by the same rule as the map, so it works with nothing ticked. Before the trip it shows what is coming; after it, the whole trip.
+- **Totals** count from the first day abroad. A night counts when it has a stay, so a night in the air does not. Kilometres are straight lines between the cities, rounded to 100 and marked "≈", and are left out when a city has no position.
+- **Other people see this page**, so it leaves out where the traveler sleeps, prices, ticket details and cards tagged `adult`.
 
 ## Answer cards (questions about the trip)
 

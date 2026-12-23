@@ -71,7 +71,7 @@ export function checkOutTime(stay: Leg): string {
 	return m ? `${pad(m[1] ?? '')}:${m[2] ?? ''}` : '';
 }
 
-interface Slot<L extends Leg> {
+export interface Slot<L extends Leg> {
 	stay: L;
 	/** Its first day in the order of the trip, and the day you leave it. */
 	day: string;
@@ -80,8 +80,10 @@ interface Slot<L extends Leg> {
 	brief: boolean;
 }
 
-/** The stays in the order you are in them: one night one stay (the latest to start), a layover on its own day. */
-function slotsOf<L extends Leg>(sorted: readonly L[]): Slot<L>[] {
+/** The stays in the order you are in them: one night one stay (the latest to start), a layover on its own day.
+ * `sorted` is legsSorted; tripRoute has one stop with a stay per slot, in the same order.
+ */
+export function slotsOf<L extends Leg>(sorted: readonly L[]): Slot<L>[] {
 	const stays = sorted.filter((l) => l.type === 'stay' && dayKey(l.start) !== '');
 	const span = tripSpan(stays);
 	const slots: Slot<L>[] = [];
