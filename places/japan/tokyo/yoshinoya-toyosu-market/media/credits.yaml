@@ -1,0 +1,70 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: beef-bowl
+  title: gtoyosu9.jpg
+  author: RocketNews24
+  license: All rights reserved (personal use)
+  source_url: https://rocketnews24.com/2018/10/11/1126197/
+  original_url: https://rocketnews24.com/wp-content/uploads/sites/2/2018/10/gtoyosu9.jpg
+  width: 3024
+  height: 2960
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-24
+  origin: web
+- file: noren
+  title: gtoyosu1.jpg
+  author: RocketNews24
+  license: All rights reserved (personal use)
+  source_url: https://rocketnews24.com/2018/10/11/1126197/
+  original_url: https://rocketnews24.com/wp-content/uploads/sites/2/2018/10/gtoyosu1.jpg
+  width: 3024
+  height: 3413
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-24
+  origin: web
+- file: restaurant-entrance
+  title: gtoyosu7.jpg
+  author: RocketNews24
+  license: All rights reserved (personal use)
+  source_url: https://rocketnews24.com/2018/10/11/1126197/
+  original_url: https://rocketnews24.com/wp-content/uploads/sites/2/2018/10/gtoyosu7.jpg
+  width: 2678
+  height: 2653
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-24
+  origin: web
+- file: market-sign
+  title: gtoyosu5.jpg
+  author: RocketNews24
+  license: All rights reserved (personal use)
+  source_url: https://rocketnews24.com/2018/10/11/1126197/
+  original_url: https://rocketnews24.com/wp-content/uploads/sites/2/2018/10/gtoyosu5.jpg
+  width: 2515
+  height: 2450
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-24
+  origin: web
+- file: counter-room
+  title: l_kk_yoshi_02.jpg
+  author: ITmedia
+  license: All rights reserved (personal use)
+  source_url: https://www.itmedia.co.jp/business/spv/1904/29/news002_2.html
+  original_url: https://image.itmedia.co.jp/business/articles/1904/29/l_kk_yoshi_02.jpg
+  width: 1000
+  height: 667
+  widths:
+    - 640
+    - 1000
+  fetched: 2026-12-24
+  origin: web
