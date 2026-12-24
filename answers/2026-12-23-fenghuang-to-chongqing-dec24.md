@@ -28,7 +28,7 @@ All times are UTC+8.
 1. At [Chongqing East metro (重庆东站) in Amap](https://uri.amap.com/poidetail?poiid=BV11452569&src=atr&callnative=1), take the **Line 6 East Station branch** to [Liujiaping (刘家坪) in Amap](https://uri.amap.com/poidetail?poiid=BV10413740&src=atr&callnative=1), about 14 min.
 2. Change on the same platform to **Line 6 towards Beibei (北碚)** and ride to [Xiaoshizi (小什字) in Amap](https://uri.amap.com/poidetail?poiid=BV10045951&src=atr&callnative=1), about 10 min.
 3. Change to **Line 1 towards Bishan (璧山)**, one stop, to [Jiaochangkou (较场口) in Amap](https://uri.amap.com/poidetail?poiid=BV10045314&src=atr&callnative=1).
-4. Walk about 10 min to [Only Cafe and Backpacker (弱水咖啡) in Amap](https://uri.amap.com/poidetail?poiid=B0FFG8DF9Z&src=atr&callnative=1). It is on an upper floor of a tower, so look for the lift.
+4. Walk about 10 min to [Only Cafe and Backpacker (弱水咖啡) in Amap](https://wb.amap.com/?p=B0FFG8DF9Z,29.555101,106.573649,%E9%87%8D%E5%BA%86%E5%BC%B1%E6%B0%B4%E5%92%96%E5%95%A1%E5%AE%A2%E6%A0%88,%E6%B0%91%E7%94%9F%E8%B7%AF9%E5%8F%B7%E9%98%B3%E5%85%89%E6%98%9F%E5%BA%A731-11%E5%8F%B7). It is on an upper floor of a tower, so look for the lift.
 
 Expect to arrive around **21:30**.
 
