@@ -952,11 +952,11 @@ publish validates the files, makes a temporary git worktree from a fresh origin/
 cmd('site', {
   summary: 'open a page of the hosted site as the read-only guest and print what it shows',
   usage: './atr site get <path> [--html] [--json]',
-  details: `Every page of the hosted site except /healthz redirects to the sign-in page without a session, so plain curl or a web fetch only ever sees the login form. get signs in as the read-only guest (it sees what the owner sees; every change is refused), fetches the path, prints the HTTP status, the page title and the page's text (--html: the raw HTML), then signs out. Exit 1 when the page does not answer 200.
+  details: `Every page of the hosted site except /healthz redirects to the sign-in page without a session, so plain curl or a web fetch only ever sees the login form. get signs in as the read-only guest (it sees what the owner sees; every change is refused), fetches the path, prints the HTTP status, the page title and the page's text (--html: the raw HTML), then signs out. Exit 1 when the page does not open.
 
-The login comes from ATR_GUEST_USERNAME / ATR_GUEST_PASSWORD or the macOS keychain (service atr-guest-login, the account name is the username); it is never an argument and never printed. Paths: /place/<id>, /area/<id>, /places/answers/<id>, /today, /trip, … (platform/lib/site.js has the site). App pages (/today, /trip, /places, …) are rendered on the server with the data of that moment; what only appears after a click is not in the text.`,
+The login comes from ATR_GUEST_USERNAME / ATR_GUEST_PASSWORD or the macOS keychain (service atr-guest-login, the account name is the username); it is never an argument and never printed. Paths: /place/<id>, /area/<id>, /places/answers/<id>, /today, /trip, … (platform/lib/site.js has the site). App pages (/today, /trip, /places, …) are drawn in the browser, so for them get only says whether they open; an answer card (/places/answers/<id>) is read from the content the app loads. For the trip data itself use ./atr trip pull.`,
   options: { html: { type: 'boolean', desc: 'print the raw HTML instead of the text' } },
-  examples: ['./atr site get /place/yu-garden', './atr site get /places/answers/2026-11-21-yu-garden-passport', './atr site get /today --html'],
+  examples: ['./atr site get /place/yu-garden', './atr site get /places/answers/2026-11-21-yu-garden-passport', './atr site get /place/yu-garden --html'],
   async run(o, pos = []) {
     if (pos[0] !== 'get' || !pos[1] || pos.length > 2) return fail('say what to open: ./atr site get <path>, e.g. ./atr site get /place/yu-garden');
     const { readGuestLogin, openSiteSession, htmlText, htmlTitle, SiteSessionError } = await import('../lib/site-session.js');
@@ -964,10 +964,13 @@ The login comes from ATR_GUEST_USERNAME / ATR_GUEST_PASSWORD or the macOS keycha
     try {
       session = await openSiteSession({ login: readGuestLogin() });
       const page = await session.get(pos[1]);
-      const ok = page.status === 200 && !page.signedOut;
+      const card = page.app && page.html.includes('id="answer-');
+      const empty = page.app && !card; // the app's frame: "Opening…" is not what the page says
+      const ok = !page.signedOut && (page.status === 200 || (page.app === true && (card || !pos[1].startsWith('/places/answers/'))));
       const title = htmlTitle(page.html);
+      const text = empty ? (ok ? 'This screen is drawn in the browser, so there is no text to read here. For the trip data: ./atr trip pull.' : 'The site has no such answer card.') : htmlText(page.html);
       const head = `${ok ? c.green('✔') : c.red('✖')} ${page.signedOut ? 'sent back to the sign-in page' : `HTTP ${page.status}`} · ${page.url}${page.location ? ` → ${page.location}` : ''}${title ? ` · ${title}` : ''}`;
-      out(o, { ok, status: page.status, url: page.url, title, signedOut: page.signedOut, ...(o.html ? { html: page.html } : { text: htmlText(page.html) }) }, `${head}\n${o.html ? page.html : htmlText(page.html)}`);
+      out(o, { ok, status: page.status, url: page.url, title, signedOut: page.signedOut, ...(o.html ? { html: page.html } : { text }) }, `${head}\n${o.html ? page.html : text}`);
       if (!ok) process.exitCode = 1;
     } catch (e) {
       if (e instanceof SiteSessionError) return fail(e.message);
