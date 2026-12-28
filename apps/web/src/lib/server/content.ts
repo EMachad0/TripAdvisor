@@ -173,6 +173,8 @@ function placeModel(p: PlaceFile): ContentPlace {
 	const lat = p.location?.lat;
 	const lng = p.location?.lng;
 	const cost = p.cost ?? {};
+	const addressLocal = str(p.location?.address_local);
+	const address = str(p.location?.address);
 	const leadDays = p.book_ahead?.lead_days;
 	// YAML reads an unquoted 2026-11-27 as a Date
 	const rawDeadline: unknown = p.book_ahead?.deadline;
@@ -198,6 +200,8 @@ function placeModel(p: PlaceFile): ContentPlace {
 		...(p.why === undefined ? {} : { why: p.why }),
 		loc: typeof lat === 'number' && typeof lng === 'number' ? { lat, lng } : null,
 		...(p.country === 'china' ? { amap: platform.amapHref(p) } : {}),
+		...(addressLocal === null ? {} : { address_local: addressLocal }),
+		...(address === null ? {} : { address }),
 		brl: cost.brl ?? 0,
 		costLabel: platform.fmtBRL(cost.brl),
 		budgeted: platform.countsAgainstBudget(p),

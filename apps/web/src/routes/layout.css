@@ -61,7 +61,7 @@
 	--wash-1: rgb(214 126 84 / 0.1);
 	--wash-2: rgb(92 138 170 / 0.08);
 	/* Floating chrome (phone tab bar, sticky bars): the surface, see-through, blurred behind. */
-	--glass: rgb(255 253 250 / 0.78);
+	--glass: rgb(255 253 250 / 0.92);
 	--glass-line: rgb(60 45 20 / 0.1);
 
 	/* verdicts and notes (game.css): dark enough to read at 11 px on a 12% tint of themselves (4.5:1) */
@@ -346,12 +346,15 @@
 
 /* ---------------------------------------------------------------- shared recipes (docs/DESIGN.md) */
 
-/* Floating chrome: see-through surface with the page blurred behind it. */
+/*
+ * Floating chrome: see-through surface with the page blurred behind it. Only the standard property: next to a
+ * -webkit- one the build keeps the prefixed line alone, which Chromium ignores. --glass is dense enough to read
+ * without the blur.
+ */
 @utility glass {
 	background: var(--glass);
 	border: 1px solid var(--glass-line);
 	backdrop-filter: blur(18px) saturate(1.5);
-	-webkit-backdrop-filter: blur(18px) saturate(1.5);
 }
 
 /* The standard raised surface: every card, panel and list block. */
@@ -523,7 +526,7 @@
 /* Floating chrome in dark mode: the dark surface, see-through (the light --glass showed as a pale slab on OLED). */
 :root {
 	@variant dark {
-		--glass: rgb(27 24 20 / 0.74);
+		--glass: rgb(27 24 20 / 0.92);
 		--glass-line: rgb(255 240 220 / 0.09);
 	}
 }

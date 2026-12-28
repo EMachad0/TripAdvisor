@@ -199,6 +199,8 @@ describe('booking tasks', () => {
 			label: '',
 			tone: 'later',
 			optional: true,
+			fixed: false,
+			hint: '',
 		};
 		expect(bookingTasks([card], [], TODAY).open).toEqual([]);
 		expect(bookingTasks([{ ...card, optional: false }], [], TODAY).open[0]).toMatchObject({

@@ -7,6 +7,7 @@ import { endOrStart, legsSorted, stayCities, stayOn, tripSpan } from './legs.ts'
 import {
 	checkOutTime,
 	nextFlight,
+	nextMove,
 	positionIn,
 	stampAt,
 	stopIndexAt,
@@ -65,6 +66,8 @@ export interface TodayModel<L extends Leg, P extends TripPlace, T extends Task, 
 	nextStay: L | null;
 	country: string | null;
 	cities: readonly string[];
+	/** The next flight, train or bus that has not left, and the next flight (the same leg when that comes first). */
+	move: L | null;
 	flight: L | null;
 	moves: L[];
 	day: D | null;
@@ -263,6 +266,7 @@ export function todayModel<L extends Leg, P extends TripPlace, T extends Task, D
 		nextStay,
 		country,
 		cities,
+		move: nextMove(sorted, ms),
 		flight: nextFlight(sorted, ms),
 		moves,
 		day: days.find((d) => d.id === today) ?? null,

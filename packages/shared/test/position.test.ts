@@ -5,6 +5,7 @@ import {
 	dayStart,
 	instantOf,
 	nextFlight,
+	nextMove,
 	positionAt,
 	stayName,
 	todayModel,
@@ -220,6 +221,39 @@ describe('the clock', () => {
 		expect(next('2027-01-11T01:09', 8)).toBe('sin-icn');
 		expect(next('2027-01-11T01:10', 8)).toBe('icn-hnd');
 		expect(live('2027-01-11T00:30', 8).flight?.id).toBe('sin-icn');
+	});
+});
+
+describe('the next move', () => {
+	const next = (stamp: string, off: number, legs: readonly Leg[] = LEGS): string | undefined =>
+		nextMove(legs, instantOf(stamp, off))?.id;
+
+	test('a train counts as much as a flight, until the minute it leaves', () => {
+		expect(next('2026-12-23T10:00', 8)).toBe('to-chongqing');
+		expect(next('2026-12-24T16:37', 8)).toBe('to-chongqing');
+		expect(next('2026-12-24T16:38', 8)).toBe('ckg-cnx');
+		expect(live('2026-12-23T10:00', 8)).toMatchObject({
+			move: { id: 'to-chongqing' },
+			flight: { id: 'ckg-cnx' },
+		});
+	});
+
+	test('two trains in one day, one after the other', () => {
+		expect(next('2026-12-22T12:00', 8)).toBe('to-furong');
+		expect(next('2026-12-22T14:00', 8)).toBe('to-fenghuang');
+	});
+
+	test('a taxi or a walk is not a move; a bus is', () => {
+		const taxi = train('taxi', '2026-12-23T12:00', undefined, { mode: 'DiDi' });
+		const bus = train('bus', '2026-12-23T18:00', '2026-12-23T21:00', { mode: 'Bus' });
+		expect(next('2026-12-23T10:00', 8, [taxi, ...LEGS])).toBe('to-chongqing');
+		expect(next('2026-12-23T10:00', 8, [taxi, bus, ...LEGS])).toBe('bus');
+	});
+
+	test('one with no time counts until its day is over; after the last there is none', () => {
+		const legs = [train('untimed', '2026-12-23'), stay('bed', 'x', '2026-12-22', '2026-12-26')];
+		expect(next('2026-12-23T23:59', 8, legs)).toBe('untimed');
+		expect(next('2026-12-24T00:00', 8, legs)).toBeUndefined();
 	});
 });
 

@@ -61,7 +61,7 @@ export interface PlaceFile {
 	kind?: string;
 	tags?: string[];
 	why?: string;
-	location?: { lat?: unknown; lng?: unknown; address?: string };
+	location?: { lat?: unknown; lng?: unknown; address?: string; address_local?: string };
 	cost?: { brl?: number; local?: number; currency?: string };
 	book_ahead?: BookAhead;
 	time_needed?: string;
