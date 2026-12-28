@@ -74,7 +74,13 @@ test('China gets one map link, Amap: the real listing with amap_poiid, else a na
   assert.ok(Math.abs(lng - g.lng) < 1e-5 && Math.abs(lat - g.lat) < 1e-5, 'center is the GCJ-02 point');
   p.location.amap_poiid = 'B001557EGG';
   assert.deepEqual(mapLinks(p).map((l) => l.label), ['Amap 高德']);
-  assert.equal(amap(p), 'https://uri.amap.com/poidetail?poiid=B001557EGG&src=atr&callnative=1');
+  const [id, pinLat, pinLng, name, address] = amap(p).replace('https://wb.amap.com/?p=', '').split(',');
+  assert.deepEqual([id, pinLat, pinLng], ['B001557EGG', g.lat.toFixed(6), g.lng.toFixed(6)]);
+  assert.equal(decodeURIComponent(name), p.name_local);
+  assert.equal(decodeURIComponent(address), (p.location.address_local || p.location.address).replaceAll(',', ' '));
+  const noPin = structuredClone(p);
+  delete noPin.location.lat;
+  assert.equal(amap(noPin), 'https://uri.amap.com/poidetail?poiid=B001557EGG&src=atr&callnative=1');
   const html = renderPlacePage(p, { credits: fixtureCredits() });
   const links = html.match(/<div class="map__links">([\s\S]*?)<\/div>/)[1];
   assert.equal(links.match(/<a /g).length, 1);
@@ -92,13 +98,13 @@ test('other countries keep their map links', () => {
 
 test('Amap on Android: the intent href rides on the one Amap link only with amap_poiid, swapped in by the page', () => {
   const p = fixturePlace();
-  const amapA = (html) => html.match(/<a[^>]*uri\.amap\.com[^>]*>/)?.[0];
+  const amapA = (html) => html.match(/<a[^>]*(?:uri|wb)\.amap\.com[^>]*>/)?.[0];
   assert.equal(mapLinks(p)[0].android, undefined);
   let html = renderPlacePage(p, { credits: fixtureCredits() });
   assert.doesNotMatch(html, /intent:|data-amap-android/);
   p.location.amap_poiid = 'B001557EGG';
   const href = mapLinks(p)[0].android;
-  const fallback = 'https://uri.amap.com/poidetail?poiid=B001557EGG&src=atr&callnative=1';
+  const fallback = mapLinks(p)[0].href;
   assert.match(href, /^intent:\/\/poi\/detail\?poiid=B001557EGG&/);
   assert.ok(href.includes(';scheme=amapuri;'), href);
   assert.ok(href.includes(';package=com.autonavi.minimap;'), href);
