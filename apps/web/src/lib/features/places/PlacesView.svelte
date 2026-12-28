@@ -337,7 +337,7 @@
 					{/if}
 				</p>
 				<div class="flex flex-col gap-8 md:gap-10">
-					{#each groups as g (g.key)}
+					{#each groups as g, gi (g.key)}
 						{@const pct = g.places.length === 0 ? 0 : g.been / g.places.length}
 						<section class="flex scroll-mt-40 flex-col gap-3 xl:scroll-mt-9" id={anchor(g.key)}>
 							<div class="flex items-end justify-between gap-3" data-places-group={g.key}>
@@ -383,12 +383,13 @@
 								class="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-4 xl:grid-cols-3 xl:gap-5 3xl:grid-cols-4"
 								aria-label={`Cards in ${g.cityName}`}
 							>
-								{#each g.places as p (p.id)}
+								{#each g.places as p, i (p.id)}
 									<PlaceTile
 										place={p}
 										visited={been.has(p.id)}
 										verdict={p.verdict}
 										note={p.note}
+										eager={gi === 0 && i < 6}
 										onopen={(id: string) => {
 											sheet = { kind: 'place', id };
 										}}

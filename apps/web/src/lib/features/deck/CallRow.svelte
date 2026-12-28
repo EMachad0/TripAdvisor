@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
 	import Plus from '@lucide/svelte/icons/plus';
+	import Photo from '#lib/components/shared/Photo.svelte';
 	import TzText from '#lib/components/shell/TzText.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import NoteEditor from '#lib/features/cards/NoteEditor.svelte';
@@ -19,13 +20,23 @@
 		countryName: string;
 		category: { label: string; icon: string } | undefined;
 		readonly: boolean;
+		/** On the first screen: the photo loads at once. */
+		eager?: boolean;
 		onopen: () => void;
 		onpick: (verdict: Verdict) => void;
 	}
 
-	let { row, flag, countryName, category, readonly, onopen, onpick }: Props = $props();
+	let {
+		row,
+		flag,
+		countryName,
+		category,
+		readonly,
+		eager = false,
+		onopen,
+		onpick,
+	}: Props = $props();
 	let adding = $state(false);
-	let thumbFailed = $state(false);
 	const editing = $derived(row.note !== '' || adding);
 	const thumb = $derived(row.place?.thumb ?? null);
 	const tz = $derived(row.place?.tz ?? row.area?.tz ?? null);
@@ -53,24 +64,11 @@
 			<span
 				class="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl bg-muted text-2xl md:size-13"
 			>
-				{#if thumb !== null && !thumbFailed}
-					<img
-						src={thumb}
-						alt=""
-						loading="lazy"
-						class="absolute inset-0 size-full object-cover"
-						onerror={() => {
-							thumbFailed = true;
-						}}
-						{@attach (el: HTMLImageElement) => {
-							if (el.complete && el.naturalWidth === 0) thumbFailed = true;
-						}}
-					/>
-				{:else}
-					<span aria-hidden="true"
-						>{row.round === 'area' ? flag || '🗺️' : (category?.icon ?? '')}</span
-					>
-				{/if}
+				<Photo src={thumb} {eager}>
+					{#snippet fallback()}<span aria-hidden="true"
+							>{row.round === 'area' ? flag || '🗺️' : (category?.icon ?? '')}</span
+						>{/snippet}
+				</Photo>
 			</span>
 			<span class="flex min-w-0 flex-col gap-0.5">
 				<b class="truncate font-serif text-base leading-tight font-semibold">{row.name}</b>

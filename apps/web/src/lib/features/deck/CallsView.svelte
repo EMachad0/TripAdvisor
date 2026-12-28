@@ -69,7 +69,7 @@
 
 {#snippet rows(items: CallItem[])}
 	<div class="grid gap-2.5 3xl:grid-cols-2 3xl:gap-3">
-		{#each items as row (`${row.round}:${row.id}`)}
+		{#each items as row, i (`${row.round}:${row.id}`)}
 			{@const c = country(row.country)}
 			<CallRow
 				{row}
@@ -77,6 +77,7 @@
 				countryName={c.name}
 				category={row.place === null ? undefined : app.content.categories[row.place.category]}
 				readonly={app.isGuest}
+				eager={i < 6}
 				onopen={() => {
 					sheet = { kind: row.round, id: row.id };
 				}}

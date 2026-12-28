@@ -46,7 +46,7 @@
 					lost && 'scale-96 opacity-45 grayscale-60',
 				)}
 			>
-				<CardImage image={p.card.cover} sizes="(min-width: 704px) 40vw, 50vw">
+				<CardImage image={p.card.cover} sizes="(min-width: 704px) 40vw, 50vw" eager>
 					{#snippet fallback()}
 						<span
 							class="absolute inset-0 flex items-start justify-center p-3 pt-8 text-center font-cjk text-xl font-bold text-cat/70 md:text-3xl"

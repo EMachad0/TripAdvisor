@@ -30,6 +30,8 @@
 		/** A lock or unlock of this holiday is on its way (non-optimistic): this card's id, or null to unlock. */
 		pending: string | null | undefined;
 		disabled: boolean;
+		/** On the first screen: the photo loads at once. */
+		eager?: boolean;
 		onopen: () => void;
 		onlock?: (el: HTMLElement) => void;
 		onunlock?: () => void;
@@ -47,6 +49,7 @@
 		topPick,
 		pending,
 		disabled,
+		eager = false,
 		onopen,
 		onlock,
 		onunlock,
@@ -90,6 +93,7 @@
 		<CardImage
 			image={place.card.cover}
 			sizes="(min-width: 1920px) 25vw, (min-width: 1280px) 30vw, (min-width: 704px) 45vw, 100vw"
+			{eager}
 		>
 			{#snippet fallback()}
 				<span

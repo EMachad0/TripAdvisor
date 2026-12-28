@@ -264,6 +264,7 @@
 								topPick={false}
 								pending={undefined}
 								disabled={readOnly}
+								eager={i < 4}
 								onopen={() => {
 									open(p.id);
 								}}
@@ -359,6 +360,7 @@
 									topPick={i === 0 && p.games > 0 && p.id !== lockedId}
 									pending={pending[h.id]}
 									disabled={readOnly}
+									eager={i < 4}
 									onopen={() => {
 										open(p.id);
 									}}

@@ -3,8 +3,9 @@
 // and when the page sits in the app's sheet (?embed=1, <html data-embed="1">) the theme follows the app and Escape
 // or the brand link close the sheet. postMessage protocol (plan section 8): {atr:'close'} and {atr:'ready', path}
 // (the text is on screen; photos may still be loading) to the parent, {atr:'theme', theme} from it; only same-origin
-// messages count. Photos and the map show a sweep of light until they load (place.css), and a map that fails to
-// load is taken out.
+// messages count. Photos and the map show a sweep of light until they load (place.css); one that fails leaves a quiet
+// panel (the map: a line and its pin), not a broken image, and is asked for again when the network comes back. In the
+// sheet, a link to another card says it is opening, and that the connection is slow, until the next page is there.
 
 // ---------- game/lib/trip.js: tzLabel, tzSpots ----------
 const pad = (n) => String(n).padStart(2, '0');
@@ -73,13 +74,26 @@ if (embed && parent !== window) parent.postMessage({ atr: 'ready', path: locatio
 
 // Photos and the map: mark each one when it has loaded (or failed), so its loading sweep stops.
 for (const img of document.images) {
-  const settle = () => {
-    img.classList.add('is-loaded');
-    if (img.naturalWidth === 0) img.closest('.map__frame--static')?.classList.add('map__frame--failed');
+  const settle = (ok) => {
+    img.classList.toggle('is-loaded', ok);
+    img.classList.toggle('is-failed', !ok);
+    img.closest('.map__frame--static')?.classList.toggle('map__frame--failed', !ok);
   };
-  if (img.complete && img.currentSrc !== '') settle();
-  else { img.addEventListener('load', settle, { once: true }); img.addEventListener('error', settle, { once: true }); }
+  if (img.complete && img.currentSrc !== '') settle(img.naturalWidth > 0);
+  else img.classList.add('is-late');
+  img.addEventListener('load', () => settle(true));
+  img.addEventListener('error', () => settle(false));
 }
+/** Setting a photo's address again makes the browser ask for it again. */
+const retryPhotos = () => {
+  if (!navigator.onLine) return;
+  for (const img of document.querySelectorAll('img.is-failed')) {
+    img.classList.remove('is-failed');
+    img.src = img.src;
+  }
+};
+window.addEventListener('online', retryPhotos);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') retryPhotos(); });
 
 // Answer cards carry their country's UTC offset (data-tz); write it beside every time in them.
 if (qa) watchTimes(qa);
@@ -94,4 +108,20 @@ window.addEventListener('message', (e) => {
 if (embed) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') parent.postMessage({ atr: 'close' }, location.origin); });
   document.querySelector('.topbar .brand')?.addEventListener('click', (e) => { e.preventDefault(); parent.postMessage({ atr: 'close' }, location.origin); });
+  // A link to another card opens in this frame, where the browser shows no progress of its own.
+  const note = document.createElement('p');
+  note.className = 'atr-opening'; note.setAttribute('role', 'status');
+  document.body.append(note);
+  let slow;
+  const say = (text) => { note.textContent = text; };
+  document.addEventListener('click', (e) => {
+    const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === '_blank' || a.origin !== location.origin || a.pathname === location.pathname) return;
+    say('Opening…');
+    clearTimeout(slow);
+    slow = setTimeout(() => say('The connection is slow. Still opening; tap the link to try again.'), 4000);
+  });
+  // Back to this page from the next one: it may come out of memory, note and all.
+  window.addEventListener('pagehide', () => { clearTimeout(slow); say(''); });
 }

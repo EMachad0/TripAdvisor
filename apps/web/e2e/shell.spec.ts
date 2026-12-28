@@ -44,6 +44,19 @@ test.describe('signed out', () => {
 		await expect(page.getByText('Wrong username or password.')).toBeVisible();
 		await expect(page).toHaveURL(/\/login/);
 	});
+
+	test('a dead connection keeps the form and does not blame the password', async ({ page }) => {
+		await page.goto('/login');
+		await page.route('**/login*', (route) => route.abort());
+		await page.getByLabel('Username').fill('someone');
+		await page.getByLabel('Password').fill('a-password');
+		await page.getByRole('button', { name: 'Sign in' }).click();
+		await expect(page.getByRole('alert')).toContainText('the connection failed');
+		await expect(page.getByText('Wrong username or password.')).toHaveCount(0);
+		await expect(page.getByLabel('Username')).toHaveValue('someone');
+		await expect(page.getByLabel('Password')).toHaveValue('a-password');
+		await expect(page.getByRole('button', { name: 'Sign in' })).toBeEnabled();
+	});
 });
 
 test.describe('owner', () => {
