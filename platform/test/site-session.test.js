@@ -60,3 +60,25 @@ test('page text and the answer check', () => {
   assert.equal(answerPageProblem({ status: 404, html: '', signedOut: false }, 'a1'), 'HTTP 404');
   assert.match(answerPageProblem({ status: 303, html: '', signedOut: true }, 'a1'), /sign-in page/);
 });
+
+test('an app screen (203) holds no content: an answer card is read from the content the app loads', async () => {
+  const cards = [{ id: 'a1', question: 'Is <it> open?', tldrHtml: 'Yes, <b>daily</b>.', bodyHtml: '<p>From 9:00.</p>' }];
+  let hash = 'h1';
+  const fetchImpl = async (url) => {
+    const { pathname } = new URL(url);
+    if (pathname.startsWith('/api/auth/')) return res(200, '{}', { cookies: ['session=s1; Path=/'] });
+    if (pathname === '/api/content') return res(200, JSON.stringify({ version: 'v', sections: { answers: hash } }));
+    if (pathname === '/api/content/answers/h1') return res(200, JSON.stringify(cards));
+    if (pathname.startsWith('/api/content/')) return res(404);
+    return res(203, '<title>Asia</title><div>Opening</div>');
+  };
+  const s = await openSiteSession({ login: { username: 'guest', password: 'pw' }, site: SITE, fetchImpl });
+  const card = await s.get('/places/answers/a1');
+  assert.equal(answerPageProblem(card, 'a1'), null);
+  assert.equal(htmlTitle(card.html), 'Is <it> open?');
+  assert.match(htmlText(card.html), /Yes, daily .*\nFrom 9:00\./);
+  assert.match(answerPageProblem(await s.get('/places/answers/a2'), 'a2'), /card is not on it/);
+  assert.deepEqual([(await s.get('/today')).app, (await s.get('/today')).status], [true, 203]);
+  hash = 'h2'; // the content changed between the two requests: a problem to look at again, not a crash
+  await assert.rejects(s.get('/places/answers/a1'), SiteSessionError);
+});
