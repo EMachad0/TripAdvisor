@@ -4,13 +4,20 @@ import { WHOLE_TRIP, type Leg, type MapView } from './model.ts';
 
 const WORLD = 2 ** WORLD_Z * TILE;
 
+/** A city off the route is drawn while its country has nights to give and it is a Must or a Maybe, or on request. */
+export const onMap = (
+	l: Pick<Leg, 'open'>,
+	x: { readonly verdict: string | null },
+	skipped: boolean,
+): boolean => skipped || (l.open > 0 && (x.verdict === 'must' || x.verdict === 'maybe'));
+
 /** The world rect to show: the whole trip, or one country's stops and its Must and Maybe cities. */
 export function viewRect(legs: readonly Leg[], view: MapView, skipped: boolean): Rect | null {
 	const all = view === WHOLE_TRIP;
 	const pick = all ? legs : legs.filter((l) => l.c.id === view);
 	const pts: { lat: number | null; lng: number | null }[] = pick.flatMap((l) => [
 		...l.stops.filter((s) => s.located),
-		...l.others.filter((x) => x.verdict === 'must' || x.verdict === 'maybe' || (skipped && !all)),
+		...l.others.filter((x) => onMap(l, x, false) || (skipped && !all)),
 	]);
 	if (pts.length === 0) pts.push(...pick.flatMap((l) => l.c.cities));
 	const b = boundsOf(pts, { min: ((all ? 8 : 0.9) / 360) * WORLD });

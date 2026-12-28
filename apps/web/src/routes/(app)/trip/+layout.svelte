@@ -1,5 +1,5 @@
 <!--
-	The Trip section's sub-tabs (old #subtabs row): Itinerary, Calendar and Map.
+	The Trip section's sub-tabs (old #subtabs row): Itinerary, Calendar, Map and So far.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -21,6 +21,11 @@
 			on: path.startsWith('/trip/calendar'),
 		},
 		{ href: resolve('/(app)/trip/map'), label: 'Map', on: path.startsWith('/trip/map') },
+		{
+			href: resolve('/(app)/trip/so-far'),
+			label: 'So far',
+			on: path.startsWith('/trip/so-far'),
+		},
 	]);
 </script>
 

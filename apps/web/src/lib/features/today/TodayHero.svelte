@@ -5,6 +5,8 @@
 	markup because the e2e specs read the eyebrow and the lede by test id.
 -->
 <script lang="ts">
+	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
+	import { resolve } from '$app/paths';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Progress } from '#lib/components/ui/progress/index.js';
@@ -63,6 +65,14 @@
 				</div>
 			</div>
 		{/if}
+		<a
+			href={resolve('/(app)/trip/so-far')}
+			class="group -mb-2 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-lg font-serif text-lg text-cat italic outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+			>The trip so far, in photos<ArrowRightIcon
+				class="size-4 transition-transform duration-200 xl:group-hover:translate-x-0.5"
+				aria-hidden="true"
+			/></a
+		>
 	</div>
 
 	<div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between xl:justify-end">

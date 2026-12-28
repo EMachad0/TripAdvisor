@@ -85,7 +85,7 @@ export function stayCities(stay: Leg | null | undefined): readonly string[] {
 }
 
 /** Lower case words of a name joined by dashes, as city ids are written: "xian" from "Xi'an". */
-const slug = (s: string): string =>
+export const citySlug = (s: string): string =>
 	s
 		.normalize('NFD')
 		.replace(/[\u0300-\u036f'’]/g, '')
@@ -95,7 +95,7 @@ const slug = (s: string): string =>
 
 /** True when a name ("Chongqing East", "São Paulo (GRU)") contains the city with this id as whole words. */
 export const namesCity = (name: string | null | undefined, city: string): boolean =>
-	city !== '' && `-${slug(name ?? '')}-`.includes(`-${city}-`);
+	city !== '' && `-${citySlug(name ?? '')}-`.includes(`-${city}-`);
 
 /**
  * Where a stay is, in a word or two: "Shanghai" from "Shanghai · Dayin hostel" and from "Dayin hostel · Shanghai (East
@@ -105,5 +105,5 @@ export function stayName(stay: Leg | null | undefined): string {
 	const parts = (stay?.title ?? '').split(' · ').map((x) => x.trim());
 	const bare = parts.map((x) => x.replace(/\s*\([^)]*\)\s*$/, ''));
 	const cities = stayCities(stay);
-	return bare.find((x) => cities.includes(slug(x))) ?? orStr(parts[0], 'Stay');
+	return bare.find((x) => cities.includes(citySlug(x))) ?? orStr(parts[0], 'Stay');
 }
