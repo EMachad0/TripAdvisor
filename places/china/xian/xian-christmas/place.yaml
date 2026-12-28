@@ -30,7 +30,7 @@ best_time: "Dec 24 after dark; leave on the 23:06 sleeper on the 25th"
 book_ahead:
   required: recommended
   lead_days: 15
-  lead_time: "Sleeper tickets go on sale 15 days ahead: book on Dec 11"
+  lead_time: "Sales for Dec 25 opened around Dec 11; the few sleeper berths may be gone"
   method: passport-registered
   links:
     - label: Trip.com trains (Xi'an → Chongqing)
@@ -123,7 +123,7 @@ blocks:
   - type: book_ahead
     steps:
       - days_before: 15
-        text: "Sales open for **Dec 25 (K507)**. Book a **hard sleeper** (¥178) on Trip.com or 12306 with your passport."
+        text: "Sales open for **Dec 25 (K507)**, around Dec 11. Book a **hard sleeper** (¥178) on Trip.com or 12306 with your passport."
       - days_before: 0
         text: "Be at **Xi'an East** (西安东站) by about 22:30. Station security checks passports. Board, sleep, arrive at **Chongqing North** at 08:28."
     passport_note: "Book and board with the **same passport**. It's checked at the station entrance."

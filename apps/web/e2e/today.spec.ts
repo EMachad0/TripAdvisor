@@ -206,6 +206,8 @@ test.describe('owner @readonly', () => {
 	});
 
 	test('the checkout day with a holiday and its day status', async ({ page }) => {
+		// A picked day, not the real one: on 24 Dec 2026 itself the page would follow the clock instead.
+		await page.clock.setFixedTime(new Date('2026-11-15T12:00:00Z'));
 		await open(page, '/today/2026-12-24');
 		await expect(page.getByTestId('lede')).toHaveText('China. You leave today. Next: Kansai base.');
 		// A travel day leads with the day in order: here only the checkout, with nothing booked after it.

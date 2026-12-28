@@ -203,7 +203,15 @@ ${!counts && !stay ? `<div class="budget-bar">Food: paid from your meal money, n
  */
 export function amapHref(place) {
   const loc = place.location || {};
-  if (loc.amap_poiid) return `https://uri.amap.com/poidetail?poiid=${encodeURIComponent(loc.amap_poiid)}&src=atr&callnative=1`;
+  if (loc.amap_poiid) {
+    const id = encodeURIComponent(loc.amap_poiid);
+    if (typeof loc.lat !== 'number' || typeof loc.lng !== 'number') return `https://uri.amap.com/poidetail?poiid=${id}&src=atr&callnative=1`;
+    // Amap's own Share format. On a phone, uri.amap.com/poidetail ends on a blank page or a captcha; this one shows
+    // the listing and offers the app. The fields are split on commas, so a name or an address must not hold one.
+    const g = wgs84ToGcj02(loc.lat, loc.lng);
+    const field = (s) => encodeURIComponent(String(s || '').replaceAll(',', ' '));
+    return `https://wb.amap.com/?p=${id},${g.lat.toFixed(6)},${g.lng.toFixed(6)},${field(place.name_local || place.name)},${field(loc.address_local || loc.address)}`;
+  }
   const keyword = encodeURIComponent(place.name_local || place.name);
   let center = '';
   if (typeof loc.lat === 'number' && typeof loc.lng === 'number') {
@@ -216,8 +224,8 @@ export function amapHref(place) {
 /**
  * The Android form of the Amap button: an intent link that opens the Amap app straight on the POI (needs
  * `location.amap_poiid`), or null. It wraps Amap's `amapuri://poi/detail` scheme
- * (https://lbs.amap.com/api/amap-mobile/guide/android/search) in a Chrome `intent://` URL, with the poidetail web
- * page as the fallback when the app is not installed. Tested on Android Chrome: it lands on the exact listing.
+ * (https://lbs.amap.com/api/amap-mobile/guide/android/search) in a Chrome `intent://` URL, with the web link
+ * (`amapHref`) as the fallback when the app is not installed. Tested on Android Chrome: it lands on the exact listing.
  * Chrome only hands an intent to the app on a real tap in the same tab, so this href must not open a new tab.
  * The page renders the https link and swaps this one in on Android (`AMAP_ANDROID_SWAP`).
  */

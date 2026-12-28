@@ -30,7 +30,7 @@ best_time: "Dec 24 after 20:00, when the bar streets start"
 book_ahead:
   required: recommended
   lead_days: 15
-  lead_time: "Trains go on sale 15 days ahead (Dec 10–11); flights are on sale now"
+  lead_time: "Train sales opened around Dec 10–11; seats may be gone, flights are the backup"
   method: passport-registered
   links:
     - label: Trip.com trains (Dali → Chongqing)
@@ -156,7 +156,7 @@ blocks:
   - type: book_ahead
     steps:
       - days_before: 15
-        text: "Train sales open about **Dec 10** for the 25th and **Dec 11** for the 26th. Book on Trip.com or 12306 with your passport. Flights for Dec 26 were already on sale on Nov 10."
+        text: "Train sales opened about **Dec 10** for the 25th and **Dec 11** for the 26th. Book on Trip.com or 12306 with your passport. Flights for Dec 26 were already on sale on Nov 10."
       - days_before: 0
         text: "Leave the old town early. **Dali station** is in Xiaguan: guides give 45–90 min on bus 8 (¥2–5), so allow 1.5 h, or about 30 min by taxi (¥40–50). The **airport** is about 45 min by taxi (¥80–120)."
     passport_note: "Book and travel with the **same passport**. Station gates scan its photo page."
@@ -204,7 +204,7 @@ blocks:
       - "**Getting to Chongqing on the 26th**: two ways on the day, from timetables read on Nov 10. **Fly**: West Air 12:10 → 13:40, about **¥582 (R$481)**. **Direct train**: G2850, Dali 09:56 → Chongqing West 17:10, **¥530.5 (R$439)**."
       - "**Cheapest, leaving on the 25th**: C9508 at 14:52 to Kunming (17:07, ¥114), then sleeper K986 at 19:03, arriving Chongqing West at 08:03 on the 26th (hard sleeper ¥215). Total **¥329 (R$272)**, and the train is your bed."
       - "Changing in Kunming on the 26th saves almost nothing: D8662 at 07:23 to Kunming South (10:08, ¥155.5), then G2852 at 11:11 to Chongqing West (16:05, ¥369). That's ¥524.5 and one hour earlier than the direct train."
-      - "These are November timetables, and on the dates I checked Ctrip showed the ¥114 seats and the ¥215 sleepers as **sold out, waitlist only**. Book the minute sales open on Dec 10, and keep G2850 or the flight as the fallback."
+      - "These are November timetables, and on the dates I checked Ctrip showed the ¥114 seats and the ¥215 sleepers as **sold out, waitlist only**. Sales opened around Dec 10, so if both are gone, take G2850 or the flight."
       - "The church courtyard has a café. It's a quiet place to sit before the bars open."
   - type: tips
     variant: pitfalls
