@@ -22,4 +22,4 @@ Trip.com totals for 5 nights, taxes included, signed in, on 23 Dec 2026, at ¥1 
 - **Mcsrh Hotel, Chaotianmen** ([麦嘉·拾趣酒店 in Amap](https://uri.amap.com/poidetail?poiid=B0KBK5E7TW&src=atr&callnative=1)): the cheap one, 9.6 from 5,214 reviews, city-view room ¥876 (≈ R$ 742). A Brazilian guest in Dec 2026 reported a hidden entrance, stairs with luggage and a flooding shower.
 - **Social hostels:** Yummyhill 02 and Riverside showed only dorm beds for the full 5 nights.
 
-The social part: [Only Cafe](https://uri.amap.com/poidetail?poiid=B0FFG8DF9Z&src=atr&callnative=1) is 209 m from Atour Light on foot (Amap).
+The social part: [Only Cafe](https://wb.amap.com/?p=B0FFG8DF9Z,29.555101,106.573649,%E9%87%8D%E5%BA%86%E5%BC%B1%E6%B0%B4%E5%92%96%E5%95%A1%E5%AE%A2%E6%A0%88,%E6%B0%91%E7%94%9F%E8%B7%AF9%E5%8F%B7%E9%98%B3%E5%85%89%E6%98%9F%E5%BA%A731-11%E5%8F%B7) is 209 m from Atour Light on foot (Amap).
