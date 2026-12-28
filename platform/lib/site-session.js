@@ -43,7 +43,9 @@ const cookieHeader = (jar) => [...jar].map(([n, v]) => `${n}=${v}`).join('; ');
 
 /**
  * Sign in to the site. → a session { get(path), close() }. Throws SiteSessionError (never with the password in it).
- * `get` follows redirects inside the site only and answers { status, url, html, signedOut }.
+ * `get` follows redirects inside the site only and answers { status, url, html, signedOut }. An app screen (/today,
+ * /places, ...) is drawn in the browser, so its HTML holds no content; the server marks it with a 203 and `get` adds
+ * `app: true`. For /places/answers/<id> it reads the card from the content the app itself loads, and `html` is that card.
  */
 export async function openSiteSession({ login, site = SITE, fetchImpl = fetch } = {}) {
   if (!login) throw new SiteSessionError(`no guest login: ${GUEST_SETUP}`);
@@ -62,6 +64,18 @@ export async function openSiteSession({ login, site = SITE, fetchImpl = fetch } 
   if (r.status === 401 || r.status === 403) throw new SiteSessionError(`the site refused the guest login (HTTP ${r.status}): the stored username or password is wrong. To replace it: ${GUEST_SETUP.replace('add-generic-password', 'add-generic-password -U')}`);
   if (!r.ok || !jar.size) throw new SiteSessionError(`the guest sign-in failed (HTTP ${r.status}${r.ok ? ', no session cookie' : ''})`);
 
+  const json = async (pathname) => {
+    const res = await call(pathname, { headers: { accept: 'application/json' } });
+    if (res.status !== 200) throw new SiteSessionError(`the site did not give its content (${pathname}: HTTP ${res.status})`);
+    try { return JSON.parse(await res.text()); } catch { throw new SiteSessionError(`the site's content is not readable (${pathname})`); }
+  };
+  /** The card `id` as HTML, from the content the app loads ('' when it is not there). */
+  const answerHtml = async (id) => {
+    const { sections } = await json('/api/content');
+    const card = (await json(`/api/content/answers/${sections?.answers}`)).find((a) => a.id === id);
+    return card ? `<title>${escape(card.question)}</title><article id="answer-${escape(card.id)}"><h1>${escape(card.question)}</h1><p>${card.tldrHtml}</p>${card.bodyHtml}</article>` : '';
+  };
+
   return {
     /** GET a site path (must start with "/"). */
     async get(pathname) {
@@ -71,7 +85,16 @@ export async function openSiteSession({ login, site = SITE, fetchImpl = fetch } 
         let res;
         try { res = await call(at, { headers: { accept: 'text/html,*/*' } }); } catch (e) { throw new SiteSessionError(`the site did not answer ${at} (${e.cause?.code || e.message})`); }
         const next = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
-        if (!next) return { status: res.status, url: `${origin}${at}`, html: await res.text(), signedOut: false };
+        if (!next) {
+          const page = { status: res.status, url: `${origin}${at}`, html: await res.text(), signedOut: false };
+          if (res.status !== 203) return page;
+          const card = /^\/places\/answers\/([^/?#]+)/.exec(at);
+          if (!card) return { ...page, app: true };
+          try { return { ...page, app: true, html: await answerHtml(decodeURIComponent(card[1])) }; } catch (e) {
+            if (e instanceof SiteSessionError) throw e;
+            throw new SiteSessionError(`the site did not answer /api/content (${e.cause?.code || e.message})`);
+          }
+        }
         const to = new URL(next, `${origin}${at}`);
         if (to.origin !== origin) return { status: res.status, url: `${origin}${at}`, html: '', signedOut: false, location: to.href };
         if (to.pathname === '/login') return { status: res.status, url: `${origin}${at}`, html: '', signedOut: true };
@@ -87,6 +110,7 @@ export async function openSiteSession({ login, site = SITE, fetchImpl = fetch } 
   };
 }
 
+const escape = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : ENTITIES[e.toLowerCase()] ?? m));
 
@@ -105,7 +129,7 @@ export const htmlTitle = (html) => { const m = /<title[^>]*>([\s\S]*?)<\/title>/
 /** What is wrong with a fetched page that should show answer card `id` (null when it is there). */
 export function answerPageProblem(page, id) {
   if (page.signedOut) return 'the site sent the guest back to the sign-in page';
-  if (page.status !== 200) return `HTTP ${page.status}`;
+  if (page.status !== 200 && !page.app) return `HTTP ${page.status}`;
   if (!page.html.includes(`id="answer-${id}"`)) return 'the page opens but the card is not on it';
   return null;
 }
