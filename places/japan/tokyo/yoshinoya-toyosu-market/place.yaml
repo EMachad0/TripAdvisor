@@ -1,0 +1,155 @@
+id: yoshinoya-toyosu-market
+name: "Yoshinoya, Toyosu Market"
+short_name: Yoshinoya Toyosu Market
+name_local: 吉野家 豊洲市場店
+name_romanized: Yoshinoya Toyosu Shijō-ten
+country: japan
+city: tokyo
+area: Kōtō · Toyosu Market
+category: food
+fame: popular
+tags: [gyudon, chain, cheap-eats, breakfast, solo-friendly]
+kind: Eat
+why: "A ¥498 beef bowl among fish-market workers, at the shop that took over from Yoshinoya's old Tsukiji No. 1. Quick and cheap, not a destination."
+cost:
+  local: 498
+  currency: JPY
+  brl: 17.4
+  note: "Regular plain gyudon (並盛), tax incl. This shop may set its own prices"
+fx: { rate: 0.03494, date: 2026-12-23, source: "frankfurter.dev (ECB reference rate)" }
+time_needed: 15–30 min
+best_time: "9:00–11:00, on a market open day"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Mon, Tue, Thu–Sat 4:30–13:30 (Tabelog; the official page shows the same hours for late December)"
+  closed: Sundays, most Wednesdays and market holidays
+  winter: "The shop follows the market calendar. In your Tokyo days the market is closed on Jan 20, 24 and 27, 2027, so the open days are Jan 21, 22, 23, 25, 26, 28 and 29. The official page lists Dec 24 – Jan 6 as a special-hours period and shows only the coming week, so look again the day before."
+
+location:
+  address: 6-5-1 Toyosu, Koto-ku, Tokyo
+  address_local: 東京都江東区豊洲6-5-1 吉野家 豊洲市場店
+  lat: 35.64428
+  lng: 139.78247
+  nearest_transit: Shijō-mae (Yurikamome), about 5 min walk
+  approximate: true
+
+sources:
+  - url: https://stores.yoshinoya.com/yoshinoya/spot/detail?code=ysn_061452
+    title: Yoshinoya Toyosu Market shop, official store page (hours for the coming week, own prices, payment, access; Japanese)
+    checked: 2026-12-24
+  - url: https://tabelog.com/en/tokyo/A1301/A130101/13227104/
+    title: Yoshinoya Toyosu Market on Tabelog (weekly hours, closed days, map point, reviews to Nov 2026)
+    checked: 2026-12-24
+  - url: https://tabelog.com/en/tokyo/A1301/A130101/13227104/dtlrvwlst/
+    title: Tabelog review list (prices paid at this shop, 2025–26)
+    checked: 2026-12-24
+  - url: https://www.yoshinoya.com/menu/gyudon
+    title: Yoshinoya official gyudon menu and chain prices (Japanese)
+    checked: 2026-12-24
+  - url: https://www.shijou.metro.tokyo.lg.jp/documents/d/shijou/r9suisan-csv
+    title: Tokyo Central Wholesale Market, 2027 closed days for the fish market (CSV, Japanese)
+    checked: 2026-12-24
+  - url: https://www.gotokyo.org/en/spot/1743/index.html
+    title: "Toyosu Market, GO TOKYO (restaurants open to the public, 22 on this floor)"
+    checked: 2026-12-24
+  - url: https://asset.japan.travel/image/upload/v1767774751/pdf/2026_TIC/202601/2026_Toyosu_Fish_Market.pdf
+    title: Toyosu Market 2026 visitor sheet, JNTO (visitor entry 5:00–17:00)
+    checked: 2026-12-24
+  - url: https://www.itmedia.co.jp/business/spv/1904/29/news002_3.html
+    title: ITmedia visit to the Toyosu Market shop, Apr 2019 (short menu, peak hours; Japanese)
+    checked: 2026-12-24
+  - url: https://www.itmedia.co.jp/business/spv/1904/29/news002_2.html
+    title: ITmedia, previous page (Tsukiji shop history, origin of negi-daku; Japanese)
+    checked: 2026-12-24
+  - url: https://www.itmedia.co.jp/business/spv/1904/29/news002_4.html
+    title: ITmedia, next page (spoken orders, items brought from Tsukiji; Japanese)
+    checked: 2026-12-24
+  - url: https://soranews24.com/2018/10/11/japans-oldest-yoshinoya-branch-reopens-in-a-new-location-tokyos-brand-new-toyosu-fish-market/
+    title: SoraNews24 on the move from Tsukiji to Toyosu, Oct 2018
+    checked: 2026-12-24
+  - url: https://japantravelplanning.com/yoshinoya-gyudon/
+    title: Japan Travel Planning on eating at Yoshinoya (multilingual tablets at most branches)
+    checked: 2026-12-24
+  - url: https://stores.yoshinoya.com/yoshinoya/spot/detail?code=ysn_041391
+    title: Yoshinoya Toyosu (4-chōme) shop, official store page (near-24 h hours; Japanese)
+    checked: 2026-12-24
+  - url: https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662
+    title: "JMA: climate normals 1991–2020, Tokyo (January)"
+    checked: 2026-12-24
+confidence: medium
+confidence_note: "Hours, payment and market days are confirmed. The shop says its prices differ from other branches but lists none: ¥498 is the chain price and what a Mar 2026 reviewer paid here. Not confirmed: January hours, an English menu here, today's full menu. Spoken orders and the short menu are from 2019, photos from 2018–19. The pin is Tabelog's."
+last_updated: 2026-12-24
+
+blocks:
+  - type: hero
+    image: beef-bowl
+    caption: "The beef bowl at this shop, photographed on opening day in 2018"
+    hook: Tourists on this floor queue for sushi. Plenty of the people who work the market come here for beef.
+  - type: quick_facts
+    time_needed: 15–30 min
+    best_time: "9:00–11:00, market days"
+    extra:
+      - { label: Order, value: "牛丼 並盛", detail: "Gyūdon, nami-mori: the plain regular bowl" }
+      - { label: Any other branch, value: Does the job, detail: "Tokyo, Osaka or Kyoto: use the nearest one" }
+  - type: highlights
+    items:
+      - title: The heir to shop No. 1
+        text: "Yoshinoya's first shop fed the Tsukiji fish market from **1926**. When the market moved in October 2018, the shop moved with it."
+      - title: Pieces of the old shop
+        text: "In 2019 the walls held a **wood carving** of the early shop and a **painting** of the Tsukiji one. The staff also carried over the old pot's sauce."
+      - title: A workers' canteen
+        text: "In 2019 tourists queued for sushi on this floor, while many of this shop's customers were **market workers**, some of them here almost daily. The peak was **6:00–8:00**."
+      - title: Far cheaper than the sushi
+        text: "Many sushi shops on this floor sold sets for about **¥2,000–3,900** in 2019. A regular beef bowl here was **¥498** in 2026."
+  - type: prose
+    title: Is it worth the trip?
+    text: |-
+      Not by itself. Yoshinoya is a fast-food chain, and the bowl is the usual one: thin beef and onion in a sweet soy sauce, over rice. **Any branch in Tokyo, Osaka or Kyoto does the job** when you're hungry and in a hurry.
+
+      Come to this one if you are already at Toyosu Market or riding the Yurikamome, or if you like the story. It shuts at **13:30**, so it's a breakfast or an early lunch.
+  - type: gallery
+    images:
+      - { file: noren, focus: center, caption: "The orange curtain brought from Tsukiji, on opening day in 2018" }
+      - { file: counter-room, caption: "Inside the shop in 2019: shared counters, red stools, menu on wooden strips" }
+      - { file: market-sign, caption: "The Toyosu Market sign outside" }
+      - { file: restaurant-entrance, caption: "The door to the market's restaurants (関連飲食店舗)" }
+  - type: cost_breakdown
+    items:
+      - { label: Regular gyudon (並盛), local: 498, brl: 17.4 }
+      - { label: Raw egg, local: 110, brl: 3.84, optional: true }
+      - { label: Miso soup, local: 90, brl: 3.14, optional: true }
+  - type: menu
+    title: What to order
+    items:
+      - { name: Beef bowl (regular), name_local: 牛丼 並盛, price_local: 498, price_brl: 17.4, note: "Chain price; a March 2026 reviewer paid the same here", tag: must-try }
+      - { name: Beef bowl (small), name_local: 牛丼 小盛, price_local: 470, price_brl: 16.42, note: "Paid here in March 2026" }
+      - { name: Raw egg, name_local: 玉子, price_local: 110, price_brl: 3.84, note: "Paid here in March 2026" }
+      - { name: Miso soup, name_local: みそ汁, price_local: 90, price_brl: 3.14, note: "Paid here in October 2025" }
+    note: "This shop sells little besides the plain bowl. At other branches the official menu also has green onion and egg (ねぎ玉牛丼) and cheese (チーズ牛丼), **¥660** each in regular size."
+  - type: map
+    note: "From Shijō-mae Station, follow the walkway to **Block 6**, the Fisheries Intermediate Wholesale Market Building (水産仲卸売場棟). The shop is on the **3rd floor**, unit 11."
+  - type: tips
+    variant: insider
+    items:
+      - "Say **\"gyūdon, nami\"**. In 2019 the staff here took orders by voice, so don't count on a tablet. Most other branches have tablets with several languages."
+      - "Ask for **negi-daku** if you want extra onion. That order began at the Tsukiji shop, and this one still took it in 2018."
+      - "Pay by **Visa, Mastercard or a Suica-type IC card**. The official page lists all of them for this shop."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Don't come on Jan 20, 24 or 27.** The market is closed, and the shop follows its calendar."
+      - "Don't mix it up with **吉野家 豊洲店**, the ordinary branch at Toyosu 4-1-1. That one is open almost 24 hours, so it's the backup if you arrive after 13:30."
+      - "The shop opens at 4:30, but visitors can only enter the market from **5:00**."
+  - type: weather
+    temp_low_c: 1
+    temp_high_c: 10
+    conditions: Dry and cold
+    note: "January normals for central Tokyo (JMA): 1.2 °C low, 9.8 °C high. You eat indoors, so the cold only matters on the walk from the station."
+    wear: Your normal winter jacket
+  - type: pairs_well
+    items:
+      - { id: yurikamome-odaiba-persona-3-ride, note: "Same train line. Eat first, then ride on to Odaiba and Rainbow Bridge." }
+      - { id: tsukiji-outer-market-sushi-breakfast, note: "The other market breakfast: sushi, in the old neighbourhood." }

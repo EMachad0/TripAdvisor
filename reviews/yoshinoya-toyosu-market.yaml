@@ -1,0 +1,19 @@
+# Independent review of yoshinoya-toyosu-market. Written by `./atr review`; do not edit by hand.
+id: yoshinoya-toyosu-market
+type: place
+reviewed: 2026-12-24
+verdict: pass
+content_hash: 7847010af2ca5f36c3a8c48b911f61a48679c983d757e0669d772eb01c7cf534
+facts:
+  supported: 3
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[0].hook
+    problem: The new hook puts the sushi queues "upstairs", but they are on the same 3rd floor as this shop. It also contradicts the page's own highlight 3 ("on this floor") and the map note (3rd floor, unit 11).
+    evidence: The hook now reads "Tourists on this floor queue for sushi", which matches highlight 3 and the map note. https://www.itmedia.co.jp/business/spv/1904/29/news002_3.html — "豊洲市場店は「水産仲卸売場棟」3階にある飲食店エリアの一角にある。同エリアを歩いてみると、寿司店には観光客が行列をつくって並んでいた"
+rereview_of: 4680783a89ecbec4a4465d6052532a3764575bc482fae8bab3a26f6d7a7ef064
+summary: "The earlier finding is fixed: the hook now puts the sushi queues on the shop's own floor, as the ITmedia article does. The changed sushi price line is also supported (\\\"多くの寿司店は2000～3000円台の鉄火丼やにぎり寿司セットを提供\\\"), the page validates, and the changed text displays correctly on the phone; no blockers seen in the unchanged content, whose sources were not reopened."
+model: claude-opus-5-6
+cost_usd: 0.298

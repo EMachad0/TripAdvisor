@@ -26,18 +26,25 @@ best_time: "Crossing after dark; rooftop slot just before sunset"
 book_ahead:
   required: recommended
   lead_days: 14
-  lead_time: "Web tickets go on sale 2 weeks before the date"
+  lead_time: "Tickets open 2 weeks ahead: 7 Jan for Thu 21 Jan, 15 Jan for Fri 29 Jan"
   method: website
   links:
-    - label: SHIBUYA SKY tickets (official)
+    - label: SHIBUYA SKY tickets (official, English)
+      url: "https://shibuyasky-ticket.triplabo.jp/en/product/prod_agqchhbawn64ljait24jy4xvm4"
+      note: "The new ticket site for international customers: pick a date, then a 20-minute entry slot"
+    - label: Official ticket page
       url: "https://www.shibuya-scramble-square.com/sky/ticket/"
-      note: "Use the button for international customers. Timed entry; pick your slot"
-  notes: "Sunset and night slots sell out: on 11 Nov 2026 that day's tickets were gone when we checked. If the web sells out, so does the counter. The site announces new purchase and entry methods from 19 Nov 2026, so re-check the steps when you book."
+      note: "Prices and rules, in Japanese; its international button leads to the same ticket site"
+  passport: true
+  rules_changed:
+    date: 2026-11-19
+    note: "New ticket site: you need an account and a 3-D Secure card, and your **passport** opens the entry gate."
+  notes: "Sunset slots go first: on 23 Dec almost every entry from 15:00 to 17:59 was gone for all dates on sale (to 6 Jan). If the web sells out, so does the counter. **Free cancellation** until the day before, and on the day if the roof is closed at your entry time."
 
 hours:
   summary: "Shibuya Sky 10:00–22:30, last entry 21:20. The crossing never closes"
   closed: "Shibuya Sky closes on New Year's Day"
-  winter: "No winter hours listed. The open-air rooftop can close without notice when the weather turns (rain, strong wind), and there are no refunds once you're inside. The site reports the rooftop and the indoor floors separately, so the indoor deck may still be open. Your Japan dates are now 4–22 Jan 2027, after the 1 Jan closure."
+  winter: "Normal hours on your Tokyo dates (21–29 Jan); the short New Year hours end on 3 Jan. The open-air rooftop can close without notice in rain, snow or strong wind. If it is closed at your entry time you can cancel free that day, but not once you have gone in. The 46th-floor indoor deck stays open."
 
 location:
   address: "Shibuya Scramble Square, 2-24-12 Shibuya, Shibuya-ku, Tokyo"
@@ -49,10 +56,19 @@ location:
 sources:
   - url: https://www.shibuya-scramble-square.com/sky/ticket/
     title: "SHIBUYA SKY official ticket page: web/counter prices, 2-week sales window, rooftop closure note (rendered in Chrome)"
-    checked: 2026-11-11
+    checked: 2026-12-23
   - url: https://www.shibuya-scramble-square.com/sky/
     title: "SHIBUYA SKY official top page: hours 10:00–22:30, last entry 21:20, live rooftop status and sunset time (rendered)"
-    checked: 2026-11-11
+    checked: 2026-12-23
+  - url: https://shibuyasky-ticket.triplabo.jp/en/product/prod_agqchhbawn64ljait24jy4xvm4
+    title: "SHIBUYA SKY ticket site (English): slots on sale to 6 Jan 2027, prices, passport entry, cancellation, New Year hours"
+    checked: 2026-12-23
+  - url: https://shibuyasky-ticket.triplabo.jp/en/faq
+    title: "SHIBUYA SKY ticket site FAQ (English): account needed, 3-D Secure cards only, passport for entry"
+    checked: 2026-12-23
+  - url: https://www.shibuya-scramble-square.com/assets/pdf/about/20250227scsq.pdf
+    title: "Shibuya Scramble Square notice, 27 Feb 2025: web sales open at 00:00, 2 weeks before the entry date"
+    checked: 2026-12-23
   - url: https://www.gotokyo.org/en/spot/1749/index.html
     title: "GO TOKYO (official Tokyo guide): SHIBUYA SKY, updated 23 Apr 2026: New Year's Day closure, rooftop rules, no refunds after entry"
     checked: 2026-11-11
@@ -63,8 +79,8 @@ sources:
     title: "Tokyo (Wikipedia): climate table, January normals 1991–2020"
     checked: 2026-11-11
 confidence: medium
-confidence_note: "Prices, hours and the 2-week sales window are from the official site on 11 Nov 2026. The site announces new purchase and entry methods from 19 Nov 2026; the notice itself would not load, so the booking steps may change. Jan 2027 sunset times aren't sourced here: the official top page shows each day's sunset."
-last_updated: 2026-11-11
+confidence_note: "Prices, hours, sales window and the new ticket steps are from the official site and its ticket site, read 23 Dec 2026. The 00:00 opening hour is from a 2025 notice, older than the new ticket site; the current pages give no hour. Sunset times for 21–29 Jan are computed. Tickets for your dates were not on sale yet."
+last_updated: 2026-12-23
 
 blocks:
   - type: hero
@@ -83,13 +99,13 @@ blocks:
         detail: Can close without notice in bad weather
       - label: Ticket window
         value: 2 weeks ahead
-        detail: Web sells out first, counter after
+        detail: "Your passport is the entry pass"
   - type: highlights
     items:
       - title: The scramble, from street level
         text: "Every light cycle, **1,000–2,000 people** cross at once from all sides. It costs nothing. Cross it a few times, then find a window above it."
       - title: A rooftop with no glass
-        text: "Shibuya Sky's roof is an open deck **229 m** above the crossing, with Tokyo all around you. Loose hats, tripods and selfie sticks aren't allowed up there."
+        text: "Shibuya Sky's roof is an open deck **229 m** above the crossing, with Tokyo all around you. Bags, hats, tripods and selfie sticks aren't allowed up there."
       - title: Sunset into night
         text: "Book an entry just before sunset and stay as the city lights up. The official page shows each day's sunset time. You can stay until closing at **22:30**."
       - title: Shibuya after dark
@@ -100,9 +116,9 @@ blocks:
     text: |-
       Start at street level. Come out of the **Hachikō exit**, wait for the lights to change and walk the crossing in one direction, then back diagonally. It's free and open at any hour.
 
-      Then go up. Shibuya Sky is on top of **Shibuya Scramble Square**, the tower connected to the station. Tickets are timed. An entry before 15:00 costs ¥2,700 online, and one from 15:00 costs ¥3,400. In January the sunset falls in the more expensive band, and those slots go first.
+      Then go up. Shibuya Sky is on top of **Shibuya Scramble Square**, the tower connected to the station. Tickets are timed. An entry before 15:00 costs ¥2,700 online, and one from 15:00 costs ¥3,400. In late January the sun sets around 17:00, in the more expensive band, and those slots go first.
 
-      Winter is the honest catch. The roof is open-air and closes when the weather turns. If that happens you only get the indoor floors, and there are no refunds once you've entered. Check the forecast before your slot.
+      Winter is the honest catch. The roof is open-air and closes when the weather turns. If it is closed at your entry time you can cancel free that day; once you've gone in, there are no refunds. Check the forecast before your slot.
   - type: gallery
     images:
       - file: view-down
@@ -114,12 +130,15 @@ blocks:
     text: Cold wind on the roof, the city turning gold and then neon, and the crossing pulsing far below like a heartbeat.
   - type: book_ahead
     steps:
+      - days_before: 15
+        text: "Make an account on the ticket site and have your **passport number** and a **3-D Secure** card ready."
       - days_before: 14
-        text: "Web tickets for your date go on sale **2 weeks ahead**. Choose a slot starting just before sunset (15:00+ price, ¥3,400)."
+        text: "Buy as soon as your date opens: a 2025 notice says **00:00 UTC+9**. For sunset (about 17:00) take a **16:00–16:39** entry, ¥3,400. For Thu 21 Jan that is Thu 7 Jan, 00:00 UTC+9 (Wed 6 Jan, 22:00 in Thailand)."
       - days_before: 1
-        text: "Check the forecast. The rooftop can close without notice when the weather turns."
+        text: "Check the forecast. This is the last day to cancel free for any reason."
       - days_before: 0
-        text: "SHIBUYA SKY is on floors 14, 45–46 and the roof of Shibuya Scramble Square. Leave bags in the 46th-floor lockers before the roof."
+        text: "Be at the **14th-floor** entrance inside your 20-minute slot; late arrivals may be refused. Hold your passport on the gate reader. Leave bags in the 46th-floor lockers before the roof."
+    passport_note: "Bring the **passport you booked with**: it opens the gate. The QR code is only for staff to check."
   - type: cost_breakdown
     items:
       - label: Shibuya Crossing
@@ -139,21 +158,21 @@ blocks:
   - type: tips
     variant: insider
     items:
-      - "Set an alarm for **14 days before** your date. The sales window opens then, and sunset slots don't last."
+      - "No sunset slot left? **Night entries last longer**: on 23 Dec, slots from about 18:00–19:00 on were still open for 4–6 Jan."
       - "The official top page shows **today's rooftop status** (open or closed) and the sunset time. Check it on the day."
       - "Cross the scramble once **after 22:30**, when Shibuya Sky has closed and the nightlife is just getting going."
   - type: tips
     variant: pitfalls
     items:
       - "If web tickets are sold out, **the counter is sold out too**. Don't count on a walk-up."
-      - "No refunds after entry, even if the rooftop shuts while you're up there."
+      - "No refunds after entry, even if the rooftop shuts while you're up there. If it is already closed at your entry time, cancel on the site **that same day** instead of going in."
       - "Big bags, food and drink aren't allowed. Station lockers are for luggage; smaller items go in the 46th-floor lockers."
   - type: weather
     temp_low_c: 1
     temp_high_c: 10
     conditions: Cold, dry and mostly sunny
     note: "Tokyo's January averages 1 °C at night and 10 °C by day, with about 5 wet days. Clear winter air gives long views, but at 229 m the wind cuts. Expect it to feel colder than street level."
-    wear: Warm coat, gloves, a hat that won't blow off (or none)
+    wear: "Warm coat with pockets, gloves, a hood (hats aren't allowed on the roof)"
   - type: pairs_well
     items:
       - id: womb-shibuya
