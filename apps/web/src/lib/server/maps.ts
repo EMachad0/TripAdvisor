@@ -372,42 +372,63 @@ export async function routeMap(frame: RouteFrameArgs): Promise<MapImage | null> 
 	return renderStaticMap(lat, lng, { zoom, width, height });
 }
 
+interface MapSpot {
+	lat: number;
+	lng: number;
+	zoom: number;
+}
+
+/** Where a page's embedded map is centred, or null when the page has none. */
+function spotOf(files: ContentFiles, kind: 'place' | 'area', id: string): MapSpot | null {
+	let at: { lat: unknown; lng: unknown; zoom: number };
+	if (kind === 'place') {
+		const p = files.byId.get(id);
+		const block = p === undefined ? null : mapBlock(p);
+		if (p === undefined || block === null || block.embed === false) return null;
+		at = { lat: p.location?.lat, lng: p.location?.lng, zoom: placeZoom(p) };
+	} else {
+		const a = files.areas.find((x) => x.id === id);
+		if (a === undefined) return null;
+		at = { lat: a.lat, lng: a.lng, zoom: areaZoom(a) };
+	}
+	const { lat, lng, zoom } = at;
+	return typeof lat === 'number' && typeof lng === 'number' ? { lat, lng, zoom } : null;
+}
+
+const spotKey = ({ lat, lng, zoom }: MapSpot): string =>
+	mapKey(lat, lng, zoom, MAP_SIZE.width, MAP_SIZE.height);
+
+/** What decides a page's map image (its file name in the cache), or null when the page has none. */
+export function embeddedMapKey(
+	files: ContentFiles,
+	kind: 'place' | 'area',
+	id: string,
+): string | null {
+	const spot = spotOf(files, kind, id);
+	return spot === null ? null : spotKey(spot);
+}
+
 /**
  * embeddedMap over given content files and render options (tests and the live function). The page never waits for
- * the image: a map not in the cache yet starts rendering here and the page's <img> gets it from /map or /area-map
- * when it is done. Offline with no cached image there is nothing to show, so the page gets no map.
+ * the image: a map not in the cache yet starts rendering here (not with `render: false`) and the page's <img> gets it
+ * from /map or /area-map when it is done. Offline with no cached image there is nothing to show, so the page gets no
+ * map.
  */
 export function embeddedMapOf(
 	files: ContentFiles,
 	kind: 'place' | 'area',
 	id: string,
-	deps: RenderDeps = {},
+	{ render = true, ...deps }: RenderDeps & { render?: boolean } = {},
 ): Promise<EmbeddedMap | null> {
-	let point: { lat: unknown; lng: unknown; zoom: number };
-	let url: string;
-	if (kind === 'place') {
-		const p = files.byId.get(id);
-		const block = p === undefined ? null : mapBlock(p);
-		if (p === undefined || block === null || block.embed === false) return Promise.resolve(null);
-		point = { lat: p.location?.lat, lng: p.location?.lng, zoom: placeZoom(p) };
-		url = `/map/${encodeURIComponent(p.id)}.webp`;
-	} else {
-		const a = files.areas.find((x) => x.id === id);
-		if (a === undefined) return Promise.resolve(null);
-		point = { lat: a.lat, lng: a.lng, zoom: areaZoom(a) };
-		url = `/area-map/${encodeURIComponent(a.id)}.webp`;
-	}
-	const { lat, lng, zoom } = point;
-	if (typeof lat !== 'number' || typeof lng !== 'number') return Promise.resolve(null);
-	const { width, height } = MAP_SIZE;
-	const cached = fs.existsSync(
-		path.join(deps.cacheDir ?? mapCacheDir(), 'maps', mapKey(lat, lng, zoom, width, height)),
-	);
+	const spot = spotOf(files, kind, id);
+	if (spot === null) return Promise.resolve(null);
+	const cached = fs.existsSync(path.join(deps.cacheDir ?? mapCacheDir(), 'maps', spotKey(spot)));
 	if (!cached) {
 		if (deps.offline ?? process.env['ATR_OFFLINE'] === '1') return Promise.resolve(null);
-		void renderStaticMap(lat, lng, { zoom }, deps);
+		if (render) void renderStaticMap(spot.lat, spot.lng, { zoom: spot.zoom }, deps);
 	}
-	return Promise.resolve({ url, width, height });
+	const url = `/${kind === 'place' ? 'map' : 'area-map'}/${encodeURIComponent(id)}.webp`;
+	return Promise.resolve({ url, ...MAP_SIZE });
 }
 
 /**

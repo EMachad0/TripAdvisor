@@ -3,6 +3,8 @@
 // and the route's Cache-Control. Shared by /media, /area-media, /map, /area-map and /assets.
 import fs from 'node:fs';
 import path from 'node:path';
+import { tagOf } from '#lib/server/tag.js';
+import { TAG_HEADER } from '../../service-worker/strategy.js';
 
 const TYPES: Readonly<Record<string, string>> = {
 	'.html': 'text/html; charset=utf-8',
@@ -29,10 +31,14 @@ export function notFound(): Response {
 	);
 }
 
-/** The file with its content type and `cache`, or the JSON 404 when it is not a regular file. */
+/**
+ * The file with its content type and `cache`, or the JSON 404 when it is not a regular file. `tag`: what the offline
+ * list tags this kind of file by (#lib/server/offline.ts), a map by its name in the cache, a style or font by its bytes.
+ */
 export async function fileResponse(
 	file: string | null | undefined,
 	cache: string,
+	tag?: 'name' | 'bytes',
 ): Promise<Response> {
 	if (file === null || file === undefined) return notFound();
 	let body: Buffer;
@@ -47,6 +53,9 @@ export async function fileResponse(
 		headers: {
 			'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream',
 			'cache-control': cache,
+			...(tag === undefined
+				? {}
+				: { [TAG_HEADER]: tagOf(tag === 'name' ? path.basename(file) : body) }),
 		},
 	});
 }

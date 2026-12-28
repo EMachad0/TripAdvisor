@@ -1,8 +1,13 @@
-// What the offline copy saves (GET /api/offline, read by #lib/offline/download.svelte.ts): every place and area page in
-// both forms (on its own and in the sheet's iframe), one rendition of every photo those pages and the screens show,
-// the static maps, and the platform pages' stylesheet and fonts. The app screens need nothing here: the service
-// worker's precache holds the app shell, which opens all of them, and the content they show is kept in IndexedDB
+// What the offline copy saves (GET /api/offline, read by #lib/offline/download.svelte.ts): every place and area page
+// once (the worker makes the sheet's form of it), one rendition of every photo those pages and the screens show, the
+// static maps, and the platform pages' stylesheet and fonts. The app screens need nothing here: the service worker's
+// precache holds the app shell, which opens all of them, and the content they show is kept in IndexedDB
 // (#lib/content/saved.ts).
+//
+// Each address whose bytes can change has a tag; the phone fetches again only what has another tag than the bytes it
+// saved. A page's tag is a hash of its rendered HTML (offline-list.ts), so nothing printed on it can be forgotten; a
+// map's comes from its point and zoom, a style's or font's from its bytes. Photos have none: a changed photo gets a new
+// name.
 //
 // Not saved: the city map's tiles (one city is hundreds of OpenStreetMap tiles, and bulk downloads are against the
 // tile servers' usage policy).
@@ -12,24 +17,27 @@ import { mediaUrl, areaMediaUrl } from '@atr/shared/content';
 import type { ContentPayload } from '../content/types.ts';
 import type { OfflineManifest } from '../offline/plan.ts';
 import { frameArgs } from '../features/routemap/frames.ts';
-import { mapBlock, type ContentFiles } from './maps.ts';
+import { embeddedMapKey, mapKey, type ContentFiles } from './maps.ts';
 import type { Credit } from './platform.js';
+import { tagOf } from './tag.ts';
 
 export type { OfflineManifest };
 
 export interface ManifestDeps {
 	/** The size of a file on disk, or null when it is missing. */
 	size?: (file: string) => number | null;
-	/** The files under the /assets folder, as paths relative to it. */
-	assets?: () => string[];
+	/** The files under the /assets folder and the embed glue: their address and what decides their bytes. */
+	styles?: ReadonlyMap<string, string | Uint8Array>;
+	/** The tag of each page, by address (pageTags in offline-list.ts). */
+	pageTags?: ReadonlyMap<string, string>;
 }
 
 const enc = encodeURIComponent;
 
-/** About this much per place or area page (measured: 30 to 90 kB). */
-const ITEM_PAGE_BYTES = 60_000;
-/** About this much per static map (1200 × 720 WebP). */
-const MAP_BYTES = 150_000;
+/** About this much per place or area page (measured: 32 kB on average). */
+const PAGE_BYTES = 32_000;
+/** About this much per static map (1200 × 720 WebP; measured: 121 kB on average). */
+const MAP_BYTES = 121_000;
 
 function fileSize(file: string): number | null {
 	try {
@@ -76,9 +84,18 @@ export function offlineManifest(
 	deps: ManifestDeps = {},
 ): OfflineManifest {
 	const size = deps.size ?? fileSize;
-	let bytes = 0;
+	const pages: string[] = [];
 	const out = new Set<string>();
+	const tags: Record<string, string> = {};
+	let photoBytes = 0;
+	let photoCount = 0;
+	let maps = 0;
 
+	const page = (url: string): void => {
+		pages.push(url);
+		const tag = deps.pageTags?.get(url);
+		if (tag !== undefined) tags[url] = tag;
+	};
 	const photos = (
 		mediaDir: string,
 		credits: readonly Credit[],
@@ -92,43 +109,50 @@ export function offlineManifest(
 			const w = photoWidth(c, (x) => on(x) !== null);
 			if (w === null) continue;
 			const u = url(file, w);
-			if (!out.has(u)) bytes += on(w) ?? 0;
+			if (out.has(u)) continue;
 			out.add(u);
+			photoBytes += on(w) ?? 0;
+			photoCount++;
 		}
 	};
+	const map = (url: string, key: string | null): void => {
+		if (key === null) return;
+		out.add(url);
+		tags[url] = tagOf(key);
+		maps++;
+	};
 
-	const pages: string[] = [];
-	let maps = 0;
 	for (const p of files.places) {
-		pages.push(`/place/${enc(p.id)}`, `/place/${enc(p.id)}?embed=1`);
+		page(`/place/${enc(p.id)}`);
 		photos(p._meta.mediaDir, p._meta.credits, (f, w) => mediaUrl(p.id, f, w));
-		const block = mapBlock(p);
-		const located = typeof p.location?.lat === 'number' && typeof p.location.lng === 'number';
-		if (located && block !== null && block.embed !== false) {
-			out.add(`/map/${enc(p.id)}.webp`);
-			maps++;
-		}
+		map(`/map/${enc(p.id)}.webp`, embeddedMapKey(files, 'place', p.id));
 	}
 	for (const a of files.areas) {
-		pages.push(`/area/${enc(a.id)}`, `/area/${enc(a.id)}?embed=1`);
+		page(`/area/${enc(a.id)}`);
 		photos(a._meta.mediaDir, a._meta.credits, (f, w) => areaMediaUrl(a.country, f, w));
-		if (typeof a.lat === 'number' && typeof a.lng === 'number') {
-			out.add(`/area-map/${enc(a.id)}.webp`);
-			maps++;
-		}
+		map(`/area-map/${enc(a.id)}.webp`, embeddedMapKey(files, 'area', a.id));
 	}
 	for (const [key, frame] of Object.entries(frameArgs(payload))) {
 		if (frame === null) continue;
-		out.add(`/route-map/${enc(key)}.webp`);
-		maps++;
+		const { lat, lng, zoom, width, height } = frame.args;
+		map(`/route-map/${enc(key)}.webp`, mapKey(lat, lng, zoom, width, height));
 	}
-	for (const f of deps.assets?.() ?? []) out.add(`/assets/${f.split('/').map(enc).join('/')}`);
-	out.add('/embed/place.css');
-	out.add('/embed/place.js');
+	for (const [url, bytes] of deps.styles ?? []) {
+		out.add(url);
+		tags[url] = tagOf(bytes);
+	}
 
-	// Pages and maps are estimated.
-	bytes += pages.length * ITEM_PAGE_BYTES;
-	bytes += maps * MAP_BYTES;
-
-	return { version, content: payload.version, pages, files: [...out], bytes };
+	return {
+		version,
+		content: payload.version,
+		pages,
+		files: [...out],
+		tags,
+		each: {
+			page: PAGE_BYTES,
+			map: MAP_BYTES,
+			photo: photoCount === 0 ? 0 : Math.round(photoBytes / photoCount),
+		},
+		bytes: pages.length * PAGE_BYTES + maps * MAP_BYTES + photoBytes,
+	};
 }

@@ -3,9 +3,11 @@ import {
 	cacheable,
 	goodLink,
 	isLeftover,
+	OFFLINE_FORMAT,
 	offlineHtml,
 	offlineKey,
 	precachesToKeep,
+	readRecord,
 	refreshAfterMs,
 	requestedWidth,
 	strategyOf,
@@ -127,7 +129,7 @@ test('the page for what is not saved offers another try and the way back into th
 });
 
 describe('saved files', () => {
-	test('one key per photo whatever the width, and no query except the sheet variant', () => {
+	test('one key per photo whatever the width and per page whatever the query', () => {
 		expect(offlineKey(u('/media/yu-garden/pond-640.webp'))).toBe('/media/yu-garden/pond.webp');
 		expect(offlineKey(u('/media/yu-garden/pond-2048.webp'))).toBe('/media/yu-garden/pond.webp');
 		expect(offlineKey(u('/media/yu-garden/tea-house-2-1280.webp'))).toBe(
@@ -138,8 +140,8 @@ describe('saved files', () => {
 		);
 		expect(offlineKey(u('/route-map/overview.webp?v=3'))).toBe('/route-map/overview.webp');
 		expect(offlineKey(u('/map/yu-garden.webp'))).toBe('/map/yu-garden.webp');
-		expect(offlineKey(u('/place/yu-garden?embed=1'))).toBe('/place/yu-garden?embed=1');
-		expect(offlineKey(u('/area/shanghai?embed=1&x=1'))).toBe('/area/shanghai?embed=1');
+		expect(offlineKey(u('/place/yu-garden?embed=1'))).toBe('/place/yu-garden');
+		expect(offlineKey(u('/area/shanghai?embed=1&x=1'))).toBe('/area/shanghai');
 		expect(offlineKey(u('/place/yu-garden'))).toBe('/place/yu-garden');
 		expect(offlineKey(u('/places/answers?embed=1'))).toBe('/places/answers');
 	});
@@ -165,5 +167,19 @@ describe('saved files', () => {
 		expect(goodLink({ type: 'cellular', effectiveType: '4g' })).toBe(false);
 		expect(goodLink({ effectiveType: '3g' })).toBe(false);
 		expect(goodLink({ saveData: true })).toBe(false);
+	});
+});
+
+describe('the record of the copy', () => {
+	const old = { version: 'v', content: 'c', savedAt: '', complete: true, pages: [], saved: 1 };
+
+	test('one without a format is the shape of today, so an upgrade loses nothing', () => {
+		expect(readRecord(old)).toEqual(old);
+		expect(readRecord({ ...old, format: OFFLINE_FORMAT })).not.toBeNull();
+	});
+
+	test('another format is not read', () => {
+		expect(readRecord({ ...old, format: OFFLINE_FORMAT + 1 })).toBeNull();
+		expect(readRecord('<html>')).toBeNull();
 	});
 });

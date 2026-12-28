@@ -2,7 +2,7 @@
 // date behind the screen; `payload` changes in one step, so no screen ever sees half an update.
 import { browser } from '$app/env';
 import { isoNow } from './derive.ts';
-import { openSavedContent, type SavedContent } from './saved.ts';
+import { openSavedContent, type DeviceContent } from './saved.ts';
 import type { ContentPayload } from './types.ts';
 import { updateContent } from './update.ts';
 
@@ -21,10 +21,12 @@ export class ContentStore {
 	payload = $state.raw<ContentPayload | null>(null);
 	/** Nothing is saved and it could not be fetched. */
 	missing = $state(false);
+	/** Whether `payload` is saved on the device. False: only in memory, so the next start needs the network. */
+	onDevice = $state(false);
 	/** When this content was loaded (ISO): the "now" of cards with no firstSeen row yet. */
 	loadedAt = $state('');
 
-	#saved: SavedContent | null = null;
+	#saved: DeviceContent | null = null;
 	/** The server said so before anyone listened (a page's `load` starts the store before the layout is there). */
 	#signedOut = false;
 	#updating: Promise<void> | null = null;
@@ -71,7 +73,7 @@ export class ContentStore {
 		return this.#updating;
 	}
 
-	async #update(saved: SavedContent): Promise<void> {
+	async #update(saved: DeviceContent): Promise<void> {
 		if ((await updateContent(saved, { tries: 2 })) === 'signed-out') {
 			this.#signedOut = true;
 			this.#hooks.signedOut();
@@ -79,7 +81,13 @@ export class ContentStore {
 		}
 		// `same` still loads when another tab saved this content while this one showed an older one.
 		const current = await saved.manifest();
-		if (current === null || current.version === this.payload?.version) return;
+		if (current === null) return;
+		// The disk did not take it before: it may now.
+		if (!saved.onDevice(current.version)) await saved.commit(current);
+		if (current.version === this.payload?.version) {
+			this.onDevice = saved.onDevice(current.version);
+			return;
+		}
 		const next = await saved.load();
 		if (next === null) return;
 		if (this.payload !== null) await this.#hooks.free();
@@ -88,6 +96,7 @@ export class ContentStore {
 
 	#show(payload: ContentPayload): void {
 		this.payload = payload;
+		this.onDevice = this.#saved?.onDevice(payload.version) ?? false;
 		this.loadedAt = isoNow();
 		this.missing = false;
 		this.#settle();

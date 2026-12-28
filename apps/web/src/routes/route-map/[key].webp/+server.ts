@@ -10,5 +10,5 @@ import type { RequestHandler } from './$types';
 export const GET: RequestHandler = async ({ params }) => {
 	const frame = frameOf(getContent().payload, params.key);
 	const map = frame === null ? null : await routeMap(frame).catch(() => null);
-	return fileResponse(map?.file, MAP_CACHE_CONTROL);
+	return fileResponse(map?.file, MAP_CACHE_CONTROL, 'name');
 };

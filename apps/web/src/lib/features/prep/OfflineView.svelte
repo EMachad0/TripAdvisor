@@ -14,6 +14,7 @@
 	import * as AlertDialog from '#lib/components/ui/alert-dialog/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Progress } from '#lib/components/ui/progress/index.js';
+	import { contentStore } from '#lib/content/store.svelte.js';
 	import PageHeader from '#lib/components/shell/PageHeader.svelte';
 	import { offlineCopy as copy } from '#lib/offline/download.svelte.js';
 	import { formatBytes } from '#lib/offline/plan.js';
@@ -37,15 +38,17 @@
 		installed = matchMedia('(display-mode: standalone)').matches;
 		const on = (): void => {
 			online = true;
-			void copy.check();
+			if (copy.meta === null) void copy.check();
 		};
 		const off = (): void => {
 			online = false;
 		};
 		addEventListener('online', on);
 		addEventListener('offline', off);
-		void copy.load();
-		if (navigator.onLine) void copy.check();
+		void copy.load().then(() => {
+			// For the size, which only shows while nothing is saved.
+			if (navigator.onLine && copy.meta === null) void copy.check();
+		});
 		return () => {
 			removeEventListener('online', on);
 			removeEventListener('offline', off);
@@ -71,11 +74,14 @@
 	const status = $derived.by((): { label: string; tone: 'ok' | 'maybe' } | null => {
 		if (meta === null || copy.running) return null;
 		if (copyState === 'synced') return { label: 'Up to date', tone: 'ok' };
+		if (copyState === 'unsaved') return { label: 'Trip not saved', tone: 'maybe' };
+		if (copyState === 'full') return { label: 'No room', tone: 'maybe' };
 		if (copyState === 'waiting') return { label: 'Photos wait for Wi-Fi', tone: 'maybe' };
 		if (!current) return { label: 'New content since', tone: 'maybe' };
 		return { label: 'Partly saved', tone: 'maybe' };
 	});
 	const action = 'Sync now';
+	const missing = $derived(copy.missing);
 </script>
 
 <svelte:head>
@@ -183,7 +189,15 @@
 							</dd>
 						</div>
 					</dl>
-					{#if copyState === 'waiting'}
+					{#if meta.noRoom !== undefined && copyState === 'full'}
+						<p class="text-sm" role="status">
+							<b class="font-medium">This device has no room for the rest of the copy.</b>
+							<span class="text-muted-foreground"
+								>About {formatBytes(meta.noRoom.bytes)} more is needed. What is saved stays, nearest places
+								first. Free some space, then press {action}.</span
+							>
+						</p>
+					{:else if copyState === 'waiting'}
 						<p class="text-sm text-muted-foreground">
 							{meta.waiting.toLocaleString('en')} photos were left for Wi-Fi to spare mobile data. They
 							come by themselves on Wi-Fi, or press {action} to fetch them now.
@@ -197,8 +211,25 @@
 						</p>
 					{:else if copyState === 'stale'}
 						<p class="text-sm text-muted-foreground">
-							Places or answers changed after this copy. It updates by itself when the app is
-							online.
+							Places or answers changed after this copy. Only what changed is fetched, by itself,
+							when the app is online.
+						</p>
+					{/if}
+					{#if !contentStore.onDevice}
+						<p class="text-sm" role="status">
+							<b class="font-medium">The trip itself is not saved on this device.</b>
+							<span class="text-muted-foreground"
+								>The browser did not store it, so the app would not open without a network. The app
+								tries again by itself. If this stays, free some space or restart the device.</span
+							>
+						</p>
+					{/if}
+					{#if missing > 0}
+						<p class="text-sm text-muted-foreground" data-testid="offline-missing">
+							{missing === 1
+								? '1 file is missing: the site does not have it right now.'
+								: `${missing.toLocaleString('en')} files are missing: the site does not have them right now.`}
+							The app asks again by itself later.
 						</p>
 					{/if}
 				{:else}

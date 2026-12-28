@@ -25,11 +25,39 @@ export const OFFLINE_CACHE = 'offline';
 export const BYPASS_HEADER = 'x-atr-offline';
 /** Header on a saved photo: the width it was saved at. */
 export const WIDTH_HEADER = 'x-atr-width';
+/**
+ * Header that says which bytes a saved answer holds: the server puts it on place and area pages (a hash of the HTML),
+ * the download on every other file whose name does not change with its contents. GET /api/offline lists the same tags.
+ */
+export const TAG_HEADER = 'x-atr-tag';
+/** The worker says here that somebody waits for the network ({@link WaitNote}); the automatic update then steps back. */
+export const WAITING_CHANNEL = 'atr-waiting';
+export interface WaitNote {
+	id: string;
+	waiting: boolean;
+}
 /** Where the offline copy keeps its record (OfflineMeta, JSON) inside OFFLINE_CACHE. */
 export const OFFLINE_META_PATH = '/__offline/meta.json';
 
-/** The record of the offline copy. */
+/** The shape of OfflineMeta. Raise it when an older build could not read the record, or this one an older record. */
+export const OFFLINE_FORMAT = 1;
+
+/** A file the server did not give (404, or an error again and again). */
+export interface Miss {
+	/** The tag asked for: with another one it is another file, and asked for at once. */
+	tag?: string;
+	/** Times asked. */
+	n: number;
+	/** The server is known not to have it: it no longer keeps the copy out of date. */
+	settled: boolean;
+	/** ISO time from which it is worth asking again. */
+	next: string;
+}
+
+/** The record of the offline copy. Fields with `?` are missing in records of older builds. */
 export interface OfflineMeta {
+	/** OFFLINE_FORMAT of the build that wrote it; none means 1. */
+	format?: number;
 	/** The app build the pages were saved under. */
 	version: string;
 	/** The content version (ContentPayload.version) the copy holds. */
@@ -46,6 +74,21 @@ export interface OfflineMeta {
 	failed: number;
 	/** Photos left for Wi-Fi (an automatic update on mobile data). */
 	waiting: number;
+	/** The ETag of the manifest a complete copy was made from. */
+	etag?: string;
+	/** ISO time the manifest was last compared. */
+	checkedAt?: string;
+	/** Files the server does not give, by key. */
+	missing?: Record<string, Miss>;
+	/** The phone has no room for the rest: about how many bytes are left out, and when that was found. */
+	noRoom?: { bytes: number; at: string };
+}
+
+/** A saved record as this build reads it: null when there is none, or when its shape is another one. */
+export function readRecord(raw: unknown): OfflineMeta | null {
+	if (typeof raw !== 'object' || raw === null) return null;
+	const record = raw as OfflineMeta;
+	return (record.format ?? 1) === OFFLINE_FORMAT ? record : null;
 }
 
 export type Strategy =
@@ -157,6 +200,21 @@ export function offlineHtml(): string {
 /** `/media/<id>/<name>-<w>.webp` and `/area-media/<country>/<name>-<w>.webp`: a photo in one of its widths. */
 const SIZED_PHOTO = /^(\/(?:media|area-media)\/[^/]+\/.+)-(\d+)\.webp$/;
 
+/** The sheet asks for a page with `?embed=1`. */
+export const isSheet = (url: URL): boolean =>
+	isCardPath(url.pathname) && url.searchParams.get('embed') === '1';
+/** Where builds up to December 2026 kept the sheet's own copy of a page. Read while the plain page is not saved. */
+export const oldSheetKey = (url: URL): string => `${url.pathname}?embed=1`;
+
+/**
+ * The page as the sheet shows it, made from the page as it opens on its own: the same HTML the server sends for
+ * `?embed=1` (offline.test.ts compares them), so a phone saves and refreshes each page once.
+ */
+export const sheetHtml = (html: string): string =>
+	html
+		.replace('<html lang="en"', '<html lang="en" data-embed="1"')
+		.replace(/(\shref="\/place\/[^"?#]+)(?=")/g, '$1?embed=1');
+
 /** The width a photo URL asks for, or null when it is not a sized photo. */
 export function requestedWidth(url: URL): number | null {
 	const m = SIZED_PHOTO.exec(url.pathname);
@@ -165,14 +223,13 @@ export function requestedWidth(url: URL): number | null {
 
 /**
  * The key a response is kept under in OFFLINE_CACHE (a path, resolved against the origin). One copy of each photo
- * answers every width it is asked in, so a photo's width is dropped; so is the query (`?v=` on route maps), except
- * `?embed=1` on a place or area page (the sheet's variant).
+ * answers every width it is asked in, so a photo's width is dropped; so is the query: `?v=` on route maps, and
+ * `?embed=1` on a page, which the worker turns into the sheet's form itself (sheetHtml).
  */
 export function offlineKey(url: URL): string {
 	const photo = SIZED_PHOTO.exec(url.pathname);
 	if (photo?.[1] !== undefined) return `${photo[1]}.webp`;
-	const embedded = isCardPath(url.pathname) && url.searchParams.get('embed') === '1';
-	return embedded ? `${url.pathname}?embed=1` : url.pathname;
+	return url.pathname;
 }
 
 const HOUR = 3_600_000;

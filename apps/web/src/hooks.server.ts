@@ -19,6 +19,7 @@ import { answers401, isPublicPath } from '#lib/server/auth-guard.js';
 import { contentCache, type LoadedContent } from '#lib/server/content.js';
 import { startContentPublisher } from '#lib/server/content-publish.js';
 import { sectionsOf } from '#lib/server/content-sections.js';
+import { offlineList } from '#lib/server/offline-list.js';
 import { isAppRoute, shellHtml } from '#lib/server/shell-html.js';
 
 /** Compress new content before anyone asks for it. */
@@ -30,11 +31,23 @@ const warm = ({ payload }: LoadedContent): void => {
 		});
 };
 
+/** Tagging every page is a second or more of work on a small server: not while it starts and answers its first requests. */
+const LIST_AFTER_MS = 5000;
+const listSoon = (): void => {
+	setTimeout(() => {
+		offlineList().catch((e: unknown) => {
+			console.warn('offline: could not list the copy', e);
+		});
+	}, LIST_AFTER_MS).unref();
+};
+
 /** Boot: read the content once and publish its index to Convex (retried until the backend accepts it). */
 export const init: ServerInit = () => {
 	const cache = contentCache();
 	warm(cache.get());
 	cache.onChange(warm);
+	listSoon();
+	cache.onChange(listSoon);
 	if (CONTENT_TOKEN === undefined) {
 		console.warn(
 			'CONTENT_TOKEN is not set: content sync is off, so id-checked writes fail with NoContent',
