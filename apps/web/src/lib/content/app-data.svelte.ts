@@ -1,5 +1,5 @@
-// The app-wide data every screen reads (FROZEN interface): content from the (app) layout load joined with the live
-// feedback.state and route.current queries. The layout creates it once (setAppData); screens call getAppData() and
+// The app-wide data every screen reads (FROZEN interface): the saved content (store.svelte.ts) joined with the live
+// feedback.state and route.current queries. AppRoot creates it once (setAppData); screens call getAppData() and
 // read reactive fields. isNew flags and the route model follow every swipe and route save without a reload.
 import { getContext, setContext } from 'svelte';
 import { useQuery } from 'convex-svelte';
@@ -9,19 +9,19 @@ import type { Me } from '#lib/members.js';
 import { isoNow, layoutRouteModel, withNewFlags } from './derive.ts';
 import type { ContentPayload, RouteModel } from './types.ts';
 
-/** A live query result as the layout hands it over (convexLoad's DetachedQueryResult, or a plain snapshot). */
+/** A live query result as AppRoot hands it over (useQuery's result, or a plain snapshot). */
 export interface LiveResult<T> {
 	readonly data: T | undefined;
 	readonly isLoading?: boolean;
 	readonly error?: Error | undefined;
 }
 
-/** What the (app) layout load returns (see routes/(app)/+layout.server.ts). */
+/** What the app data is made of (#lib/components/shell/AppRoot.svelte). */
 export interface AppLayoutData {
 	me: Me;
 	content: ContentPayload;
 	feedback: LiveResult<FeedbackState>;
-	/** Server time of the load (ISO), the "now" for cards with no firstSeen row yet. */
+	/** When the content was loaded (ISO), the "now" for cards with no firstSeen row yet. */
 	now: string;
 }
 
@@ -46,7 +46,7 @@ export class AppData {
 	});
 	/**
 	 * The Route tab model (old GET /api/route) from live route.current and verdicts; the config seeds until the first
-	 * result (server render included).
+	 * result.
 	 */
 	readonly route: RouteModel = $derived.by(() => {
 		const s = this.#source();
@@ -62,7 +62,7 @@ export class AppData {
 
 const KEY = Symbol('atr.appData');
 
-/** Called once by the (app) layout. */
+/** Called once, by AppRoot. */
 export function setAppData(source: () => AppLayoutData): AppData {
 	return setContext(KEY, new AppData(source));
 }

@@ -172,6 +172,20 @@ test.describe('owner', () => {
 		await expect(count(page)).toHaveText('1 card');
 	});
 
+	test('a slow sign-in token does not make it start from an empty trip', async ({ page }) => {
+		// The queries wait for the token: sent before it, they are refused, and this screen would take that for no legs.
+		await page.route('**/api/auth/**', async (route) => {
+			await new Promise((r) => setTimeout(r, 2000));
+			await route.continue();
+		});
+		await page.clock.setFixedTime(new Date('2027-01-12T10:00:00+09:00'));
+		await page.goto('/places');
+		await expect(page.getByText('21 cards · 2 cities on the route')).toBeVisible({
+			timeout: 15_000,
+		});
+		await expect(page.getByRole('combobox', { name: 'City' })).toHaveValue('osaka');
+	});
+
 	test('a row opens the place sheet', async ({ page }) => {
 		await openPlaces(page);
 		await press(row(page, 'shibuya-sky').getByRole('button', { name: /Shibuya Sky/ }));

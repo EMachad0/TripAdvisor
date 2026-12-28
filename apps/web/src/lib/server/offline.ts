@@ -1,12 +1,11 @@
-// What the offline copy saves (GET /api/offline, read by #lib/offline/download.svelte.ts): every app screen, every
-// place and area page in both forms (on its own and in the sheet's iframe), one rendition of every photo those pages
-// and the screens show, the static maps, and the platform pages' stylesheet and fonts. The app's own build files and
-// static files are already in the service worker's precache.
+// What the offline copy saves (GET /api/offline, read by #lib/offline/download.svelte.ts): every place and area page in
+// both forms (on its own and in the sheet's iframe), one rendition of every photo those pages and the screens show,
+// the static maps, and the platform pages' stylesheet and fonts. The app screens need nothing here: the service
+// worker's precache holds the app shell, which opens all of them, and the content they show is kept in IndexedDB
+// (#lib/content/saved.ts).
 //
 // Not saved: the city map's tiles (one city is hundreds of OpenStreetMap tiles, and bulk downloads are against the
-// tile servers' usage policy), and screens for one date, city or answer: they open from the saved screens, and a
-// reload of one offline goes to its saved parent (fallbackPath in the service worker). Each screen's HTML carries the
-// whole content model (about 1 MB), so saving those too would add a few hundred MB of copies.
+// tile servers' usage policy).
 import fs from 'node:fs';
 import path from 'node:path';
 import { mediaUrl, areaMediaUrl } from '@atr/shared/content';
@@ -15,29 +14,6 @@ import type { OfflineManifest } from '../offline/plan.ts';
 import { frameArgs } from '../features/routemap/frames.ts';
 import { mapBlock, type ContentFiles } from './maps.ts';
 import type { Credit } from './platform.js';
-
-/** The app screens saved, in the order they are fetched (the ones used on the road first). */
-export const APP_PAGES = [
-	'/',
-	'/today',
-	'/trip/itinerary',
-	'/trip/calendar',
-	'/trip/map',
-	'/places',
-	'/places/answers',
-	'/money',
-	'/prep',
-	'/prep/todo',
-	'/prep/bag',
-	'/prep/offline',
-	'/decide',
-	'/decide/swipe',
-	'/decide/duels',
-	'/decide/board',
-	'/decide/calls',
-	'/decide/areas',
-	'/decide/holidays',
-] as const;
 
 export type { OfflineManifest };
 
@@ -121,7 +97,7 @@ export function offlineManifest(
 		}
 	};
 
-	const pages: string[] = [...APP_PAGES];
+	const pages: string[] = [];
 	let maps = 0;
 	for (const p of files.places) {
 		pages.push(`/place/${enc(p.id)}`, `/place/${enc(p.id)}?embed=1`);
@@ -150,9 +126,8 @@ export function offlineManifest(
 	out.add('/embed/place.css');
 	out.add('/embed/place.js');
 
-	// Every screen's HTML carries the content model; place and area pages and maps are estimated.
-	bytes += APP_PAGES.length * JSON.stringify(payload).length;
-	bytes += (pages.length - APP_PAGES.length) * ITEM_PAGE_BYTES;
+	// Pages and maps are estimated.
+	bytes += pages.length * ITEM_PAGE_BYTES;
 	bytes += maps * MAP_BYTES;
 
 	return { version, content: payload.version, pages, files: [...out], bytes };

@@ -21,6 +21,7 @@ import { version } from '$app/env';
 import { getConvexClient } from 'convex-svelte';
 import type { FunctionReference } from 'convex/server';
 import { api } from '#convex/_generated/api.js';
+import { savedShell } from '#lib/components/shell/refresh.svelte.js';
 import {
 	BYPASS_HEADER,
 	cacheable,
@@ -31,7 +32,14 @@ import {
 	WIDTH_HEADER,
 	type OfflineMeta,
 } from '../../service-worker/strategy.ts';
-import { isPhoto, keyOf, planDownload, type OfflineManifest, type PlanItem } from './plan.ts';
+import {
+	isPhoto,
+	keyOf,
+	planDownload,
+	removable,
+	type OfflineManifest,
+	type PlanItem,
+} from './plan.ts';
 
 /** Files fetched at once: by hand, and in the background. */
 const PARALLEL = 4;
@@ -364,7 +372,7 @@ class OfflineCopy {
 				abort.abort();
 				throw error;
 			}
-			for (const k of plan.stale) {
+			for (const k of removable(plan.stale, (await savedShell()) === version)) {
 				await cache.delete(keyUrl(k));
 				savedKeys.delete(k);
 			}

@@ -28,6 +28,8 @@ export default defineConfig({
 			},
 			adapter: adapter({ out: buildDir }),
 			outDir: kitOutDir,
+			// Absolute script URLs: the one saved app shell serves every path, at any depth.
+			paths: { relative: false },
 			// Content pages and maps come from the platform at runtime; poll for new builds (plan section 8). The
 			// version name is a hash of the client's sources, so a content-only deploy is not a new build; the commit is
 			// GET /healthz's.

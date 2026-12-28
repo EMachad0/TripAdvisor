@@ -74,7 +74,11 @@ fetches a manifest without cookies).
 The app keeps the whole site on the device (every screen, place and area page, photo and map) and updates the copy
 by itself in the background whenever it opens online, so the installed app opens all of it with no network. A small
 cloud beside the theme toggle shows whether the copy is up to date and links to Prep → Offline; see DECISIONS.md,
-"Offline copy".
+"App shell" and "Offline copy".
+
+Before its scripts have run, the app shows the boot frame (`src/lib/components/shell/boot-frame.html`): the brand tile,
+the page background in the current theme and a skeleton, and after 5 s a line that the connection is slow with "Try
+again". It repeats a few colour tokens of `routes/layout.css`, which may still be on its way: change both together.
 
 ## Visual language
 

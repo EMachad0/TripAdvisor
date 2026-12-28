@@ -9,6 +9,7 @@
 	import * as Field from '#lib/components/ui/field/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Spinner } from '#lib/components/ui/spinner/index.js';
+	import { forgetMember } from '#lib/sync/db.js';
 	import { cn } from '#lib/utils.js';
 	import type { PageProps } from './$types';
 
@@ -99,7 +100,13 @@
 				class="mt-6"
 				use:enhance={() => {
 					pending = true;
-					return async ({ update }) => {
+					return async ({ result, update }) => {
+						if (result.type === 'redirect') {
+							// Another member may have been signed in here before; then a full page start, as the new one.
+							await forgetMember();
+							location.assign(result.location);
+							return;
+						}
 						await update();
 						pending = false;
 					};

@@ -5,6 +5,9 @@ import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 export const DB_NAME = 'atr-sync';
 export const DB_VERSION = 1;
 
+/** The mirror key of members.me (mirrorKey in mirror.ts; tested to match). */
+export const ME_KEY = 'members:me|{}';
+
 /** A stored outbox entry: the write.ts entry plus its insertion order. */
 export interface StoredEntry {
 	seq?: number;
@@ -37,4 +40,15 @@ export function openSyncDB(): Promise<SyncDatabase> {
 			db.createObjectStore('mirror', { keyPath: 'key' });
 		},
 	});
+}
+
+/** Drop the saved answer to "who is signed in here" (never rejects). */
+export async function forgetMember(): Promise<void> {
+	try {
+		const db = await openSyncDB();
+		await db.delete('mirror', ME_KEY);
+		db.close();
+	} catch (error) {
+		console.warn('sync: could not forget the signed-in member', error);
+	}
 }

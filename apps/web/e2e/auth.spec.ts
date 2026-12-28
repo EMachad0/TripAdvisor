@@ -55,7 +55,10 @@ test.describe('session', () => {
 		await page.reload();
 		await expect(page).not.toHaveURL(/\/login/);
 		await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
-		expect((await context.cookies()).some((c) => c.name.endsWith('convex_jwt'))).toBe(true);
+		// The app is on screen from the device before the server has answered: the new cookie comes with its answer.
+		await expect
+			.poll(async () => (await context.cookies()).some((c) => c.name.endsWith('convex_jwt')))
+			.toBe(true);
 	});
 
 	test('a full reload after the JWT expired stays signed in (spike S9)', async ({
@@ -87,7 +90,12 @@ test.describe('sign-in', () => {
 		await page.getByLabel('Password').fill(password);
 		await page.getByRole('button', { name: 'Sign in' }).click();
 		await expect(page).toHaveURL(/\/$/);
-		await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+		// Signed in. The app itself needs JavaScript (only /login and /logout render on the server): without it the
+		// boot frame stays, and after a few seconds offers another try. It is HTML and CSS alone.
+		await expect(page.getByRole('link', { name: 'Try again' })).toBeVisible({ timeout: 15_000 });
+		const session = await context.request.get('/api/session');
+		expect(session.status()).toBe(200);
+		expect(await session.json()).toMatchObject({ role: 'owner', username });
 		await context.close();
 	});
 

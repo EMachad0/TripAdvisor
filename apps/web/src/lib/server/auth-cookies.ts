@@ -33,3 +33,8 @@ export function applySetCookies(cookies: Cookies, response: Response): void {
 export function clearAuthCookies(cookies: Cookies): void {
 	for (const name of [...SESSION_COOKIES, ...JWT_COOKIES]) cookies.delete(name, { path: '/' });
 }
+
+/** Drop the short-lived Convex JWT only: hooks.server.ts asks for a new one on the next request. */
+export function clearJwtCookies(cookies: Cookies): void {
+	for (const name of JWT_COOKIES) cookies.delete(name, { path: '/' });
+}

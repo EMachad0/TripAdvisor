@@ -1,5 +1,5 @@
 // Pure joins of the content model with live Convex data (FROZEN signatures): the "New" flags from feedback.state
-// and the Route tab model from route.current. Run by the (app) layout load for SSR and again in the browser by
+// and the Route tab model from route.current. Run by
 // app-data.svelte.ts whenever a query updates.
 import { isNewCard, seenKey } from '@atr/shared/content';
 import { currentRoute, type CurrentLeg } from '@atr/shared/route';

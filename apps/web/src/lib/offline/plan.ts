@@ -1,5 +1,5 @@
 // What a download fetches, given what the offline copy already holds (pure, tested in plan.test.ts).
-import { offlineKey, OFFLINE_META_PATH } from '../../service-worker/strategy.ts';
+import { isLeftover, offlineKey, OFFLINE_META_PATH } from '../../service-worker/strategy.ts';
 
 /** GET /api/offline (built by #lib/server/offline.ts). */
 export interface OfflineManifest {
@@ -77,6 +77,13 @@ export function planDownload(
 	const stale = [...have].filter((k) => !wanted.has(k) && k !== OFFLINE_META_PATH);
 	return { fetch, kept, stale, waiting };
 }
+
+/**
+ * The stale keys that may go. A worker from before the app shell still answers with the app screens saved here, so
+ * they stay until this build's own worker is in charge (it deletes them as it takes over).
+ */
+export const removable = (stale: readonly string[], ownWorker: boolean): string[] =>
+	stale.filter((k) => ownWorker || !isLeftover(new URL(k, 'https://offline.invalid')));
 
 /** "240 MB", "1.2 GB", "800 kB". */
 export function formatBytes(n: number): string {

@@ -1,0 +1,119 @@
+<!-- What the app's page shows until its scripts have run: HTML and CSS only (docs/DECISIONS.md, "App shell").
+     The colours are the tokens of routes/layout.css, repeated because that stylesheet may still be on its way. -->
+<div id="atr-boot">
+	<style>
+		#atr-boot {
+			--boot-bg: #f6f1e8;
+			--boot-ink: #1b1814;
+			--boot-soft: #6b6358;
+			--boot-line: #e3dacb;
+			position: fixed;
+			inset: 0;
+			z-index: 50;
+			overflow: hidden;
+			box-sizing: border-box;
+			padding: max(1rem, env(safe-area-inset-top)) 1rem 1rem;
+			background: var(--boot-bg);
+			color: var(--boot-ink);
+			font:
+				400 1rem/1.5 Inter,
+				system-ui,
+				sans-serif;
+		}
+		@media (prefers-color-scheme: dark) {
+			:root:not([data-theme='light']) #atr-boot {
+				--boot-bg: #12100d;
+				--boot-ink: #f3ede3;
+				--boot-soft: #a89d8b;
+				--boot-line: #2a251e;
+			}
+		}
+		:root[data-theme='dark'] #atr-boot {
+			--boot-bg: #12100d;
+			--boot-ink: #f3ede3;
+			--boot-soft: #a89d8b;
+			--boot-line: #2a251e;
+		}
+		#atr-boot .in {
+			max-width: 46rem;
+			margin: 0 auto;
+		}
+		#atr-boot .brand {
+			display: flex;
+			align-items: center;
+			gap: 0.625rem;
+			font:
+				600 1.125rem/1 Fraunces,
+				Georgia,
+				serif;
+		}
+		#atr-boot .tile {
+			display: grid;
+			place-items: center;
+			width: 2rem;
+			height: 2rem;
+			border-radius: 0.5rem;
+			background: #9b3d2a;
+			color: #fff;
+		}
+		#atr-boot .bar {
+			height: 1rem;
+			margin-top: 1rem;
+			border-radius: 0.75rem;
+			background: var(--boot-line);
+		}
+		#atr-boot .say {
+			margin: 2rem 0 0;
+		}
+		#atr-boot .say p {
+			margin: 0 0 1rem;
+			color: var(--boot-soft);
+		}
+		#atr-boot .say strong {
+			display: block;
+			color: var(--boot-ink);
+		}
+		#atr-boot .again {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+			padding: 0 1.25rem;
+			border-radius: 999px;
+			background: #9b3d2a;
+			color: #fff;
+			font-weight: 500;
+			text-decoration: none;
+		}
+		/* Not in the page for a start that is quick, for eyes and screen readers alike. */
+		#atr-boot .slow {
+			visibility: hidden;
+			animation: atr-boot-say 0s 5s forwards;
+		}
+		@keyframes atr-boot-say {
+			to {
+				visibility: visible;
+			}
+		}
+	</style>
+	<div class="in">
+		<div class="brand"><span class="tile" aria-hidden="true">A</span>Asia Trip</div>
+		<div aria-hidden="true">
+			<div class="bar" style="width: 45%; height: 2.25rem; margin-top: 2.5rem"></div>
+			<div class="bar" style="width: 80%"></div>
+			<div class="bar" style="height: 9rem; margin-top: 1.75rem"></div>
+			<div class="bar" style="height: 9rem"></div>
+		</div>
+		<noscript>
+			<div class="say">
+				<p><strong>This app needs JavaScript</strong>Turn it on in the browser, then reload.</p>
+			</div>
+		</noscript>
+		<div class="say slow" role="status">
+			<p>
+				<strong>The connection is slow</strong>Still loading the app. It opens as soon as it
+				arrives.
+			</p>
+			<a class="again" href="">Try again</a>
+		</div>
+	</div>
+</div>

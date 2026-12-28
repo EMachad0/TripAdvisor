@@ -1,12 +1,13 @@
-// The offline manifest on the e2e content: it covers what the place and area pages load, and it lists every screen.
+// The offline manifest on the e2e content: it covers what the place and area pages load. The app screens are not in it: the
+// service worker's shell opens every one of them.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { readContentFiles } from '#lib/server/maps.js';
 import { readContent } from '#lib/server/content.js';
 import { areaPageHtml, placePageHtml, type PageDeps } from '../../routes/place/pages.server';
-import { offlineKey } from '../../service-worker/strategy';
-import { APP_PAGES, offlineManifest, photoWidth } from './offline';
+import { isAppPath, offlineKey, strategyOf } from '../../service-worker/strategy';
+import { offlineManifest, photoWidth } from './offline';
 
 const ROOT = path.resolve(import.meta.dirname, '../../../../..');
 const E2E_CONTENT = path.join(ROOT, 'packages/migrate/fixtures/e2e/content');
@@ -80,23 +81,25 @@ describe('offline manifest', () => {
 		expect(urls.filter((u) => !keys.has(offlineKey(new URL(u, ORIGIN))))).toEqual([]);
 	});
 
-	test('lists every screen that has no date, city or id in its path', () => {
+	test('every app screen opens from the shell, so none is in the copy', () => {
 		const screens: string[] = [];
 		const walk = (dir: string): void => {
 			for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
 				const p = path.join(dir, e.name);
 				if (e.isDirectory()) walk(p);
-				else if (e.name === '+page.svelte') {
-					const route = `/${path.relative(ROUTES, dir).split(path.sep).join('/')}`
-						.replace(/\/\[\[[^\]]+\]\]$/, '')
-						.replace(/\/$/, '');
-					if (!route.includes('[')) screens.push(route === '' ? '/' : route);
-				}
+				else if (e.name === '+page.svelte')
+					screens.push(
+						`/${path.relative(ROUTES, dir).split(path.sep).join('/')}`.replace(/\[+\w+\]+/g, 'x'),
+					);
 			}
 		};
 		walk(ROUTES);
-		// /trip only redirects to /trip/itinerary
-		expect([...APP_PAGES].sort()).toEqual(screens.filter((s) => s !== '/trip').sort());
+		expect(screens.length).toBeGreaterThan(20);
+		for (const s of screens) {
+			const facts = { url: new URL(s, ORIGIN), method: 'GET', mode: 'navigate', range: false };
+			expect(strategyOf(facts, ORIGIN, new Set()), s).toBe('shell');
+		}
+		expect(manifest.pages.filter(isAppPath)).toEqual([]);
 	});
 
 	test('maps, route maps, styles and the sheet glue are in, and the size is counted', () => {
@@ -105,7 +108,7 @@ describe('offline manifest', () => {
 		expect(manifest.files.some((f) => f.startsWith('/route-map/'))).toBe(true);
 		expect(manifest.version).toBe('v1');
 		expect(manifest.content).toBe(payload.version);
-		expect(manifest.bytes).toBeGreaterThan(APP_PAGES.length * 1000);
+		expect(manifest.bytes).toBeGreaterThan(manifest.pages.length * 1000);
 	});
 });
 

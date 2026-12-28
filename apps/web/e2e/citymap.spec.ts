@@ -263,8 +263,10 @@ test.describe('owner', () => {
 	});
 
 	test('a city without a map is the normal 404', async ({ page }) => {
-		const res = await page.goto('/trip/map/china/nowhere');
-		expect(res?.status()).toBe(404);
+		// The app decides in the browser (the document is the app shell, always a 200).
+		await page.goto('/trip/map/china/nowhere');
+		await expect(page.getByRole('heading', { name: '404' })).toBeVisible();
+		await expect(page.getByText('Not found')).toBeVisible();
 	});
 
 	test('GET /tiles serves cached tiles and refuses bad addresses', async ({ request }) => {
