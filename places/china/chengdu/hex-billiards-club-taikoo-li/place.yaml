@@ -1,0 +1,119 @@
+id: hex-billiards-club-taikoo-li
+name: "Hex Billiards Club (Taikoo Li)"
+short_name: Hex Billiards Club
+name_local: 海克斯桌球俱乐部(太古里店)
+name_romanized: Hǎikèsī Zhuōqiú Jùlèbù
+country: china
+city: chengdu
+area: "Jinjiang · Dong Dajie"
+category: odd-local
+fame: hidden
+tags: [billiards, chinese-eight-ball, coaching, beginner-friendly, open-24h, indoor]
+kind: Do
+why: "Book a 台球助教, the hall's paid coach, by the hour: they play with you and teach a beginner Chinese 8-ball. Open 24 h, 2 km from the Mercure."
+
+cost:
+  local: 140
+  currency: CNY
+  brl: 118.94
+  note: "Estimate: 1 h coach (~¥100) + 1 h table (~¥40). This hall's own prices were not found online: ask at the desk"
+fx: { rate: 0.8496, date: 2026-12-28, source: "frankfurter.dev (ECB reference rate)" }
+counts_against_budget: true
+
+time_needed: 1–2 h
+best_time: "Afternoon, before a work night: open 24 h"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Open 24 hours, every day (Amap listing)"
+  winter: "Amap lists 24-hour opening every day; no holiday hours or New Year closure found. Coaches work shifts: a 2025 Guiyang report found one junior coach on duty because the others had worked late, so ask if a coach is free before you open a table."
+
+location:
+  address: "B1, Oriental Plaza, 11 Zidonglou Section, Dong Dajie, Jinjiang District, Chengdu"
+  address_local: 成都市锦江区东大街紫东楼段11号东方广场商业中心负一楼 海克斯桌球俱乐部
+  lat: 30.65005
+  lng: 104.08752
+  amap_poiid: B0K1MSOGDH
+  nearest_transit: "Dongmen Daqiao (Line 2), about 300 m / 5 min on foot"
+  approximate: true
+
+sources:
+  - url: "https://uri.amap.com/poidetail?poiid=B0K1MSOGDH&src=atr&callnative=1"
+    title: "Amap listing 海克斯桌球俱乐部(太古里店): address B1 Oriental Plaza, open 24 h, rating 4.7, billiard hall (checked via the Amap API)"
+    checked: 2026-12-29
+  - url: https://m.jiemian.com/article/11299825.html
+    title: "Jiemian News (18 Jun 2024): new halls hire coaches (助教); ¥100–500 an hour; two to four weeks of training"
+    checked: 2026-12-29
+  - url: https://www.toutiao.com/zixun/7527464931319597096
+    title: "Tianyan Wenzheng undercover report, Guiyang (2025): coach tiers ¥89–119/h, private rooms ¥118–128/h, a ¥3,680 four-hour private-room bill"
+    checked: 2026-12-29
+  - url: https://finance.sina.com.cn/jjxw/2025-06-16/doc-infahqya0675661.shtml
+    title: "Sina / Chongqing TV (16 Jun 2025): billing dispute at a KK hall in Chongqing, ¥410 for 315 min of coaching, ¥651 in all"
+    checked: 2026-12-29
+  - url: https://en.wikipedia.org/wiki/Eight-ball
+    title: "Eight-ball — Wikipedia, section Heyball (Chinese eight-ball): snooker-style tables with rounded pockets"
+    checked: 2026-12-29
+  - url: https://en.wikipedia.org/wiki/Chengdu
+    title: "Chengdu — Wikipedia (climate table, Dec–Jan normals)"
+    checked: 2026-12-29
+confidence: low
+confidence_note: "Not confirmed: whether this hall has coaches, and its coach and table prices. Dianping did not load from here; Douyin and Xiaohongshu need a login. Amap confirms address, 24 h and rating. Prices are estimates from Chinese reports on other halls (Guiyang, Chongqing). No photo of this hall over 500 px found (Amap, web image search, Commons), so the hero is typographic."
+last_updated: 2026-12-29
+
+blocks:
+  - type: hero
+    hook: "A downtown pool club where you pay a coach by the hour to play with you and fix your stance."
+  - type: quick_facts
+    time_needed: 1–2 h
+    best_time: "Mid-afternoon, before work"
+    extra:
+      - { label: The game, value: Chinese 8-ball, detail: "中式八球: snooker-style table, rounded pockets" }
+      - { label: Coach, value: "≈ ¥100 an hour", detail: "Estimate from other halls; ask the price first" }
+      - { label: English, value: "Bring the phrase", detail: "Show the desk phrase below; a translation app helps" }
+  - type: highlights
+    items:
+      - title: A coach, not just a table
+        text: "Most new pool halls have **助教** (*zhùjiào*, assistant coaches) you pay by the hour to play with you, a hall owner told Jiemian News. They get **two to four weeks of training**: enough for a beginner's stance, bridge and aim."
+      - title: China's own pool game
+        text: "**Chinese 8-ball** (中式八球) is the country's most popular cue sport: pool balls on a table built like a snooker table, with **rounded, snooker-style pockets** and fast napped cloth (Wikipedia). Tighter than a bar table, so a coach helps."
+      - title: Open around the clock
+        text: "Amap lists the club as **open 24 hours**, rated **4.7**. On the Chengdu work nights (29 and 30 Dec), go in the afternoon and still be back at the hotel by 20:00."
+      - title: Next door to Taikoo Li
+        text: "It is in the basement of the **Oriental Plaza** mall on Dong Dajie, 5 minutes from **Dongmen Daqiao** (Line 2) and about 2.3 km, 40 minutes on foot, from the Mercure Chunxi Taikoo Li."
+  - type: prose
+    title: How it works
+    text: |-
+      At the desk you open a table (开台) and the clock starts. Ask for a coach at the same time: the coach's time is counted **in minutes from the moment you book**, on top of the table. In a 2025 Chongqing case, 315 minutes of coaching came to ¥410 with an opening discount, about ¥78 an hour.
+
+      Chinese reports put coaches at **¥100–500 an hour** (Jiemian) and found one Guiyang hall pricing them in four grades: **junior ¥89, intermediate ¥99, senior ¥109, star ¥119** an hour. A junior coach is all a beginner needs. Ask for the open hall: the same Guiyang hall charged **¥118–128 an hour** for a private room, before the coach.
+
+      Show this at the desk: **你好，我想请一位助教教我打台球。助教一小时多少钱？台费多少？** ("Hello, I'd like a coach to teach me pool. How much is the coach per hour? How much is the table?")
+  - type: cost_breakdown
+    items:
+      - { label: "Coach, 1 hour (junior grade)", local: 100, brl: 84.96, estimate: true }
+      - { label: "Table, 1 hour", local: 40, brl: 33.98, estimate: true }
+      - { label: "Private room instead, per hour (skip it)", local: 128, brl: 108.75, optional: true, note: "Guiyang price" }
+    note: "Estimates: this hall's prices were not found online. Coach from the Guiyang grades and the ¥100–500 range; table from the Chongqing bill."
+  - type: map
+    note: "In the basement (B1) of the **Oriental Plaza** mall (东方广场) on Dong Dajie. The street door has a blue **海克斯桌球俱乐部** sign (Amap listing photo). Copy the Chinese address into DiDi, or walk 5 minutes from Dongmen Daqiao (Line 2)."
+  - type: tips
+    variant: insider
+    items:
+      - "Tell the coach you are a beginner (我是新手) and ask to start with **stance, bridge and aiming** before you play games."
+      - "Agree the time up front: say **一个小时** (one hour) when you book the coach, and ask the desk to stop both clocks when you finish."
+      - "Screenshot the time when the table and the coach start, so you can check the minutes on the bill."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Agree both hourly rates before you start**: the coach and the table. The coach's clock runs from the moment you book."
+      - "**Play in the open hall, not a private room (包间).** A Guiyang customer's four hours in a private room came to **¥3,680**; the room alone cost ¥118–128 an hour there."
+      - "**Refuse packages, recharge cards, drinks and gifts for the coach.** The Guiyang report found coaches suggesting beer and dice games."
+      - "**Check the bill against your hours** before paying. In Chongqing a disputed bill ended with the police mediating."
+  - type: weather
+    temp_low_c: 5
+    temp_high_c: 11
+    conditions: Grey, humid and cool
+    note: "Indoors, in a basement; the weather only matters on the walk from the metro."
+    wear: A light jacket you can hang up; shoes with flat soles for standing at the table

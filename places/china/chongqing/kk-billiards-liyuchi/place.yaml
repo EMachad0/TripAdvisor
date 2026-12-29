@@ -1,0 +1,122 @@
+id: kk-billiards-liyuchi
+name: "KK Billiards (Liyuchi, next to ESMI)"
+short_name: KK Billiards
+name_local: KK台球
+name_romanized: KK Táiqiú
+country: china
+city: chongqing
+area: "Jiangbei · Jiujie"
+category: odd-local
+fame: hidden
+tags: [billiards, chinese-eight-ball, coaching, beginner-friendly, open-24h, indoor, jiujie]
+kind: Do
+why: "A 24-hour pool hall that advertises 助教, paid coaches who play with you and teach a beginner Chinese 8-ball. Next door to ESMI, so a lesson, then the club."
+
+cost:
+  local: 140
+  currency: CNY
+  brl: 118.94
+  note: "Estimate: 1 h coach (~¥100) + 1 h table (~¥40). This hall's own prices were not found online: ask at the desk"
+fx: { rate: 0.8496, date: 2026-12-28, source: "frankfurter.dev (ECB reference rate)" }
+counts_against_budget: true
+
+time_needed: 1–2 h
+best_time: "Early evening, before ESMI's queue"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Open 24 hours, every day (Amap listing)"
+  winter: "Amap lists 24-hour opening every day; no holiday hours or New Year closure found. Coaches work shifts: a 2025 Guiyang report found one junior coach on duty because the others had worked late, so ask if a coach is free before you open a table."
+
+location:
+  address: "2F, 42 Liyuchi Sancun, Jiangbei District, Chongqing"
+  address_local: 重庆市江北区鲤鱼池三村42号 KK台球
+  lat: 29.57925
+  lng: 106.54094
+  amap_poiid: B0L1PH61A5
+  nearest_transit: "Liyuchi (Lines 9/10), about 1.1 km / 17 min on foot; DiDi at night"
+  approximate: true
+
+sources:
+  - url: "https://uri.amap.com/poidetail?poiid=B0L1PH61A5&src=atr&callnative=1"
+    title: "Amap listing KK台球 (name advertises 助教): 鲤鱼池三村42号 next to ESMI, open 24 h, rating 4.6; photo shows the 2F sign (checked via the Amap API)"
+    checked: 2026-12-29
+  - url: https://m.jiemian.com/article/11299825.html
+    title: "Jiemian News (18 Jun 2024): new halls hire coaches (助教); ¥100–500 an hour; two to four weeks of training"
+    checked: 2026-12-29
+  - url: https://www.toutiao.com/zixun/7527464931319597096
+    title: "Tianyan Wenzheng undercover report, Guiyang (2025): coach tiers ¥89–119/h, private rooms ¥118–128/h, a ¥3,680 four-hour private-room bill"
+    checked: 2026-12-29
+  - url: https://finance.sina.com.cn/jjxw/2025-06-16/doc-infahqya0675661.shtml
+    title: "Sina / Chongqing TV (16 Jun 2025): billing dispute at another KK hall (Aegean mall), ¥410 for 315 min of coaching, ¥651 in all"
+    checked: 2026-12-29
+  - url: https://en.wikipedia.org/wiki/Eight-ball
+    title: "Eight-ball — Wikipedia, section Heyball (Chinese eight-ball): snooker-style tables with rounded pockets"
+    checked: 2026-12-29
+  - url: https://en.wikipedia.org/wiki/Chongqing
+    title: "Chongqing — Wikipedia (climate table, Dec–Jan normals)"
+    checked: 2026-12-29
+confidence: low
+confidence_note: "Coaches: only the Amap listing's name says so. Coach and table prices not found: Dianping did not load from here; Douyin and Xiaohongshu need a login. Prices are estimates from reports on other halls. No news found about this hall. Pin is the Liyuchi neighbourhood (OSM), as on the ESMI card. No photo over 500 px found (Amap, web search, Commons): typographic hero."
+last_updated: 2026-12-29
+
+blocks:
+  - type: hero
+    hook: "Pay a coach by the hour to teach you Chinese 8-ball, then walk next door to ESMI for the stage shows."
+  - type: quick_facts
+    time_needed: 1–2 h
+    best_time: "Early evening, before ESMI"
+    extra:
+      - { label: The game, value: Chinese 8-ball, detail: "中式八球: snooker-style table, rounded pockets" }
+      - { label: Coach, value: "≈ ¥100 an hour", detail: "Estimate from other halls; ask the price first" }
+      - { label: English, value: "Bring the phrase", detail: "Show the desk phrase below; a translation app helps" }
+  - type: highlights
+    items:
+      - title: Coaches on the listing
+        text: "The hall's own Amap name advertises **助教** (*zhùjiào*, assistant coaches) you pay by the hour to play with you. They get **two to four weeks of training**, a hall owner told Jiemian News: enough for a beginner's stance, bridge and aim."
+      - title: China's own pool game
+        text: "**Chinese 8-ball** (中式八球) is the country's most popular cue sport: pool balls on a table built like a snooker table, with **rounded, snooker-style pockets** and fast napped cloth (Wikipedia). Tighter than a bar table, so a coach helps."
+      - title: Next door to ESMI
+        text: "Amap places it at **42 Liyuchi Sancun, beside the ESMI club**, in the Jiujie nightlife area. An hour of pool first, then walk over."
+      - title: Open around the clock
+        text: "Amap lists it as **open 24 hours**, rated **4.6**, so it fits any gap in the last Chongqing days (31 Dec – 2 Jan)."
+  - type: prose
+    title: How it works
+    text: |-
+      At the desk you open a table (开台) and the clock starts. Ask for a coach at the same time: the coach's time is counted **in minutes from the moment you book**, on top of the table. At another KK hall in Chongqing (the Aegean mall, not this one), 315 minutes of coaching came to ¥410 with an opening discount in 2025, about ¥78 an hour, and ¥651 with the table and snacks.
+
+      Chinese reports put coaches at **¥100–500 an hour** (Jiemian) and found one Guiyang hall pricing them in four grades: **junior ¥89, intermediate ¥99, senior ¥109, star ¥119** an hour. A junior coach is all a beginner needs. Ask for the open hall: the same Guiyang hall charged **¥118–128 an hour** for a private room, before the coach.
+
+      Show this at the desk: **你好，我想请一位助教教我打台球。助教一小时多少钱？台费多少？** ("Hello, I'd like a coach to teach me pool. How much is the coach per hour? How much is the table?")
+  - type: cost_breakdown
+    items:
+      - { label: "Coach, 1 hour (junior grade)", local: 100, brl: 84.96, estimate: true }
+      - { label: "Table, 1 hour", local: 40, brl: 33.98, estimate: true }
+      - { label: "Private room instead, per hour (skip it)", local: 128, brl: 108.75, optional: true, note: "Guiyang price" }
+    note: "Estimates: this hall's prices were not found online. Coach from the Guiyang grades and the ¥100–500 range; table from the Chongqing bill."
+  - type: map
+    note: "Upstairs (**2F**) in the building with the big **KK台球** sign at 鲤鱼池三村42号, beside ESMI (Amap listing photo). Copy the Chinese address into DiDi."
+  - type: tips
+    variant: insider
+    items:
+      - "Tell the coach you are a beginner (我是新手) and ask to start with **stance, bridge and aiming** before you play games."
+      - "Agree the time up front: say **一个小时** (one hour) when you book the coach, and ask the desk to stop both clocks when you finish."
+      - "Going to ESMI after? Finish by **20:30**: the ESMI card says to be in its queue by 20:30–21:00 on Fri/Sat."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Agree both hourly rates before you start**: the coach and the table. The coach's clock runs from the moment you book."
+      - "**Play in the open hall, not a private room (包间).** A Guiyang customer's four hours in a private room came to **¥3,680**; the room alone cost ¥118–128 an hour there."
+      - "**Refuse packages, recharge cards, drinks and gifts for the coach.** The Guiyang report found coaches suggesting beer and dice games."
+      - "**Check the bill against your hours** before paying. The Aegean-mall KK dispute ended with the police mediating."
+  - type: weather
+    temp_low_c: 6
+    temp_high_c: 12
+    conditions: Damp, foggy evenings around 6 °C
+    note: "Indoors; the cold only matters on the walk from the metro or while waiting for a DiDi."
+    wear: A light jacket you can hang up; flat shoes for standing at the table
+  - type: pairs_well
+    items:
+      - { id: esmi-night-club-jiangbei, note: "Next door: an hour of pool, then the club's stage shows" }
