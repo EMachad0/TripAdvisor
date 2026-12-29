@@ -97,7 +97,7 @@ blocks:
       - { label: "Private room instead, per hour (skip it)", local: 128, brl: 108.75, optional: true, note: "Guiyang price" }
     note: "Estimates: this hall's prices were not found online. Coach from the Guiyang grades and the ¥100–500 range; table from the Chongqing bill."
   - type: map
-    note: "Upstairs (**2F**) in the building with the big **KK台球** sign at 鲤鱼池三村42号, beside ESMI (Amap listing photo). The pin marks the Liyuchi neighbourhood, not the door: copy the Chinese address into DiDi."
+    note: "Upstairs (**2F**) in the building with the big **KK台球** sign at 鲤鱼池三村42号, beside ESMI (Amap listing photo). Copy the Chinese address into DiDi."
   - type: tips
     variant: insider
     items:
