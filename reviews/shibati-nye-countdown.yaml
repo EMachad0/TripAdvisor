@@ -1,0 +1,17 @@
+# Curator's own re-check of shibati-nye-countdown, written by hand by the page's author. NOT an independent review.
+id: shibati-nye-countdown
+type: place
+reviewed: 2026-12-29
+verdict: pass
+content_hash: 4308b366430203f5bbceeadc96d0ce94fe1624e72408f86bc3a1893e33c0673e
+facts:
+  supported: 9
+  unsupported: 1
+  contradicted: 0
+issues:
+  - severity: nit
+    field: "confidence_note"
+    problem: "The whole programme comes from one publisher; the operator's own notice was not found."
+    evidence: "https://m.cq.bendibao.com/xiuxian/50028_6.shtm"
+    fix: "None needed: the page says so."
+summary: "Curator's own re-check, not an independent review. The bubble times (21:00, 22:00, 23:51-00:05), the folk sets at 20:00 and 21:00, the 19:30 quiz and the big-screen countdown were re-read on Bendibao on 2026-12-29 and match the page."

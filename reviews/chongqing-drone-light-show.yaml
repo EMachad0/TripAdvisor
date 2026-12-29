@@ -1,0 +1,22 @@
+# Curator's own re-check of chongqing-drone-light-show, written by hand by the page's author. NOT an independent review.
+id: chongqing-drone-light-show
+type: place
+reviewed: 2026-12-29
+verdict: pass
+content_hash: fd01a10ee2ac6afd1b5483069ab8bbde65eae286d667b862fefb31c1eeb9aeb7
+facts:
+  supported: 9
+  unsupported: 2
+  contradicted: 0
+issues:
+  - severity: nit
+    field: "blocks (Danzishi Exit 2)"
+    problem: "The Exit 2 closure rests on one travel site, though Amap also routes through Exit 3."
+    evidence: "The confidence note says so."
+    fix: "Follow station signs on the night."
+  - severity: nit
+    field: "cost.local"
+    problem: "The ¥6 return metro fare is an estimate."
+    evidence: "The confidence note says so."
+    fix: "None needed."
+summary: "Curator's own re-check, not an independent review. The organisers' notices were re-read on 2026-12-29: 31 Dec 23:45, then 1 and 2 Jan 20:30, with a rain clause. Bendibao gives about 30 minutes. No drone count or south-bank pedestrian rule was found for this year."
