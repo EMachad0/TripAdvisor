@@ -1,0 +1,121 @@
+id: kk-billiards-aegean
+name: "KK Billiards (Aegean Mall)"
+short_name: KK Billiards Aegean
+name_local: KK桌球(重庆爱琴海店)
+name_romanized: KK Zhuōqiú
+country: china
+city: chongqing
+area: "Liangjiang · Aegean Mall"
+category: odd-local
+fame: hidden
+tags: [billiards, chinese-eight-ball, coaching, beginner-friendly, indoor, mall]
+kind: Do
+why: "Local TV covered a customer who booked a paid pool coach (助教) here, the best evidence in Chongqing. He disputed the bill, so agree the price first."
+
+cost:
+  local: 140
+  currency: CNY
+  brl: 119.18
+  note: "Estimate: 1 h coach (~¥100) + 1 h table (~¥40). In June 2025 a coach cost about ¥78/h with opening discounts"
+fx: { rate: 0.8513, date: 2026-12-29, source: "frankfurter.dev (ECB reference rate)" }
+counts_against_budget: true
+
+time_needed: 1–2 h
+best_time: "Fri 1 Jan, in the afternoon"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Daily 10:00–02:00 (Amap listing)"
+  winter: "No New Year hours or closure found, for the hall or the mall. Coach shifts are not published: ask at the desk if one is free before you open a table."
+
+location:
+  address: "5F, Aegean Mall, 1003 Jinkai Avenue, Chongqing"
+  address_local: 重庆市金开大道1003号爱琴海购物中心5楼 KK桌球
+  lat: 29.64455
+  lng: 106.54485
+  amap_poiid: B0LGACO0L9
+  nearest_transit: "Chongguang (Lines 5/15), about 1.8 km in a straight line; DiDi is easier"
+  approximate: true
+
+sources:
+  - url: "https://uri.amap.com/poidetail?poiid=B0LGACO0L9&src=atr&callnative=1"
+    title: "Amap listing KK桌球(重庆爱琴海店): Aegean mall 5F, 10:00–02:00, rating 4.6, entrance photo (checked via the Amap API)"
+    checked: 2026-12-29
+  - url: https://www.sina.cn/news/detail/5178183302253619.html
+    title: "Chongqing TV news (第1眼), 16 Jun 2025: customer booked a coach at the KK hall, Aegean mall 5F; ¥410 for 315 min, ¥651 total; police mediated"
+    checked: 2026-12-29
+  - url: https://www.toutiao.com/zixun/7527464931319597096
+    title: "Tianyan Wenzheng undercover report, Guiyang (2025): coach grades ¥89–119/h, private rooms ¥118–128/h, a ¥3,680 four-hour private-room bill"
+    checked: 2026-12-29
+  - url: https://en.wikipedia.org/wiki/Eight-ball
+    title: "Eight-ball — Wikipedia, section Heyball (Chinese eight-ball): snooker-style tables with rounded pockets"
+    checked: 2026-12-29
+  - url: https://en.wikipedia.org/wiki/Chongqing
+    title: "Chongqing — Wikipedia (climate table, Dec–Jan normals)"
+    checked: 2026-12-29
+confidence: medium
+confidence_note: "That the hall has coaches comes from one TV report of June 2025, about one disputed bill. Current coach and table prices, coach shifts, English and New Year hours are not confirmed; the cost is an estimate. The report has the customer there until after 06:00, later than Amap's 02:00 closing. Pin is the mall. No interior photo found (Amap, web image search)."
+last_updated: 2026-12-29
+
+blocks:
+  - type: hero
+    image: entrance
+    hook: "A mall pool hall north of the river where you can hire someone to teach you Chinese 8-ball."
+    caption: "The hall's entrance on the mall's 5th floor"
+    focus: "50% 28%"
+  - type: quick_facts
+    time_needed: 1–2 h
+    best_time: "Fri 1 Jan, afternoon"
+    extra:
+      - { label: Coach, value: "≈ ¥100 an hour", detail: "Estimate; about ¥78 in June 2025 with discounts" }
+      - { label: The clock, value: "Starts when you order", detail: "How the hall counted it in the 2025 report" }
+      - { label: The game, value: Chinese 8-ball, detail: "中式八球: snooker-style table, rounded pockets" }
+  - type: highlights
+    items:
+      - title: Coaches on record
+        text: "Chongqing TV reported in June 2025 on a customer who **booked a 助教** (*zhùjiào*, a pool coach, in this case a woman) at this hall. We found nothing this direct for the KK hall in Liyuchi."
+      - title: A real bill to compare
+        text: "That coach cost **¥410 for 315 minutes**, about ¥78 an hour. The hall had just opened and was giving discounts, so expect to pay more now."
+      - title: China's own pool game
+        text: "**Chinese 8-ball** (中式八球) uses pool balls on a table built like a snooker table, with **rounded, snooker-style pockets** (Wikipedia). It is less forgiving than a bar table, so a coach helps."
+      - title: Inside a shopping mall
+        text: "It is on the **5th floor of the Aegean mall**, listed as open 10:00–02:00 and rated **4.6** on Amap."
+  - type: prose
+    title: What happened in 2025
+    text: |-
+      A customer arrived after midnight on 15 June 2025, ordered a coach and left after 06:00. The bill reached **¥651**: ¥410 for the coach and the rest for the table and a few snacks. The hall counted the coach's time **from the moment he ordered**.
+
+      He disputed the hours after 04:00, saying he was teaching the coach by then. The manager rejected that. The report also says he left without asking for the bill, to avoid paying. His backpack was torn in the argument, he called the police, and after they mediated the hall **reduced the bill**. He still called the charges unclear and talked of suing. This is one reported dispute with two versions, and it shows why you should fix the terms first.
+
+      Show this at the desk: **你好，我想请一位助教教我打台球。助教一小时多少钱？台费多少？最少几个小时？从什么时候开始计时？** ("Hello, I'd like a coach to teach me pool. How much is the coach per hour? How much is the table? What is the minimum number of hours? When does the clock start?")
+  - type: cost_breakdown
+    items:
+      - { label: "Coach, 1 hour", local: 100, brl: 85.13, estimate: true }
+      - { label: "Table, 1 hour", local: 40, brl: 34.05, estimate: true }
+    note: "Both lines are estimates. Coach: above the discounted ¥78 of 2025, in line with a Guiyang hall's ¥89–119. Table: ¥241 for about six hours of table plus snacks in the 2025 bill."
+  - type: map
+    note: "On the **5th floor** of the Aegean mall (爱琴海购物中心) on Jinkai Avenue, about 10 km north of Jiefangbei in a straight line. Amap gives **14 km and about 22 minutes** by car, or about an hour by bus. Look for the orange **KK桌球** sign."
+  - type: tips
+    variant: insider
+    items:
+      - "**Fri 1 Jan in the afternoon** is the best slot: no work that night, and the hall opens at 10:00 UTC+8. It is a public holiday, so ask if holiday prices apply (今天有节假日加价吗？)."
+      - "Say you are a beginner (我是新手) and ask to start with **stance, bridge and aiming** before you play games."
+      - "Order **one hour** (一个小时) and photograph the clock when it starts."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Agree four things before you start:** the coach's hourly rate, the table's hourly rate, the minimum hours, and when the clock starts. Have the desk type them on your phone."
+      - "**Ask for the running total** (现在一共多少钱？) every hour, and settle the bill at the desk before you leave."
+      - "**Tell the desk when the coach's time ends** (助教到这里结束). In the 2025 dispute, the customer and the hall disagreed about whether the last hours counted."
+      - "**Stay in the open hall and refuse packages, drinks and gifts.** A customer in Guiyang paid **¥3,680** for four hours in a private room (包间)."
+  - type: weather
+    temp_low_c: 6
+    temp_high_c: 12
+    conditions: Damp and grey
+    note: "Indoors, in a mall; the cold only matters while you wait for a DiDi."
+    wear: A light jacket you can hang up; flat shoes for standing at the table
+  - type: pairs_well
+    items:
+      - { id: kk-billiards-liyuchi, note: "Closer to the centre and open 24 h; only its listing name mentions coaches" }

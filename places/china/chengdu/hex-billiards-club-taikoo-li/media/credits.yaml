@@ -1,0 +1,14 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: storefront
+  title: c8ec583f3b01803caf64ae0c43c41f43
+  author: Amap listing
+  license: All rights reserved (personal use)
+  source_url: https://uri.amap.com/poidetail?poiid=B0K1MSOGDH&src=atr&callnative=1
+  original_url: https://store.is.autonavi.com/showpic/c8ec583f3b01803caf64ae0c43c41f43?type=pic
+  width: 1024
+  height: 1365
+  widths:
+    - 640
+    - 1024
+  fetched: 2026-12-29
+  origin: web

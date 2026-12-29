@@ -1,0 +1,13 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: street-front
+  title: 1d6c040168e6ba89a25a20aa49c4a693
+  author: Amap listing
+  license: All rights reserved (personal use)
+  source_url: https://uri.amap.com/poidetail?poiid=B0L1PH61A5&src=atr&callnative=1
+  original_url: https://store.is.autonavi.com/showpic/1d6c040168e6ba89a25a20aa49c4a693?type=pic
+  width: 500
+  height: 375
+  widths:
+    - 500
+  fetched: 2026-12-29
+  origin: web

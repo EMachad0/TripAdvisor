@@ -1,0 +1,124 @@
+id: shiji-boguan-billiards-xiti
+name: "Shiji Boguan Billiards Club (Xiti Road)"
+short_name: Shiji Boguan Billiards
+name_local: 世纪博冠台球俱乐部
+name_romanized: Shìjì Bóguān Táiqiú Jùlèbù
+country: china
+city: chengdu
+area: "Qingyang · Xiti Road"
+category: odd-local
+fame: hidden
+tags: [billiards, chinese-eight-ball, coaching, beginner-friendly, open-24h, indoor]
+kind: Do
+why: "The Chengdu pool hall with the best evidence of paid coaches (助教): its own job ad hires them to play with customers, on a 14:00–23:00 shift."
+
+cost:
+  local: 140
+  currency: CNY
+  brl: 119.18
+  note: "Estimate: 1 h coach (~¥100) + 1 h table (~¥40). The hall's customer prices are not published: ask at the desk"
+fx: { rate: 0.8513, date: 2026-12-29, source: "frankfurter.dev (ECB reference rate)" }
+counts_against_budget: true
+
+time_needed: 1–2 h
+best_time: "From 14:00, when the coach shift in the job ad starts"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Open 24 hours, every day (Amap listing)"
+  winter: "No New Year hours or closure found. The hall is open all night, but its job ad puts coaches on a 14:00–23:00 shift, so a morning visit may find tables and no coach."
+
+location:
+  address: "2F, Qingyang Sports Centre, 2 Xiti Road, Chengdu"
+  address_local: 成都市西体路2号青羊体育中心2楼 世纪博冠台球俱乐部
+  lat: 30.68324
+  lng: 104.05513
+  amap_poiid: B0KUHRHU3P
+  nearest_transit: "Xibeiqiao (Lines 5/6), about 1.2 km / 18 min on foot"
+  approximate: true
+
+sources:
+  - url: "https://uri.amap.com/poidetail?poiid=B0KUHRHU3P&src=atr&callnative=1"
+    title: "Amap listing 世纪博冠台球俱乐部: Qingyang Sports Centre, lift to 2F, open 24 h, rating 4.6, entrance photo (checked via the Amap API)"
+    checked: 2026-12-29
+  - url: https://m.58.com/cd/zpjianshen/65017898885513x.shtml
+    title: "58.com job ad (undated) for the hall's Xiti branch: 台球助教, 14:00–23:00 shift, play with customers and rack, ¥78/88/98 an hour under staff pay"
+    checked: 2026-12-29
+  - url: https://www.toutiao.com/zixun/7527464931319597096
+    title: "Tianyan Wenzheng undercover report, Guiyang (2025): coach grades ¥89–119/h, private rooms ¥118–128/h, a ¥3,680 four-hour private-room bill"
+    checked: 2026-12-29
+  - url: https://www.sina.cn/news/detail/5178183302253619.html
+    title: "Chongqing TV news (第1眼), 16 Jun 2025: dispute at a KK hall in Chongqing, ¥410 for 315 min of coaching, ¥651 total"
+    checked: 2026-12-29
+  - url: https://en.wikipedia.org/wiki/Eight-ball
+    title: "Eight-ball — Wikipedia, section Heyball (Chinese eight-ball): snooker-style tables with rounded pockets"
+    checked: 2026-12-29
+  - url: https://en.wikipedia.org/wiki/Chengdu
+    title: "Chengdu — Wikipedia (climate table, Dec–Jan normals)"
+    checked: 2026-12-29
+confidence: medium
+confidence_note: "The coach evidence is the hall's own job ad, which has no date. Its ¥78/88/98 an hour is listed as staff pay, not a customer price. Coach and table prices are estimates from other cities. Not confirmed: who is on shift, English, New Year hours. Pin is the sports centre. No interior photo found (Amap, web image search, 58.com)."
+last_updated: 2026-12-29
+
+blocks:
+  - type: hero
+    image: entrance
+    hook: "Take the lift up inside a sports centre and hire a coach to fix your break."
+    caption: "The club entrance, by the lifts"
+    focus: "34% 25%"
+  - type: quick_facts
+    time_needed: 1–2 h
+    best_time: "From 14:00"
+    extra:
+      - { label: Coach shift, value: "14:00–23:00", detail: "From the hall's undated job ad" }
+      - { label: Coach, value: "≈ ¥100 an hour", detail: "Estimate; the hall's price is not published" }
+      - { label: The game, value: Chinese 8-ball, detail: "中式八球: snooker-style table, rounded pockets" }
+  - type: highlights
+    items:
+      - title: It hires coaches
+        text: "The hall's own ad on 58.com recruits **台球助教** (*táiqiú zhùjiào*, pool coaches). The job is to **play with customers**, rack the balls and greet people at busy hours."
+      - title: They must know the game
+        text: "The ad asks for people who **can play and know the rules**, and prefers coaching experience. It lists three levels: junior, intermediate and senior. Junior is enough for a beginner."
+      - title: Afternoon and evening shift
+        text: "Coaches work **14:00–23:00** according to the ad. The hall itself is open **24 hours** and rated **4.6** on Amap."
+      - title: About 3 km from the Mercure
+        text: "That is in a straight line. By metro, get off at **Xibeiqiao** (Lines 5/6) and walk 1.2 km."
+  - type: prose
+    title: How it works
+    text: |-
+      Open a table at the desk (开台) and ask for a coach at the same time. You pay for both by the hour. The coach plays against you and corrects you as you go.
+
+      **What it costs is not confirmed.** The job ad gives ¥78, ¥88 and ¥98 an hour for the three levels, but under staff pay, so the customer price may be higher. Two reports from other halls give an idea: a Guiyang hall charged customers **¥89–119 an hour** by grade, and a Chongqing bill worked out at about **¥78 an hour** with opening discounts.
+
+      Show this at the desk: **你好，我想请一位助教教我打台球。助教一小时多少钱？台费多少？最少几个小时？从什么时候开始计时？** ("Hello, I'd like a coach to teach me pool. How much is the coach per hour? How much is the table? What is the minimum number of hours? When does the clock start?")
+  - type: cost_breakdown
+    items:
+      - { label: "Coach, 1 hour", local: 100, brl: 85.13, estimate: true }
+      - { label: "Table, 1 hour", local: 40, brl: 34.05, estimate: true }
+    note: "Both lines are estimates. Coach: the Guiyang grades (¥89–119). Table: a Chongqing bill with ¥241 for about six hours of table plus snacks."
+  - type: map
+    note: "Inside the **Qingyang Sports Centre** (青羊体育中心). In the lobby, take the **left lift** with the club's name on its doors: its sign says it only goes to the 2nd floor. A sign beside it says another lift stops only at 4F (Amap listing photo)."
+  - type: tips
+    variant: insider
+    items:
+      - "**Thu 31 Dec** is the only Chengdu day that fits, from 14:00 UTC+8, and only if your train to Chongqing leaves late enough. On Wed 30 Dec the Panda Base slot runs until 17:30 and work starts at 20:00."
+      - "Say you are a beginner (我是新手) and ask to start with **stance, bridge and aiming** before you play games."
+      - "Ask whether a coach is free (现在有助教吗？) **before you open a table**."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Agree four things before you start:** the coach's hourly rate, the table's hourly rate, the minimum hours, and when the clock starts. Have the desk type them on your phone."
+      - "**Ask for the running total** (现在一共多少钱？) every hour, and settle the bill at the desk before you leave."
+      - "**Do not quote the job ad's ¥78–98 as the price.** That is what the ad offers staff; ask what customers pay."
+      - "**Stay in the open hall and refuse packages, drinks and gifts.** A customer in Guiyang paid **¥3,680** for four hours in a private room (包间)."
+  - type: weather
+    temp_low_c: 5
+    temp_high_c: 11
+    conditions: Grey, humid and cool
+    note: "Indoors; the weather only matters on the walk from the metro."
+    wear: A light jacket you can hang up; flat shoes for standing at the table
+  - type: pairs_well
+    items:
+      - { id: hex-billiards-club-taikoo-li, note: "Closer to the hotel and open 24 h, but with no evidence of coaches" }

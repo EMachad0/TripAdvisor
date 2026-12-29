@@ -1,0 +1,15 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: entrance
+  title: D4E11930_844E_4441_B83A_5E036F1FEB89_L0_001_1500_200_1768635582452_41631265.jpg
+  author: Amap listing
+  license: All rights reserved (personal use)
+  source_url: https://uri.amap.com/poidetail?poiid=B0LGACO0L9&src=atr&callnative=1
+  original_url: https://aos-comment.amap.com/B0LGACO0L9/comment/D4E11930_844E_4441_B83A_5E036F1FEB89_L0_001_1500_200_1768635582452_41631265.jpg
+  width: 1500
+  height: 2000
+  widths:
+    - 640
+    - 1280
+    - 1500
+  fetched: 2026-12-29
+  origin: web

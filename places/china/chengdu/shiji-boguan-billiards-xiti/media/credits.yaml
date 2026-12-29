@@ -1,0 +1,14 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: entrance
+  title: shiji-boguan-entrance.jpg
+  author: Amap listing
+  license: All rights reserved (personal use)
+  source_url: https://uri.amap.com/poidetail?poiid=B0KUHRHU3P&src=atr&callnative=1
+  width: 2000
+  height: 715
+  widths:
+    - 640
+    - 1280
+    - 2000
+  fetched: 2026-12-29
+  origin: web
