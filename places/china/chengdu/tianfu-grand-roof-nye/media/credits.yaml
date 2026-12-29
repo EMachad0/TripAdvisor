@@ -1,0 +1,40 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: iron-flowers
+  title: 1f1dfbe6-9f4c-454c-8a58-164e7b963d9b.jpg
+  author: "Tianfu New Area (photo: Ma Ji)"
+  license: All rights reserved (personal use)
+  source_url: https://m.thepaper.cn/newsDetail_forward_32239302
+  original_url: https://imgpai.thepaper.cn/pphimage/20251223/1f1dfbe6-9f4c-454c-8a58-164e7b963d9b.jpg
+  width: 1080
+  height: 607
+  widths:
+    - 640
+    - 1080
+  fetched: 2026-12-29
+  origin: web
+- file: lake-beams
+  title: 71b68c9a-fc2e-491f-997c-6991cf4eaf3f.jpg
+  author: "Tianfu New Area (photo: Ma Ji)"
+  license: All rights reserved (personal use)
+  source_url: https://m.thepaper.cn/newsDetail_forward_32239302
+  original_url: https://imgpai.thepaper.cn/pphimage/20251223/71b68c9a-fc2e-491f-997c-6991cf4eaf3f.jpg
+  width: 1080
+  height: 607
+  widths:
+    - 640
+    - 1080
+  fetched: 2026-12-29
+  origin: web
+- file: roof-screen
+  title: 005ea644-b2e9-4495-9b3e-606fa8696b33.jpg
+  author: "Tianfu New Area (photo: Ma Ji)"
+  license: All rights reserved (personal use)
+  source_url: https://m.thepaper.cn/newsDetail_forward_32239302
+  original_url: https://imgpai.thepaper.cn/pphimage/20251223/005ea644-b2e9-4495-9b3e-606fa8696b33.jpg
+  width: 1080
+  height: 607
+  widths:
+    - 640
+    - 1080
+  fetched: 2026-12-29
+  origin: web

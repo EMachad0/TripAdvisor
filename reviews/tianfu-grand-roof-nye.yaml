@@ -1,0 +1,20 @@
+# Self-check by the same session that wrote the page: sources re-opened on 2026-12-29. NOT an independent review.
+id: tianfu-grand-roof-nye
+type: place
+reviewed: 2026-12-29
+verdict: fix
+content_hash: c585be11836586404a05fa0940f9fe7bd90b63fd3eb1c4c555e38254c4d27595
+facts: { supported: 14, unsupported: 2, contradicted: 0 }
+issues:
+  - severity: should
+    field: "book_ahead.notes"
+    problem: "Nobody has confirmed that the ticket form takes a passport or a foreign phone number."
+    evidence: "Bendibao 217078 and 216930 say nothing on ID types; the 2025 rules (thepaper 32239302) say real-name, one ID per ticket."
+    fix: "Already flagged on the page as not verified. Update once the traveler has tried the form."
+  - severity: nit
+    field: "blocks[0].image"
+    problem: "The hero photo is 1080 px wide."
+    evidence: "No larger copy found on The Paper, Red Star News or image search."
+    fix: "Swap it if a larger one turns up."
+summary: "Self-check, not independent. Date, venue, five show times, capacity, ticket price and full free quota match the city list and Bendibao pages of 29 Dec. Passport acceptance is not confirmed, and fares are estimates; the page says both."
+model: claude-opus-5-6

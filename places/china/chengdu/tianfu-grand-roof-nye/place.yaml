@@ -1,0 +1,142 @@
+id: tianfu-grand-roof-nye
+name: "New Year's Eve at the Tianfu Grand Roof, Chengdu"
+short_name: Tianfu Grand Roof NYE
+name_local: 天府大屋檐 星河之约
+name_romanized: Tiānfǔ Dàwūyán
+country: china
+city: chengdu
+area: Tianfu New Area · Xibocheng
+category: shows
+fame: hidden
+tags: [nye, countdown, iron-flowers, folk-art, lake, outdoors, night]
+kind: See
+why: "Molten iron thrown over a lake five times, the last at midnight on 31 Dec, under a roof-sized LED screen running the countdown."
+when:
+  dates:
+    - { from: 2026-12-31, to: 2026-12-31 }
+  kind: only
+  label: "New Year's Eve only"
+  confirmed: true
+
+cost:
+  local: 101
+  currency: CNY
+  brl: 85.98
+  note: "¥68 ticket pack, plus metro there and a short taxi home (both rough). The free places are gone"
+fx: { rate: 0.8513, date: 2026-12-29, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "4–5 h, plus 1 h each way"
+best_time: "In by 19:00, stay for the midnight show"
+
+book_ahead:
+  required: true
+  lead_days: 1
+  lead_time: "Buy now: free places are full, the ¥68 pack was on sale on 29 Dec"
+  method: app
+  links:
+    - label: "How to buy (mini-program)"
+      url: https://m.cd.bendibao.com/xiuxian/217078.shtm
+      note: "Copy the code #小程序://活动行/a5Vzee33TrkFB6D into WeChat"
+  notes: "**Not verified for foreigners.** Last year's rules asked for an ID-card number and a phone number, one ID per ticket, and never mentioned passports. If the form refuses your passport, message the organiser from the mini-program before you travel out."
+
+hours:
+  summary: "31 Dec 17:00 to 00:15. Iron flowers at 20:00, 21:00, 22:00, 23:00 and 00:00"
+  winter: "One night only. The city's own list gives 17:00–00:15; the local guide says it ends at 00:00. Capacity is 15,000, by reservation. Chengdu Metro runs 50–60 min later on 31 Dec: the last Line 18 train towards South Railway Station leaves the airport end at 00:30, but the last Line 1 from Science City is 23:50."
+
+location:
+  address: Tianfu International Conference Center, 3333 Shuzhou Road, Tianfu New Area, Chengdu
+  address_local: 成都市天府新区蜀州路3333号 天府国际会议中心
+  lat: 30.42987
+  lng: 104.0757
+  amap_poiid: B0FFKATZ46
+  nearest_transit: "Xibocheng (Lines 1 / 6 / 18), Exit E"
+
+sources:
+  - url: https://www.thepaper.cn/newsDetail_forward_34810058
+    title: "Chengdu city government account (成都发布), 2026-12-29: New Year programme, with this event at 17:00–00:15 and five iron-flower shows"
+    checked: 2026-12-29
+  - url: https://m.cd.bendibao.com/xiuxian/217078.shtm
+    title: "Chengdu Bendibao, 2026-12-29: free places full, ¥68 pack on sale, what it includes, mini-program code"
+    checked: 2026-12-29
+  - url: https://m.cd.bendibao.com/xiuxian/216930.shtm
+    title: "Chengdu Bendibao guide, updated 2026-12-29: programme, show times, 15,000 capacity"
+    checked: 2026-12-29
+  - url: https://m.cd.bendibao.com/xiuxian/217084.shtm
+    title: "Chengdu Bendibao, 2026-12-29: where the countdowns are; the last iron-flower show starts at zero"
+    checked: 2026-12-29
+  - url: https://k.sina.cn/article_6105713761_16bedcc6102002hl9a.html
+    title: "Red Star News, 2026-12-28: metro runs 50–60 min later on 31 Dec, with the last-train table by line"
+    checked: 2026-12-29
+  - url: https://m.thepaper.cn/newsDetail_forward_32239302
+    title: "Tianfu New Area account, 2025-12-23: last year's edition, photos, real-name entry and refund rules"
+    checked: 2026-12-29
+  - url: https://www.thepaper.cn/newsDetail_forward_34808460
+    title: "Sichuan Daily, 2026-12-29: weak cold air around the 31st, scattered light rain, lows down to 1 °C"
+    checked: 2026-12-29
+  - url: https://www.thepaper.cn/newsDetail_forward_34798429
+    title: "Xi'an Evening News, 2026-12-27: organiser's notice on a performer's gear catching fire at the separate Chengdu Lantern Festival"
+    checked: 2026-12-29
+confidence: medium
+confidence_note: "Date, place and show times are on the city's own list. Not verified: whether the ticket form takes a passport or a foreign phone number, and how many ¥68 packs are left. Route times are Amap's for a normal day; metro and taxi fares are my estimates. The entry rules are last year's; this year's were not found. Photos are from an earlier edition."
+last_updated: 2026-12-29
+
+blocks:
+  - type: hero
+    image: iron-flowers
+    caption: "Iron flowers in front of the Grand Roof at an earlier edition"
+    hook: "A blacksmith's firework, reflected in a lake, with thousands of people counting to zero."
+  - type: quick_facts
+    time_needed: "4–5 h, plus 1 h each way"
+    best_time: "In by 19:00"
+    extra:
+      - { label: Tickets, value: "Free places gone", detail: "¥68 pack on sale on 29 Dec" }
+      - { label: Foreigners, value: "Passport not confirmed", detail: "Test the form before you plan around it" }
+      - { label: Night temp, value: "About 4 °C", detail: "Amap forecast for 31 Dec" }
+  - type: highlights
+    items:
+      - title: Iron flowers, five times
+        text: "Performers hit **1,600 °C molten iron** into the air so it bursts into sparks over the water. This year seven points on the lake go off together, on the hour from **20:00 to 00:00**."
+      - title: A real countdown
+        text: "An LED screen of about **10,000 m²** on the roof runs the countdown, and the last iron-flower show starts at zero."
+      - title: A 20-metre glowing fish
+        text: "From **19:00 to 20:00** a 20 m *aoyu*, the dragon-fish of legend, parades through the land stage programme."
+      - title: Official, and capped
+        text: "It is on the city's own New Year list and limited to **15,000 people** by reservation, unlike the open crowds at the Twin Towers."
+  - type: gallery
+    images:
+      - { file: lake-beams, caption: "The Grand Roof and its lake from above, at an earlier event" }
+      - { file: roof-screen, caption: "The roof as a screen, on the 2025–26 New Year's Eve" }
+  - type: book_ahead
+    steps:
+      - { days_before: 1, text: "Open the **活动行** mini-program in WeChat and try the **¥68 pack** (跨年夜定制礼包). It holds one entry ticket, a blanket, a bag, water and mall vouchers." }
+      - { days_before: 0, text: "Bring the ID you booked with and the live QR code. Last year screenshots were refused and leaving meant no re-entry." }
+  - type: cost_breakdown
+    items:
+      - { label: "New Year's Eve pack, with entry", local: 68, brl: 57.89 }
+      - { label: "Metro from the centre", local: 8, brl: 6.81, estimate: true }
+      - { label: "Taxi from South Railway Station to the Mercure (7 km)", local: 25, brl: 21.28, estimate: true }
+      - { label: "Taxi all the way back instead (30 km)", local: 90, brl: 76.62, estimate: true, optional: true }
+  - type: map
+    note: "From the Mercure: walk to **Tianfu Square**, Line 1 to **South Railway Station**, then Line 18 to **Xibocheng**. About 1 h 5 min door to door."
+  - type: tips
+    variant: insider
+    items:
+      - "**Going home:** take Line 18 to South Railway Station (火车南站), then a taxi. Line 18 runs latest; Line 1 will already have made its last trips."
+      - "The 23:00 show is the same act as midnight. If you hate exit crowds, watch that one and leave."
+      - "Free warm-up: **Luzhen** (麓镇山顶广场), 11 km away, has a one-hour electronic set with building projections at 20:00. [Open it in Amap](https://uri.amap.com/poidetail?poiid=B0FFFDYUFR&src=atr&callnative=1)."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Don't go without a ticket: entry is by reservation only."
+      - "**It means another night in Chengdu.** Check-out at the Mercure is 14:00 on the 31st, and the flight is from Chongqing at 15:25 on 2 Jan."
+      - "Shows can change. On 25 Dec a performer's gear caught fire at a **different** Chengdu event (nobody hurt, says the organiser). No change was announced here by 29 Dec."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 13
+    conditions: "Overcast, with a gusty north wind and light rain possible"
+    note: "You stand by open water for hours. Colder after midnight: the city observatory warns of lows near 1 °C."
+    wear: "Down jacket, hat, gloves, a rain layer"
+  - type: pairs_well
+    items:
+      - { id: chengdu-sci-fi-museum-nye, note: "The other official night: drones instead of iron. Opposite side of the city, so pick one" }
+      - { id: jiefangbei-nye-countdown, note: "The Chongqing alternative, if you take the train back on the 31st" }
