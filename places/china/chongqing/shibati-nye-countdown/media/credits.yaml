@@ -1,0 +1,42 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: lantern-alley
+  title: 18-Steps-Chongqing-China.jpeg
+  author: Travels With Elle
+  license: All rights reserved (personal use)
+  source_url: https://travelswithelle.com/china/shibati-chongqing/
+  original_url: https://travelswithelle.com/wp-content/uploads/2025/03/18-Steps-Chongqing-China.jpeg
+  width: 2048
+  height: 1536
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-29
+  origin: web
+- file: lanterns-river
+  title: 18-Steps-View-of-Chongqing.jpeg
+  author: Travels With Elle
+  license: All rights reserved (personal use)
+  source_url: https://travelswithelle.com/china/shibati-chongqing/
+  original_url: https://travelswithelle.com/wp-content/uploads/2025/03/18-Steps-View-of-Chongqing.jpeg
+  width: 1536
+  height: 2050
+  widths:
+    - 640
+    - 1280
+    - 1536
+  fetched: 2026-12-29
+  origin: web
+- file: gateway
+  title: shibati-amap.jpg
+  author: Amap listing 重庆十八梯传统风貌区
+  license: All rights reserved (personal use)
+  source_url: https://uri.amap.com/poidetail?poiid=B0G1XDI8P4&src=atr&callnative=1
+  width: 1536
+  height: 2048
+  widths:
+    - 640
+    - 1280
+    - 1536
+  fetched: 2026-12-29
+  origin: web

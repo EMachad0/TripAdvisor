@@ -1,0 +1,22 @@
+# Curator's own re-check of nuts-new-years-eve-party, written by hand by the page's author. NOT an independent review.
+id: nuts-new-years-eve-party
+type: place
+reviewed: 2026-12-29
+verdict: pass
+content_hash: 9cfa5b19ee159f49d6ba470691a0e3f9ee8818b454cde2d5888c4ed209865079
+facts:
+  supported: 8
+  unsupported: 2
+  contradicted: 0
+issues:
+  - severity: nit
+    field: "sources"
+    problem: "Resident Advisor blocks automated reading, so only its flyer image was read. Oazis was read by web fetch earlier the same day and not re-opened in this pass."
+    evidence: "https://ra.co/events/2613832"
+    fix: "None needed."
+  - severity: nit
+    field: "cost_breakdown"
+    problem: "The DiDi and metro fares are estimates, and no page says whether advance tickets remain."
+    evidence: "The page marks both fares as approximate."
+    fix: "Plan on the door ticket."
+summary: "Curator's own re-check, not an independent review. Date, 21:00 start, ¥40-50 ticket and the red-clothes cocktail were re-read on Bendibao on 2026-12-29. The 04:00 finish and the line-up come from the Oazis listing and the flyer."

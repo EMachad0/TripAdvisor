@@ -10,27 +10,28 @@ category: nightlife
 fame: hidden
 tags: [nye, countdown, crowds, street-food, free, night, cyberpunk]
 kind: Do
-why: "Chongqing's biggest street countdown: tens of thousands pack the neon canyon around the Liberation Monument, let balloons go at midnight, then eat."
+why: "Chongqing's biggest street countdown: the crowd packs the neon canyon round the Liberation Monument, counts down to its midnight bell, then goes to eat."
 when:
   dates:
     - { from: 2026-12-31, to: 2026-12-31 }
-  confirmed: false
+  label: "New Year's Eve, bell at midnight"
+  confirmed: true
 cost:
   local: 46
   currency: CNY
-  brl: 38.03
+  brl: 39.16
   note: "Free to join. ¥46 = metro round trip, a ¥10 wish balloon and street snacks; clubbing after costs extra"
-fx: { rate: 0.8267, date: 2026-11-09, source: "frankfurter.dev (ECB reference rate)" }
+fx: { rate: 0.8513, date: 2026-12-29, source: "frankfurter.dev (ECB reference rate)" }
 
 time_needed: "19:00–01:00"
-best_time: "Dec 31, in place by 20:00"
+best_time: "Dec 31, inside the area by 19:00"
 
 book_ahead:
   required: false
 
 hours:
-  summary: "Open public streets. NYE 2025: stage shows on the hour 20:00–24:00, monument bell at midnight"
-  winter: "Cars barred from Jiefangbei roads from 18:00 on Dec 31, 2025; both nearby river bridges closed to cars from 17:00. Night buses picked up at 5 points from 00:00–01:00. **NYE 2026 plans not announced yet** (usually out in the last week of December)."
+  summary: "Open public streets; monument bell at 00:00. Police traffic controls 17:00–02:00. No stage programme announced"
+  winter: "**31 Dec 2026:** cars are barred from the Qiansimen and Dongshuimen bridges from 17:00, from the streets around the monument from 18:00 and from more of the centre from 21:00, all until about 02:00. Metro trains keep running into the area; Lines 1, 2 and 6 go on until 01:30. Night buses leave from four points, 00:00–01:00."
 
 location:
   address: Liberation Monument, Jiefangbei Pedestrian Street, Minzu Road, Yuzhong District, Chongqing
@@ -38,24 +39,33 @@ location:
   lat: 29.5601
   lng: 106.5734
   amap_poiid: B0FFG33I2E
-  nearest_transit: Xiaoshizi (Line 1/6) or Jiaochangkou (Line 1/2), 5–10 min walk
+  nearest_transit: Linjiangmen (Line 2), Xiaoshizi (Line 1/6) or Jiaochangkou (Line 1/2)
 
 sources:
+  - url: https://k.sina.cn/article_6083003591_16a9344c700101t7tr.html
+    title: "渝中区2027年跨年夜道路交通出行提示 (见证巴渝, 2026-12-28): Yuzhong police closures, metro advice, night buses"
+    checked: 2026-12-29
+  - url: https://www.cqnews.net/c/6169/7896/web/content_1587432995513561088.html
+    title: "重庆交警发布2027年新年夜出行提示 (华龙网, 2026-12-29): 解放碑听钟声 among the night's draws; exit rush 00:10–01:00"
+    checked: 2026-12-29
+  - url: https://m.cq.bendibao.com/xiuxian/50028_2.shtm
+    title: "2027重庆跨年活动：解放碑跨年 (Chongqing Bendibao, posted 2026-12-29): countdown from 23:59, be in before 19:00"
+    checked: 2026-12-29
+  - url: https://feng.ifeng.com/c/8zAfwaTh6d5
+    title: "跨年夜重庆轨道延时运营 (重庆发布 via ifeng, 2026-12-26): Lines 1, 2, 3, 6, 10 and Loop to 01:30"
+    checked: 2026-12-29
+  - url: https://www.cqnews.net/c/6169/7896/web/content_1587568548054130688.html
+    title: "Chongqing Meteorological Observatory forecast (华龙网, 2026-12-29 20:27): light rain at times from 20:00 on 31 Dec"
+    checked: 2026-12-29
   - url: https://www.itiger.com/hans/news/1114431613
-    title: "Chongqing's Liberation Monument rings in 2026 (Jan 1, 2026): crowds by 19:00, shows 20:00–24:00, ¥10 balloons"
-    checked: 2026-11-10
-  - url: https://cbgc.scol.com.cn/news/7113246
-    title: "渝中区跨年夜交通管控 (Chongqing gov. via Sichuan Daily, 2025-12-27): closures, metro advice, evacuation buses"
-    checked: 2026-11-10
-  - url: http://cq.bendibao.com/xiuxian/2025124/159886.shtm
-    title: "2026重庆跨年夜无人机表演地点 (Chongqing Bendibao, 2025-12-30): metro runs until about 01:30"
-    checked: 2026-11-10
+    title: "Last year's night (Jan 1, 2026): crowds by 19:00, shows 20:00–24:00, ¥10 balloons"
+    checked: 2026-12-29
   - url: https://citiesinsider.com/country/china/chongqing/nightlife/en
     title: "Chongqing nightlife guide (CitiesInsider, prices Feb 2026): 9th Street clubs, cover ¥0–200"
     checked: 2026-11-10
 confidence: medium
-confidence_note: "What happened in 2025 is well covered (news report, official traffic notice). The 2026 plan is not out yet. Police call the Jiefangbei crowd a spontaneous gathering, not an official event, so the format could change. Snack prices are rough."
-last_updated: 2026-11-10
+confidence_note: "Road closures, buses and metro hours are this year's official notices. The gathering has no organiser, and no stage programme or pedestrian entry rule for 2026 was found; the 19:00 advice is Bendibao's. Balloons, their price and the hourly shows are from 2025. Snack prices are rough."
+last_updated: 2026-12-29
 
 blocks:
   - type: hero
@@ -64,36 +74,36 @@ blocks:
     hook: Midnight at the bottom of a canyon of skyscrapers, with a 1940s clock tower as the countdown clock.
   - type: quick_facts
     time_needed: "19:00–01:00"
-    best_time: "Dec 31, in place by 20:00"
+    best_time: "Dec 31, in by 19:00"
     extra:
       - label: Crowd
         value: Tens of thousands
         detail: The crossing was full by 19:00 in 2025
       - label: Last metro
-        value: About 01:30
-        detail: Extended on NYE 2025; confirm for 2026
+        value: 01:30
+        detail: "Lines 1, 2, 3, 6, 10 and the Loop"
       - label: Status
-        value: Not an official event
-        detail: Police call it a spontaneous gathering
+        value: Going ahead
+        detail: Police plan for it; no organiser
   - type: highlights
     items:
       - title: The monument at the centre of it all
-        text: "The **Liberation Monument** (1947) is a clock tower in the middle of Chongqing's densest skyscraper district. At midnight on NYE 2025 it rang in the new year."
-      - title: Hourly stage shows
-        text: "In 2025 a city-run \"Gala of Light\" put on shows at **20:00, 21:00, 22:00, 23:00 and 24:00** around the square, so there's something to watch while you wait."
+        text: "The **Liberation Monument** (1947) is a clock tower in the middle of Chongqing's densest skyscraper district. People count down from 23:59 and it strikes at midnight."
+      - title: Rain or shine
+        text: "It needs no stage and no drones. On a night with **light rain forecast from 20:00**, this is the free midnight least likely to be called off."
       - title: Balloons and wishes
-        text: "Vendors sell glowing **¥10 balloons**. People write wishes and let them go at midnight (a few end up in the trees)."
+        text: "In 2025 vendors sold glowing **¥10 balloons**; people wrote wishes on them and let them go at midnight. Expect the same, but nobody has promised it."
       - title: Then eat, then dance
         text: "Snack stalls stay busy after midnight. Clubbers head to **9th Street (Jiujie)** in Guanyinqiao, the city's main club strip (normal-night cover ¥0–200)."
   - type: prose
     title: What the night is actually like
     dropcap: true
     text: |-
-      Jiefangbei on NYE is less a party than a **human tide**. By 19:00 in 2025 the pedestrian crossings around the monument were already packed, mostly with students and young couples. Expect to shuffle, not walk, and expect police lines that steer the flow one way.
+      Jiefangbei on NYE is less a party than a **human tide**. By 19:00 in 2025 the pedestrian crossings around the monument were already packed. Bendibao's 2026 advice is to be inside the area **before 19:00**, because later you may not get to the centre.
 
-      The city doesn't call it an event. The 2025 traffic notice talks about "spontaneous crowd gathering" at Jiefangbei, and police closed roads in stages: the Qianshimen and Dongshuimen bridges from 17:00, the roads around the monument from 18:00 and more streets from 22:00. That framing matters: mainland cities have been cautious about big countdowns since the 2014 Shanghai Bund crush, and a spontaneous gathering can be managed differently from one year to the next.
+      The city doesn't call it an event. The 2026 police notice again calls it a "spontaneous New Year gathering" and closes roads in stages: the Qiansimen and Dongshuimen bridges from **17:00**, the streets around the monument from **18:00**, and Xinhua, Minsheng, Linjiang and Minzu roads from **21:00**. In 2025 there were hourly stage shows on the square. No such programme has been published this year, so go for the bell and the crowd.
 
-      After midnight you have two choices. Hunt for **xiaomian** and skewers at the stalls, or catch the extended metro and taxi on to 9th Street, where the big clubs run late. Either way, decide your exit before the countdown, because everyone leaves at 00:05.
+      After midnight you have two choices. Hunt for **xiaomian** and skewers at the stalls, or catch the extended metro and taxi on to 9th Street, where the big clubs run late. Either way, decide your exit before the countdown: traffic police expect the exit rush from 00:10 to 01:00.
   - type: gallery
     images:
       - file: nye-phones-up
@@ -115,14 +125,14 @@ blocks:
         brl: 0
       - label: Metro there and back (rough)
         local: 6
-        brl: 4.96
+        brl: 5.11
       - label: Wish balloon
         local: 10
-        brl: 8.27
+        brl: 8.51
       - label: Street snacks (rough)
         local: 30
-        brl: 24.80
-    note: "A cheap night. Going clubbing afterwards adds an entry fee; 2026 NYE ticket prices aren't announced yet."
+        brl: 25.54
+    note: "A cheap night. Clubbing afterwards adds a ticket: ¥50 at the door for the NUTS party."
   - type: menu
     title: Midnight street food
     items:
@@ -141,35 +151,38 @@ blocks:
       - name: Glowing wish balloon
         name_local: 气球
         price_local: 10
-        price_brl: 8.27
+        price_brl: 8.51
         note: Price from the 2025 report.
         tag: cheap
     note: "Food prices change on the night; check the board before you order."
   - type: map
     zoom: 16
-    note: "Go by **metro**: the roads are closed to cars from 18:00. Get off at Xiaoshizi or Jiaochangkou and walk in."
+    note: "Go by **metro**: the streets here close to cars at 18:00. Get off at Linjiangmen or Xiaoshizi and walk in. From Riverside Youth Hostel it is 1.2 km on foot, uphill (Amap)."
   - type: tips
     variant: insider
     items:
-      - "Arrive **by 20:00** and pick a spot near an edge or side street, not dead centre. It's easier to leave."
+      - "Arrive **by 19:00** and pick a spot near an edge or side street, not dead centre. It's easier to leave."
       - "Go with people from your hostel and agree on a **meeting point** away from the monument; phone networks clog at midnight."
-      - "Check Chongqing Bendibao (重庆本地宝) around **Dec 25–28** for the 2026 traffic notice and metro hours."
+      - "Too packed? The **Shibati steps** near Jiaochangkou have their own big-screen countdown with bubbles and folk singers."
+      - "Follow 平安渝中 on WeChat for the police's live notices."
   - type: tips
     variant: pitfalls
     items:
-      - "**You can't do both** the 23:25 drone show by the river and midnight at the monument. Crowd controls make crossing between them unrealistic."
+      - "**You can't do both** the 23:45 drone show by the river and midnight at the monument. If rain cancels the drones, this is where to go."
       - "Some metro station exits may close or run one-way for crowd control. Have a second station in mind."
-      - "Taxis and Didi can't reach the core after 18:00. Walk out to a pickup point, or use the special night buses (00:00–01:00 in 2025)."
+      - "Taxis and DiDi can't reach the core after 18:00. From 00:00 to 01:00 special buses leave from Jiaochangkou (to Nan'an), Heping Road at Riyueguang and Linjiang Road (to Lianglukou and Daping), and Yihaoqiao (to Shangqingsi and Guanyinqiao)."
       - "Keep your phone and passport zipped away. It's very crowded."
   - type: weather
-    temp_low_c: 7
-    temp_high_c: 12
-    conditions: Damp and grey, sometimes drizzle
+    temp_low_c: 8
+    temp_high_c: 10
+    conditions: Overcast with on-and-off light rain (forecast of 29 Dec)
     note: "Mild by northern standards, but standing still for 4–5 hours in damp air gets cold. The crowd keeps you warmer than you'd think."
-    wear: Warm jacket, comfy shoes for standing, small umbrella
+    wear: Warm jacket, comfy shoes for standing, a rain jacket (umbrellas are a pain in a crowd)
   - type: pairs_well
     items:
       - id: chongqing-drone-light-show
-        note: "Catch the drones on a Saturday before NYE, then do the countdown here"
-      - id: liziba-station
-        note: Daytime cyberpunk fix on Jan 1
+        note: "Same night, 23:45, by the river. Pick by the weather"
+      - id: shibati-nye-countdown
+        note: "The smaller countdown nearby, with a programme"
+      - id: nuts-new-years-eve-party
+        note: "Dance until 04:00; Line 6 runs there until 01:30"

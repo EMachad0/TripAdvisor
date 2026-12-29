@@ -1,0 +1,143 @@
+id: nuts-new-years-eve-party
+name: "NUTS New Year's Eve Party, Chongqing"
+short_name: NUTS NYE party
+name_local: 坚果NUTS 2027跨年派对
+name_romanized: Jiānguǒ NUTS kuànián pàiduì
+country: china
+city: chongqing
+area: Liangjiang · Hongqihegou
+category: nightlife
+fame: hidden
+tags: [nye, countdown, club, techno, house, party, late-night, indoors]
+kind: Do
+why: "An underground club's red-dress New Year party: five acts of house and techno from 21:00 to 04:00, ¥50 at the door, and rain can't cancel it."
+when:
+  dates:
+    - { from: 2026-12-31, to: 2026-12-31 }
+  label: "New Year's Eve, 21:00–04:00"
+  confirmed: true
+cost:
+  local: 50
+  currency: CNY
+  brl: 42.57
+  note: "Door ticket; ¥40 in advance. Wear red and the first 30 get a free New Year cocktail"
+fx: { rate: 0.8513, date: 2026-12-29, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 3–6 h
+best_time: "By 21:30 for a free cocktail, or after the river show"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "Thu 31 Dec, 21:00 to 04:00 on 1 Jan (event listing)"
+  winter: "Metro Lines 3 and 6 serve Hongqihegou until 01:30 on New Year's Eve, so leave by about 01:00 or go home by DiDi. The next night, Fri 1 Jan from 22:30, the club's small room hosts DJ BLUE from Chengdu (¥49 ahead, ¥69 at the door)."
+
+location:
+  address: "1F, Building C, Longfor Xinyijie, Hongqihegou, Chongqing"
+  address_local: 重庆市两江新区龙湖新壹街C馆1F 坚果NUTS
+  lat: 29.58541
+  lng: 106.52245
+  amap_poiid: B0MGOYUIBR
+  nearest_transit: "Hongqihegou (Lines 3 and 6), Exit 4, about 440 m on foot"
+
+sources:
+  - url: https://oazis.app/evenements/2027-nuts-new-year-s-eve
+    title: "2027 NUTS NEW YEAR'S EVE — Oazis listing: 31 Dec 21:00–04:00, line-up, ¥40/¥50, red dress code"
+    checked: 2026-12-29
+  - url: https://m.cq.bendibao.com/xiuxian/50028_6.shtm
+    title: "2027重庆元旦活动：跨年派对 (Chongqing Bendibao, posted 2026-12-29): 坚果跨年派对, 21:00, ¥40–50, wear red"
+    checked: 2026-12-29
+  - url: https://m.cq.bendibao.com/xiuxian/148988.shtm
+    title: "2027重庆跨年倒计时活动汇总 (Chongqing Bendibao, posted 2026-12-29): NUTS and the livehouse countdown prices"
+    checked: 2026-12-29
+  - url: https://m.cq.bendibao.com/xiuxian/148987.shtm
+    title: "2027重庆跨年夜活动推荐 (Chongqing Bendibao, posted 2026-12-29): drone show 23:45, about 30 minutes"
+    checked: 2026-12-29
+  - url: https://www.cqnews.net/c/6169/7896/web/content_1587568548054130688.html
+    title: "Chongqing Meteorological Observatory forecast (华龙网, 2026-12-29 20:27): light rain at times from 20:00 on 31 Dec"
+    checked: 2026-12-29
+  - url: https://ra.co/events/2613832
+    title: "2027 NUTS NEW YEAR'S EVE — Resident Advisor (blocked to our tools; its flyer image was read)"
+    checked: 2026-12-29
+  - url: https://chongqing.guide/en/guides/chongqing-nightclubs/
+    title: "Chongqing clubs guide (updated 2026-10-27): NUTS room, smoke-free, ShowStart tickets, Building C"
+    checked: 2026-12-29
+  - url: https://feng.ifeng.com/c/8zAfwaTh6d5
+    title: "跨年夜重庆轨道延时运营 (重庆发布 via ifeng, 2026-12-26): Lines 1, 2, 3, 6, 10 and Loop to 01:30"
+    checked: 2026-12-29
+  - url: https://oazis.app/en/event/1-1-warm-embrace-with-dj-blue
+    title: "Warm Embrace with DJ BLUE — Oazis listing: NUTS, 1 Jan 2027, 22:30–04:30, ¥49/¥69"
+    checked: 2026-12-29
+confidence: medium
+confidence_note: "Date, times, prices and dress code match on the flyer, the Oazis listing and Bendibao. Oazis and Resident Advisor block link checkers; Oazis was read with a web fetch, RA only through its flyer. No page says whether advance tickets are left or whether the club caps the door. ShowStart's phone-number rule was not checked. Route: Amap."
+last_updated: 2026-12-29
+
+blocks:
+  - type: hero
+    image: storefront
+    caption: "NUTS and its small room, Still Up, on the ground floor of Longfor Xinyijie's Building C"
+    hook: "Put on something red: a small gig room turns into a dance floor until four."
+  - type: quick_facts
+    time_needed: 3–6 h
+    best_time: By 21:30, or after midnight
+    extra:
+      - { label: Dress code, value: Red, detail: "Top, trousers or a hat counts" }
+      - { label: If it rains, value: Still on, detail: Indoors; the river show may not be }
+      - { label: Room, value: Smoke-free, detail: Smokers use the patio }
+  - type: highlights
+    items:
+      - title: The rain plan
+        text: "The forecast for the centre is **on-and-off light rain from 20:00** on the 31st. The drone show can be called off for that. This can't."
+      - title: Cheap for a New Year party
+        text: "**¥40 ahead or ¥50 at the door** (R$34–43). The livehouse countdown concerts Bendibao lists start at ¥78–138."
+      - title: Five names on the flyer
+        text: "DON-E, turbopromax27tb, VAN.NAV, JWKW and Huntaa. The listing tags the night house and techno."
+      - title: Easy to do alone
+        text: "chongqing.guide calls it a compact, mostly standing room that is **welcoming whether you show up alone or with friends**."
+  - type: prose
+    title: Where it fits in the night
+    text: |-
+      NUTS is a small live-music room that switches to DJs late. For New Year it opens at **21:00** and runs to **04:00**, and Bendibao's listing promises a countdown, a toast and dancing together.
+
+      Two ways to use it. If it is raining, come at nine, get the cocktail and stay for midnight. If the sky is dry, watch the drones first. The show starts at 23:45 and lasts about half an hour, then the metro runs until **01:30**. Line 6 goes from Xiaoshizi or the Grand Theatre straight to Hongqihegou, but expect queues at those stations after the show.
+  - type: gallery
+    images:
+      - { file: stage, caption: A band on the NUTS stage }
+      - { file: bar, caption: The bar }
+  - type: cost_breakdown
+    items:
+      - { label: Door ticket, local: 50, brl: 42.57 }
+      - { label: Metro there, local: 4, brl: 3.41, estimate: true, optional: true }
+      - { label: DiDi back to Jiefangbei, local: 35, brl: 29.8, estimate: true, optional: true }
+  - type: menu
+    title: At the door
+    items:
+      - { name: Advance ticket, name_local: 预售, price_local: 40, price_brl: 34.05, tag: cheap }
+      - { name: Door ticket, name_local: 现场, price_local: 50, price_brl: 42.57 }
+      - { name: New Year cocktail, name_local: 跨年特调, price_local: 0, price_brl: 0, note: "With a ticket and something red on; first 30 cups only" }
+    note: "Bar prices are not published."
+  - type: map
+    note: "From Riverside Youth Hostel, Amap gives about 53 minutes: walk 1.5 km to **Xiaoshizi**, then Line 6 to **Hongqihegou**, Exit 4. The club Inward is upstairs in the same building."
+  - type: tips
+    variant: insider
+    items:
+      - "The dress code is met by one red item: a top, trousers or a hat. A cheap red hat is enough."
+      - "Say **买一张现场票** (mǎi yì zhāng xiànchǎng piào): one door ticket, please."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "Nothing online says how full it gets. If you want certainty, arrive near 21:00 rather than after midnight."
+      - "Roads into Jiefangbei stay closed to cars until about 02:00. A DiDi home before then has to drop you outside the cordon."
+      - "Carry your passport. We found no door rule for foreigners either way."
+  - type: weather
+    temp_low_c: 8
+    temp_high_c: 10
+    conditions: Overcast with on-and-off light rain (forecast of 29 Dec)
+    note: "You are indoors. The wet part is the walk to and from the metro."
+    wear: Something red, a rain jacket, shoes you can dance in
+  - type: pairs_well
+    items:
+      - { id: chongqing-drone-light-show, note: "If it stays dry: drones at 23:45, then Line 6 here" }
+      - { id: cici-park-chongqing, note: "The other techno party tonight, 22:00–05:00, on the south bank" }
+      - { id: jiefangbei-nye-countdown, note: "The free street version, a short walk from the hostel" }

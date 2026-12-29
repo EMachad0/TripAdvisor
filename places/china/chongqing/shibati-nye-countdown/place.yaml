@@ -1,0 +1,124 @@
+id: shibati-nye-countdown
+name: "New Year's Eve on the Shibati Steps, Chongqing"
+short_name: Shibati NYE
+name_local: 十八梯跨年夜
+name_romanized: Shíbātī kuànián yè
+country: china
+city: chongqing
+area: Yuzhong · Jiaochangkou
+category: nightlife
+fame: hidden
+tags: [nye, countdown, free, street, music, old-town, night, family]
+kind: Do
+why: "A free countdown on Chongqing's old stairway street: folk songs, a big screen and a rain of smoky bubbles drifting down the steps across midnight."
+when:
+  dates:
+    - { from: 2026-12-31, to: 2026-12-31 }
+  label: "New Year's Eve, 19:00–00:05"
+  confirmed: true
+cost:
+  local: 0
+  currency: CNY
+  brl: 0
+  note: "Free. Food and drinks are extra"
+fx: { rate: 0.8513, date: 2026-12-29, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: 1–3 h
+best_time: "23:30, for the last dance set and the midnight bubbles"
+
+book_ahead:
+  required: false
+
+hours:
+  summary: "31 Dec: street shows from 19:00; bubbles 21:00, 22:00 and 23:51–00:05. The streets are open 24 h"
+  winter: "The programme is for **New Year's Eve only**. No rain rule is published, and light rain is forecast from 20:00. Metro Lines 1 and 2 at Jiaochangkou run until 01:30 that night."
+
+location:
+  address: "Shibati Traditional Style Area, 1 Zhongxing Road, Yuzhong District, Chongqing"
+  address_local: 重庆市渝中区中兴路1号 十八梯传统风貌区
+  lat: 29.5539
+  lng: 106.56935
+  amap_poiid: B0G1XDI8P4
+  nearest_transit: "Jiaochangkou (Lines 1 and 2), beside the top of the steps"
+
+sources:
+  - url: https://m.cq.bendibao.com/xiuxian/50028_6.shtm
+    title: "2027重庆元旦活动：跨年派对 (Chongqing Bendibao, posted 2026-12-29): full Shibati programme for 31 Dec 2026"
+    checked: 2026-12-29
+  - url: https://m.cq.bendibao.com/xiuxian/148988.shtm
+    title: "2027重庆跨年倒计时活动汇总 (Chongqing Bendibao, posted 2026-12-29): Shibati bubbles and big-screen countdown"
+    checked: 2026-12-29
+  - url: https://k.sina.cn/article_6083003591_16a9344c700101t7tr.html
+    title: "渝中区2027年跨年夜道路交通出行提示 (见证巴渝, 2026-12-28): Yuzhong road closures 17:00–02:00, night buses"
+    checked: 2026-12-29
+  - url: https://travelswithelle.com/china/shibati-chongqing/
+    title: "Shibati (18 Steps): A Walk Through Chongqing's Past — Travels With Elle: the steps, lanterns, side alleys"
+    checked: 2026-12-29
+  - url: https://feng.ifeng.com/c/8zAfwaTh6d5
+    title: "跨年夜重庆轨道延时运营 (重庆发布 via ifeng, 2026-12-26): Lines 1 and 2 to 01:30"
+    checked: 2026-12-29
+  - url: https://www.cqnews.net/c/6169/7896/web/content_1587568548054130688.html
+    title: "Chongqing Meteorological Observatory forecast (华龙网, 2026-12-29 20:27): light rain at times from 20:00 on 31 Dec"
+    checked: 2026-12-29
+confidence: medium
+confidence_note: "The programme comes from one publisher, Chongqing Bendibao, on two pages posted 29 Dec 2026. The operator's own notice was not found. No page gives a rain rule, a crowd cap or an entry check. Walking distance and the Amap id are from Amap."
+last_updated: 2026-12-29
+
+blocks:
+  - type: hero
+    image: lantern-alley
+    caption: "One of Shibati's side alleys by day"
+    hook: "Midnight on the staircase that once joined the city's upper and lower halves, a few streets from the big crush."
+  - type: quick_facts
+    time_needed: 1–3 h
+    best_time: "23:30 to 00:05"
+    extra:
+      - { label: From Riverside hostel, value: 1 km walk, detail: About 14 minutes by Amap }
+      - { label: Midnight, value: Big-screen countdown, detail: "At Shuijing (Well) Square" }
+      - { label: Tickets, value: None }
+  - type: highlights
+    items:
+      - title: Bubbles across the year
+        text: "The last bubble rain runs **23:51–00:05**, so it starts in 2026 and ends in 2027 while the square counts down with a screen."
+      - title: A real programme
+        text: "Jiefangbei has a bell and a crowd. Here there are **scheduled acts all evening**: folk sets, a dance crew, a quiz, a robot launch with free drinks."
+      - title: Close to bed
+        text: "It is **1 km from Riverside Youth Hostel**, so you can walk home when the roads are shut."
+  - type: prose
+    title: How the evening runs
+    text: |-
+      Shibati means "eighteen steps". It is the rebuilt stairway quarter between Jiaochangkou at the top and the river road below, with red and yellow lanterns along the main staircase.
+
+      On New Year's Eve the action is at **Shuijing Square** (水井广场). Singers from Dabing's Little House play folk at **20:00 and 21:00**. Bubbles fall at **21:00 and 22:00**. A dance crew takes over from **23:30 to 23:50**, then the final bubbles and the countdown. Down at Huajiezi (花街子) there is a quiz at 19:30 and an antiques talk at 20:00, both in Chinese.
+  - type: gallery
+    images:
+      - { file: gateway, caption: "The upper entrance, with signs down to Huajiezi" }
+      - { file: lanterns-river, caption: "Lanterns above the Yangtze" }
+  - type: cost_breakdown
+    items:
+      - { label: Street shows and countdown, local: 0, brl: 0 }
+      - { label: Snacks, local: 30, brl: 25.54, estimate: true, optional: true }
+  - type: map
+    note: "By metro, get off at **Jiaochangkou** and walk down. Cars can't use the Jiaochangkou end of Heping Road from 21:00. For Shuijing Square, ask for **水井广场**."
+  - type: tips
+    variant: insider
+    items:
+      - "Start at the top and walk down. The side alleys off the main staircase are much quieter."
+      - "Good order for the night: Shibati at 21:00, then decide. Dry sky, go to the river for the drones at 23:45. Wet sky, come back here or walk to Jiefangbei."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "You can't see both this countdown and the drones. The show starts at 23:45 and Chaotianmen is over 2 km away."
+      - "It is all stairs, and rain is forecast. Wear shoes with grip."
+      - "It is a stroll with music, not a party. For dancing until four, go to NUTS."
+  - type: weather
+    temp_low_c: 8
+    temp_high_c: 10
+    conditions: Overcast with on-and-off light rain (forecast of 29 Dec)
+    note: "Everything on the programme is outdoors on the street. The cafés and shops around the square are the shelter."
+    wear: Rain jacket, warm layer, shoes with grip
+  - type: pairs_well
+    items:
+      - { id: jiefangbei-nye-countdown, note: "The monument bell and the big crowd, a short walk north" }
+      - { id: chongqing-drone-light-show, note: "If it stays dry, swap midnight here for the drones" }
+      - { id: nuts-new-years-eve-party, note: "Take the metro there after midnight, until 01:30" }

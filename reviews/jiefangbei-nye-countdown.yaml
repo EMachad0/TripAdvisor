@@ -1,0 +1,22 @@
+# Curator's own re-check of jiefangbei-nye-countdown, written by hand by the page's author. NOT an independent review.
+id: jiefangbei-nye-countdown
+type: place
+reviewed: 2026-12-29
+verdict: pass
+content_hash: 32581a8509f7ab222b8b6b8783f645e27aed79dfaac97195091b6e908b48d73f
+facts:
+  supported: 9
+  unsupported: 2
+  contradicted: 0
+issues:
+  - severity: nit
+    field: "blocks (snack prices)"
+    problem: "Snack and metro costs are estimates, not published prices."
+    evidence: "The page marks them \"rough\"."
+    fix: "None needed unless a price list turns up."
+  - severity: nit
+    field: "hours.summary"
+    problem: "No official organiser notice or 2026 stage programme was found; the 19:00 entry advice comes only from Bendibao."
+    evidence: "https://m.cq.bendibao.com/xiuxian/50028_2.shtm"
+    fix: "Check 平安渝中 on the day for a pedestrian notice."
+summary: "Curator's own re-check, not an independent review. The Yuzhong police closures (17:00, 18:00, 21:00), the 01:30 metro, the midnight bell and the 19:00 advice were re-read at their sources on 2026-12-29 and match the page."
