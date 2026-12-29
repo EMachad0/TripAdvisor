@@ -1,0 +1,43 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: lake-dusk
+  title: metalocus_zaha-hadid_chengdu-science-fiction_12.jpg
+  author: Arch-Exist, via Metalocus
+  license: All rights reserved (personal use)
+  source_url: https://www.metalocus.es/en/news/opening-zaha-hadid-architectss-chengdu-science-fiction-museum
+  original_url: https://www.metalocus.es/sites/default/files/files/metalocus_zaha-hadid_chengdu-science-fiction_12.jpg
+  width: 2048
+  height: 1365
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-29
+  origin: web
+- file: waterline
+  title: metalocus_zaha-hadid_chengdu-science-fiction_02.jpg
+  author: Arch-Exist, via Metalocus
+  license: All rights reserved (personal use)
+  source_url: https://www.metalocus.es/en/news/opening-zaha-hadid-architectss-chengdu-science-fiction-museum
+  original_url: https://www.metalocus.es/sites/default/files/styles/mopis_news_carousel_item_desktop/public/metalocus_zaha-hadid_chengdu-science-fiction_02.jpg?itok=zgrCLABZ
+  width: 1650
+  height: 1100
+  widths:
+    - 640
+    - 1280
+    - 1650
+  fetched: 2026-12-29
+  origin: web
+- file: from-above
+  title: metalocus_zaha-hadid_chengdu-science-fiction_11_p.webp
+  author: Arch-Exist, via Metalocus
+  license: All rights reserved (personal use)
+  source_url: https://www.metalocus.es/en/news/opening-zaha-hadid-architectss-chengdu-science-fiction-museum
+  original_url: https://www.metalocus.es/sites/default/files/styles/article_image_lead_desktop/public/lead-images/metalocus_zaha-hadid_chengdu-science-fiction_11_p.webp?itok=m8VSOVSb
+  width: 2048
+  height: 907
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2026-12-29
+  origin: web

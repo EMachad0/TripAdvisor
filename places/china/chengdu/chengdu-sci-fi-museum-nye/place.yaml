@@ -1,0 +1,131 @@
+id: chengdu-sci-fi-museum-nye
+name: "New Year's Eve at Chengdu Science Fiction Museum"
+short_name: Sci-Fi Museum NYE
+name_local: 成都科幻馆 空中云游跨年夜
+name_romanized: Chéngdū Kēhuànguǎn
+country: china
+city: chengdu
+area: Pidu · Sci-Fi Park
+category: shows
+fame: hidden
+tags: [nye, countdown, drones, sci-fi, architecture, lake, outdoors, night]
+kind: See
+why: "Two drone shows, fire acts and patrolling mechs around Zaha Hadid Architects' museum on a lake, on New Year's Eve."
+when:
+  dates:
+    - { from: 2026-12-31, to: 2026-12-31 }
+  kind: only
+  label: "New Year's Eve only"
+  confirmed: true
+
+cost:
+  local: 110
+  currency: CNY
+  brl: 93.64
+  note: "No entry price published. This is transport: metro and tram out, and a taxi home after midnight (rough)"
+fx: { rate: 0.8513, date: 2026-12-29, source: "frankfurter.dev (ECB reference rate)" }
+
+time_needed: "3–5 h, plus 1 h 50 min to get there"
+best_time: "19:30 for the first drones; 23:30 for the last"
+
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: "Check the museum's WeChat account the day before"
+  method: app
+  links:
+    - label: "Programme and transport (Bendibao)"
+      url: https://m.cd.bendibao.com/xiuxian/217070.shtm
+      note: "Has a free-reservation entry; it doesn't say if the outdoor night needs it"
+  notes: "The guide lists the entry price as **not published yet** and also shows a free-reservation entry, without saying whether the outdoor shows need it. Ask the museum's WeChat account (成都科幻馆) or have the hotel call before you ride out."
+
+hours:
+  summary: "31 Dec 17:00–00:00 in the park. Drones after 20:00 and after 23:40"
+  winter: "One night only. Fire acts 21:00, 22:30, 23:30; mechs every hour 18:30–23:30; lakeside music 19:00, 20:45, 22:30. The drones depend on the weather. Even with the 31 Dec extension the last tram towards the city leaves its terminus at 22:20, and the last Line 6 trains leave Wangcongci at 23:20 and 23:50."
+
+location:
+  address: Chengdu Science Fiction Museum, 596 Kehuan Avenue, Pidu District, Chengdu
+  address_local: 成都市郫都区科幻大道596号 成都科幻馆
+  lat: 30.79239
+  lng: 103.84894
+  amap_poiid: B0JAMMCZNL
+  nearest_transit: "Dayu East Road (tram Rong 2), then a 20 min walk"
+
+sources:
+  - url: https://www.thepaper.cn/newsDetail_forward_34810058
+    title: "Chengdu city government account (成都发布), 2026-12-29: this event 17:00–00:00 at World Science Fiction Park, two drone shows"
+    checked: 2026-12-29
+  - url: https://m.cd.bendibao.com/xiuxian/217070.shtm
+    title: "Chengdu Bendibao, 2026-12-29: full timetable, price not published, transport"
+    checked: 2026-12-29
+  - url: https://k.sina.cn/article_6105713761_16bedcc6102002hl9a.html
+    title: "Red Star News, 2026-12-28: last-train table for 31 Dec, including Line 6 and tram Rong 2"
+    checked: 2026-12-29
+  - url: https://www.metalocus.es/en/news/opening-zaha-hadid-architectss-chengdu-science-fiction-museum
+    title: "Metalocus: the museum by Zaha Hadid Architects, photos by Arch-Exist"
+    checked: 2026-12-29
+  - url: https://www.thepaper.cn/newsDetail_forward_34808460
+    title: "Sichuan Daily, 2026-12-29: weak cold air around the 31st, scattered light rain, lows down to 1 °C"
+    checked: 2026-12-29
+confidence: medium
+confidence_note: "The event, date and two drone shows are on the city's own list; exact times come from one local guide. Not verified: the entry price, whether the outdoor shows need a reservation, and whether a passport works for it. Route times are Amap's for a normal day; fares are my estimates. No photo of the drone show was found, so the photos show the building."
+last_updated: 2026-12-29
+
+blocks:
+  - type: hero
+    image: lake-dusk
+    caption: "The museum at dusk, across the lake"
+    hook: "The year ends with a swarm of lights over a building that looks like it landed on the water."
+  - type: quick_facts
+    time_needed: "3–5 h, plus the trip"
+    best_time: "19:30, or 23:30"
+    extra:
+      - { label: Way back, value: "Taxi after 23:40", detail: "31 km to the Mercure, about 45 min without traffic" }
+      - { label: Entry, value: "Price not published", detail: "Check before you ride out" }
+      - { label: Night temp, value: "About 4 °C", detail: "Amap forecast for 31 Dec" }
+  - type: highlights
+    items:
+      - title: Drones, twice
+        text: "The first show starts after **20:00** and the second after **23:40**, so one of them closes the year."
+      - title: Mechs on patrol
+        text: "Mech warriors, astronauts and \"future soldiers\" walk the park every hour from **18:30 to 23:30**."
+      - title: Fire by the lake
+        text: "Traditional fire acts at **21:00, 22:30 and 23:30**, and three short lakeside concerts in between."
+      - title: The building itself
+        text: "**Zaha Hadid Architects** drew the museum as a cloud floating on a lake, with a star at its centre. Worth seeing lit up even without the show."
+  - type: gallery
+    images:
+      - { file: from-above, caption: "The roof and the lake from the air" }
+      - { file: waterline, caption: "The museum over its reflecting pool by day" }
+  - type: book_ahead
+    steps:
+      - { days_before: 1, text: "Confirm on the museum's WeChat account whether the outdoor night needs a free reservation, and whether a passport works." }
+      - { days_before: 0, text: "Check the weather notice in the afternoon: the drone shows can be changed or dropped." }
+  - type: cost_breakdown
+    items:
+      - { label: "Metro and tram out", local: 10, brl: 8.51, estimate: true }
+      - { label: "Taxi back to the Mercure (31 km)", local: 100, brl: 85.13, estimate: true }
+    note: "Leave after the 21:00 fire act and you can still ride the tram and metro home, for about ¥20 in total."
+  - type: map
+    note: "Line 6 to **Wangcongci** (望丛祠), tram Rong 2 to **Dayu East Road** (大禹东路), then 1.3 km on foot. Amap says about 1 h 50 min from the Mercure."
+  - type: tips
+    variant: insider
+    items:
+      - "**The cheap version:** first drones after 20:00, fire at 21:00, then walk to the tram by about 21:45."
+      - "**The midnight version:** set the taxi destination before the 23:40 drones and walk away from the gate to be picked up."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "There is **no public transport home** after the late drone show."
+      - "It is the far north-west of the city, and it means another night in Chengdu. Hard to justify unless drones and this building are your thing."
+      - "The museum's indoor halls keep their own hours. The night is outdoors."
+  - type: weather
+    temp_low_c: 4
+    temp_high_c: 13
+    conditions: "Overcast, with a gusty north wind and light rain possible"
+    note: "Open lakeside, little shelter. Wind or rain can stop the drones."
+    wear: "Down jacket, hat, gloves, a rain layer"
+  - type: pairs_well
+    items:
+      - { id: tianfu-grand-roof-nye, note: "The stronger midnight: iron flowers and a countdown, with a later train home" }
+      - { id: jiefangbei-nye-countdown, note: "The Chongqing alternative, if you take the train back on the 31st" }
