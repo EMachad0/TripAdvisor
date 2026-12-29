@@ -10,14 +10,15 @@ category: odd-local
 fame: hidden
 tags: [billiards, chinese-eight-ball, coaching, beginner-friendly, open-24h, indoor, jiujie]
 kind: Do
-why: "A 24-hour pool hall that advertises 助教, paid coaches who play with you and teach a beginner Chinese 8-ball. Next door to ESMI, so a lesson, then the club."
+why: "A 24-hour pool hall next door to ESMI whose Amap name advertises 美女助教 (female coaches). That name is the only evidence, so ask first."
+cover: street-front
 
 cost:
   local: 140
   currency: CNY
-  brl: 118.94
+  brl: 119.18
   note: "Estimate: 1 h coach (~¥100) + 1 h table (~¥40). This hall's own prices were not found online: ask at the desk"
-fx: { rate: 0.8496, date: 2026-12-28, source: "frankfurter.dev (ECB reference rate)" }
+fx: { rate: 0.8513, date: 2026-12-29, source: "frankfurter.dev (ECB reference rate)" }
 counts_against_budget: true
 
 time_needed: 1–2 h
@@ -44,13 +45,13 @@ sources:
     title: "Amap listing KK台球 (name advertises 助教): 鲤鱼池三村42号 next to ESMI, open 24 h, rating 4.6; photo shows the 2F sign (checked via the Amap API)"
     checked: 2026-12-29
   - url: https://m.jiemian.com/article/11299825.html
-    title: "Jiemian News (18 Jun 2024): new halls hire coaches (助教); ¥100–500 an hour; two to four weeks of training"
+    title: "Jiemian News (18 Jun 2024): new halls hire coaches (助教); part-time coaching pays ¥100–500 an hour; two to four weeks of training"
     checked: 2026-12-29
   - url: https://www.toutiao.com/zixun/7527464931319597096
     title: "Tianyan Wenzheng undercover report, Guiyang (2025): coach tiers ¥89–119/h, private rooms ¥118–128/h, a ¥3,680 four-hour private-room bill"
     checked: 2026-12-29
-  - url: https://finance.sina.com.cn/jjxw/2025-06-16/doc-infahqya0675661.shtml
-    title: "Sina / Chongqing TV (16 Jun 2025): billing dispute at another KK hall (Aegean mall), ¥410 for 315 min of coaching, ¥651 in all"
+  - url: https://www.sina.cn/news/detail/5178183302253619.html
+    title: "Chongqing TV news (第1眼), 16 Jun 2025: billing dispute at the KK hall in the Aegean mall, ¥410 for 315 min of coaching, ¥651 total"
     checked: 2026-12-29
   - url: https://en.wikipedia.org/wiki/Eight-ball
     title: "Eight-ball — Wikipedia, section Heyball (Chinese eight-ball): snooker-style tables with rounded pockets"
@@ -59,12 +60,12 @@ sources:
     title: "Chongqing — Wikipedia (climate table, Dec–Jan normals)"
     checked: 2026-12-29
 confidence: low
-confidence_note: "Coaches: only the Amap listing's name says so. Coach and table prices not found: Dianping did not load from here; Douyin and Xiaohongshu need a login. Prices are estimates from reports on other halls. No news found about this hall. Pin is the Liyuchi neighbourhood (OSM), as on the ESMI card. No photo over 500 px found (Amap, web search, Commons): typographic hero."
+confidence_note: "Coaches: only the Amap listing's name says so. Coach and table prices not found: Dianping did not load; Douyin and Xiaohongshu need a login. The costs are estimates from other halls. Pin is the Liyuchi neighbourhood (OSM), as on the ESMI card. The only photo found is 500 px wide, too small for a hero, so it is in the gallery and on the card."
 last_updated: 2026-12-29
 
 blocks:
   - type: hero
-    hook: "Pay a coach by the hour to teach you Chinese 8-ball, then walk next door to ESMI for the stage shows."
+    hook: "An all-night pool hall upstairs from a skewer restaurant, next door to ESMI."
   - type: quick_facts
     time_needed: 1–2 h
     best_time: "Early evening, before ESMI"
@@ -74,8 +75,8 @@ blocks:
       - { label: English, value: "Bring the phrase", detail: "Show the desk phrase below; a translation app helps" }
   - type: highlights
     items:
-      - title: Coaches on the listing
-        text: "The hall's own Amap name advertises **助教** (*zhùjiào*, assistant coaches) you pay by the hour to play with you. They get **two to four weeks of training**, a hall owner told Jiemian News: enough for a beginner's stance, bridge and aim."
+      - title: Coaches, says the listing
+        text: "Its Amap name advertises **美女助教** (*měinǚ zhùjiào*, female coaches), paid by the hour to play with you. We found **nothing else that confirms it**. The KK hall in the Aegean mall has better evidence."
       - title: China's own pool game
         text: "**Chinese 8-ball** (中式八球) is the country's most popular cue sport: pool balls on a table built like a snooker table, with **rounded, snooker-style pockets** and fast napped cloth (Wikipedia). Tighter than a bar table, so a coach helps."
       - title: Next door to ESMI
@@ -87,15 +88,19 @@ blocks:
     text: |-
       At the desk you open a table (开台) and the clock starts. Ask for a coach at the same time: the coach's time is counted **in minutes from the moment you book**, on top of the table. At another KK hall in Chongqing (the Aegean mall, not this one), 315 minutes of coaching came to ¥410 with an opening discount in 2025, about ¥78 an hour, and ¥651 with the table and snacks.
 
-      Chinese reports put coaches at **¥100–500 an hour** (Jiemian) and found one Guiyang hall pricing them in four grades: **junior ¥89, intermediate ¥99, senior ¥109, star ¥119** an hour. A junior coach is all a beginner needs. Ask for the open hall: the same Guiyang hall charged **¥118–128 an hour** for a private room, before the coach.
+      No customer price is published for this hall. A Guiyang hall charged by grade: **junior ¥89, intermediate ¥99, senior ¥109, star ¥119** an hour. A junior coach is all a beginner needs. Ask for the open hall: the same Guiyang hall charged **¥118–128 an hour** for a private room, before the coach.
 
-      Show this at the desk: **你好，我想请一位助教教我打台球。助教一小时多少钱？台费多少？** ("Hello, I'd like a coach to teach me pool. How much is the coach per hour? How much is the table?")
+      Show this at the desk: **你好，我想请一位助教教我打台球。助教一小时多少钱？台费多少？最少几个小时？从什么时候开始计时？** ("Hello, I'd like a coach to teach me pool. How much is the coach per hour? How much is the table? What is the minimum number of hours? When does the clock start?")
+  - type: gallery
+    feature: false
+    images:
+      - { file: street-front, caption: "The street front: the KK台球 24-hour sign is on the 2nd floor, above the red restaurant" }
   - type: cost_breakdown
     items:
-      - { label: "Coach, 1 hour (junior grade)", local: 100, brl: 84.96, estimate: true }
-      - { label: "Table, 1 hour", local: 40, brl: 33.98, estimate: true }
-      - { label: "Private room instead, per hour (skip it)", local: 128, brl: 108.75, optional: true, note: "Guiyang price" }
-    note: "Estimates: this hall's prices were not found online. Coach from the Guiyang grades and the ¥100–500 range; table from the Chongqing bill."
+      - { label: "Coach, 1 hour (junior grade)", local: 100, brl: 85.13, estimate: true }
+      - { label: "Table, 1 hour", local: 40, brl: 34.05, estimate: true }
+      - { label: "Private room instead, per hour (skip it)", local: 128, brl: 108.97, optional: true, note: "Guiyang price" }
+    note: "Estimates: this hall's prices were not found online. Coach from the Guiyang grades (¥89–119); table from the Aegean-mall KK bill in Chongqing."
   - type: map
     note: "Upstairs (**2F**) in the building with the big **KK台球** sign at 鲤鱼池三村42号, beside ESMI (Amap listing photo). Copy the Chinese address into DiDi."
   - type: tips
@@ -107,7 +112,7 @@ blocks:
   - type: tips
     variant: pitfalls
     items:
-      - "**Agree both hourly rates before you start**: the coach and the table. The coach's clock runs from the moment you book."
+      - "**Agree four things before you start:** the coach's rate, the table's rate, the minimum hours, and when the clock starts. Ask for the running total (现在一共多少钱？) as you play."
       - "**Play in the open hall, not a private room (包间).** A Guiyang customer's four hours in a private room came to **¥3,680**; the room alone cost ¥118–128 an hour there."
       - "**Refuse packages, recharge cards, drinks and gifts for the coach.** The Guiyang report found coaches suggesting beer and dice games."
       - "**Check the bill against your hours** before paying. The Aegean-mall KK dispute ended with the police mediating."
@@ -120,3 +125,4 @@ blocks:
   - type: pairs_well
     items:
       - { id: esmi-night-club-jiangbei, note: "Next door: an hour of pool, then the club's stage shows" }
+      - { id: kk-billiards-aegean, note: "Farther north, but TV reported a customer booking a coach there" }
