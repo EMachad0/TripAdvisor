@@ -1,0 +1,239 @@
+id: hunny-bunny-bkk
+name: "Hunny Bunny BKK"
+short_name: "Hunny Bunny"
+country: thailand
+city: bangkok
+area: "Phrom Phong · Sukhumvit 33"
+category: odd-local
+fame: hidden
+tags: [adult, nuru-massage, value, themed, weekday-afternoon, weekend-night]
+kind: Do
+why: "Adult massage house on Soi 33 with themed rooms: nuru from ฿3,000 an hour, two providers from ฿4,200, and a ฿12,900 sushi dinner fantasy."
+
+cost:
+  local: 3000
+  currency: THB
+  brl: 503.1
+  note: "60 min nuru, one provider, full service (venue's price card, read 1 Jan 2027). Without nuru ฿2,300. Tip not included"
+fx: { rate: 0.1677, date: 2026-12-31, source: "frankfurter.dev (ECB reference rate)" }
+counts_against_budget: true
+
+time_needed: "1.5–2 h with the walk from BTS"
+best_time: "Weekday 13:00–17:00, before a night shift"
+
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: "The day before for mornings; walk-ins are common later in the day"
+  method: app
+  links:
+    - label: "LINE @hunnybunnybkk"
+      url: "https://line.me/R/ti/p/@728gqwct"
+      note: "The venue's own LINE, linked from its site"
+    - label: "WhatsApp +66 98 154 1999"
+      url: "https://wa.me/66981541999"
+      note: "The number on the venue's site and its Google listing"
+    - label: "Official price cards"
+      url: "https://www.hunnybunnybkk.com/services-9"
+      note: "The prices are inside the pictures on this page"
+  notes: "The site asks for a morning booking the day before. Reviewers also walked in and chose from a line-up; one found it fully booked at 23:00 on a Saturday. Get the package, minutes and price in writing: a March 2026 guest says LINE said one thing and the desk another."
+
+hours:
+  summary: "Every day from 08:00. Banner: to 02:00, last call 01:00. Same site and Google Maps: to 00:00"
+  winter: "The site's New Year banner (1 Jan 2027) shows 08:00–02:00 with last call at 01:00. No closure is listed for 5–10 Jan. Google warns that New Year's Day hours may differ. Ask on LINE if you plan to arrive after 23:00."
+
+location:
+  address: "14/4 Sukhumvit Soi 33, Khlong Tan Nuea, Watthana, Bangkok 10110"
+  address_local: "14/4 ซอยสุขุมวิท 33 แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพมหานคร 10110"
+  lat: 13.73539
+  lng: 100.56786
+  nearest_transit: "BTS Phrom Phong, about 1 km on foot (measured on the map)"
+
+sources:
+  - url: https://www.hunnybunnybkk.com/services-9
+    title: "Hunny Bunny BKK services: what each package is, with prices in the picture cards (read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://www.hunnybunnybkk.com/
+    title: "Hunny Bunny BKK official site: hours, address, LINE, WhatsApp, rear entrance (read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://www.hunnybunnybkk.com/ladies
+    title: "Hunny Bunny BKK staff page: ฿500 extra for staff from the bar next door (read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://www.hunnybunnybkk.com/our-rooms
+    title: "Hunny Bunny BKK: standard, Jacuzzi and fantasy rooms (read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: "https://www.google.com/maps/place/Hunny+Bunny+Bkk/@13.73536,100.56785,17z/data=!4m6!3m5!1s0x30e29f4dcad8a951:0x1a05d17b38cdbe1d!8m2!3d13.7353897!4d100.5678578!16s%2Fg%2F11tfk9bfv5?hl=en"
+    title: "Hunny Bunny Bkk on Google Maps: 4.7 from 108 reviews, pin, closes 00:00 (read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://swanpass.com/listing/hunny-bunny
+    title: "Hunny Bunny on SwanPass: 4.6 from 109 dated reviews, sortable by lowest (adult directory, read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://demoniabangkok.com/parties-and-events
+    title: "Demonia Bangkok: Nyotaimori Experience, ฿1,500 per person, minimum 2, 24 h notice (read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://demoniabangkok.com/concept-and-rates
+    title: "Demonia Bangkok: ฿1,000 entrance with first drink (read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://mojosonsevents.com/sushi-bangkok/
+    title: "MojoSons Events: body sushi brought to your place, by quote (read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://www.hakumimassage.com/menu
+    title: "Hakumi: menu and prices (re-read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://www.boss26massage.com/
+    title: "Boss Massage: menu and prices (re-read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://www.amorbkk.com/prices/
+    title: "Amor 888: price list updated 26 Sep 2026 (re-read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://sentobkk.com/services/
+    title: "SENTO Bangkok: 80- and 120-min prices (re-read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://psychedreamspa.com/
+    title: "Psyche Dream Spa: fee table (re-read 1 Jan 2027)"
+    checked: 2027-01-01
+  - url: https://bkkvice.com/services/
+    title: "BKK Vice: prices read 16 Nov 2026; the page was behind a bot check on 1 Jan 2027"
+    checked: 2026-11-16
+  - url: https://www.tokyoreporter.com/international/thailand/why-are-so-many-nuru-massage-parlors-opening-in-bangkok/
+    title: "Why are so many nuru massage parlors opening in Bangkok? Price ranges and tipping (Tokyo Reporter, Aug 2026)"
+    checked: 2027-01-01
+  - url: https://en.wikipedia.org/wiki/Prostitution_in_Thailand
+    title: "Prostitution in Thailand: the 1996 Act and how it treats clients (Wikipedia)"
+    checked: 2027-01-01
+  - url: https://www.pattayamail.com/thailandnews/thailand-sex-workers-press-government-to-back-landmark-rights-bill-560895
+    title: "Thailand sex workers press government to back rights bill (Pattaya Mail, Aug 2026)"
+    checked: 2027-01-01
+  - url: https://en.wikipedia.org/wiki/Bangkok
+    title: "Bangkok: climate table (Wikipedia)"
+    checked: 2026-11-16
+confidence: medium
+confidence_note: "Prices are the venue's own cards; a Dec 2026 guest paid the same ฿3,700 for 2 h nuru. An unlinked menu on its site and SwanPass show older, lower prices. Not published: sushi notice, food source, tip and payment rules. SwanPass appears to copy the Google reviews, so they are one source. No forum thread or blog found; Reddit blocked us and two YouTube videos would not load."
+last_updated: 2027-01-01
+
+blocks:
+  - type: hero
+    image: victorian-room
+    focus: "50% 55%"
+    caption: "The Victorian Room, one of the themed fantasy rooms"
+    hook: "Value prices on Soi 33, with themed rooms and a sushi dinner most rivals don't sell."
+  - type: quick_facts
+    time_needed: "60–120 min session"
+    best_time: "Weekday 13:00–17:00"
+    extra:
+      - { label: Slot, value: "Weekday afternoon", detail: "Tue 5 – Fri 8 Jan before the 19:00 shift, or the free Sat 9 Jan" }
+      - { label: Price level, value: "Cheap to mid", detail: "Nuru 60 min ฿3,000; typical range ฿2,500–3,500 (Tokyo Reporter)" }
+      - { label: Payment, value: "Bring cash", detail: "Guests report cards with a surcharge, WeChat and Alipay; site is silent" }
+  - type: highlights
+    title: The short answers
+    items:
+      - title: "Price: cheap to mid"
+        text: "Nuru is **฿3,000 for 60 min** and **฿3,400 for 90**. Boss is ฿100 less at both lengths; Hakumi and Amor are ฿500–700 more. Full service without nuru starts lower, at **฿2,300** for 60 min."
+      - title: "Two providers: a fair price"
+        text: "**฿4,200** standard or **฿5,500** nuru for 60 min. Hakumi asks ฿6,500. Your impression holds for these rooms, but not for the fantasy rooms at ฿7,000–11,000."
+      - title: "The sushi is the odd one out"
+        text: "**฿12,900 for one guest, 2 hours**, two providers, sushi and sake. The only rival price we found is ฿1,500 per person at Demonia, on the same soi, as a dinner only."
+      - title: "Reviews: good, but uneven"
+        text: "**4.7 on Google (108)**. Most praise is for clean rooms and friendly staff. The bad ones repeat three things: rushed sessions, pressure to buy extras, and unclear terms."
+  - type: menu
+    title: Price cards (official site, read 1 Jan 2027)
+    items:
+      - { name: "Body to body, 60 min (not full service)", price_local: 1800, price_brl: 301.86, note: "30 min ฿1,500. Two providers ฿3,600 / ฿3,000" }
+      - { name: "Standard room, 60 min", price_local: 2300, price_brl: 385.71, note: "40 min ฿2,000; 90 min ฿2,600; 2 h ฿2,900", tag: cheap }
+      - { name: "VIP Jacuzzi suite, 60 min", price_local: 2600, price_brl: 436.02, note: "40 min ฿2,200; 90 min ฿3,200; 2 h ฿3,400" }
+      - { name: "Nuru gel, 60 min", price_local: 3000, price_brl: 503.1, note: "90 min ฿3,400; 2 h ฿3,700" }
+      - { name: "Fantasy room and cosplay, 60 min", price_local: 3600, price_brl: 603.72, note: "90 min ฿4,600; 2 h ฿5,600" }
+      - { name: "Two providers, standard room, 60 min", price_local: 4200, price_brl: 704.34, note: "40 min ฿3,800; 90 min ฿5,000; 2 h ฿5,600" }
+      - { name: "Two providers, Jacuzzi suite, 60 min", price_local: 5000, price_brl: 838.5, note: "40 min ฿4,000; 90 min ฿5,800; 2 h ฿6,200" }
+      - { name: "Two providers, nuru gel, 60 min", price_local: 5500, price_brl: 922.35, note: "90 min ฿6,100; 2 h ฿6,500" }
+      - { name: "Two providers, fantasy room, 60 min", price_local: 7000, price_brl: 1173.9, note: "90 min ฿9,000; 2 h ฿11,000" }
+      - { name: "Sushi Dinner Fantasy, 2 h, one guest", price_local: 12900, price_brl: 2163.33, note: "Two providers. Two guests with three providers: ฿15,900", tag: signature }
+      - { name: "VVIP Party Suite, 2 h, up to 4 guests", price_local: 29900, price_brl: 5014.23, note: "Four providers, a bottle of spirits with mixers, Jacuzzi" }
+    note: "All but body to body are labelled full service. Couples pay ฿6,000–10,000. Staff from the bar next door cost ฿500 more. No tip or tax line is shown: ask."
+  - type: menu
+    title: The same thing elsewhere
+    items:
+      - { name: "Nuru 60 min: Boss", price_local: 2900, price_brl: 486.33, note: "90 min ฿3,300 (1 Jan 2027)", tag: cheap }
+      - { name: "Nuru 60 min: BKK Vice", price_local: 3000, price_brl: 503.1, note: "90 min ฿4,500 (16 Nov 2026)" }
+      - { name: "Nuru 60 min: Amor 888", price_local: 3500, price_brl: 586.95, note: "90 min ฿4,100 (list dated 26 Sep 2026)" }
+      - { name: "Nuru 60 min: Hakumi, shower room", price_local: 3500, price_brl: 586.95, note: "90 min ฿4,000; Jacuzzi ฿4,000 / ฿5,000 (1 Jan 2027)" }
+      - { name: "Nuru 80 min: Sento", price_local: 3500, price_brl: 586.95, note: "Dearer tiers ฿4,500 and ฿5,500 (1 Jan 2027)" }
+      - { name: "Two providers, 60 min: Hakumi", price_local: 6500, price_brl: 1090.05, note: "Jacuzzi ฿7,500; 90 min ฿7,500 / ฿8,500 (1 Jan 2027)" }
+      - { name: "Two providers, 80 min: Sento", price_local: 6000, price_brl: 1006.2, note: "Jacuzzi room included (1 Jan 2027)" }
+      - { name: "Two providers, 90 min: Boss, four hands", price_local: 5000, price_brl: 838.5, note: "1 Jan 2027" }
+      - { name: "Four hands, 90 min: Amor 888", price_local: 6400, price_brl: 1073.28, note: "70 min ฿5,800 (list dated 26 Sep 2026)" }
+      - { name: "Two actresses, 100 min: Psyche Dream", price_local: 7000, price_brl: 1173.9, note: "Role-play; up to ฿11,000 by tier (1 Jan 2027)" }
+    note: "Names differ: \"four hands\" may be a massage rather than full service. Compare what's included, not only the number. Poseidon doesn't publish a two-provider price."
+  - type: prose
+    title: Are the two-provider prices sane?
+    dropcap: true
+    text: |-
+      Yes, in the ordinary rooms. At 60 minutes, **nuru with two providers is ฿5,500**, ฿1,000 under Hakumi's cheapest. At 90 minutes it is ฿6,100: ฿1,400 under Hakumi, a little under Amor's four hands (฿6,400), and ฿1,100 above Boss (฿5,000). Without nuru, the standard room at ฿5,000 matches Boss.
+
+      The second person adds ฿1,900 in a standard room and ฿2,500 for nuru. The saving over booking twice is small; the **longer sessions are the better deal**, since going from 60 to 120 minutes of nuru with two adds only ฿1,000.
+
+      It is still a lot of money: ฿5,500 is about **R$922, or nine days of your R$100 "everything else" budget**. The reviews of pairs are also more mixed than the rest. Several guests loved it. One (March 2024) says the two mostly chatted to each other, and another (December 2024) says one of them plainly didn't want to be there.
+  - type: prose
+    title: The Nyotaimori Sushi Fantasy
+    text: |-
+      Nyotaimori is sushi served on a person's body. Here it is a **2-hour package in a fantasy room**: one provider is the table, a second is your host, and the price includes sushi, sake and full service. One guest pays **฿12,900 (R$2,163)**; two guests pay **฿15,900 (R$2,666)** with three providers. Solo is fine: there is no group minimum on the card.
+
+      The same room for 2 hours with two providers and no food is ฿11,000, so the **sushi and sake add about ฿1,900**. Most of the bill is the room and the time.
+
+      We found **one review that mentions it** (April 2024, five stars, "so much fun"), and it says nothing about the food. The site doesn't say how far ahead to order, who makes the sushi or how it is kept cold. Ask all three.
+
+      The alternative is **Demonia**, a fetish club at 9/22 on the same soi: **฿1,500 per person**, minimum two people, 24 hours' notice and a deposit, plus ฿1,000 entry with a first drink. It is a dinner, not a full-service package. MojoSons brings body sushi to your place, by quote only.
+  - type: prose
+    title: What guests say about the staff
+    text: |-
+      The evidence is **one pool of about 109 reviews**: SwanPass shows what look like the Google reviews, with dates. We found no forum thread or blog to check them against. 95 are five stars and 7 are one star.
+
+      **Looks and photos.** Guests nearly always call the staff attractive, including two who left one star. One (February 2025) was surprised how accurately the site shows them. Nobody reports someone else turning up, but one comment on the photos is thin proof, and the site says some staff are not pictured.
+
+      **Choosing.** In person: several guests describe a line-up at reception, and a few booked by name.
+
+      **Service and English.** Mostly "friendly" and "not rushed", with English from good to none. A June 2026 guest calls it **"hit or miss"**, with limits on the session nobody explained first. Two one-star reviews describe a rushed session of about 25 minutes after repeated upselling.
+
+      **Can you trust the score?** With care. One critic accuses the venue of fake five-star reviews, which we can't confirm. Those two one-star reviews share much of their wording, as do two of the five-star ones, and many five-star reviews are a line or two naming one person.
+  - type: gallery
+    images:
+      - { file: ice-room, caption: "The Ice Room: a lit glass-block bed and a Jacuzzi" }
+      - { file: karaoke-room, caption: "The Karaoke Room, with sofas and a big screen" }
+  - type: book_ahead
+    steps:
+      - { days_before: 2, text: "For the sushi, message **LINE or WhatsApp** early: ask the notice needed, any deposit, who makes the sushi and how it's kept cold." }
+      - { days_before: 1, text: "Ask for the **total price in writing**: package, minutes, room, number of providers, any card fee, and any limits on the session." }
+      - { days_before: 0, text: "Choose in person at reception. If someone seems unwilling or the terms have changed, stop and leave **before paying**." }
+  - type: cost_breakdown
+    items:
+      - { label: "Nuru gel, 60 min, one provider", local: 3000, brl: 503.1 }
+      - { label: "90 min instead (difference)", local: 400, brl: 67.08, optional: true }
+      - { label: "Two providers instead, 60 min (difference)", local: 2500, brl: 419.25, optional: true }
+      - { label: "Tip (2026 article: ฿500–1,000)", local: 500, brl: 83.85, optional: true, estimate: true }
+  - type: map
+    note: "From **BTS Phrom Phong**, walk up **Sukhumvit Soi 33**; it is well into the soi, past Hakumi. There is also a discreet rear entrance from the sub-soi behind. Cat's Meow Bar, next door, belongs to the same house."
+  - type: tips
+    variant: insider
+    items:
+      - "**Best value:** 90 min of nuru at ฿3,400, only ฿400 more than an hour."
+      - "**Slot:** Tue 5 – Fri 8 Jan, done by 17:30 for the 19:00 shift. The sushi fits **Sat 9 Jan** better: 2 hours and no work."
+      - "Morning visits need a booking the day before, and one guest found fewer staff to choose from early on."
+      - "Tipping isn't on the cards. A December 2026 guest gave ฿200 and felt no pressure; Tokyo Reporter says ฿500–1,000 is customary."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Use the cards on the Services page.** An older menu still on the site and the SwanPass list show lower prices."
+      - "**Upselling:** two guests say they were asked for paid extras again and again. Agree the total first, and say no once."
+      - "**Drinks:** an October 2026 guest says two extra drinks were ordered without asking, as the bill came. Check the bill."
+      - "**Health:** one 2022 review claims people caught infections after visiting. It is second-hand and unproven, but the site states no testing policy. Use protection."
+      - "**Legal status: a grey area.** Selling sex is illegal under the 1996 Act. Wikipedia says paying a consenting adult isn't punished, but the Act also has penalties for being in a \"prostitution establishment\". A repeal bill still waited for the PM in August 2026 (Pattaya Mail)."
+  - type: weather
+    temp_low_c: 23
+    temp_high_c: 33
+    conditions: "Dry season: hot afternoons, warm nights"
+    note: "January is in Bangkok's cool, dry season and rarely rains. The visit is indoors; the walk from the BTS is about 1 km."
+    wear: "Anything; rooms have a private shower"
+  - type: pairs_well
+    items:
+      - { id: hakumi-nuru-massage, note: "Same soi, nearer the BTS: dearer, with everything in one written price" }
+      - { id: boss-massage-sukhumvit-20, note: "The cheapest peer: ฿2,900 for 60 min, ฿5,000 for two providers at 90 min" }
