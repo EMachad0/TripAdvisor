@@ -16,14 +16,14 @@
   {
     "id": "setup-phone",
     "title": "Set up the Z Fold 8",
-    "status": "todo",
+    "status": "done",
     "note": "Move everything from the old phone with Smart Switch (cable or Wi-Fi). Check WhatsApp, banking and 2FA apps work before wiping the old phone.\nThen do the trip setup on the new phone: eSIM, VPN, Alipay / WeChat Pay, offline maps and translator (see those tasks below).",
     "order": 3
   },
   {
     "id": "dbrand",
     "title": "dbrand case + screen protector: waiting for delivery",
-    "status": "doing",
+    "status": "done",
     "note": "Ordered from dbrand (Nov 10). Needs to arrive before the Nov 29 departure.\nTrack the parcel. International orders to Brazil can sit in customs for a while.\nBackup: if it still hasn't arrived around Nov 22, buy a cheap local case so the phone isn't bare on the trip.\nWhen it arrives, keep the factory protector on the inner screen.",
     "order": 4
   },
@@ -65,7 +65,7 @@
   {
     "id": "esim",
     "title": "Buy SIM / eSIM",
-    "status": "todo",
+    "status": "done",
     "note": "Granza recommended Holafly. Get a plan that covers China, Thailand, Singapore, Korea, Japan and Hong Kong, or one per country.",
     "order": 10
   },
@@ -109,7 +109,7 @@
     "id": "alipay",
     "title": "Set up Alipay / WeChat Pay",
     "suggested": true,
-    "status": "todo",
+    "status": "done",
     "note": "Link a foreign card before leaving. Most of China pays by QR code.",
     "order": 16
   },
@@ -117,7 +117,7 @@
     "id": "apps",
     "title": "Install maps, translator and VPN apps",
     "suggested": true,
-    "status": "todo",
+    "status": "done",
     "note": "Amap or Apple Maps for China, a translator with offline Chinese, and a VPN set up before you land (Google, WhatsApp and Instagram are blocked in China).",
     "order": 17
   }
