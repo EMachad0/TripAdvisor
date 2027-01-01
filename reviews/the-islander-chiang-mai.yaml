@@ -1,0 +1,19 @@
+# Independent review of the-islander-chiang-mai. Written by `./atr review`; do not edit by hand.
+id: the-islander-chiang-mai
+type: place
+reviewed: 2027-01-01
+verdict: pass
+content_hash: 3382f073f05139e89a137cc36482b3634224fb950045570137c3251b733dbe43
+facts:
+  supported: 3
+  unsupported: 0
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[2].social[1]
+    problem: "The page says the bar photo's posters read 'Saturday: Market' and calls the photo undated. At full resolution (4032×3024) a 'SATURDAY' poster is visible, but the activity word on it cannot be read, and neither can 'Beer Pong' on the Tuesday poster. The image's EXIF data dates the photo to August 2025, so the poster schedule is about 16 months old."
+    evidence: The poster photo source is gone, the hero caption no longer mentions posters, and social[1] drops 'Market' and 'Beer Pong'. The rendered Hostelworld page for 2–4 Jan (https://www.hostelworld.com/pwa/hosteldetails.php/The-Islander-Chiang-Mai/Chiang-Mai/286904?from=2027-01-02&to=2027-01-04&guests=1&currency=THB) lists only day tours on 2 Jan and 'Sunday Funday Pub Crawl 3 Jan'.
+rereview_of: a9b97a6da775332a37221869615c1d24f13887503733897e263451b7621a9caa
+summary: "The earlier finding is resolved: the unreadable, 16-month-old poster claim is gone. The new Sat 2 Jan line matches Hostelworld's event list, which has no night event that day. Hostelworld's review feed has a 29 Apr 2026 review that says 'Good pub crawl, Thursday and Sunday only', so the guest quote is accurate. No open blockers or shoulds."
+model: claude-opus-5-5
+cost_usd: 0.863

@@ -1,0 +1,173 @@
+id: the-islander-chiang-mai
+name: "The Islander Chiang Mai"
+short_name: The Islander
+country: thailand
+city: chiang-mai
+area: Hai Ya · Chiang Mai Gate
+category: stay
+tags: [hostel, social, bar, pub-crawl, tour-desk]
+kind: Stay
+why: "Your booked bed for Sat 2 – Mon 4 Jan: a small social hostel with a pub crawl on Sunday and the Saturday market street about 4 min away on foot."
+
+cost:
+  local: 500
+  currency: THB
+  brl: 83.85
+  note: "Bed in the 10-bed mixed dorm, taxes included, Sat 2 – Mon 4 Jan 2027, searched 1 Jan 2027"
+fx: { rate: 0.1677, date: 2026-12-31, source: "frankfurter.dev (ECB reference rate)" }
+
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: "Already booked: Sat 2 – Mon 4 Jan, 10-bed mixed dorm"
+  method: platform
+  links:
+    - label: "Booking.com, Sat 2 – Mon 4 Jan"
+      url: "https://www.booking.com/hotel/th/the-islander-chiang-mai.en-gb.html?checkin=2027-01-02&checkout=2027-01-04&group_adults=1&no_rooms=1&selected_currency=THB"
+      note: "About ฿1,000 for 2 nights with tax (some views show ฿932 before tax), non-refundable"
+    - label: "Hostelworld, Sat 2 – Mon 4 Jan"
+      url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Islander-Chiang-Mai/Chiang-Mai/286904?from=2027-01-02&to=2027-01-04&guests=1&currency=THB"
+      note: "Same ฿500 a night on 1 Jan; useful for the event list"
+  notes: "Booking.com asks you to tell the hostel your arrival time in advance: you land at 17:15 (UTC+7) on Sat 2 Jan. On 1 Jan both sites showed only 2 beds left in the 10-bed dorm."
+
+hours:
+  summary: "Check-in 14:00–22:00 · check-out by 11:00 · reception 08:00–22:00 · no curfew, key card after 22:00"
+  winter: "You land at CNX on Sat 2 Jan at 17:15 (UTC+7); check-in and reception both stop at 22:00, so message the hostel if the flight runs late. No New Year closure is listed. January is the cool, dry season, about 16 °C at night."
+
+location:
+  address: "47/5 Nantaram Road, Hai Ya, Mueang Chiang Mai, Chiang Mai 50100"
+  address_local: "47/5 ถนนนันทาราม ตำบลหายยา อำเภอเมืองเชียงใหม่ เชียงใหม่ 50100"
+  lat: 18.77875
+  lng: 98.98771
+  nearest_transit: "No metro: Chiang Mai Gate is about 400 m away; red songthaews and Grab"
+
+sources:
+  - url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Islander-Chiang-Mai/Chiang-Mai/286904?from=2027-01-02&to=2027-01-04&guests=1&currency=THB"
+    title: "The Islander on Hostelworld, 2–4 Jan 2027 search: ฿500 a bed, hostel events by date, rules, 9.7 (1,842 reviews)"
+    checked: 2027-01-01
+  - url: "https://www.booking.com/hotel/th/the-islander-chiang-mai.en-gb.html?checkin=2027-01-02&checkout=2027-01-04&group_adults=1&no_rooms=1&selected_currency=THB"
+    title: "The Islander on Booking.com, 2–4 Jan 2027 search: ฿1,000 for 2 nights with tax, non-refundable, ages 18–50, distances, 9.3 (67 reviews)"
+    checked: 2027-01-01
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/286904/reviews/?sort=newest&page=1&per-page=50&allLanguages=true&application=web"
+    title: "Hostelworld review feed, newest first (pages 1–4 read: 200 reviews, Dec 2025 – Dec 2026)"
+    checked: 2027-01-01
+  - url: "https://prod.apigee.hostelworld.com/legacy-hwapi-service/2.2/properties/286904/?application=web"
+    title: "Hostelworld property feed: policies, towels included, filtered water, paid luggage storage, directions"
+    checked: 2027-01-01
+  - url: https://www.theislanderhostel.com/
+    title: "The Islander's own site: nightly activities, tour desk, address, Instagram for questions"
+    checked: 2027-01-01
+  - url: https://www.theislanderhostel.com/portfolio-details.html
+    title: "The Islander's own room list: 8- and 10-bed dorms ฿400 in high season, ฿350 in low season"
+    checked: 2027-01-01
+  - url: https://www.openstreetmap.org/?mlat=18.77875&mlon=98.98771#map=17/18.77875/98.98771
+    title: "OpenStreetMap: The Islander Hostel, 47/5 Nantaram Road"
+    checked: 2027-01-01
+  - url: "https://routing.openstreetmap.de/routed-foot/route/v1/foot/98.98771,18.77875;98.98798,18.78096?overview=false"
+    title: "OpenStreetMap walking route, hostel to the north end of Wualai Road: 291 m, 4 min"
+    checked: 2027-01-01
+  - url: "https://routing.openstreetmap.de/routed-foot/route/v1/foot/98.98771,18.77875;98.9870,18.7882?overview=false"
+    title: "OpenStreetMap walking route, hostel to the middle of Ratchadamnoen Road: 1.2 km, 17 min"
+    checked: 2027-01-01
+  - url: https://en.wikivoyage.org/wiki/Chiang_Mai
+    title: "Chiang Mai (Wikivoyage): Saturday market on Wualai Road, food stalls at Chiang Mai Gate, airport taxi ฿150 and minibus ฿50"
+    checked: 2027-01-01
+  - url: https://en.wikipedia.org/wiki/Chiang_Mai
+    title: "Chiang Mai (Wikipedia): Sunday market 17:00–22:30 on Rachadamnoen Road; January climate normals 1991–2020"
+    checked: 2027-01-01
+confidence: medium
+confidence_note: "The traveler confirmed the booking and the 09:00 luge pickup; neither has a public source. Booking.com terms (non-refundable, ages 18–50, arrival time, distances) were read on the live page in a real browser on 1 Jan 2027; plain fetches come back empty, and Hostelworld says only 18+. Event times are not published. Downsides are single guest reviews. Thai address is my rendering."
+last_updated: 2027-01-01
+
+blocks:
+  - type: hero
+    image: bar
+    caption: "The bar and common room"
+    hook: "One bar, one long table outside, and staff who pull everyone into the game."
+  - type: quick_facts
+    extra:
+      - { label: Your stay, value: "Sat 2 – Mon 4 Jan, 2 nights", detail: "10-bed mixed dorm, booked on Booking.com" }
+      - { label: Vibe, value: Social and small, detail: "Atmosphere 9.6/10 on Hostelworld" }
+      - { label: Check-in, value: "14:00–22:00", detail: "You land at 17:15 (UTC+7) on Sat 2 Jan" }
+  - type: stay
+    style: hostel
+    beds:
+      - label: "10-bed mixed dorm, balcony (your room type)"
+        local: 500
+        brl: 83.85
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Islander-Chiang-Mai/Chiang-Mai/286904?from=2027-01-02&to=2027-01-04&guests=1&currency=THB"
+        note: "Each night, Sat 2 and Sun 3 Jan, tax included. Searched 1 Jan"
+      - label: "8-bed mixed dorm"
+        local: 500
+        brl: 83.85
+        url: "https://www.hostelworld.com/pwa/hosteldetails.php/The-Islander-Chiang-Mai/Chiang-Mai/286904?from=2027-01-02&to=2027-01-04&guests=1&currency=THB"
+        note: "Same price, same dates; 1 bed left in each on 1 Jan"
+    rating:
+      score: 9.7
+      out_of: 10
+      source: Hostelworld
+      reviews: 1842
+      atmosphere: 9.6
+      checked: 2027-01-01
+    social:
+      - "**Sun 3 Jan: Sunday Funday Pub Crawl**, on Hostelworld's list of events run by the hostel."
+      - "**Sat 2 Jan:** no hostel night event is listed; an Apr 2026 guest says crawls are Thu and Sun only. Ask if a group is going to the Saturday market."
+      - "**One long table** outside by the bar: guests say that if you sit there, you end up talking to people."
+      - "Games at the bar come up often in reviews: cards, drinking games and a beer pong tournament. There is table football too."
+      - "The tour desk runs group days: Sticky Waterfall, and a secret waterfall with bamboo rafting, are listed for both 2 and 3 Jan."
+    good_to_know:
+      - "**Lockers are small.** Guests say a small backpack fits at most, and one (Aug 2026) needed their own padlock. Bring one."
+      - "Shared toilets and showers outside the room. A towel is included; guests also mention shower gel."
+      - "Bunks have curtains, a reading light and a plug. The dorm has air-con."
+      - "Check-in is for ages **18–50** on Booking.com; Hostelworld says 18+. No smoking in the rooms."
+      - "No breakfast, a Jan 2026 guest says. There is filtered water, tea and coffee."
+      - "Luggage storage after check-out costs a small fee."
+  - type: highlights
+    items:
+      - title: Saturday market on arrival
+        text: "The Saturday market on **Wualai Road** starts about 300 m from the door. Drop your bag and walk over."
+      - title: Sunday sorted
+        text: "Luge in the morning, the Sunday market on Ratchadamnoen Road from 17:00, or the hostel's pub crawl that night."
+      - title: Food at the gate
+        text: "**Chiang Mai Gate** is a 5-minute walk, with food stalls through the day and busiest in the evening."
+      - title: Social, with an off switch
+        text: "Many guests call it a social hostel, not a party one, and several say the dorms go quiet at night. Not all agree: see the watch-outs."
+  - type: gallery
+    images:
+      - { file: dorm, caption: "The 10-bed mixed dorm" }
+      - { file: long-table, caption: "The long table outside, where people meet" }
+      - { file: lockers, caption: "Lockers in one of the 8-bed dorms" }
+      - { file: foosball, caption: "Table football by the bar" }
+  - type: cost_breakdown
+    items:
+      - { label: "10-bed dorm bed, one night", local: 500, brl: 83.85 }
+      - { label: "Second night", local: 500, brl: 83.85, optional: true }
+      - { label: "Airport taxi, flat fare", local: 150, brl: 25.16, optional: true }
+      - { label: "Or the airport minibus, when it runs", local: 50, brl: 8.39, optional: true }
+  - type: map
+    note: "From **Chiang Mai Gate**, take the right fork past the hospital; the hostel's sign is about 200 m along, on the left."
+  - type: tips
+    variant: insider
+    items:
+      - "**Message your arrival time now.** Reception closes at 22:00 and the door locks then; after that you need the key card you get at check-in."
+      - "**For your booked 09:00 (UTC+7) luge pickup on Sun 3 Jan,** buy breakfast the night before or walk to the Chiang Mai Gate stalls. Reception opens at 08:00."
+      - "**Sunday market:** the hostel says 10 minutes on foot; the map says 17 (1.2 km) to the middle of Ratchadamnoen Road."
+      - "**Cheaper next time?** The hostel's own site lists dorms at **฿400 (R$67.08)** in high season, against ฿500 on the booking sites. Ask before you extend."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "**Noise:** a Nov 2026 guest slept badly because the floor shook and every sound carried. A Jan 2026 one found loud music in the common area at 22:00. Bring earplugs."
+      - "**Showers:** a Dec 2026 guest had clogged drains in every shower; others mention smells or poor airflow. Many more call the bathrooms clean."
+      - "**Don't leave cash in the luggage storage:** an Apr 2026 guest reported money stolen from a bag left there."
+      - "**Drinking is the main event.** One guest felt pushed to drink heavily. The bed is non-refundable, so choose your nights, not another hostel."
+  - type: weather
+    temp_low_c: 16
+    temp_high_c: 30
+    conditions: "Cool, dry season: fresh nights, warm afternoons"
+    note: "The long table is outdoors, so take a layer for the evening (1991–2020 normals for January)."
+    wear: "T-shirt by day, a light jacket after dark"
+  - type: pairs_well
+    items:
+      - { id: skyline-jungle-luge, note: "Your Sun 3 Jan morning, with pickup from the hostel" }
+      - { id: mad-monkey-chiang-mai, note: "The bigger party hostel, about 20 min on foot" }
+      - { id: huen-muan-jai, note: "Northern Thai food" }
