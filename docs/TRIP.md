@@ -15,7 +15,7 @@ Route updated 2026-11-14 (Japan 16 days to Feb 5, Hong Kong 4 days from Feb 5; d
 | Country | Dates | Days | Cities | Work / vacation | "Everything else" budget / day |
 |---|---|---|---|---|---|
 | China | Dec 6, 2026 – Jan 2, 2027 | 27 | Shanghai → Beijing → Xi'an* → Fenghuang + Zhangjiajie → Chongqing, with Chengdu Dec 29 – Jan 2 (see "China order" below) | Vacation until Dec 24; holiday Dec 25–27; work Dec 28–31 | R$170 |
-| Thailand | Jan 2 – Jan 10 | 8 | Chiang Mai 2 nights (arrive CNX Jan 2; The Islander Chiang Mai, booked on Booking.com Jan 1) → Bangkok 6 nights (bed not booked yet; the move is Mon Jan 4 during the day, before work at 19:00 UTC+7, transport not booked; exit stays Sun Jan 10, with Sat Jan 9 free in Bangkok) | Work Mon Jan 4 – Fri Jan 8; Sat Jan 9 free | R$100 |
+| Thailand | Jan 2 – Jan 10 | 8 | Chiang Mai 2 nights (arrive CNX Jan 2; The Islander Chiang Mai, booked on Booking.com Jan 1) → Bangkok 6 nights (bed not booked yet; the move is Mon Jan 4 on SL509, CNX 13:10 → DMK 14:25 UTC+7, booked, before work at 19:00 UTC+7; exit stays Sun Jan 10, with Sat Jan 9 free in Bangkok) | Work Mon Jan 4 – Fri Jan 8; Sat Jan 9 free | R$100 |
 | Singapore | Sun Jan 10 (layover day) | 1 | Jewel Changi, airport-only if the flight lands mid-afternoon; no bed (red-eye SIN → ICN) | Free (Sunday) | R$120 |
 | Korea | Jan 11 – Jan 20 | 9 | Mostly Seoul (Hwacheon day trip) | Work Jan 11–15 and 18–19; weekend Jan 16–17 free | R$140 |
 | Japan | Jan 20 – Feb 5 | 16 | Tokyo 9 nights → Osaka 4 → Kyoto 3 (agreed 2026-11-14; fly in to Tokyo, out of Osaka KIX) | Vacation | R$170 |
@@ -29,23 +29,22 @@ The day plan: the traveler prefers staying at the airport, close to Jewel. Jewel
 
 ## Booked flights
 
-The flights between countries and the flight home were all bought on 2026-11-14; the domestic flight FU6764 (Xi'an → Zhangjiajie) was bought on 2026-12-13. Where each ticket was bought, so the booking can be found again. Booking references and PINs are not kept here; they are in the confirmation emails and in each site's account.
+The flights between countries and the flight home were all bought on 2026-11-14; the domestic flights were bought later: FU6764 (Xi'an → Zhangjiajie) on 2026-12-13 and SL509 (Chiang Mai → Bangkok) on 2027-01-01. Where each ticket was bought, so the booking can be found again. Booking references and PINs are not kept here; they are in the confirmation emails and in each site's account.
 
 | Date | Flight | Times (local) | Bought on | Bags on the fare | Status |
 |---|---|---|---|---|---|
 | Fri Dec 18 | Xi'an XIY T3 → Zhangjiajie DYG T2, Fuzhou Airlines FU6764 | 19:55 → 21:10 | **Trip.com** (My Bookings), Dec 13 | 7 kg carry-on + 20 kg checked | Confirmed |
 | Sat Jan 2 | Chongqing CKG → Chiang Mai CNX, West Air PN6595 | 15:25 → 17:15 | **Trip.com** (My Bookings) | 7 kg carry-on + 20 kg checked | Confirmed |
+| Mon Jan 4 | Chiang Mai CNX → Bangkok Don Mueang DMK T2, Thai Lion Air SL509 | 13:10 → 14:25 | **Trip.com** (My Bookings), Jan 1 | 7 kg carry-on + 10 kg checked | Paid Jan 1, THB 3,050 (≈ R$ 511 at 1 THB = R$ 0.1677, rate of 2026-12-31). **Ticket not issued yet** right after payment: Trip.com says by 18:18 UTC+7 on Jan 1, by email. Non-refundable; change fee from THB 895. |
 | Sun Jan 10 | Bangkok BKK → Singapore SIN, Singapore Airlines SQ 707 | 12:00 → 15:35 | **singaporeair.com** (airline site, paid in THB) | 7 kg cabin + 25 kg checked | Confirmed |
 | Mon Jan 11 | Singapore SIN → Seoul ICN, Jeju Air 7C2624 | 01:10 → 08:40 | **jejuair.net** (airline site, My Bookings as a member) | 10 kg cabin + 15 kg checked | Confirmed |
 | Wed Jan 20 | Seoul ICN → Tokyo Haneda HND, Peach MM808 | 22:50 → 00:55 Thu Jan 21 | **Booking.com** (Flights) | personal item + 5 kg carry-on + 20 kg checked | Confirmed. Booked by mistake; refund requested through Booking.com on Nov 14, answer due by email. If refused, the traveler keeps it. Lands after the last trains. |
 | Fri Feb 5 | Osaka KIX → Hong Kong HKG, Greater Bay Airlines HB353 | 13:30 → 17:15 | **Booking.com** (Flights) | personal item + 7 kg carry-on + 20 kg checked | Confirmed |
 | Tue Feb 9 | Hong Kong HKG → São Paulo GRU, Ethiopian ET645 + ET506 via Addis Ababa | 23:55 → 16:00 Wed Feb 10 | **Trip.com** (My Bookings) | personal item + 7 kg carry-on + 2 × 23 kg checked | Confirmed |
 
-On the site FU6764 is the leg `fu6764-xian-zhangjiajie`.
+On the site FU6764 is the leg `fu6764-xian-zhangjiajie` and SL509 is the leg `sl509`.
 
 Not booked on purpose: São Paulo → Joinville (decided in Hong Kong).
-
-Not booked yet: Chiang Mai → Bangkok, Mon Jan 4 during the day, before work at 19:00 UTC+7.
 
 ## Booked trains
 
