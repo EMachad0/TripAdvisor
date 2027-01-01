@@ -1,0 +1,71 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: queen-room
+  title: aja_p_5993-84:4by3
+  author: ibis Bangkok Sukhumvit 4 (Accor)
+  license: All rights reserved (personal use)
+  source_url: https://all.accor.com/hotel/7295/index.en.shtml
+  original_url: https://m.ahstatic.com/is/image/accorhotels/aja_p_5993-84:4by3?$2048_1536$
+  width: 2048
+  height: 1536
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2027-01-01
+  origin: web
+- file: entrance
+  title: aja_p_4344-14:4by3
+  author: ibis Bangkok Sukhumvit 4 (Accor)
+  license: All rights reserved (personal use)
+  source_url: https://all.accor.com/hotel/7295/index.en.shtml
+  original_url: https://m.ahstatic.com/is/image/accorhotels/aja_p_4344-14:4by3?$2048_1536$
+  width: 2048
+  height: 1536
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2027-01-01
+  origin: web
+- file: lobby-bar
+  title: aja_p_2528-19:4by3
+  author: ibis Bangkok Sukhumvit 4 (Accor)
+  license: All rights reserved (personal use)
+  source_url: https://all.accor.com/hotel/7295/index.en.shtml
+  original_url: https://m.ahstatic.com/is/image/accorhotels/aja_p_2528-19:4by3?$2048_1536$
+  width: 2048
+  height: 1536
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2027-01-01
+  origin: web
+- file: reception
+  title: TEMP_LEGACY_HCM_P_9424949:4by3
+  author: ibis Bangkok Sukhumvit 4 (Accor)
+  license: All rights reserved (personal use)
+  source_url: https://all.accor.com/hotel/7295/index.en.shtml
+  original_url: https://m.ahstatic.com/is/image/accorhotels/TEMP_LEGACY_HCM_P_9424949:4by3?$2048_1536$
+  width: 2048
+  height: 1536
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2027-01-01
+  origin: web
+- file: breakfast-buffet
+  title: aja_p_3281-42:4by3
+  author: ibis Bangkok Sukhumvit 4 (Accor)
+  license: All rights reserved (personal use)
+  source_url: https://all.accor.com/hotel/7295/index.en.shtml
+  original_url: https://m.ahstatic.com/is/image/accorhotels/aja_p_3281-42:4by3?$2048_1536$
+  width: 2048
+  height: 1536
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2027-01-01
+  origin: web

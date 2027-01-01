@@ -1,0 +1,156 @@
+id: ibis-bangkok-sukhumvit-4
+name: "ibis Bangkok Sukhumvit 4"
+short_name: ibis Sukhumvit 4
+name_local: ไอบิส สุขุมวิท 4
+country: thailand
+city: bangkok
+area: "Nana · Sukhumvit Soi 4"
+category: stay
+tags: [hotel, chain-hotel, private-room, bts, nightlife-area, non-smoking, booked, not-social]
+kind: Stay
+why: "Your booked bed for 4–7 Jan: a private 19 m² queen room on Soi 4, about ฿1,683 a night, a short walk from BTS Nana. A chain hotel, not social."
+
+cost:
+  local: 1683.11
+  currency: THB
+  brl: 282.26
+  note: "One night of the booked rate: ฿5,049.33 for 3 nights, 4–7 Jan 2027, taxes included, no breakfast"
+fx: { rate: 0.1677, date: 2026-12-31, source: "frankfurter.dev (ECB reference rate)" }
+
+book_ahead:
+  required: recommended
+  lead_days: 1
+  lead_time: "4–7 Jan is booked and paid; the nights of 7, 8 and 9 Jan are not"
+  method: platform
+  links:
+    - label: "Trip.com listing"
+      url: "https://ph.trip.com/hotels/bangkok-hotel-detail-1517802/ibis-bangkok-sukhumvit-4"
+      note: "Where the room was booked; the booking is in your account"
+    - label: "Booking.com, 7–10 Jan"
+      url: "https://www.booking.com/hotel/th/ibis-bangkok-nana.html?checkin=2027-01-07&checkout=2027-01-10&group_adults=1&no_rooms=1&selected_currency=THB"
+      note: "To price the three open nights here"
+  notes: "Booked on Trip.com on 1 Jan 2027: Superior Queen Room, 1 adult, 3 nights, ฿5,049.33 (about R$847). Prepaid, non-refundable, and it cannot be changed."
+
+hours:
+  summary: "24 h front desk · check-in from 14:00 · check-out until 12:00"
+  winter: "Booked from Mon 4 Jan after 14:00 to Thu 7 Jan before 12:00 (UTC+7). The nights of 7, 8 and 9 Jan are not booked. No seasonal closure is listed on the official page."
+
+location:
+  address: "41 Sukhumvit Road Soi 4, Klongtoey, Bangkok 10110"
+  address_local: "41 ซอยสุขุมวิท 4 แขวงคลองเตย เขตคลองเตย กรุงเทพฯ 10110 โรงแรมไอบิส กรุงเทพ สุขุมวิท 4"
+  lat: 13.73799
+  lng: 100.55352
+  nearest_transit: "BTS Nana, 550–700 m (Accor: 5 min walk)"
+
+sources:
+  - url: "https://all.accor.com/hotel/7295/index.en.shtml"
+    title: "Accor official page (open its FAQ for desk, shuttle, late departure): address, 19 m² rooms, 14:00/12:00, BTS Nana 550–700 m"
+    checked: 2027-01-01
+  - url: "https://www.booking.com/hotel/th/ibis-bangkok-nana.html?checkin=2027-01-04&checkout=2027-01-07&group_adults=1&no_rooms=1&selected_currency=THB"
+    title: "Booking.com, 4–7 Jan 2027: Superior Queen ฿5,049, breakfast ฿282, 7.7 from 3,177 reviews, Wi-Fi 8.1, noise, deposit and ID rules"
+    checked: 2027-01-01
+  - url: "https://www.agoda.com/ibis-bangkok-sukhumvit-4/hotel/bangkok-th.html?checkIn=2027-01-04&los=3&adults=1&rooms=1&currency=THB"
+    title: "Agoda, 4–7 Jan 2027, 1 adult: from ฿1,683 a night, 8.1 from 13,014 reviews, free shuttle to BTS, Nana BTS within 0.38 km"
+    checked: 2027-01-01
+  - url: "https://ph.trip.com/hotels/bangkok-hotel-detail-1517802/ibis-bangkok-sukhumvit-4"
+    title: "Trip.com listing: check-in 14:00, check-out 12:00 (the site the room was booked on)"
+    checked: 2027-01-01
+  - url: "https://www.openstreetmap.org/?mlat=13.73799&mlon=100.55352#map=17/13.73799/100.55352"
+    title: "OpenStreetMap: Ibis Bangkok Sukhumvit 4, 41 Soi Sukhumvit 4"
+    checked: 2027-01-01
+  - url: "https://farepage.com/en/transfers/dmk"
+    title: "farepage, Don Mueang to Siam: metered taxi ฿250–400 plus ฿50 surcharge and tolls, Grab ฿300–500, 40–70 min; A1 bus ฿30 to BTS Mo Chit"
+    checked: 2027-01-01
+  - url: https://en.wikipedia.org/wiki/Nana_BTS_station
+    title: "Nana BTS station (Wikipedia): Sukhumvit Line, next stops Phloen Chit and Asok"
+    checked: 2027-01-01
+  - url: https://en.wikipedia.org/wiki/Bangkok
+    title: "Bangkok (Wikipedia): climate table, January averages"
+    checked: 2027-01-01
+confidence: high
+confidence_note: "Booked price, dates and the ฿500-a-night deposit come from the traveler's private Trip.com booking; Booking.com showed the same ฿5,049. Desk, shuttle and late departure are in the collapsed FAQ on Accor's page (./atr render --expand). Trip.com has a bot check, so it was read in search results. DMK fares are to Siam, not this street. Wi-Fi speed not measured."
+last_updated: 2027-01-01
+
+blocks:
+  - type: hero
+    image: queen-room
+    caption: "The hotel's Superior room with one queen bed, the type you booked"
+    hook: "Three nights behind your own door between night shifts, down the street from Nana Plaza."
+  - type: quick_facts
+    time_needed: "3 nights, Mon 4 to Thu 7 Jan"
+    best_time: "The first work nights of the week"
+    extra:
+      - { label: Status, value: "Booked and paid", detail: "Trip.com, 1 Jan 2027; non-refundable, no changes" }
+      - { label: Not booked, value: "Nights of 7, 8 and 9 Jan", detail: "You need a bed from Thu 7 to Sun 10 Jan" }
+      - { label: Social, value: "No", detail: "A chain hotel with a lobby bar, not a hostel" }
+  - type: stay
+    style: hotel
+    beds:
+      - label: "Superior Queen Room · your booking, 4–7 Jan"
+        local: 1683.11
+        brl: 282.26
+        url: "https://www.booking.com/hotel/th/ibis-bangkok-nana.html?checkin=2027-01-04&checkout=2027-01-07&group_adults=1&no_rooms=1&selected_currency=THB"
+        note: "฿5,049.33 for 3 nights on Trip.com, no breakfast. The link shows the same price on Booking.com"
+    rating:
+      score: 7.7
+      out_of: 10
+      source: Booking.com
+      reviews: 3177
+      checked: 2027-01-01
+    social:
+      - "**Not social.** It is a standard ibis: private rooms, a restaurant and a bar. None of the pages read mentions events for guests."
+    good_to_know:
+      - "**Deposit:** your Trip.com booking says ฿500 a night at check-in, cash or card: ฿1,500 (about R$252) for the 3 nights."
+      - "**Bring** your passport and a credit card: Booking.com says guests must show photo ID and a card at check-in."
+      - "**Wi-Fi:** free. Booking.com guests score it 8.1, but on Accor's page 53 web reviews give it 5.6. Test it before the 19:00 shift."
+      - "**Noise:** Booking.com's review summary names thin walls, slamming doors and cleaning staff (70 reviews)."
+      - "**Working in the room:** Accor's FAQ says each room has a desk, but the room photo shows only a small round table by the window."
+      - "**In the room:** 19 m², air conditioning, kettle, fridge and safe. The whole hotel is non-smoking."
+      - "**Visitors:** Accor and Booking.com state no rule or fee. Ask the front desk first."
+  - type: highlights
+    items:
+      - title: A door you can close by day
+        text: "Your shifts run **19:00–04:00** (UTC+7), so you sleep in daylight. Here nobody else is packing a bag in the room."
+      - title: Reception never closes
+        text: "The front desk is open **24 hours**, so you can come and go after a 04:00 finish."
+      - title: BTS Nana on foot
+        text: "Accor puts the station at **550–700 m**, a 5-minute walk, and the hotel runs a free shuttle (Booking.com, Agoda). Asok is one stop away, for Terminal 21 and Soi Cowboy."
+  - type: gallery
+    images:
+      - { file: entrance, caption: "The entrance on Soi 4, with an ibis shuttle outside" }
+      - { file: lobby-bar, caption: "The lobby and its bar" }
+      - { file: reception, caption: "The 24-hour front desk" }
+      - { file: breakfast-buffet, caption: "The breakfast buffet at Taste (not in your rate)" }
+  - type: book_ahead
+    steps:
+      - { days_before: 1, text: "Find a bed for **Thu 7 to Sun 10 Jan**. Those three nights are still open." }
+      - { days_before: 0, text: "Mon 4 Jan: land at Don Mueang at 14:25, check in after **14:00**, pay the deposit and test the Wi-Fi before work at 19:00 (UTC+7)." }
+  - type: cost_breakdown
+    items:
+      - { label: "One night of your booking, taxes included", local: 1683.11, brl: 282.26 }
+      - { label: "Breakfast buffet, if you want it (Booking.com price)", local: 282, brl: 47.29, optional: true }
+  - type: map
+    note: "**From Don Mueang (DMK):** a Grab to central Bangkok is about ฿300–500 and 40–70 min; a metered taxi is ฿250–400 plus a ฿50 surcharge and tolls. Cheaper: bus A1 (฿30) to BTS Mo Chit, then the Sukhumvit Line to **Nana**."
+  - type: tips
+    variant: insider
+    items:
+      - "At check-in, say you sleep by day and ask for a quiet room on a high floor."
+      - "Your shift ends at 04:00 on Thu 7 Jan and check-out is at 12:00. Accor's FAQ says a late departure can sometimes be offered until 13:00–14:00: ask the day before, it is not guaranteed."
+  - type: tips
+    variant: pitfalls
+    items:
+      - "The *ibis Styles* Bangkok Sukhumvit 4 is a different hotel nearby. Show the driver number **41**."
+      - "The booking is prepaid and can't be changed or refunded."
+  - type: weather
+    temp_low_c: 23
+    temp_high_c: 33
+    conditions: Hot, dry and sunny; the cool season
+    note: "January averages 23 °C at night and 33 °C by day. The room has air conditioning for daytime sleep."
+    wear: Light clothes
+  - type: pairs_well
+    items:
+      - { id: nana-plaza, note: "On the same street, Soi 4" }
+      - { id: nana-hotel-bangkok, note: "Same street: another private-room hotel, with a pool" }
+      - { id: terminal-21-asok, note: "One BTS stop to Asok: cheap food court" }
+      - { id: soi-cowboy, note: "One BTS stop to Asok" }
+      - { id: lub-d-bangkok-siam, note: "A social hostel, if you want company for the open nights" }
