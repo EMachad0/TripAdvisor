@@ -1,6 +1,7 @@
 ---
 question: "How do I get around in Thailand, mainly airport to hostel: DiDi or Uber?"
 asked: 2027-01-01
+updated: 2027-01-01
 about: thailand
 tldr: "Neither: Uber left Thailand and DiDi is not among the registered ride apps. Use Grab, with Bolt as the cheaper backup. At Chiang Mai airport the flat-fare taxi desk, about ฿150 (≈ R$ 25), is as good as an app (as of Jan 2027)."
 sources:
@@ -17,7 +18,7 @@ sources:
   - title: "Visit Thailand Today: Bangkok airports to the city (updated 29 Dec 2026)"
     url: https://www.visitthailandtoday.com/guides/bangkok-airport-to-city
 ---
-Install Grab and Bolt and add a card before landing. Keep some cash in baht for taxis and as a backup if the card is refused. Rate used: ฿1 = R$ 0.1677 (31 Dec 2026). Fares are estimates; the app shows the price before you confirm.
+Grab is installed on the phone and a card is already added (as of 1 Jan 2027). Bolt is optional as the cheaper backup. Keep some cash in baht for taxis and as a backup if the card is refused. Rate used: ฿1 = R$ 0.1677 (31 Dec 2026). Fares are estimates; the app shows the price before you confirm.
 
 **Chiang Mai airport (CNX) to the Old City or Chiang Mai Gate**
 
@@ -41,4 +42,4 @@ Install Grab and Bolt and add a card before landing. Keep some cash in baht for 
 - Bolt is usually 15–30% cheaper than Grab; Grab is the most used.
 - In Bangkok, use the BTS and MRT at rush hour. In Chiang Mai, red songthaews are shared pickups at about ฿30–40 (≈ R$ 5–7) inside the walls.
 
-**Not confirmed:** whether a particular Brazilian card works in Grab or Bolt, and the exact Grab door at Chiang Mai airport and at Don Mueang's domestic terminal.
+**Not confirmed:** whether the card added to Grab goes through on the first ride (keep some cash in baht just in case), and the exact Grab door at Chiang Mai airport and at Don Mueang's domestic terminal.
