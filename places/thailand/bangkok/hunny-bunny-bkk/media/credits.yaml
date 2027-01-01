@@ -1,0 +1,43 @@
+# Photo credits — written by `./atr media`. One entry per image; `file` is the name used in place.yaml.
+- file: victorian-room
+  title: victorian.jpg
+  author: Hunny Bunny BKK
+  license: All rights reserved (personal use)
+  source_url: https://www.hunnybunnybkk.com/our-rooms
+  original_url: https://static.wixstatic.com/media/23fcda_134cdb0117024503abbfae8d93954f46~mv2.jpg/v1/fit/w_2400,h_2400,q_88/victorian.jpg
+  width: 2400
+  height: 1800
+  widths:
+    - 640
+    - 1280
+    - 2048
+  fetched: 2027-01-01
+  origin: web
+- file: ice-room
+  title: ice.jpg
+  author: Hunny Bunny BKK
+  license: All rights reserved (personal use)
+  source_url: https://www.hunnybunnybkk.com/our-rooms
+  original_url: https://static.wixstatic.com/media/23fcda_b3a9be33f9bc4e079ee1a2852795b9d4~mv2.jpg/v1/fit/w_2000,h_2000,q_88/ice.jpg
+  width: 2000
+  height: 1324
+  widths:
+    - 640
+    - 1280
+    - 2000
+  fetched: 2027-01-01
+  origin: web
+- file: karaoke-room
+  title: karaoke.jpg
+  author: Hunny Bunny BKK
+  license: All rights reserved (personal use)
+  source_url: https://www.hunnybunnybkk.com/our-rooms
+  original_url: https://static.wixstatic.com/media/23fcda_c96a719c03bf48539f8535588319a02d~mv2.jpg/v1/fit/w_2000,h_2000,q_88/karaoke.jpg
+  width: 1999
+  height: 1421
+  widths:
+    - 640
+    - 1280
+    - 1999
+  fetched: 2027-01-01
+  origin: web
