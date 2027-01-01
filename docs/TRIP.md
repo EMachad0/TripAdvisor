@@ -15,7 +15,7 @@ Route updated 2026-11-14 (Japan 16 days to Feb 5, Hong Kong 4 days from Feb 5; d
 | Country | Dates | Days | Cities | Work / vacation | "Everything else" budget / day |
 |---|---|---|---|---|---|
 | China | Dec 6, 2026 – Jan 2, 2027 | 27 | Shanghai → Beijing → Xi'an* → Fenghuang + Zhangjiajie → Chongqing, with Chengdu Dec 29 – Jan 2 (see "China order" below) | Vacation until Dec 24; holiday Dec 25–27; work Dec 28–31 | R$170 |
-| Thailand | Jan 2 – Jan 10 | 8 | Chiang Mai 2 nights (arrive CNX Jan 2; The Islander Chiang Mai, booked on Booking.com Jan 1) → Bangkok 6 nights (bed not booked yet; the move is Mon Jan 4 on SL509, CNX 13:10 → DMK 14:25 UTC+7, booked, before work at 19:00 UTC+7; exit stays Sun Jan 10, with Sat Jan 9 free in Bangkok) | Work Mon Jan 4 – Fri Jan 8; Sat Jan 9 free | R$100 |
+| Thailand | Jan 2 – Jan 10 | 8 | Chiang Mai 2 nights (arrive CNX Jan 2; The Islander Chiang Mai, booked on Booking.com Jan 1) → Bangkok 6 nights (Jan 4–7 booked at ibis Bangkok Sukhumvit 4, `ibis-bangkok-sukhumvit-4`, bought on Trip.com on Jan 1, THB 5,049.33 for the 3 nights; Jan 7–10 **not booked yet**; the move is Mon Jan 4 on SL509, CNX 13:10 → DMK 14:25 UTC+7, booked, before work at 19:00 UTC+7; exit stays Sun Jan 10, with Sat Jan 9 free in Bangkok) | Work Mon Jan 4 – Fri Jan 8; Sat Jan 9 free | R$100 |
 | Singapore | Sun Jan 10 (layover day) | 1 | Jewel Changi, airport-only if the flight lands mid-afternoon; no bed (red-eye SIN → ICN) | Free (Sunday) | R$120 |
 | Korea | Jan 11 – Jan 20 | 9 | Mostly Seoul (Hwacheon day trip) | Work Jan 11–15 and 18–19; weekend Jan 16–17 free | R$140 |
 | Japan | Jan 20 – Feb 5 | 16 | Tokyo 9 nights → Osaka 4 → Kyoto 3 (agreed 2026-11-14; fly in to Tokyo, out of Osaka KIX) | Vacation | R$170 |

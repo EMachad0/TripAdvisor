@@ -1,0 +1,25 @@
+# Independent review of ibis-bangkok-sukhumvit-4. Written by `./atr review`; do not edit by hand.
+id: ibis-bangkok-sukhumvit-4
+type: place
+reviewed: 2027-01-01
+verdict: pass
+content_hash: 6ff2f0728d5b5baabe762b0db5c0bf85b643cd5b56668b6b5444ee7279334ea0
+facts:
+  supported: 4
+  unsupported: 1
+  contradicted: 0
+issues: []
+resolved:
+  - field: blocks[6].items[1]
+    problem: "The tip says Accor offers late check-out to 13:00–14:00. Accor's page does not say this: it gives only \"Check out up to 12:00 PM\". The traveler will plan around this tip, because the shift ends at 04:00 on check-out day."
+    evidence: 'https://all.accor.com/hotel/7295/index.en.shtml, in the FAQ opened with ./atr render --expand: "A late departure can sometimes be offered until 1-2 PM." The tip now says it is not guaranteed and tells the traveler to ask the day before, which matches the FAQ: "request a late check-out … at the front desk the day before or the day of departure".'
+  - field: blocks[2].good_to_know[0]
+    problem: No listed source gives the ฿500-a-night deposit (฿1,500 total, cash or card). Booking.com says only that a security deposit is collected on arrival, without an amount, and the private Trip.com booking cannot be checked.
+    evidence: The page now credits the ฿500 a night to the traveler's own Trip.com booking ("your Trip.com booking says…"), and confidence_note says it comes from that private booking. This is the wording the earlier review asked for. No public page gives the amount, so it is counted as unsupported, but the page is now honest about where it comes from.
+  - field: blocks[2].good_to_know[4]
+    problem: "\"Accor lists a desk\" is not on Accor's page. Its amenities list shows only air conditioning. A work desk matters to this remote worker."
+    evidence: 'https://all.accor.com/hotel/7295/index.en.shtml, in the FAQ opened with --expand: "Each guest room includes a business desk". The page still says the room photo shows only a small round table.'
+rereview_of: 3506296b51cde8affc864fa4f4d3a64999c9590f9350cbd38bf6c3f34030cae5
+summary: "All three earlier findings are fixed: Accor's FAQ confirms the desk and the chance of a 13:00–14:00 late departure, and the deposit is now credited to the traveler's own Trip.com booking. The text that changed holds up: Accor's overview mentions a \"complimentary buggy shuttle\", and the two softened claims (the ibis Styles \"nearby\", and the 7th-floor tip that was dropped) bring in no new facts."
+model: claude-opus-5-5
+cost_usd: 0.586
